@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Control of ocular movement · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Control of ocular movement</h1>
+  <p class="meta">Sekh Thanprasertsuk, M.D. · Department of Physiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026MAR26 126-68 Control of ocular movement.pdf (72 pages, PDF page numbering used)</p>
+  <p class="meta">18 topics · 23 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/09-control-of-ocular-movement-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h2m1 0h3m3 0h7m1 0h2m1 0h1m1 0h3m1 0h7m-41 1h1m5 0h1m1 0h3m1 0h3m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h3m1 0h1m4 0h1m2 0h1m2 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m4 0h1m1 0h1m1 0h2m2 0h1m6 0h1m2 0h1m1 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h5m-31 1h1m1 0h2m1 0h3m2 0h1m2 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h5m3 0h1m2 0h1m1 0h2m-38 1h1m4 0h3m4 0h1m3 0h2m2 0h1m4 0h9m1 0h1m-37 1h1m2 0h2m3 0h9m1 0h1m2 0h2m3 0h2m4 0h1m3 0h2m-39 1h1m2 0h2m1 0h2m1 0h1m1 0h2m2 0h1m2 0h2m4 0h2m5 0h1m1 0h3m3 0h1m-40 1h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h2m2 0h1m2 0h7m1 0h1m3 0h1m1 0h2m-39 1h1m1 0h1m2 0h1m1 0h2m2 0h4m2 0h2m1 0h1m2 0h2m4 0h1m2 0h3m5 0h1m-38 1h1m1 0h4m2 0h2m2 0h2m1 0h3m2 0h1m2 0h1m4 0h1m2 0h1m1 0h1m3 0h1m-41 1h2m3 0h1m4 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h1m4 0h1m1 0h2m1 0h1m1 0h1m-40 1h4m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m4 0h3m3 0h1m2 0h2m-41 1h1m3 0h2m1 0h4m1 0h2m1 0h2m3 0h6m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m-35 1h4m2 0h1m2 0h1m4 0h1m1 0h1m1 0h1m4 0h3m2 0h2m2 0h2m-37 1h3m1 0h1m1 0h1m1 0h4m2 0h4m1 0h2m1 0h2m3 0h1m4 0h3m1 0h2m1 0h1m-39 1h6m1 0h2m1 0h2m1 0h2m2 0h1m4 0h2m1 0h2m1 0h2m2 0h1m1 0h4m-40 1h1m2 0h3m2 0h2m2 0h1m1 0h3m2 0h2m2 0h4m1 0h1m1 0h2m1 0h4m2 0h2m-41 1h4m2 0h4m2 0h3m1 0h3m2 0h5m3 0h1m2 0h5m1 0h2m-35 1h1m3 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h4m4 0h1m2 0h1m1 0h2m3 0h1m-40 1h2m2 0h3m1 0h2m1 0h1m3 0h2m1 0h2m1 0h8m9 0h2m-41 1h2m1 0h1m1 0h1m1 0h3m2 0h1m3 0h2m1 0h1m1 0h1m2 0h1m1 0h4m1 0h2m1 0h2m1 0h4m-41 1h1m3 0h3m2 0h1m1 0h3m1 0h3m1 0h2m3 0h3m1 0h1m2 0h4m1 0h2m1 0h2m-41 1h3m5 0h2m1 0h1m2 0h3m1 0h1m2 0h3m3 0h1m3 0h3m1 0h3m-38 1h3m1 0h1m1 0h4m1 0h2m2 0h1m2 0h8m4 0h4m1 0h3m1 0h1m-39 1h3m1 0h1m1 0h1m3 0h3m3 0h1m1 0h4m2 0h2m5 0h1m2 0h1m2 0h1m-39 1h1m3 0h1m1 0h1m1 0h2m1 0h4m2 0h1m1 0h1m1 0h2m3 0h1m2 0h2m1 0h4m1 0h2m-37 1h1m4 0h1m2 0h3m1 0h1m1 0h4m2 0h2m3 0h3m4 0h1m1 0h1m1 0h3m-40 1h1m1 0h2m1 0h4m1 0h1m4 0h3m2 0h1m4 0h4m2 0h8m-32 1h2m4 0h1m2 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m3 0h5m-41 1h7m1 0h1m3 0h5m1 0h1m1 0h1m2 0h3m2 0h2m1 0h2m1 0h1m1 0h2m-38 1h1m5 0h1m1 0h1m1 0h1m2 0h5m1 0h1m4 0h1m5 0h1m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m4 0h3m5 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h3m1 0h2m4 0h2m1 0h1m-40 1h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m2 0h2m2 0h4m3 0h1m3 0h2m-41 1h1m5 0h1m2 0h2m1 0h3m2 0h3m1 0h4m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m-40 1h7m1 0h1m1 0h2m1 0h1m2 0h1m3 0h6m1 0h2m1 0h1m1 0h2m5 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Why the eyes need movement control</td><td>2–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Gaze classes, oculorotator muscles and resting position</td><td>6–10</td><td>3</td></tr>
+    <tr><td>3</td><td>Up, down and right gaze; torsion terms</td><td>11–14</td><td>4</td></tr>
+    <tr><td>4</td><td>Extraocular muscles, nerves and examination</td><td>15–18</td><td>5</td></tr>
+    <tr><td>5</td><td>Palsies of CN 6, CN 4 and CN 3</td><td>19–22</td><td>6</td></tr>
+    <tr><td>6</td><td>Saccade versus pursuit and the horizontal saccade pathway</td><td>24–27</td><td>7</td></tr>
+    <tr><td>7</td><td>FEF and PPRF lesions</td><td>29–32</td><td>8</td></tr>
+    <tr><td>8</td><td>MLF lesion</td><td>33–35</td><td>9</td></tr>
+    <tr><td>9</td><td>The pulse-step model and its lesions</td><td>36–38</td><td>10</td></tr>
+    <tr><td>10</td><td>Vertical gaze, Parinaud syndrome and the three control levels</td><td>39–41</td><td>11</td></tr>
+    <tr><td>11</td><td>Superior colliculus and smooth pursuit</td><td>42–43</td><td>12</td></tr>
+    <tr><td>12</td><td>Accommodation reflex</td><td>45–46</td><td>13</td></tr>
+    <tr><td>13</td><td>Convergence pathway and Parinaud pupil signs</td><td>47–50</td><td>14</td></tr>
+    <tr><td>14</td><td>Vestibulo-ocular reflex: mechanism and purpose</td><td>52–55</td><td>15</td></tr>
+    <tr><td>15</td><td>Clinical tests of the VOR</td><td>56–59</td><td>16</td></tr>
+    <tr><td>16</td><td>VOR in the Barany chair</td><td>60–61</td><td>17</td></tr>
+    <tr><td>17</td><td>Optokinetic reflex</td><td>63–65</td><td>18</td></tr>
+    <tr><td>18</td><td>VOR and OKR together</td><td>66–69</td><td>19</td></tr>
+    <tr><td></td><td>Summary: muscles, nerves and eye position</td><td>2–22</td><td>20</td></tr>
+    <tr><td></td><td>Summary: gaze shifting and gaze stabilizing</td><td>24–69</td><td>21</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 1 of 18</span><span><b>Pages 2–5</b> · p. 2</span></div>
+  <h1>Why the eyes need movement control</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="09-control-of-ocular-movement-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="09-control-of-ocular-movement-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="09-control-of-ocular-movement-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="09-control-of-ocular-movement-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Binocular vision <small>p. 2–4</small></h2>
+      <ul>
+        <li>Ocular movement is controlled to maintain binocular vision.</li>
+        <li>Each eye sees an object from a different angle, which gives <span class="k">depth perception</span>.</li>
+        <li>Mammals differ in the size of the binocular field relative to the <span class="k">peripheral</span> field.</li>
+      </ul>
+      <h2>Image on the retina <small>p. 5</small></h2>
+      <ul>
+        <li>Track the image of an object on the retina (<span class="k">fovea</span>).</li>
+        <li>Keep the eyes <span class="k">still</span> when the image remains stationary.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Besides maintaining binocular vision, name two jobs of ocular movement control. <span class="src">Check</span></li>
+      <li>Each eye sees an object from a slightly different angle. What does this give the viewer? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Tracking the image of an object on the retina/fovea, and keeping the eyes still when the image stays stationary.</p>
+    <p><b>2.</b> Depth perception, the title of the binocular-vision slide.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 2 of 18</span><span><b>Pages 6–10</b> · p. 3</span></div>
+  <h1>Gaze classes, oculorotator muscles and resting position</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="09-control-of-ocular-movement-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="09-control-of-ocular-movement-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="09-control-of-ocular-movement-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="09-control-of-ocular-movement-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two functional classes <small>p. 6</small></h2>
+      <ul>
+        <li>Gaze <span class="k">shifting</span>.</li>
+        <li>Gaze <span class="k">stabilizing</span>.</li>
+      </ul>
+      <h2>Oculorotator versus limb muscles <small>p. 7</small></h2>
+      <ul>
+        <li>Motor unit (muscle fibers per neuron):<ul><li>Oculorotator muscles: <span class="k">10–20</span></li><li>Limb skeletal muscles: 100–2000</li></ul></li>
+        <li>Time to peak contractile tension:<ul><li>Oculorotator muscles: <span class="k">4.5</span> msec</li><li>Limb skeletal muscles: 15–35 msec</li></ul></li>
+      </ul>
+      <h2>Eye position terms <small>p. 9–10</small></h2>
+      <ul>
+        <li>Resting position is also called the <span class="k">neural position</span>.</li>
+        <li>Left horizontal (lateral) gaze:<ul><li>Rt eye <span class="k">adduction</span></li><li>Lt eye <span class="k">abduction</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which has more muscle fibers per motor neuron: oculorotator muscles or limb skeletal muscles? <span class="src">Check</span></li>
+      <li>In left horizontal gaze, which eye adducts and which abducts? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Limb skeletal muscles, 100–2000 fibers per neuron against 10–20 in oculorotator muscles.</p>
+    <p><b>2.</b> The Rt eye adducts and the Lt eye abducts.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 3 of 18</span><span><b>Pages 11–14</b> · p. 4</span></div>
+  <h1>Up, down and right gaze; torsion terms</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="09-control-of-ocular-movement-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="09-control-of-ocular-movement-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="09-control-of-ocular-movement-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="09-control-of-ocular-movement-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Gaze terms <small>p. 11–13</small></h2>
+      <ul>
+        <li>Right horizontal (lateral) gaze:<ul><li>Rt eye <span class="k">abduction</span></li><li>Lt eye <span class="k">adduction</span></li></ul></li>
+        <li>Upward gaze: Rt and Lt eyes elevation (<span class="k">supraduction</span>).</li>
+        <li>Downward gaze: Rt and Lt eyes depression (<span class="k">infraduction</span>).</li>
+      </ul>
+      <h2>Torsion <small>p. 14</small></h2>
+      <ul>
+        <li>Two torsional movements: <span class="k">intorsion</span> and <span class="k">extorsion</span>.</li>
+        <li>The nasal and temporal sides of the eye are the landmarks for torsion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the movement of both eyes in upward gaze and in downward gaze. <span class="src">Check</span></li>
+      <li>In right horizontal gaze, which eye abducts and which adducts? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Elevation (supraduction) in upward gaze; depression (infraduction) in downward gaze.</p>
+    <p><b>2.</b> The Rt eye abducts and the Lt eye adducts.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 4 of 18</span><span><b>Pages 15–18</b> · p. 5</span></div>
+  <h1>Extraocular muscles, nerves and examination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="09-control-of-ocular-movement-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="09-control-of-ocular-movement-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="09-control-of-ocular-movement-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="09-control-of-ocular-movement-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Muscles, nerves and actions <small>p. 15</small></h2>
+      <ul>
+        <li>Lateral rectus (LR): abducens n. (<span class="k">CN 6</span>) → abduction.</li>
+        <li>Superior oblique (SO): trochlear n. (<span class="k">CN 4</span>) → intorsion, depression.</li>
+        <li>Oculomotor n. (CN 3) supplies the other four:<ul><li>Medial rectus (MR): adduction</li><li>Superior rectus (SR): elevation, intorsion</li><li>Inferior rectus (IR): depression, extorsion</li><li>Inferior oblique (IO): extorsion, elevation</li></ul></li>
+      </ul>
+      <h2>Superior oblique <small>p. 16</small></h2>
+      <ul>
+        <li>Neutral position: intorsion and depression.</li>
+        <li>Abducted position: <span class="k">intorsion only</span>.</li>
+        <li>Adducted position: <span class="k">depression only</span>.</li>
+      </ul>
+      <h2>Examining the muscles <small>p. 17</small></h2>
+      <ul>
+        <li>Horizontal movement tests LR (abduction) and MR (adduction).</li>
+        <li>Eye abducted: elevation by <span class="k">SR</span>, depression by IR.</li>
+        <li>Eye adducted: elevation by <span class="k">IO</span>, depression by SO.</li>
+        <li>Eye at mid-position: elevation SR over IO, depression IR over SO.</li>
+      </ul>
+      <h2>Clinical manifestation <small>p. 18</small></h2>
+      <ul>
+        <li>Palsy of CN 3, 4 or 6 causes <span class="k">binocular diplopia</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 65-year-old man with uncontrolled hypertension and diabetes sudden onset horizontal binocular diplopia 3 ชมก่อนมาโรงบาล, Extraocular exam --&gt; CANNOT abduct his rt. Eye, Examinations อื่นปกติ Lesion อยู่ไหน <span class="gloss">(…3 hours before arriving at the hospital; other examinations normal. Where is the lesion?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Lt. MLF</span><span>B. Rt. MLF</span><span>C. Rt. PPRF</span><span>D. Lt. frontal eye field</span><span>E. Rt. Abducens nerve</span></div></li>
+      <li>Which muscle does CN 4 supply, and what does it do? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Abduction is the lateral rectus (CN 6) action, so a right eye that cannot abduct points to the right abducens nerve. MLF lesions impair adduction.</p>
+    <p><b>2.</b> The superior oblique: intorsion and depression.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 5 of 18</span><span><b>Pages 19–22</b> · p. 6</span></div>
+  <h1>Palsies of CN 6, CN 4 and CN 3</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="09-control-of-ocular-movement-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="09-control-of-ocular-movement-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="09-control-of-ocular-movement-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="09-control-of-ocular-movement-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Left abducens (CN 6) palsy <small>p. 19</small></h2>
+      <ul>
+        <li>The left eye <span class="k">cannot abduct</span> on left lateral gaze (lateral rectus lost).</li>
+        <li>Right lateral gaze is performed normally.</li>
+      </ul>
+      <h2>Left trochlear (CN 4) palsy <small>p. 20</small></h2>
+      <ul>
+        <li>The left eye rests <span class="k">elevated</span> (superior oblique lost).</li>
+        <li>The elevation increases on right lateral gaze, when the left eye is <span class="k">adducted</span>.</li>
+      </ul>
+      <h2>Left oculomotor (CN 3) palsy <small>p. 21–22</small></h2>
+      <ul>
+        <li>Left eye <span class="k">ptosis</span>, because CN 3 also supplies levator palpebrae superioris m.</li>
+        <li>Good performance only on eye <span class="k">abduction</span>.</li>
+        <li>The <span class="k">light reflex</span> (parasympathetic) may also be affected.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient came to the hospital with chief complaint of diplopia when looking to the right and when looking at far objects. However, the patient can normally look to the left or far away. Which of the following is the most likely location of the lesion? <span class="src">AC76 · AC79 · AC81</span>
+        <div class="opts"><span>A. Left oculomotor nerve</span><span>B. Right oculomotor nerve</span><span>C. Left abducens nerve</span><span>D. Right abducens nerve</span><span>E. Left frontal eye field</span></div></li>
+      <li>A patient came to the hospital with a chief complaint of diplopia when looking to the left and when looking at far objects. However, the patient can normally look to the right or near object. Eye examination reveals inability to abduct the left eye. Which of the following is the most likely location of the lesion? <span class="src">AC80</span>
+        <div class="opts"><span>A. Left abducens</span><span>B. Right abducens</span><span>C. MLF</span><span>D. Left oculomotor</span><span>E. Right oculomotor</span></div></li>
+      <li>A patient presented with horizontal binocular saccade problems. He had diplopia when looking to the left and when looking at far objects. His diplopia disappeared when he looked at nearby objects. Which eye movement is impaired in this patient? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Left eye adduction</span><span>B. Left eye abduction</span><span>C. Right eye adduction</span><span>D. Right eye abduction</span><span>E. Convergence</span></div></li>
+      <li>Besides the eye movement deficit, what two signs can a left CN 3 palsy produce? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Diplopia on right gaze means the right lateral rectus fails to abduct: the right abducens nerve. Recall note: the recalled stem contradicts itself on far objects.</p>
+    <p><b>2. A</b> The left eye cannot abduct, the lateral rectus action supplied by CN 6, so the lesion is the left abducens nerve.</p>
+    <p><b>3. B</b> Diplopia on left gaze fits a failing left lateral rectus (CN 6), so left eye abduction is impaired. Convergence uses the medial recti.</p>
+    <p><b>4.</b> Left eye ptosis (CN 3 also supplies levator palpebrae superioris), and an affected light reflex.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 6 of 18</span><span><b>Pages 24–27</b> · p. 7</span></div>
+  <h1>Saccade versus pursuit and the horizontal saccade pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="09-control-of-ocular-movement-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="09-control-of-ocular-movement-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="09-control-of-ocular-movement-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="09-control-of-ocular-movement-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Functional classes <small>p. 24</small></h2>
+      <ul>
+        <li>Gaze-shifting:<ul><li>{Saccade}</li><li>{Pursuit}</li><li>{Vergence}</li></ul></li>
+        <li>{Saccade} and {pursuit} are <span class="k">conjugated</span> eye movements.</li>
+        <li>Gaze-stabilizing:<ul><li>{Vestibulo-ocular reflex}</li><li>{Optokinetic reflex}</li></ul></li>
+      </ul>
+      <h2>Saccade and pursuit <small>p. 25</small></h2>
+      <ul>
+        <li>{Saccade}: a <span class="k">rapid</span> shift of the eyes between targets.</li>
+        <li>{Pursuit}: the eyes <span class="k">follow</span> a moving target.</li>
+      </ul>
+      <h2>Horizontal saccade pathway <small>p. 26–27</small></h2>
+      <ul>
+        <li>Visual stimulus → primary visual cortex → posterior parietal cortex (spatial processing of location, motion and spatial relation) → frontal eye field (FEF).</li>
+        <li>The FEF commands the <span class="k">contralateral</span> gaze.<br>* e.g., looking to the Lt is commanded by the Rt FEF.</li>
+        <li>FEF → PPRF (paramedian pontine reticular formation), the <span class="k">horizontal gaze center</span>.</li>
+        <li>Looking left:<ul><li>Lt CN 6 → Lt LR</li><li>Rt CN 3 → Rt MR, reached through the <span class="k">MLF</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What controls lateral gaze center? <span class="src">AC67–74</span>
+        <div class="opts"><span>A. Paramedian pontine reticular formation</span><span>B. Paramedian reticular formation</span></div></li>
+      <li>Looking to the left is commanded by which FEF, and which muscles then contract? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The PPRF is the horizontal gaze center that drives the abducens nucleus.</p>
+    <p><b>2.</b> The Rt FEF. The Lt lateral rectus via Lt CN 6, and the Rt medial rectus via Rt CN 3 and the MLF.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 7 of 18</span><span><b>Pages 29–32</b> · p. 8</span></div>
+  <h1>FEF and PPRF lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="09-control-of-ocular-movement-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="09-control-of-ocular-movement-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="09-control-of-ocular-movement-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="09-control-of-ocular-movement-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lesions of the horizontal gaze pathway <small>p. 29–31</small></h2>
+      <ul>
+        <li>Three sites are examined: FEF, PPRF and MLF.</li>
+        <li>Rt FEF lesion (example): cannot perform a <span class="k">contralateral</span> horizontal {saccade}.</li>
+        <li><span class="k">Forced eye deviation</span> to the side of the FEF lesion.</li>
+      </ul>
+      <h2>PPRF lesion <small>p. 32</small></h2>
+      <ul>
+        <li>Cannot perform an <span class="k">ipsilateral</span> horizontal {saccade}.</li>
+        <li>The eyes are forced to deviate <span class="k">opposite</span> to the side of the PPRF lesion.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not a PPRF lesion, which turns the eyes away from the lesion, whereas an FEF lesion turns them toward it.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>68 years old woman with atrial fibrillation sudden have right hemiplegia and global aphasia which can be found in ocular examination? <span class="src">AC74</span>
+        <div class="opts"><span>A. Eye deviation to the left</span><span>B. One and a half syndrome</span><span>C. Eye deviation to the right</span><span>D. Impairment upward gaze</span><span>E. internuclear opthalmoplegia</span></div></li>
+      <li>A patient had sudden left hemiparesis. Eyes deviated to the right side. Where is the lesion? <span class="src">AC77</span>
+        <div class="opts"><span>A. Left-sided brainstem</span><span>B. Right-sided cerebrum</span><span>C. Right-sided brainstem</span><span>D. Left-sided cerebrum</span><span>E. Left-sided medulla</span></div></li>
+      <li>A patient had sudden right hemiparesis. Eyes deviated to the right side. Where is the lesion? <span class="src">AC78 · AC79</span>
+        <div class="opts"><span>A. Left-sided brainstem</span><span>B. Right-sided cerebrum</span><span>C. Right-sided brainstem</span><span>D. Left-sided cerebrum</span><span>E. Left-sided medulla</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Eyes deviate toward an FEF lesion. Right hemiplegia and aphasia point to a left hemisphere, so the eyes deviate to the left.</p>
+    <p><b>2. B</b> Eyes deviate toward an FEF lesion, so the lesion is in the right cerebrum. Left hemiparesis fits a right hemisphere (not in the handout).</p>
+    <p><b>3. A</b> A PPRF lesion turns the eyes away from the lesion, so it is left-sided in the brainstem. Recall note: the compilation highlights D, but the AC78 and AC79 keys give A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 8 of 18</span><span><b>Pages 33–35</b> · p. 9</span></div>
+  <h1>MLF lesion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="09-control-of-ocular-movement-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="09-control-of-ocular-movement-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="09-control-of-ocular-movement-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>MLF lesion signs <small>p. 33–34</small></h2>
+      <ul>
+        <li>An MLF lesion causes <span class="k">internuclear ophthalmoplegia</span> (INO).</li>
+        <li>Adduction impairment of the <span class="k">ipsilateral</span> eye.</li>
+        <li><span class="k">Abducting nystagmus</span> of the contralateral eye.</li>
+        <li>{Convergence} is <span class="k">preserved</span>.</li>
+        <li>Common causes: <span class="k">stroke</span> and <span class="k">multiple sclerosis</span>.</li>
+      </ul>
+      <h2>Lesion summary <small>p. 35</small></h2>
+      <ul>
+        <li>FEF lesion: forced eye deviation to the side of the lesion, with or without <span class="k">contralateral hemiparesis</span> and other neurological deficits.</li>
+        <li>MLF lesion: INO.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not an oculomotor (CN 3) palsy, which adds ptosis, whereas INO spares {convergence}.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 55-year-old man presented with horizontal binocular diplopia. Eye examination. What finding support the diagnosis of internuclear ophthalmoplegia? <span class="src">AC73</span>
+        <div class="opts"><span>A. Left eye ptosis</span><span>B. Near-light dissociation</span><span>C. Impaired convergence</span><span>D. Dilating left eye pupil</span><span>E. Right eye abducting nystagmus</span></div></li>
+      <li>A patient presents with diplopia. When requested to look to the left, his right eye cannot adduct while his left eye abducts with nystagmus. However, he has normal convergence. Lesion of which structure causes these symptoms? <span class="src">AC75 · AC76 · AC77 · AC78 · AC79</span>
+        <div class="opts"><span>A. PPRF</span><span>B. MLF</span><span>C. Oculomotor nerve</span><span>D. Abducens nerve</span><span>E. Frontal eye field</span></div></li>
+      <li>A 35-year-old woman presents to the clinic complaining of double vision when looking to the side. On neurological examination, when the patient is asked to look to her right, her left eye fails to adduct past the midline, and prominent horizontal nystagmus is observed in the right abducting eye. When asked to look to her left, her eye movements are normal. Convergence is fully intact, and there is no ptosis or pupillary abnormality. Which of the following is the most likely location of the lesion? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Right paramedian pontine reticular formation</span><span>B. Left medial longitudinal fasciculus</span><span>C. Right occulomotor nerve</span><span>D. Right Abducens nerve</span><span>E. Left frontal eye field</span></div></li>
+      <li>ให้รูปตามากรอกได้ทุกทิศ ยกเว้นกรอกขวา ตาซ้ายกรอกไม่ ไป ตาขวามีabduction nystagmus ถามว่าlesionที่ใด <span class="gloss">(Figure given: the eyes move in every direction except right gaze, where the left eye does not move and the right eye shows abducting nystagmus. Where is the lesion?)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. PPRF</span><span>B. MLF</span><span>C. CN6</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> INO gives abducting nystagmus in the eye opposite the lesion. Convergence is preserved, so C is wrong; ptosis and pupil signs belong to CN 3.</p>
+    <p><b>2. B</b> Failed adduction of one eye with abducting nystagmus of the other and normal convergence is INO: an MLF lesion. AC76 keyed brainstem.</p>
+    <p><b>3. B</b> Left eye adduction failure with right abducting nystagmus and intact convergence is INO: a left MLF lesion. AC80 asked the same case as brainstem.</p>
+    <p><b>4. B</b> On right gaze the left eye fails to adduct while the right eye shows abducting nystagmus: INO, an MLF lesion. Recall note: the figure was not reproduced.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 9 of 18</span><span><b>Pages 36–38</b> · p. 10</span></div>
+  <h1>The pulse-step model and its lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="09-control-of-ocular-movement-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="09-control-of-ocular-movement-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="09-control-of-ocular-movement-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neurons of the model <small>p. 36</small></h2>
+      <ul>
+        <li>Excitatory burst neuron (EBN): located in the <span class="k">PPRF</span>.</li>
+        <li>The EBN is inhibited by the omnipause neuron (OPN).</li>
+        <li>OPN: located in the <span class="k">dorsal raphe nuclei</span>.</li>
+        <li>Neural integrator (NI): tonic neurons located in:<ul><li>Vestibular nuclei</li><li>Nucleus prepositus hypoglossi</li><li><span class="k">Flocculus</span> of the cerebellum</li></ul></li>
+        <li>The abducens neuron fires in a pulse-step pattern as the lateral rectus contracts.</li>
+      </ul>
+      <h2>Clinical applications <small>p. 37–38</small></h2>
+      <ul>
+        <li>Lesion of the OPN: <span class="k">uncontrolled {saccade}</span>, e.g., opsoclonus syndrome.</li>
+        <li>Opsoclonus is associated with:<ul><li>Neuroblastoma in children</li><li>CA ovary and lung in adults</li></ul></li>
+        <li>Lesion of the NI: <span class="k">gaze-evoked nystagmus</span>.</li>
+        <li>Seen in lower brainstem lesion or cerebellar lesion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Opsoclonus syndrome อะไรพัง <span class="gloss">(Opsoclonus syndrome: what is damaged?)</span> <span class="src">AC73 · AC75</span>
+        <div class="opts"><span>A. Omnipause</span><span>B. Neural Integrator</span></div></li>
+      <li>Which nucleus of the brain stem area generates resting firing rate and stop firing only at generation of saccadic eye movement? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Interstitial nucleus of Cajal</span><span>B. Nucleus raphe interpositus</span><span>C. Nucleus of prepositus hypoglossi</span><span>D. Rostral interstitial nucleus of MLF</span><span>E. Paramedian pontine reticular formation</span></div></li>
+      <li>There is a lesion at nucleus interpositus which is neural integrator neuron. Which abnormality is likely to be found? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Optoclonus</span><span>B. Saccadic paresis</span><span>C. Horizontal gaze paresis</span><span>D. Gaze-evoke nystagmus</span><span>E. See-saw nystagmus</span></div></li>
+      <li>ในกระบวนการ saccadic eye movement อาศัยการทำงานแบบ “pulse-step” ถ้า neuron ที่เกี่ยวกับ “step” เสีย จะเกิดอะไรขึ้น <span class="gloss">(In the saccade&#x27;s pulse-step process, what happens if the neuron for the step is lost?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Unable to maintain gaze in eccentric position</span><span>B. Spontaneous nystagmus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Lesion of the omnipause neuron causes uncontrolled saccades (opsoclonus). Recall note: AC73 asked it as 'inhibit omnipause neuron' with uncontrolled saccade against gaze-evoked nystagmus.</p>
+    <p><b>2. B</b> Omnipause neurons fire at rest and pause only during a saccade (key B, raphe interpositus). Recall note: p. 36 names the dorsal raphe nuclei.</p>
+    <p><b>3. D</b> Neural integrator lesion gives gaze-evoked nystagmus. Recall note: the stem names nucleus interpositus; the lecture lists vestibular nuclei, prepositus hypoglossi and flocculus.</p>
+    <p><b>4. A</b> The step comes from the neural integrator; its loss gives gaze-evoked nystagmus, so gaze cannot be held eccentrically (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 10 of 18</span><span><b>Pages 39–41</b> · p. 11</span></div>
+  <h1>Vertical gaze, Parinaud syndrome and the three control levels</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="09-control-of-ocular-movement-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="09-control-of-ocular-movement-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="09-control-of-ocular-movement-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Vertical saccade control <small>p. 39</small></h2>
+      <ul>
+        <li>Bilateral cortical control.</li>
+        <li>Vertical gaze center (burst neuron): <span class="k">rostral interstitial nucleus of MLF</span> (riMLF).</li>
+        <li>Bilateral projection from riMLF to the nuclei of CN 3 and 4, via the <span class="k">posterior commissure</span>.</li>
+        <li>Neural integrator: <span class="k">interstitial nucleus of Cajal</span> (INC).</li>
+        <li>Same omnipause controller as in horizontal {saccade}.</li>
+      </ul>
+      <h2>Parinaud syndrome <small>p. 40</small></h2>
+      <ul>
+        <li>Dorsal midbrain syndrome.</li>
+        <li>Classical presentation: <span class="k">vertical gaze palsy</span>, especially upward gaze.</li>
+        <li>Lesion at the superior colliculus (SC) and <span class="k">posterior commissure</span> (PC).</li>
+      </ul>
+      <h2>Three levels of ocular movement control <small>p. 41</small></h2>
+      <ul>
+        <li>Higher center: horizontal FEF; vertical multiple areas.</li>
+        <li>Gaze center: horizontal <span class="k">PPRF</span>; vertical riMLF.</li>
+        <li>Motor neuron: horizontal CN 3, 6; vertical CN 3, 4.</li>
+        <li>Neural integrator: vestibular nuclei, NPH, INC and the <span class="k">extrapyramidal system</span> (e.g., cerebellum).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Neurons in which brainstem nuclei is the burst neurons for vertical gaze? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Superior colliculus</span><span>B. Nucleus raphe interpositus</span><span>C. Nucleus prepositus hypoglossi</span><span>D. PPRF</span><span>E. riMLF (rostral end of MLF)</span></div></li>
+      <li>Vesical gaze อะไรเสีย <span class="gloss">(&#x27;Vesical&#x27; is read as &#x27;vertical&#x27;: which structure is damaged in vertical gaze palsy?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Frontal eye field</span><span>B. Parietal eye field</span><span>C. Tectum of superior colliculi</span><span>D. Flocculonodular lobe</span><span>E. PRRF</span></div></li>
+      <li>To which nuclei does the riMLF project bilaterally, and by which pathway? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The riMLF holds the burst neurons of the vertical gaze center. The PPRF (D) is the horizontal gaze center.</p>
+    <p><b>2. C</b> Vertical gaze palsy is the dorsal midbrain (Parinaud) syndrome at the superior colliculus and posterior commissure. Recall note: 'Vesical' read as 'Vertical'.</p>
+    <p><b>3.</b> The nuclei of CN 3 and 4 (oculomotor and trochlear), through the posterior commissure.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 11 of 18</span><span><b>Pages 42–43</b> · p. 12</span></div>
+  <h1>Superior colliculus and smooth pursuit</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="09-control-of-ocular-movement-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="09-control-of-ocular-movement-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Superior colliculus in saccade <small>p. 42</small></h2>
+      <ul>
+        <li>Connections:<ul><li>Parietal cortex → FEF</li><li>FEF → PPRF directly</li><li>FEF and parietal cortex → SC → PPRF</li></ul></li>
+        <li>SC role: integration of <span class="k">motor and visual information</span>.</li>
+        <li>Lesion at FEF: <span class="k">temporary</span> saccadic impairment.</li>
+        <li>Lesion at FEF plus SC: <span class="k">permanent</span> saccadic impairment.</li>
+      </ul>
+      <h2>Smooth pursuit circuit <small>p. 43</small></h2>
+      <ul>
+        <li>Visual stimulus → primary visual cortex → IPS → FEF and TEF.</li>
+        <li>TEF is the <span class="k">temporal eye field</span> ({pursuit} guider).</li>
+        <li>FEF and TEF → <span class="k">dorsolateral pontine nuclei</span> (ipsilateral side).</li>
+        <li>Then cerebellum and vestibular nuclei → via the MLF → nuclei of CN 3, 4, 6.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which lesion gives permanent saccadic impairment: FEF alone, or FEF plus SC? <span class="src">Check</span></li>
+      <li>Which cortical area is the pursuit guider, and where does it project first? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> FEF plus SC. A lesion at the FEF alone gives only temporary impairment.</p>
+    <p><b>2.</b> The temporal eye field (TEF), which projects to the dorsolateral pontine nuclei on the ipsilateral side.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 12 of 18</span><span><b>Pages 45–46</b> · p. 13</span></div>
+  <h1>Accommodation reflex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="09-control-of-ocular-movement-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="09-control-of-ocular-movement-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Object moves closer <small>p. 45–46</small></h2>
+      <ul>
+        <li>Trigger: an object moves closer.</li>
+        <li>Three components:<ul><li><span class="k">{Convergence}</span></li><li>Pupils constrict, to increase <span class="k">depth of focus</span></li><li>Lens becomes <span class="k">more convex</span>, to increase refractive power</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What three events make up the accommodation reflex when an object moves closer? <span class="src">Check</span></li>
+      <li>Why do the pupils constrict during the accommodation reflex? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Convergence, pupil constriction, and a more convex lens.</p>
+    <p><b>2.</b> To increase depth of focus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 13 of 18</span><span><b>Pages 47–50</b> · p. 14</span></div>
+  <h1>Convergence pathway and Parinaud pupil signs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="09-control-of-ocular-movement-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="09-control-of-ocular-movement-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="09-control-of-ocular-movement-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="09-control-of-ocular-movement-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pathway of convergence <small>p. 47–49</small></h2>
+      <ul>
+        <li>An out-of-focus image reaches the visual association cortex.</li>
+        <li>Corticotectal tract → <span class="k">supraoculomotor nuclei</span>, just superior to the oculomotor nuclei.</li>
+        <li>From there → oculomotor nuclei → the eyes ({convergence}).</li>
+        <li>From there → <span class="k">Edinger-Westphal nuclei</span> → ciliary ganglia → pupil constriction and ↑ lens convexity.</li>
+      </ul>
+      <h2>Parinaud syndrome with pupil signs <small>p. 50</small></h2>
+      <ul>
+        <li>Dorsal midbrain syndrome with vertical gaze palsy, especially upward gaze.</li>
+        <li><span class="k">Light-near dissociation</span> (Argyll-Robertson pupils).</li>
+        <li>Classical Argyll-Robertson pupils = <span class="k">neurosyphilis</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient came up with impaired upward gaze, convergence, and light reflexes. Where is the lesion? <span class="src">AC77</span>
+        <div class="opts"><span>A. Pons</span><span>B. Midbrain</span><span>C. Medulla</span><span>D. Cerebellum</span><span>E. Spinal cord</span></div></li>
+      <li>ผู้ป่วยคนหนึ่งมาโรงพยาบาลด้วยอาการที่ไม่สามารถมองขึ้น ด้านบนได้ น่าจะเกิดคคามผิดปกติขึ้นที่ใด <span class="gloss">(A patient cannot look upward. Where is the lesion most likely?)</span> <span class="src">AC69</span>
+        <div class="opts"><span>A. Dorsal pons tegmentum</span><span>B. Cerebral peduncle and red nucleus</span><span>C. Pretectal area and posterior commissure</span></div></li>
+      <li>During convergence, which two nuclei receive the projection of the supraoculomotor nuclei? <span class="src">Check</span></li>
+      <li>Classical Argyll-Robertson pupils point to which disease? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Upward gaze palsy with convergence and pupil signs is dorsal midbrain (Parinaud) syndrome; the superior colliculus, posterior commissure and oculomotor nuclei lie in the midbrain.</p>
+    <p><b>2. C</b> Upward gaze palsy is Parinaud (dorsal midbrain) syndrome, marked at the pretectal area, superior colliculus and posterior commissure.</p>
+    <p><b>3.</b> The oculomotor nuclei and the Edinger-Westphal nuclei.</p>
+    <p><b>4.</b> Neurosyphilis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 14 of 18</span><span><b>Pages 52–55</b> · p. 15</span></div>
+  <h1>Vestibulo-ocular reflex: mechanism and purpose</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="09-control-of-ocular-movement-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="09-control-of-ocular-movement-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="09-control-of-ocular-movement-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="09-control-of-ocular-movement-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Mechanism <small>p. 52</small></h2>
+      <ul>
+        <li>Head turned to the left:<ul><li>Left side: <span class="k">excitation</span></li><li>Right side: inhibition</li></ul></li>
+        <li>Pathway: CN 8 → PPRF/CN 6 → MLF → CN 3.</li>
+        <li>The eyes rotate to the right, the <span class="k">slow phase</span> of nystagmus.</li>
+      </ul>
+      <h2>Head impulse test <small>p. 53–54</small></h2>
+      <ul>
+        <li>The head impulse test (<span class="k">head thrust</span>) is a clinical application of the {VOR}.</li>
+      </ul>
+      <h2>Purpose <small>p. 55</small></h2>
+      <ul>
+        <li><span class="k">Stabilize image on the retina</span> during brief head movement, since the head moves all the time.</li>
+        <li>Stimulated by head movement or caloric test.</li>
+        <li><span class="k">No dependence on visual input</span>: it can be seen in total darkness.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In a Parkison’s disease patient, although his head is shaking, he can still maintain his view direction. What is the mechanism underlying this mechanism? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Saccadic eye movements</span><span>B. Optokinetic reflex</span><span>C. Smooth horizontal pursuit</span><span>D. Vestibulo-ocular reflex</span><span>E. Accommodation reflex</span></div></li>
+      <li>ตาหันหัวไปทางซ้าย nucleus ใดจะถูกกระตุ้น และตอนแรกตาจะหันไปทางใด <span class="gloss">(Turning the head to the left: which nucleus is excited, and which way do the eyes turn first?)</span> <span class="src">AC67–71</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Gaze stays stable through head shaking because the VOR works during brief head movement without visual input. OKR (B) needs a moving scene.</p>
+    <p><b>2.</b> The left vestibular side is excited and the eyes rotate to the right (slow phase). Recall note: only this keyed option was recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 15 of 18</span><span><b>Pages 56–59</b> · p. 16</span></div>
+  <h1>Clinical tests of the VOR</h1>
+  <div class="slides">
+    <figure class="slide" data-page="56"><img src="09-control-of-ocular-movement-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="09-control-of-ocular-movement-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="09-control-of-ocular-movement-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="09-control-of-ocular-movement-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Clinical applications <small>p. 56</small></h2>
+      <ul>
+        <li>Head impulse test.</li>
+        <li>Oculocephalic reflex (<span class="k">doll's eye test</span>).</li>
+        <li>Caloric test.</li>
+      </ul>
+      <h2>Oculocephalic reflex <small>p. 57</small></h2>
+      <ul>
+        <li>Horizontal doll's eye positive: the eyes move in the orbits <span class="k">opposite to head rotation</span>.</li>
+        <li>Horizontal doll's eye negative: the eyes <span class="k">stay centered</span> in the orbits as the head turns.</li>
+      </ul>
+      <h2>Caloric test <small>p. 58–59</small></h2>
+      <ul>
+        <li>Warm water in the left ear excites the left CN 8, as a head turn to the left does.</li>
+        <li>Nystagmus <span class="k">slow phase to the right</span>.</li>
+        <li>Nystagmus <span class="k">fast phase to the left</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>m.) COWS — Cold Opposite, Warm Same: the fast phase goes opposite to the irrigated ear with cold water, and to the same side with warm water.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Warm water is injected into the left ear. In which direction are the slow phase and the fast phase? <span class="src">Check</span></li>
+      <li>In a positive horizontal doll's eye test, where do the eyes move relative to head rotation? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Slow phase to the right, fast phase to the left (warm: fast phase toward the irrigated ear).</p>
+    <p><b>2.</b> Opposite to the head rotation, within the orbits.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 16 of 18</span><span><b>Pages 60–61</b> · p. 17</span></div>
+  <h1>VOR in the Barany chair</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="09-control-of-ocular-movement-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="09-control-of-ocular-movement-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Barany chair test <small>p. 60–61</small></h2>
+      <ul>
+        <li>Not the same as {VOR} in real life.</li>
+        <li>Slow phase: <span class="k">opposite to head rotation</span>.</li>
+        <li>Fast phase: opposite to the slow phase direction, correcting the eyes into the <span class="k">neutral position</span>.</li>
+        <li>During rotation the nystagmus is rotatory nystagmus.</li>
+        <li>After rotation stops it is <span class="k">post-rotatory nystagmus</span>, with the slow phase reversed.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the Barany chair test, how do the slow phase and the fast phase run relative to head rotation? <span class="src">Check</span></li>
+      <li>When does post-rotatory nystagmus occur? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Slow phase opposite to head rotation; fast phase opposite to the slow phase.</p>
+    <p><b>2.</b> After the head rotation stops; its slow phase is reversed.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 17 of 18</span><span><b>Pages 63–65</b> · p. 18</span></div>
+  <h1>Optokinetic reflex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="63"><img src="09-control-of-ocular-movement-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="09-control-of-ocular-movement-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="09-control-of-ocular-movement-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Nystagmus to a moving scene <small>p. 63–65</small></h2>
+      <ul>
+        <li>Example: the scene moves leftward.</li>
+        <li>The slow phase is to the left, <span class="k">toward the scene</span>.</li>
+        <li>Then the <span class="k">fast phase</span> to the right corrects the eyes into the neutral position.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A child was being driven to school by his parents. While he was looking out the right window, both of his eyes kept moving slowly to the right and then snapping quickly back to the left. When the car stopped, his eyes were at their normal position with no movement. What is this phenomenon called? <span class="src">AC74 · AC77 · AC78 · AC79</span>
+        <div class="opts"><span>A. Smooth horizontal pursuit</span><span>B. Vestibulo-ocular reflex</span><span>C. Optokinetic reflex</span><span>D. Opsoclonus syndrome</span><span>E. Progressive supranuclear palsy</span></div></li>
+      <li>The scene moves leftward. In which direction are the slow phase and the fast phase? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Slow drift toward a moving scene with a quick return is optokinetic nystagmus. AC74 offered Parinaud, optokinetic and VOR; key optokinetic.</p>
+    <p><b>2.</b> Slow phase to the left, toward the scene; fast phase to the right.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Topic 18 of 18</span><span><b>Pages 66–69</b> · p. 19</span></div>
+  <h1>VOR and OKR together</h1>
+  <div class="slides">
+    <figure class="slide" data-page="66"><img src="09-control-of-ocular-movement-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="09-control-of-ocular-movement-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="09-control-of-ocular-movement-handoutPM-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+    <figure class="slide" data-page="69"><img src="09-control-of-ocular-movement-handoutPM-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Combining the reflexes <small>p. 66–68</small></h2>
+      <ul>
+        <li>Example: Barany chair test with clockwise head rotation (the head rotates rightward; the scene moves leftward).</li>
+        <li>{VOR}: nystagmus slow phase to the left.</li>
+        <li>{OKR}: nystagmus slow phase to the left as well.</li>
+        <li><span class="k">{OKR} overrules {VOR}</span> if the scene is moving.</li>
+        <li>During rotation the nystagmus is toward the moving scene; after rotation it is the {VOR} post-rotatory nystagmus.</li>
+      </ul>
+      <h2>Clinical application <small>p. 69</small></h2>
+      <ul>
+        <li>A <span class="k">striped drum</span> held in front of an infant is used to examine the {OKR}.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>During rotation on a Barany chair with a moving scene, which reflex decides the nystagmus? <span class="src">Check</span></li>
+      <li>After the chair stops, which reflex produces the post-rotatory nystagmus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The OKR overrules the VOR when the scene is moving.</p>
+    <p><b>2.</b> The VOR.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Summary</span><span><b>Pages 2–22</b> · p. 20</span></div>
+  <h1>Summary: muscles, nerves and eye position</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Why and what <small>p. 2–7</small></h2>
+      <ul>
+        <li>Eye movements keep <span class="k">binocular vision</span> (depth perception) and keep the image on the fovea.</li>
+        <li>Two classes: gaze shifting and gaze stabilizing.</li>
+        <li>Oculorotator muscles have <span class="k">10–20</span> fibers per motor neuron against 100–2000 in limb muscles.</li>
+        <li>Oculorotator muscles reach peak tension in 4.5 msec against 15–35 msec.</li>
+      </ul>
+      <h2>Muscles and nerves <small>p. 15–22</small></h2>
+      <ul>
+        <li>CN 6 supplies <span class="k">LR</span> (abduction); CN 4 supplies <span class="k">SO</span> (intorsion, depression).</li>
+        <li>CN 3 supplies the other four muscles and <span class="k">levator palpebrae superioris</span>.</li>
+        <li>CN 3 actions: MR adduction; SR elevation, intorsion; IR depression, extorsion; IO extorsion, elevation.</li>
+        <li>Palsy of CN 3, 4 or 6 causes binocular diplopia.</li>
+        <li>CN 3 palsy: ptosis, good performance only on abduction, light reflex may be affected.</li>
+      </ul>
+      <h2>Eye position terms <small>p. 9–14</small></h2>
+      <ul>
+        <li>Gaze terms: adduction, abduction, elevation (<span class="k">supraduction</span>), depression (<span class="k">infraduction</span>).</li>
+        <li>Torsion: intorsion and extorsion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which nerve and muscle abduct the eye? <span class="src">Check</span></li>
+      <li>Think: A patient has left ptosis and performs well only on abduction of the left eye. Which nerve, and why ptosis? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> CN 6 (abducens) and the lateral rectus.</p>
+    <p><b>2.</b> Left CN 3, which also supplies levator palpebrae superioris.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Control of ocular movement · Summary</span><span><b>Pages 24–69</b> · p. 21</span></div>
+  <h1>Summary: gaze shifting and gaze stabilizing</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Horizontal gaze lesions <small>p. 24–35</small></h2>
+      <ul>
+        <li>The FEF commands <span class="k">contralateral</span> gaze, via the PPRF (horizontal gaze center).</li>
+        <li>FEF lesion: eyes deviate toward the lesion.</li>
+        <li>PPRF lesion: eyes deviate away from the lesion.</li>
+        <li>MLF lesion: <span class="k">INO</span>, with {convergence} preserved.</li>
+      </ul>
+      <h2>Pulse-step and vertical gaze <small>p. 36–43</small></h2>
+      <ul>
+        <li>OPN lesion: uncontrolled {saccade} (opsoclonus). NI lesion: <span class="k">gaze-evoked nystagmus</span>.</li>
+        <li>Vertical burst neurons: <span class="k">riMLF</span>; dorsal midbrain (Parinaud) syndrome gives vertical gaze palsy.</li>
+        <li>SC plus FEF lesion: permanent saccadic impairment.</li>
+      </ul>
+      <h2>Vergence and stabilization <small>p. 45–69</small></h2>
+      <ul>
+        <li>{Accommodation reflex}: {convergence}, pupil constriction, more convex lens.</li>
+        <li>{VOR} needs no visual input. Caloric test: warm water in the left ear gives slow phase right, <span class="k">fast phase</span> left.</li>
+        <li>{OKR} overrules {VOR} when the scene is moving.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: A left PPRF lesion. Which gaze is lost, and where do the eyes deviate? <span class="src">Check</span></li>
+      <li>Quiz: Which lesion gives gaze-evoked nystagmus, and which gives uncontrolled saccades? <span class="src">Check</span></li>
+      <li>Think: Why does the VOR still stabilize gaze in darkness? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Ipsilateral (leftward) saccades are lost and the eyes deviate to the right, opposite the lesion.</p>
+    <p><b>2.</b> Neural integrator lesion gives gaze-evoked nystagmus; omnipause neuron lesion gives uncontrolled saccades.</p>
+    <p><b>3.</b> It is driven by head movement, with no dependence on visual input.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

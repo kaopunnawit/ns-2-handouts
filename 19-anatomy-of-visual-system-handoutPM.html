@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anatomy of visual system · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Anatomy of visual system</h1>
+  <p class="meta">Asst. Prof. Thanasil Huanmanop MD, M Sc</p>
+  <p class="meta">Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026APR01 Anatomy of visual system.pdf (46 pages, PDF page numbering used)</p>
+  <p class="meta">22 topics · 48 past-paper items from AC67–AC81 · 2 summary pages · 1 spot review page</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/19-anatomy-of-visual-system-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h2m1 0h1m2 0h1m5 0h2m6 0h2m3 0h7m-41 1h1m5 0h1m1 0h2m1 0h4m2 0h1m2 0h1m4 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h6m2 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m3 0h1m2 0h2m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m6 0h13m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h1m3 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m3 0h1m3 0h1m1 0h1m5 0h1m2 0h2m3 0h1m-33 1h1m5 0h1m1 0h2m1 0h1m1 0h5m7 0h2m2 0h1m1 0h1m1 0h2m2 0h3m-40 1h2m2 0h1m2 0h2m1 0h1m2 0h1m2 0h1m2 0h1m1 0h3m2 0h2m1 0h3m1 0h1m1 0h2m-36 1h2m1 0h1m1 0h2m3 0h1m2 0h1m6 0h1m4 0h3m1 0h1m1 0h1m1 0h3m2 0h1m-40 1h2m1 0h3m4 0h1m1 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m-40 1h2m3 0h2m1 0h3m2 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1m4 0h1m1 0h1m-33 1h1m1 0h2m2 0h4m1 0h1m1 0h2m1 0h1m2 0h1m4 0h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-41 1h5m1 0h2m2 0h1m1 0h2m1 0h1m4 0h2m1 0h3m1 0h2m1 0h2m1 0h1m3 0h1m1 0h1m-40 1h3m6 0h1m2 0h4m4 0h1m1 0h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h4m-41 1h1m1 0h1m3 0h2m1 0h1m1 0h1m5 0h1m4 0h8m1 0h3m1 0h1m2 0h3m-39 1h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m1 0h2m1 0h13m1 0h1m-41 1h2m1 0h2m1 0h1m1 0h2m1 0h1m2 0h2m1 0h4m2 0h1m1 0h3m3 0h1m1 0h4m1 0h1m1 0h1m-39 1h2m4 0h6m1 0h1m4 0h2m4 0h2m1 0h3m1 0h2m1 0h2m2 0h1m-41 1h4m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m2 0h3m3 0h1m5 0h1m4 0h1m1 0h1m-41 1h1m1 0h2m6 0h1m4 0h2m2 0h1m1 0h5m1 0h1m2 0h3m2 0h3m-38 1h1m1 0h8m1 0h1m10 0h1m2 0h3m2 0h1m5 0h1m1 0h1m-39 1h4m3 0h4m3 0h2m3 0h2m2 0h1m4 0h1m2 0h1m2 0h4m2 0h1m-41 1h1m3 0h1m1 0h2m2 0h2m2 0h1m9 0h1m2 0h1m3 0h2m1 0h2m1 0h1m2 0h1m-40 1h4m3 0h2m1 0h4m2 0h5m1 0h1m3 0h2m1 0h2m2 0h1m1 0h2m-37 1h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m3 0h2m2 0h1m1 0h1m1 0h1m-33 1h2m1 0h1m2 0h3m1 0h3m5 0h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h5m1 0h1m-40 1h3m2 0h1m1 0h3m2 0h5m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m3 0h3m-40 1h2m1 0h3m1 0h4m1 0h4m2 0h1m1 0h1m3 0h1m1 0h1m1 0h3m4 0h6m-41 1h2m2 0h3m1 0h1m1 0h2m2 0h4m2 0h4m1 0h1m2 0h2m1 0h3m6 0h1m-41 1h1m2 0h3m1 0h2m5 0h3m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m3 0h2m3 0h1m-40 1h1m2 0h1m2 0h1m1 0h1m2 0h2m2 0h1m3 0h1m2 0h1m1 0h3m1 0h3m1 0h5m1 0h1m1 0h1m-33 1h4m1 0h1m3 0h1m1 0h1m2 0h2m1 0h3m2 0h3m3 0h2m-38 1h7m4 0h2m1 0h2m1 0h1m3 0h1m3 0h4m1 0h3m1 0h1m1 0h4m-40 1h1m5 0h1m9 0h5m1 0h1m2 0h1m2 0h1m2 0h2m3 0h2m2 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h6m2 0h10m1 0h2m-41 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m2 0h3m1 0h3m2 0h3m1 0h1m3 0h1m2 0h2m-40 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h3m2 0h1m1 0h1m4 0h1m1 0h1m2 0h5m-37 1h1m5 0h1m4 0h2m2 0h2m1 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m-41 1h7m1 0h2m1 0h2m1 0h3m1 0h1m3 0h1m2 0h2m1 0h2m5 0h4"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>What the visual system does and its pathway structures</td><td>3–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Refractive media and the landmarks of the retina</td><td>6–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Retinal cell types and photoreceptors</td><td>9–10</td><td>4</td></tr>
+    <tr><td>4</td><td>The ten retinal layers</td><td>11–12</td><td>5</td></tr>
+    <tr><td>5</td><td>Optic nerve, chiasm, tract and the lateral geniculate nucleus</td><td>13–14</td><td>6</td></tr>
+    <tr><td>6</td><td>Visual radiations</td><td>15</td><td>7</td></tr>
+    <tr><td>7</td><td>The visual cortex and its two streams</td><td>16–18</td><td>8</td></tr>
+    <tr><td>8</td><td>The visual field: depth, zones and limits</td><td>19–21</td><td>9</td></tr>
+    <tr><td>9</td><td>Field halves, crossing at the chiasm and the map on the cortex</td><td>22–24</td><td>10</td></tr>
+    <tr><td>10</td><td>Field defect terminology and prechiasmal lesions</td><td>25–27</td><td>11</td></tr>
+    <tr><td>11</td><td>Chiasmal lesions</td><td>28</td><td>12</td></tr>
+    <tr><td>12</td><td>Postchiasmal lesion of the optic tract</td><td>29</td><td>13</td></tr>
+    <tr><td>13</td><td>Lesions of the visual radiations</td><td>30</td><td>14</td></tr>
+    <tr><td>14</td><td>Lesion of the visual cortex and its blood supply</td><td>31–32</td><td>15</td></tr>
+    <tr><td>15</td><td>Visual reflexes and the two light reflex responses</td><td>33–34</td><td>16</td></tr>
+    <tr><td>16</td><td>Pathway and centre of the light reflex</td><td>35–36</td><td>17</td></tr>
+    <tr><td>17</td><td>Pupillary dilation reflex and the sympathetic route</td><td>37</td><td>18</td></tr>
+    <tr><td>18</td><td>Accommodation reflex and its pathway</td><td>38–39</td><td>19</td></tr>
+    <tr><td>19</td><td>Gaze types and levels of ocular motor control</td><td>40–41</td><td>20</td></tr>
+    <tr><td>20</td><td>Brainstem gaze centers</td><td>42</td><td>21</td></tr>
+    <tr><td>21</td><td>Cortical gaze centers and eye deviation after cortical lesions</td><td>43–44</td><td>22</td></tr>
+    <tr><td>22</td><td>Structures to identify: the lecture’s checklist</td><td>45</td><td>23</td></tr>
+    <tr><td></td><td>Summary 1: pathway, visual field and field defects</td><td>3–32</td><td>24</td></tr>
+    <tr><td></td><td>Summary 2: visual reflexes and gaze</td><td>33–45</td><td>25</td></tr>
+    <tr><td></td><td>Spot review</td><td>9–44</td><td>26</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 1 of 22</span><span><b>Pages 3–5</b> · p. 2</span></div>
+  <h1>What the visual system does and its pathway structures</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="19-anatomy-of-visual-system-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="19-anatomy-of-visual-system-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="19-anatomy-of-visual-system-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>What it is <small>p. 3</small></h2>
+      <ul>
+        <li>A <span class="k">special sensory</span> system.</li>
+        <li>Uses <span class="k">three orders of neurons</span>, as a general sensory system does.</li>
+      </ul>
+      <h2>Functions <small>p. 3</small></h2>
+      <ul>
+        <li>Three functions: <span class="k">{photoreception}</span>, <span class="k">balance</span> (together with the vestibular and proprioceptive systems), and <span class="k">visual reflexes</span>.</li>
+      </ul>
+      <h2>Structures of the visual pathway <small>p. 5</small></h2>
+      <ul>
+        <li>Refractive media, retina, optic nerve, <span class="k">optic chiasm</span>, optic tract, <span class="k">lateral geniculate nucleus</span> (body), <span class="k">visual radiations</span>, visual cortex.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the eight structures of the visual pathway in order, from the eye to the cortex. <span class="src">Check</span></li>
+      <li>Name the three functions of the visual system. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Refractive media, retina, optic nerve, optic chiasm, optic tract, lateral geniculate nucleus, visual radiations, visual cortex.</p>
+    <p><b>2.</b> Photoreception, balance (with the vestibular and proprioceptive systems) and visual reflexes.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 2 of 22</span><span><b>Pages 6–8</b> · p. 3</span></div>
+  <h1>Refractive media and the landmarks of the retina</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="19-anatomy-of-visual-system-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="19-anatomy-of-visual-system-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="19-anatomy-of-visual-system-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Refractive media <small>p. 6–7</small></h2>
+      <ul>
+        <li>The refractive media are the cornea, the <span class="k">aqueous humor</span> (anterior and posterior chambers), the lens and the <span class="k">vitreous body</span>.</li>
+        <li>The <span class="k">choroid</span> is a coat beside the retina and sclera, not a refractive medium.</li>
+      </ul>
+      <h2>Retina and fundus <small>p. 8</small></h2>
+      <ul>
+        <li>The retina is examined as the eyeground (fundus).</li>
+        <li>Fovea centralis:<ul><li>Centre of the macula region (macula lutea)</li><li>Gives <span class="k">sharp central vision</span></li></ul></li>
+        <li>Optic papilla (disc) is the anatomical <span class="k">blind spot</span>:<ul><li>The optic nerve and blood vessels pass through it</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of these is not part of the refractive media: lens, choroid, cornea, vitreous body, aqueous humor? <span class="src">Check</span></li>
+      <li>Which part of the retina gives sharp central vision, and which part is the anatomical blind spot? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Choroid. It is a coat beside the retina and sclera; cornea, aqueous humor, lens and vitreous body are the media.</p>
+    <p><b>2.</b> Fovea centralis, the centre of the macula. Optic papilla (disc), where the optic nerve and vessels pass, is the blind spot.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 3 of 22</span><span><b>Pages 9–10</b> · p. 4</span></div>
+  <h1>Retinal cell types and photoreceptors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="19-anatomy-of-visual-system-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="19-anatomy-of-visual-system-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cell types <small>p. 9</small></h2>
+      <ul>
+        <li>Pigment cells:<ul><li>Absorb light</li><li>Form the blood-retinal barrier</li></ul></li>
+        <li>Photoreceptive cells: rods and cones.</li>
+        <li>Conducting neurons:<ul><li><span class="k">Bipolar neuron</span> (1st order neuron)</li><li><span class="k">Ganglion cell</span> (multipolar, 2nd order neuron)</li></ul></li>
+        <li>Interneurons: horizontal cell and amacrine cell.</li>
+        <li><span class="k">Müller cell</span> is the retinal glial (supporting) cell.</li>
+      </ul>
+      <h2>Rods and cones <small>p. 10</small></h2>
+      <ul>
+        <li>Photoreceptive cells are a specialized type of neuron.</li>
+        <li>Cone cells serve <span class="k">photopic vision</span>.</li>
+        <li>Rod cells serve <span class="k">scotopic vision</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which retinal neuron is the 1st order neuron, and which is the 2nd order neuron? <span class="src">Check</span></li>
+      <li>Which photoreceptor serves scotopic vision, and which serves photopic vision? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The bipolar neuron is 1st order; the multipolar ganglion cell is 2nd order.</p>
+    <p><b>2.</b> Rod cells serve scotopic vision; cone cells serve photopic vision.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 4 of 22</span><span><b>Pages 11–12</b> · p. 5</span></div>
+  <h1>The ten retinal layers</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="19-anatomy-of-visual-system-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="19-anatomy-of-visual-system-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Layer order <small>p. 11</small></h2>
+      <ul>
+        <li>Ten layers, numbered from the <span class="k">pigmented epithelium</span> (1, outer, beside the choroid) to the inner limiting membrane (10, beside the vitreous body).</li>
+        <li>Bipolar, horizontal and amacrine cells lie in the <span class="k">inner nuclear layer</span> (6).</li>
+        <li>Photoreceptor cell bodies form the <span class="k">outer nuclear layer</span> (4).</li>
+        <li>Ganglion cells form layer 8, and their axons form the nerve fibers layer (9).</li>
+      </ul>
+      <h2>Imaging <small>p. 12</small></h2>
+      <ul>
+        <li>Optical coherence tomography (OCT) shows the retinal layers and the fovea in section.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cell lies in inner nuclear layer? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Rod cell</span><span>B. Ganglion cell</span><span>C. Pigment cell</span><span>D. Amacrine cell</span></div></li>
+      <li>ข้อใดไม่ได้อยู่ใน Inner cell layer <span class="gloss">(Which cell is not in the inner cell layer?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Rod cells</span><span>B. Müller cells</span><span>C. Bipolar cells</span><span>D. Amacrine cells</span><span>E. Horizontal cells</span></div></li>
+      <li>เซลล์ได้พบได้ในชั้น Outer nuclear layer <span class="gloss">(Which cell is found in the outer nuclear layer?)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. rod cells</span><span>B. bipolar cells</span><span>C. granule cells</span><span>D. ganglion cells</span><span>E. amacrine cells</span></div></li>
+      <li>A 45-year-old woman receives ophthalmological examination after complaining about blurred vision. Further examination revealed partial degeneration of the optic tract. As a result of this disorder, there was a retrograde degeneration of the cell bodies of origin which give rise to the optic tract. Which cell type is most likely abnormal in her retina? <span class="src">AC70</span>
+        <div class="opts"><span>A. ganglion cell</span><span>B. amacrine cell</span><span>C. horizontal cell</span><span>D. photoreceptor cell</span><span>E. bipolar cell</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac79-s42.jpg" alt="Spot 42"><b>Spot</b></span>Which of the following choice is Ganglion cell layer? <span class="src">AC79 · Spot 42</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Amacrine, bipolar and horizontal cells lie in the inner nuclear layer; rods lie in the outer layers. Only four options were recalled.</p>
+    <p><b>2. A</b> Rods are photoreceptors in the outer layers; the other cells lie in the inner nuclear layer. Recall note: the stem says inner cell layer, read as inner nuclear layer.</p>
+    <p><b>3. A</b> Photoreceptor (rod) cell bodies form the outer nuclear layer; bipolar and amacrine cells lie in the inner nuclear layer.</p>
+    <p><b>4. A</b> Ganglion cell axons form the nerve fibers layer, the optic nerve and the optic tract, so their cell bodies degenerate.</p>
+    <p><b>5. D</b> The ganglion cell layer is the innermost cell layer, below the inner nuclear layer. This station’s second question had no key and is dropped.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 5 of 22</span><span><b>Pages 13–14</b> · p. 6</span></div>
+  <h1>Optic nerve, chiasm, tract and the lateral geniculate nucleus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="19-anatomy-of-visual-system-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="19-anatomy-of-visual-system-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Optic nerve, chiasm and tract <small>p. 13</small></h2>
+      <ul>
+        <li>The retinal area for the central 30° of the field includes the macula and gives detailed vision.</li>
+        <li><span class="k">60–70%</span> of optic nerve fibers come from the central 30°.</li>
+        <li>All other retinal areas contribute to the peripheral field.</li>
+        <li>The optic nerve head is a non-seeing part of the retina; it takes signals from the retina to higher areas.</li>
+      </ul>
+      <h2>Third-order neuron and layers <small>p. 14</small></h2>
+      <ul>
+        <li>The lateral geniculate nucleus (body) is the <span class="k">3rd order neuron</span>.</li>
+        <li>Ipsilateral eye: layers <span class="k">2, 3 and 5</span>.</li>
+        <li>Contralateral eye: layers <span class="k">1, 4 and 6</span>.</li>
+        <li>Magnocellular layers: position and movement<br>* whereas parvocellular layers: color and shape.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac76-s18.jpg" alt="Spot 18"><b>Spot</b></span>Identify structure A. <span class="src">AC76 · Spot 18 · also AC69</span></li>
+      <li class="spotq">Identify structure B. <span class="src">AC76 · Spot 18 · also AC69</span></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac77-s30.jpg" alt="Spot 30"><b>Spot</b></span>Identify structure A. <span class="src">AC77 · Spot 30 · also AC73</span></li>
+      <li class="spotq">Identify structure B. <span class="src">AC77 · Spot 30 · also AC73</span></li>
+      <li>Which lateral geniculate layers receive the ipsilateral eye, and which the contralateral eye? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Optic tract. AC69 asked the same two structures, tract then lateral geniculate body.</p>
+    <p><b>2.</b> Lateral geniculate nucleus (body), the third-order neuron of the pathway.</p>
+    <p><b>3.</b> Ganglion cells, the multipolar second-order neurons. AC73 asked which cell sends afferents to the nucleus.</p>
+    <p><b>4.</b> Lateral geniculate nucleus: the third-order neuron receives the ganglion cell axons.</p>
+    <p><b>5.</b> Ipsilateral: layers 2, 3 and 5. Contralateral: layers 1, 4 and 6.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 6 of 22</span><span><b>Pages 15</b> · p. 7</span></div>
+  <h1>Visual radiations</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="19-anatomy-of-visual-system-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Course of the fibers <small>p. 15</small></h2>
+      <ul>
+        <li><span class="k">Geniculocalcarine tracts</span> run from the lateral geniculate nucleus to the calcarine fissure.</li>
+        <li>Superior fibers (parietal):<ul><li>Run through the parietal lobe</li><li>End on the superior lip of the calcarine fissure</li></ul></li>
+        <li>Inferior fibers (temporal):<ul><li>Loop through the temporal lobe as <span class="k">Meyer’s loop</span> (Meyer-Archambault loop)</li><li>End on the inferior lip</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac77-s28.jpg" alt="Spot 28"><b>Spot</b></span>Identify structure A. <span class="src">AC77 · Spot 28</span></li>
+      <li class="spotq">Tell the name of efferent fibers project from A. <span class="src">AC77 · Spot 28</span></li>
+      <li>Which fibers form Meyer’s loop, and through which lobe do they pass? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Lateral geniculate nucleus (body).</p>
+    <p><b>2.</b> Visual radiations (geniculocalcarine tracts), running to the calcarine cortex.</p>
+    <p><b>3.</b> The inferior fibers, through the temporal lobe; the superior fibers pass through the parietal lobe.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 7 of 22</span><span><b>Pages 16–18</b> · p. 8</span></div>
+  <h1>The visual cortex and its two streams</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="19-anatomy-of-visual-system-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="19-anatomy-of-visual-system-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="19-anatomy-of-visual-system-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cortical areas <small>p. 16–17</small></h2>
+      <ul>
+        <li>Primary visual cortex: <span class="k">Brodmann area 17</span>, the striate cortex (V1), which receives the visual radiations.</li>
+        <li>Visual association cortex: Brodmann areas 18 and 19, the <span class="k">extrastriate cortex</span>.</li>
+        <li>The line of Gennari is a band of myelinated axons on the banks of the calcarine fissure, visible to the naked eye.</li>
+        <li>On the medial occipital surface the <span class="k">cuneus</span> lies above the calcarine fissure and the lingual gyrus below it.</li>
+      </ul>
+      <h2>Two streams <small>p. 17</small></h2>
+      <ul>
+        <li>Magnocellular, the “Where?” pathway: <span class="k">position and movement</span>.</li>
+        <li>Parvocellular, the “What?” pathway: <span class="k">color and shape</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following will happen if there is a lesion around inferior part of cuneus and adjacent lingual? <span class="src">AC70</span>
+        <div class="opts"><span>A. Visual deficit</span><span>B. Auditory deficit</span><span>C. Sensory aphasia</span><span>D. Apraxia</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The cuneus and lingual gyrus flank the calcarine fissure, the primary visual cortex, so a lesion there causes a visual deficit.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 8 of 22</span><span><b>Pages 19–21</b> · p. 9</span></div>
+  <h1>The visual field: depth, zones and limits</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="19-anatomy-of-visual-system-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="19-anatomy-of-visual-system-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="19-anatomy-of-visual-system-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Binocular and monocular fields <small>p. 19</small></h2>
+      <ul>
+        <li>Binocular vision gives <span class="k">depth perception</span>; monocular vision uses one eye.</li>
+        <li>A central binocular field, a monocular field at each side and a blind zone behind.</li>
+        <li>Field tests: confrontation exam and Humphrey <span class="k">automated perimetry</span>.</li>
+      </ul>
+      <h2>Field and fundus of the right eye <small>p. 20</small></h2>
+      <ul>
+        <li>The <span class="k">macula</span> gives the sharpest, most sensitive vision, in the central zone.</li>
+        <li>The normal blind spot lies on the <span class="k">temporal (ear) side</span>.</li>
+        <li>Field limits: temporal 100°, nasal 60°, upward 60°, downward 75°.</li>
+      </ul>
+      <h2>Zones and hemifields <small>p. 21</small></h2>
+      <ul>
+        <li>Three zones from the centre outward: <span class="k">macular</span>, <span class="k">paramacular</span> and peripheral.</li>
+        <li>Four quadrants and right and left hemifields.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which kind of vision gives depth perception? <span class="src">Check</span></li>
+      <li>Name the three zones of the visual field from the centre outward. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Binocular vision, where the fields of both eyes overlap.</p>
+    <p><b>2.</b> Macular, paramacular and peripheral.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 9 of 22</span><span><b>Pages 22–24</b> · p. 10</span></div>
+  <h1>Field halves, crossing at the chiasm and the map on the cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="19-anatomy-of-visual-system-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="19-anatomy-of-visual-system-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="19-anatomy-of-visual-system-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Image and retinal halves <small>p. 22</small></h2>
+      <ul>
+        <li>The <span class="k">lens</span> inverts the image (upper field to lower retina, lower field to upper retina).</li>
+        <li>The temporal hemifield falls on the <span class="k">nasal half</span> of the retina; the nasal hemifield on the <span class="k">temporal half</span>.</li>
+      </ul>
+      <h2>Crossing at the chiasm <small>p. 23</small></h2>
+      <ul>
+        <li>Chiasm rule: <span class="k">nasal fibers cross</span>, temporal fibers do not.</li>
+        <li>Right visual hemifield → <span class="k">left optic tract</span>.</li>
+        <li>Left visual hemifield → <span class="k">right optic tract</span>.</li>
+      </ul>
+      <h2>Map on the cortex <small>p. 24</small></h2>
+      <ul>
+        <li>Radiation for the lower field is the upper bundle; for the upper field it is the lower bundle (Meyer’s loop).</li>
+        <li>The upper quadrant lies below the calcarine fissure and the lower quadrant above it; the macular zone is at the <span class="k">occipital pole</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure does NOT conveying information from the left visual field? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Optic chiasma</span><span>B. Right optic tract</span><span>C. Right visual radiation</span><span>D. Nasal retinal fibers of right eye</span><span>E. Temporal retinal fibers of right eye</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The right nasal retina views the right field. Left-field fibers: left nasal (crossed) and right temporal (uncrossed) into the right tract.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 10 of 22</span><span><b>Pages 25–27</b> · p. 11</span></div>
+  <h1>Field defect terminology and prechiasmal lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="19-anatomy-of-visual-system-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="19-anatomy-of-visual-system-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="19-anatomy-of-visual-system-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Terminology <small>p. 25–26</small></h2>
+      <ul>
+        <li>Examples of field loss: an enlarged blind spot and a severely constricted field.</li>
+        <li>The suffix -anopia (-anopsia) names a field defect.</li>
+        <li>Hemianopia comes in two kinds:<ul><li><span class="k">Heteronymous</span>: bitemporal hemianopia is the example</li><li><span class="k">Homonymous</span>: a right visual field defect in both eyes is the example</li></ul></li>
+        <li><span class="k">Quadrantanopia</span> loses one quadrant of the field.</li>
+        <li><span class="k">Total blindness</span> is one eye; <span class="k">complete blindness</span> is both eyes.</li>
+      </ul>
+      <h2>Prechiasmal lesion <small>p. 27</small></h2>
+      <ul>
+        <li>Sites: refractive media, retina, optic nerve.</li>
+        <li>Abnormal blind spot: <span class="k">scotoma</span> (Greek, darkness).</li>
+        <li>Ipsilateral visual loss: <span class="k">total blindness</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What does a homonymous hemianopia mean, compared with a heteronymous one? <span class="src">Check</span></li>
+      <li>What is an abnormal blind spot called? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Homonymous: the same side of the field is lost in both eyes. Heteronymous: different sides, as in bitemporal hemianopia.</p>
+    <p><b>2.</b> A scotoma (Greek, darkness).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 11 of 22</span><span><b>Pages 28</b> · p. 12</span></div>
+  <h1>Chiasmal lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="19-anatomy-of-visual-system-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Chiasmal lesion <small>p. 28</small></h2>
+      <ul>
+        <li>Heteronymous hemianopia = <span class="k">bitemporal hemianopia</span>.</li>
+        <li>Typical cause: <span class="k">pituitary tumor</span>.</li>
+        <li>Nasal fibers cross at the chiasm (p. 23), so compressing the crossing fibers removes both <span class="k">temporal fields</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] A sellar mass with loss of the outer half of each eye’s field is the classic chiasmal vignette: it compresses the crossing nasal fibers.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient was presented with bitemporal hemianopia. What structure is affected? <span class="src">AC78 · AC80 · AC81</span>
+        <div class="opts"><span>A. Optic tract</span><span>B. Optic chiasma</span><span>C. Optic nerve</span><span>D. Temporal visual radiation</span><span>E. Parietal visual radiation</span></div></li>
+      <li>A pituitary tumor usually causes bitemporal hemianopia by compressing which fibers? <span class="src">AC67–71 · AC74 · AC77 · AC81</span>
+        <div class="opts"><span>A. Both left and right nasal retinal fibers</span><span>B. Both left and right temporal retinal fibers</span><span>C. Left temporal and right nasal retinal fibers</span><span>D. Left nasal and right temporal retinal fibers</span><span>E. Only left or right temporal retinal fibers</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac75-s49.jpg" alt="Spot 49"><b>Spot</b></span>Identify this structure (A). <span class="src">AC75 · Spot 49 · also AC69 · AC70 · AC79</span></li>
+      <li class="spotq">If there are compression at center of A จะมี visual field defect อะไร <span class="gloss">(which visual field defect results?)</span> <span class="src">AC75 · Spot 49 · also AC69 · AC70 · AC79</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Chiasmal lesions give heteronymous (bitemporal) hemianopia; a tract lesion gives a homonymous defect. AC78 reworded the stem.</p>
+    <p><b>2. A</b> Nasal fibers cross at the chiasm, so losing both bundles removes both temporal fields. Other years reworded the stem.</p>
+    <p><b>3.</b> Optic chiasm (optic chiasma).</p>
+    <p><b>4.</b> Bitemporal hemianopia: compression at the centre removes the crossing nasal fibers.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 12 of 22</span><span><b>Pages 29</b> · p. 13</span></div>
+  <h1>Postchiasmal lesion of the optic tract</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="19-anatomy-of-visual-system-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Postchiasmal lesion <small>p. 29</small></h2>
+      <ul>
+        <li>Sites: optic tract, lateral geniculate body, visual radiations, visual cortex.</li>
+        <li>Result: <span class="k">contralateral homonymous</span> hemianopia.</li>
+        <li>Congruity:<ul><li><span class="k">Congruous</span> defect: visual radiations</li><li><span class="k">Incongruous</span> defect: optic tract</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has right homonymous hemianopia. Where is the lesion? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Right optic tract</span><span>B. Right optic nerve</span><span>C. Left optic tract</span><span>D. Left optic nerve</span><span>E. Optic chiasm</span></div></li>
+      <li>A patient has left incongruous homonymous hemianopia. Which structure is compressed? <span class="src">AC79 · AC81</span>
+        <div class="opts"><span>A. Optic chiasm</span><span>B. Left optic tract</span><span>C. Left optic nerve</span><span>D. Right optic tract</span><span>E. Right optic nerve</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac78-s38.jpg" alt="Spot 38"><b>Spot</b></span>Identify this structure. <span class="src">AC78 · Spot 38</span></li>
+      <li class="spotq">Lesion at this structure causes? <span class="src">AC78 · Spot 38</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Postchiasmal lesions give contralateral homonymous hemianopia, so right-sided field loss means the left optic tract.</p>
+    <p><b>2. D</b> Incongruous points to the optic tract, and left-sided loss means the right tract. AC81 rotated the options; the key is the right tract.</p>
+    <p><b>3.</b> Left optic tract.</p>
+    <p><b>4.</b> Right homonymous hemianopia, incongruous: the left tract carries the right visual hemifield.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 13 of 22</span><span><b>Pages 30</b> · p. 14</span></div>
+  <h1>Lesions of the visual radiations</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="19-anatomy-of-visual-system-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Visual radiations <small>p. 30, fibers p. 15</small></h2>
+      <ul>
+        <li>Result: <span class="k">contralateral homonymous</span> quadrantanopia.</li>
+        <li>Superior (parietal) fibers, to the superior bank of the calcarine sulcus: lesion → <span class="k">lower</span> quadrantanopia.</li>
+        <li>Inferior (temporal) fibers, Meyer’s loop, to the inferior bank: lesion → <span class="k">upper</span> quadrantanopia.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient sustained a right subcortical area of parietal lobe injury following a car accident, which of the following is most likely to happen in this patient? <span class="src">AC67–71 · AC76 · AC80</span>
+        <div class="opts"><span>A. Left Inferior quadrantanopia</span><span>B. Right Inferior quadrantanopia</span><span>C. Right superior homonymous quadrantanopia</span><span>D. Left superior quadrantanopia</span><span>E. Right homonymous hemianopia with macular sparing</span></div></li>
+      <li>ผู้ป่วยรายหนึ่ง ปวดศีรษะอย่างรุนแรง ตรวจ MRI พบว่ามีเนื้องอกอยู่บริเวณ left temporal lobe ด้านหน้า อยากทราบว่า ถ้าตรวจลานสายตาแล้วจะพบความผิดปกติใด <span class="gloss">(Severe headache; MRI shows a tumor in the anterior left temporal lobe. Which visual field defect is expected?)</span> <span class="src">AC67–71 · AC72</span>
+        <div class="opts"><span>A. Bitemporal hemianopia</span><span>B. Left homonymous inferior quadrantanopia</span><span>C. Right homonymous inferior quadrantanopia</span><span>D. Left homonymous superior quadrantanopia</span><span>E. Right homonymous superior quadrantanopia</span></div></li>
+      <li>Which fibers does a lesion of the upper (superior) bundle of the radiations damage, and which quadrant is lost? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Parietal fibers are the superior fibers; damage gives a contralateral inferior quadrantanopia. AC76 used the left side (right inferior).</p>
+    <p><b>2. E</b> Temporal fibers form Meyer’s loop, so damage gives a contralateral superior quadrantanopia. AC72 named Meyer’s loop; right-sided versions give the left superior defect.</p>
+    <p><b>3.</b> The superior fibers, to the superior bank of the calcarine sulcus; the lower quadrant of the contralateral field is lost.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 14 of 22</span><span><b>Pages 31–32</b> · p. 15</span></div>
+  <h1>Lesion of the visual cortex and its blood supply</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="19-anatomy-of-visual-system-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="19-anatomy-of-visual-system-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Visual cortex <small>p. 31</small></h2>
+      <ul>
+        <li>Occlusion of the <span class="k">posterior cerebral artery</span> at the visual cortex → contralateral homonymous hemianopia with <span class="k">macular sparing</span>.</li>
+        <li>The sparing is attributed to the <span class="k">middle cerebral artery</span> supply.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac77-s31.jpg" alt="Spot 31"><b>Spot</b></span>A. Which area has been damaged <span class="gloss">(Visual fields)</span> <span class="src">AC77 · Spot 31 · also AC79</span></li>
+      <li class="spotq">Which vessel has been damaged? <span class="src">AC77 · Spot 31 · also AC79</span></li>
+      <li>A patient with Rt. homonymous hemianopia with macula sparing which vessel is occluded? <span class="src">AC73</span>
+        <div class="opts"><span>A. Lt. MCA</span><span>B. Lt. ACA</span><span>C. Lt. PCA</span><span>D. Rt. ACA</span><span>E. Rt. PCA</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Right visual cortex: the defect is contralateral and homonymous.</p>
+    <p><b>2.</b> Posterior cerebral artery. Recall note: the AC79 recall says Lt MCA (B), but the lecture supports the posterior cerebral artery.</p>
+    <p><b>3. C</b> Right homonymous hemianopia means a left occipital lesion, so the left posterior cerebral artery; the sparing is attributed to middle cerebral supply.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 15 of 22</span><span><b>Pages 33–34</b> · p. 16</span></div>
+  <h1>Visual reflexes and the two light reflex responses</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="19-anatomy-of-visual-system-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="19-anatomy-of-visual-system-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three visual reflexes <small>p. 33</small></h2>
+      <ul>
+        <li>Pupil size and lens curvature are controlled by the {light reflex} (pupillary constriction reflex), the {pupillary dilation reflex} and the {accommodation reflex}.</li>
+      </ul>
+      <h2>Two responses <small>p. 34</small></h2>
+      <ul>
+        <li><span class="k">Direct</span>: constriction of the stimulated eye’s pupil.</li>
+        <li><span class="k">Consensual</span>: constriction of the opposite eye’s pupil.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the three visual reflexes that control pupil size and lens curvature. <span class="src">Check</span></li>
+      <li>Which eye’s pupil constricts in the direct and in the consensual light reflex? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The light reflex (pupillary constriction), the pupillary dilation reflex and the accommodation reflex.</p>
+    <p><b>2.</b> Direct: the stimulated eye. Consensual: the opposite eye.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 16 of 22</span><span><b>Pages 35–36</b> · p. 17</span></div>
+  <h1>Pathway and centre of the light reflex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="19-anatomy-of-visual-system-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="19-anatomy-of-visual-system-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Centre and route <small>p. 35–36</small></h2>
+      <ul>
+        <li>The centre lies at the <span class="k">superior colliculus</span> (midbrain).</li>
+        <li>Route:<ul><li>Optic nerve and optic tract, past the brachium of the superior colliculus</li><li><span class="k">Pretectal nucleus</span></li><li>Edinger-Westphal (EW) nucleus of CN III on both sides, via the posterior commissure</li><li>CN III, then the ciliary ganglion, then the sphincter muscle of the iris</li></ul></li>
+      </ul>
+      <h2>EW nucleus and CN III <small>p. 35</small></h2>
+      <ul>
+        <li>The EW nucleus holds the preganglionic parasympathetic neurons of the oculomotor nuclear complex.</li>
+        <li>Early sign of CN III compression: <span class="k">ipsilateral pupillary dilation</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) oculomotor (efferent) lesion: that side’s pupil fails whichever eye is lit<br>* whereas an optic nerve (afferent) lesion: lighting its eye silences both pupils.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Light shines on the patient’s right eyes; only the left eye has pupil construction. Where is the defect in this patient? <span class="src">AC72 · AC75 · AC77</span>
+        <div class="opts"><span>A. Right optic nerve</span><span>B. Left optic nerve</span><span>C. Left optic tract</span><span>D. Right optic tract</span><span>E. Right oculomotor nerve</span></div></li>
+      <li>No reflex was observed in both pupils when light was projected into the left eye. What was the lesion of this patient? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Left optic nerve</span><span>B. Right optic nerve</span><span>C. Left visual cortex</span><span>D. Left oculomotor nerve</span><span>E. Right oculomotor nerve</span></div></li>
+      <li>What is not involved in a visual pathway? <span class="src">AC72 · AC78 · AC80</span>
+        <div class="opts"><span>A. Optic tract</span><span>B. Optic chiasma</span><span>C. Lateral geniculate body</span><span>D. Geniculocalcarine tract</span><span>E. Pretectal nuclei</span></div></li>
+      <li>Which of the following structure is NOT a part of visual pathway? <span class="src">AC67–71 · AC79</span>
+        <div class="opts"><span>A. Posterior commissure</span><span>B. Visual radiation</span><span>C. Optic chiasm</span><span>D. Optic tract</span><span>E. Lateral geniculate nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The left pupil constricts, so the afferent path works; the right pupil fails: right oculomotor cut. AC72 lit the other eye, same answer.</p>
+    <p><b>2. A</b> Neither pupil responds when the left eye is lit, so the afferent limb, the left optic nerve, is cut.</p>
+    <p><b>3. E</b> The pretectal nucleus belongs to the light reflex route, not to the visual pathway proper. AC72 made the Edinger-Westphal nucleus the odd one.</p>
+    <p><b>4. A</b> The posterior commissure appears in the light reflex route only. AC67–71 asked the same with Meyer’s loop among the options.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 17 of 22</span><span><b>Pages 37</b> · p. 18</span></div>
+  <h1>Pupillary dilation reflex and the sympathetic route</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="19-anatomy-of-visual-system-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Reflex and causes <small>p. 37</small></h2>
+      <ul>
+        <li>Causes: increased sympathetic tone, as in <span class="k">fear and pain</span>.</li>
+        <li>The pupil dilates as the radial muscles of the iris contract (sympathetic).</li>
+      </ul>
+      <h2>Route <small>p. 37</small></h2>
+      <ul>
+        <li>Sympathetic route:<ul><li>Hypothalamus → hypothalamospinal tract</li><li>Ciliospinal center (lateral horn, T1) → sympathetic trunk</li><li>Superior cervical ganglion → internal carotid artery → long ciliary nerve → dilator of the pupil</li></ul></li>
+        <li>Interruption of this route → <span class="k">Horner’s syndrome</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which syndrome follows interruption of the sympathetic route to the pupil? <span class="src">Check</span></li>
+      <li>Which muscle dilates the pupil, and under which system? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Horner’s syndrome.</p>
+    <p><b>2.</b> The radial (dilator) muscle of the iris, under sympathetic control.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 18 of 22</span><span><b>Pages 38–39</b> · p. 19</span></div>
+  <h1>Accommodation reflex and its pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="19-anatomy-of-visual-system-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="19-anatomy-of-visual-system-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Reflex <small>p. 38</small></h2>
+      <ul>
+        <li>Keeps a clear image as gaze shifts from a distant to a near point.</li>
+        <li>Components:<ul><li><span class="k">Convergence</span> of the eyes: contraction of medial rectus</li><li>Pupillary constriction: contraction of <span class="k">sphincter pupillae</span></li><li>Lens thickening: contraction of <span class="k">ciliary muscle</span></li></ul></li>
+      </ul>
+      <h2>Pathway <small>p. 39</small></h2>
+      <ul>
+        <li>Efferent limb, occipital lobe to midbrain:<ul><li>Some fibers activate the EW nucleus</li><li>Others activate the <span class="k">convergence nucleus of Perlia</span> (vergence center), which drives the CN III nuclei and medial rectus</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which one of the followings is not associated with accommodation reflex? <span class="src">AC67–71 · AC73</span>
+        <div class="opts"><span>A. Convergence</span><span>B. Lens thickening</span><span>C. Papillary construction</span><span>D. Contraction of dilator muscle</span><span>E. Contraction of medial rectus muscle</span></div></li>
+      <li>Which muscle contracts to thicken the lens in accommodation? <span class="src">Check</span></li>
+      <li>Where does the efferent limb of accommodation start and end? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Accommodation constricts the pupil with the sphincter pupillae; the dilator belongs to the sympathetic dilation reflex.</p>
+    <p><b>2.</b> The ciliary muscle.</p>
+    <p><b>3.</b> It passes from the occipital lobe to the midbrain.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 19 of 22</span><span><b>Pages 40–41</b> · p. 20</span></div>
+  <h1>Gaze types and levels of ocular motor control</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="19-anatomy-of-visual-system-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="19-anatomy-of-visual-system-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Gaze types <small>p. 40</small></h2>
+      <ul>
+        <li>Gaze is the coordinated motion of the eyes and neck.</li>
+        <li>Types: <span class="k">conjugate</span>, vergence and the <span class="k">{vestibulo-ocular reflex}</span> (tested by asking the patient to fix on a target while the head is rotated).</li>
+        <li>Vergence:<ul><li>Converge: inward movement to view a close object (adduction for near)</li><li>Diverge: outward movement to view a distant object (abduction for far)</li></ul></li>
+      </ul>
+      <h2>Levels of control <small>p. 41</small></h2>
+      <ul>
+        <li><span class="k">Cortical gaze centers</span> command the brainstem gaze centers, which act on the nuclei of CN III, IV and VI.</li>
+        <li>The <span class="k">medial longitudinal fasciculus</span> (MLF) joins the abducens and oculomotor nuclei.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the three types of gaze movement. <span class="src">Check</span></li>
+      <li>Which movement views a close object, and which a distant one? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Conjugate movement, vergence and the vestibulo-ocular reflex.</p>
+    <p><b>2.</b> Converge (adduction) for near; diverge (abduction) for far.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 20 of 22</span><span><b>Pages 42</b> · p. 21</span></div>
+  <h1>Brainstem gaze centers</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="19-anatomy-of-visual-system-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three centers <small>p. 42</small></h2>
+      <ul>
+        <li>Vertical: <span class="k">rostral interstitial nucleus of MLF</span> (interstitial nucleus of Cajal), in the midbrain.</li>
+        <li>Horizontal (lateral): <span class="k">PPRF</span> (paramedian pontine reticular formation), in the pons.</li>
+        <li>Vergence: <span class="k">convergence nucleus of Perlia</span>, in the rostral midbrain near the oculomotor nuclei.</li>
+        <li>Divergence acts via the reticular formation on the abducens nuclei.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which brainstem structure is the horizontal (lateral) gaze center, and in which part of the brainstem does it lie? <span class="src">Check</span></li>
+      <li>Where does the convergence nucleus of Perlia lie? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The paramedian pontine reticular formation (PPRF), in the pons.</p>
+    <p><b>2.</b> In the rostral midbrain, near the oculomotor nuclei.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 21 of 22</span><span><b>Pages 43–44</b> · p. 22</span></div>
+  <h1>Cortical gaze centers and eye deviation after cortical lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="19-anatomy-of-visual-system-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="19-anatomy-of-visual-system-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Frontal eye field <small>p. 43</small></h2>
+      <ul>
+        <li>Cortical eye fields: frontal, parietal, temporal and occipital.</li>
+        <li><span class="k">FEF</span>: gaze commander for horizontal movement.</li>
+        <li>{Saccade} (voluntary) to the right side:<ul><li>Left FEF → <span class="k">right PPRF</span> (horizontal gaze center)</li><li>Right abducens nucleus → right lateral rectus</li><li><span class="k">Left MLF</span> → left oculomotor nucleus → left medial rectus</li></ul></li>
+      </ul>
+      <h2>Destructive and irritative lesions <small>p. 44</small></h2>
+      <ul>
+        <li>Ablation of the FEF, as in stroke: conjugate eye deviation <span class="k">toward the lesion</span>.</li>
+        <li>Stimulation, as in epilepsy and seizure: head and eyes turn to the <span class="k">opposite side</span> (contraversive).</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] In stroke the eyes look toward the damaged hemisphere; in a seizure from the same cortex they look away from the focus.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is not associated with the visual pathway? <span class="src">AC76 · AC77</span>
+        <div class="opts"><span>A. Optic tract</span><span>B. Lateral geniculate nucleus</span><span>C. Geniculocalcarine tract</span><span>D. Frontal eye field</span><span>E. Striate cortex</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac77-s29.jpg" alt="Spot 29"><b>Spot</b></span>Identify structure A. <span class="src">AC77 · Spot 29 · also AC75 · AC79</span></li>
+      <li class="spotq">If it has a lesion, the eyes will deviate to which side? <span class="src">AC77 · Spot 29 · also AC75 · AC79</span></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac78-s40.jpg" alt="Spot 40"><b>Spot</b></span>Identify this area. <span class="src">AC78 · Spot 40</span></li>
+      <li class="spotq">Irritative lesion causes eye deviation to which side? <span class="src">AC78 · Spot 40</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The frontal eye field is a cortical gaze center for eye movement, not a station of the visual pathway.</p>
+    <p><b>2.</b> Frontal eye fields.</p>
+    <p><b>3.</b> Ipsilateral side, toward the lesion, as in a stroke of the frontal eye field.</p>
+    <p><b>4.</b> Left frontal eye field (FEF).</p>
+    <p><b>5.</b> Contralateral, here the right: seizure activity turns the head and eyes to the opposite side.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Topic 22 of 22</span><span><b>Pages 45</b> · p. 23</span></div>
+  <h1>Structures to identify: the lecture’s checklist</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="19-anatomy-of-visual-system-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Retina and its layers <small>p. 45</small></h2>
+      <ul>
+        <li>Layers, vitreous side to choroid side: inner limiting membrane, optic nerve fiber layer, <span class="k">ganglion cell layer</span>, inner plexiform layer, <span class="k">inner nuclear layer</span>, outer plexiform layer, outer nuclear layer, external limiting membrane, outer segments of rods and cones, pigmented epithelium.</li>
+      </ul>
+      <h2>Other structures <small>p. 45</small></h2>
+      <ul>
+        <li>Optic nerve, optic chiasm and optic tract; lateral geniculate nucleus (body); visual radiation (geniculocalcarine tract).</li>
+        <li>Visual cortex: primary visual area (<span class="k">striate cortex</span>) and visual association area (extrastriate cortex).</li>
+        <li>Light reflex: brachium of superior colliculus, posterior commissure, pretectal nucleus, EW nucleus of CN III, CN III.</li>
+        <li>Accommodation reflex: EW nucleus, nucleus of CN III.</li>
+        <li>Cortical gaze center of eye movements: <span class="k">frontal eye field</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which retinal layer is innermost, and which is outermost? <span class="src">Check</span></li>
+      <li>Which structures does the checklist give for the light reflex? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The inner limiting membrane is innermost; the pigmented epithelium is outermost, beside the choroid.</p>
+    <p><b>2.</b> Brachium of superior colliculus, posterior commissure, pretectal nucleus, EW nucleus of CN III and CN III.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Summary 1 of 2</span><span><b>Pages 3–32</b> · p. 24</span></div>
+  <h1>Summary: pathway, visual field and field defects</h1>
+  <figure class="diagram">
+    <figcaption><b>Where the lesion sits and the field defect it gives</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart TD
+  A["Visual field defect"] --> B["Prechiasmal<br/>media, retina, optic nerve"]
+  A --> C["Chiasmal"]
+  A --> D["Postchiasmal"]
+  B --> B1["Scotoma or<br/>ipsilateral total blindness"]
+  C --> C1["Bitemporal hemianopia"]
+  D --> D1["Contralateral<br/>homonymous hemianopia"]
+  D1 -->|"optic tract"| D2["Incongruous"]
+  D1 -->|"visual radiations"| D3["Congruous, or<br/>quadrantanopia"]
+  D1 -->|"visual cortex, PCA"| D4["Macular sparing"]
+  class B1,C1,D2,D3,D4 dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Pathway <small>p. 5–17</small></h2>
+      <ul>
+        <li>Retinal <span class="k">bipolar</span> cell (1st order) → ganglion cell (2nd order) → lateral geniculate nucleus (3rd order).</li>
+        <li>Primary visual cortex is Brodmann area 17; association cortex is areas <span class="k">18 and 19</span>.</li>
+      </ul>
+      <h2>Field and crossing <small>p. 19–24</small></h2>
+      <ul>
+        <li>Nasal fibers cross at the chiasm, so the right hemifield reaches the <span class="k">left optic tract</span>.</li>
+        <li>The upper field quadrant lies below the calcarine fissure; the lower quadrant lies above it.</li>
+      </ul>
+      <h2>Defects <small>p. 26–31</small></h2>
+      <ul>
+        <li>Chiasmal lesion (pituitary tumor) → <span class="k">bitemporal</span> hemianopia.</li>
+        <li>Optic tract lesion → <span class="k">incongruous</span> contralateral homonymous hemianopia; radiation lesion → congruous.</li>
+        <li>Posterior cerebral artery occlusion → hemianopia with macular sparing.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: A pituitary tumor compresses the chiasm. Which fibers are lost, and what is the field defect? <span class="src">Check</span></li>
+      <li>Think: Why does a right homonymous hemianopia point to a left-sided lesion? <span class="src">Check</span></li>
+      <li>Quiz: Occlusion of which artery at the visual cortex gives hemianopia with macular sparing? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Crossing nasal fibers of both eyes are lost, giving bitemporal hemianopia.</p>
+    <p><b>2.</b> Nasal fibers cross at the chiasm, so the right hemifield travels in the left optic tract and beyond.</p>
+    <p><b>3.</b> The posterior cerebral artery; the sparing is attributed to middle cerebral artery supply.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of visual system · Summary 2 of 2</span><span><b>Pages 33–45</b> · p. 25</span></div>
+  <h1>Summary: visual reflexes and gaze</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Reflexes <small>p. 33–39</small></h2>
+      <ul>
+        <li>{Light reflex}: <span class="k">direct</span> and consensual constriction; early sign of CN III compression is ipsilateral pupillary dilation.</li>
+        <li>{Pupillary dilation reflex}: <span class="k">sympathetic</span> route; interruption → Horner’s syndrome.</li>
+        <li>{Accommodation reflex}: convergence, pupillary constriction and <span class="k">lens thickening</span>.</li>
+      </ul>
+      <h2>Gaze <small>p. 40–44</small></h2>
+      <ul>
+        <li>Horizontal gaze center <span class="k">PPRF</span> in the pons; vergence center is the convergence nucleus of Perlia.</li>
+        <li>Destructive FEF lesion → eyes <span class="k">toward the lesion</span>; irritative lesion → opposite side.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Name the three components of the accommodation reflex. <span class="src">Check</span></li>
+      <li>Think: Light in the left eye constricts neither pupil, but light in the right eye constricts both. Which nerve is damaged? <span class="src">Check</span></li>
+      <li>Think: A stroke destroys the right frontal eye field. Which way do the eyes deviate, and why? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Convergence of the eyes, pupillary constriction and lens thickening.</p>
+    <p><b>2.</b> The left optic nerve, the afferent limb; the left oculomotor efferent works because the left pupil constricts when the right eye is lit.</p>
+    <p><b>3.</b> Toward the right, the lesion: the intact left FEF drives the eyes unopposed to the right.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Anatomy of visual system · Spot review</span><span><b>Pages 9–44</b> · p. 26</span></div>
+  <h1>Spot review</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Asked in more than one year <small>p. 9–17</small></h2>
+      <ul>
+        <li>Primary visual cortex and its afferent visual radiations: AC73, AC75 and AC78. Revise: pages 15–17.</li>
+        <li>Lateral geniculate nucleus with the photoreceptor layer of the retina: AC70, AC78 and AC80. Revise: pages 9–11, 14.</li>
+      </ul>
+      <h2>Stations that did not fit on their topic page <small>p. 9–44</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac78-s39.jpg" alt="Spot 39"><b>Spot</b></span>Identify this area. <span class="src">AC78 · Spot 39 · also AC73 · AC75</span></li>
+      <li class="spotq">Tell its afferent connections. <span class="src">AC78 · Spot 39 · also AC73 · AC75</span></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac76-s19.jpg" alt="Spot 19"><b>Spot</b></span>Identify structure A. <span class="src">AC76 · Spot 19</span></li>
+      <li class="spotq">Identify structure B. <span class="src">AC76 · Spot 19</span></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac80-s40.jpg" alt="Spot 40"><b>Spot</b></span>Identify structure A. <span class="opts"><span>a. Medial geniculate nucleus</span><span>b. Lateral geniculate nucleus</span><span>c. Red nucleus</span><span>d. Edinger-Westphal nucleus</span><span>e. Oculomotor nucleus</span></span> <span class="src">AC80 · Spot 40 · also AC70 · AC78</span></li>
+      <li class="spotq">What is the component of layer B? <span class="opts"><span>a. Photoreceptors</span><span>b. Amacrine cells</span><span>c. Ganglion cells</span><span>d. Bipolar neuron</span><span>e. Horizontal cells</span></span> <span class="src">AC80 · Spot 40 · also AC70 · AC78</span></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac80-s42.jpg" alt="Spot 42"><b>Spot</b></span>Which visual field defect will take place if there is a lesion at this structure A? <span class="opts"><span>a. Bitemporal hemianopia</span><span>b. Right homonymous hemianopia</span><span>c. Left homonymous hemianopia</span><span>d. Right heteronymous hemianopia</span><span>e. Left heteronymous hemianopia</span></span> <span class="src">AC80 · Spot 42</span></li>
+      <li class="spotq">Identify Oculomotor nucleus? <span class="src">AC80 · Spot 42</span></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac81-s39.jpg" alt="Spot 39"><b>Spot</b></span>Which of the following is the third order neuron of visual pathway? <span class="src">AC81 · Spot 39</span></li>
+      <li class="spotq">Lesion at which structure causes bitemporal hemianopia <span class="src">AC81 · Spot 39</span></li>
+      <li class="spotq first"><span class="spot"><img src="19-anatomy-of-visual-system-handoutPM-slides/spot-ac81-s40.jpg" alt="Spot 40"><b>Spot</b></span>Identify ganglion cell <span class="src">AC81 · Spot 40</span></li>
+      <li class="spotq">Which of the following is a preganglionic parasympathetic neuron <span class="src">AC81 · Spot 40</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Primary visual cortex (Brodmann area 17), the striate cortex. Revise: pages 16–17.</p>
+    <p><b>2.</b> Visual radiations from the lateral geniculate nucleus. AC73 and AC75 asked the afferent fibers or tract. Revise: page 15.</p>
+    <p><b>3.</b> Frontal eye field (Brodmann area 8). Revise: pages 43–44.</p>
+    <p><b>4.</b> Visual radiation. Revise: page 15.</p>
+    <p><b>5. b</b> Lateral geniculate nucleus. AC70 and AC78 asked it with the photoreceptor layer. Revise: pages 9–11, 14.</p>
+    <p><b>6. a</b> Photoreceptors. Revise: pages 9–11.</p>
+    <p><b>7. a</b> Structure A is the chiasm; its lesion gives bitemporal hemianopia. Revise: page 28.</p>
+    <p><b>8.</b> a. The oculomotor nucleus lies in the midbrain, beside the EW nucleus. Revise: page 36.</p>
+    <p><b>9.</b> d. The lateral geniculate body is the third-order neuron. Revise: page 14.</p>
+    <p><b>10.</b> b. The optic chiasm. Revise: page 28.</p>
+    <p><b>11.</b> e. The ganglion cell layer holds the second-order neurons. Revise: pages 9, 11.</p>
+    <p><b>12.</b> a. The Edinger-Westphal nucleus. Revise: pages 35–36.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

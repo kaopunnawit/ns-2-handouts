@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pain &amp; Analgesia · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<!-- built -->
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Pain &amp; Analgesia</h1>
+  <p class="meta">Sekh Thanprasertsuk, M.D. · Department of Physiology, MDCU</p>
+  <p class="meta">Source: 2026MAR31 128-68 pain.pdf (63 pages, PDF page numbering used)</p>
+  <p class="meta">18 topics · 30 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/17-pain-and-analgesia-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h3m1 0h1m4 0h2m2 0h2m2 0h2m3 0h7m-37 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h5m1 0h1m1 0h3m3 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m2 0h3m1 0h1m1 0h2m2 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m2 0h4m6 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m4 0h1m2 0h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h3m3 0h2m2 0h1m1 0h2m1 0h2m-29 1h1m2 0h6m1 0h1m1 0h6m5 0h2m1 0h1m1 0h2m2 0h1m1 0h3m-35 1h1m1 0h1m3 0h3m3 0h1m2 0h1m1 0h2m1 0h2m2 0h2m4 0h1m1 0h2m-35 1h3m2 0h3m2 0h1m2 0h1m2 0h1m5 0h1m1 0h1m1 0h3m6 0h1m-34 1h3m1 0h2m1 0h3m2 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h3m-36 1h1m1 0h1m2 0h2m1 0h2m3 0h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m-35 1h3m3 0h4m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m2 0h3m3 0h2m1 0h1m-34 1h1m2 0h2m2 0h1m3 0h3m3 0h2m3 0h6m2 0h3m1 0h1m-35 1h3m2 0h1m1 0h1m3 0h2m3 0h3m1 0h1m3 0h2m1 0h3m1 0h3m-36 1h1m4 0h2m1 0h1m2 0h3m1 0h2m3 0h1m1 0h4m4 0h1m3 0h1m-35 1h1m2 0h1m4 0h2m1 0h4m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m-35 1h2m1 0h5m3 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h3m1 0h2m1 0h1m3 0h1m-37 1h3m1 0h1m6 0h1m1 0h1m4 0h3m3 0h2m2 0h4m4 0h1m-35 1h5m2 0h1m3 0h1m1 0h1m1 0h1m1 0h2m5 0h1m1 0h6m-34 1h1m1 0h4m1 0h2m1 0h3m2 0h1m1 0h3m2 0h2m3 0h1m4 0h1m1 0h1m-35 1h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h4m1 0h1m1 0h5m1 0h1m1 0h2m-37 1h3m2 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h3m1 0h1m3 0h5m-35 1h1m1 0h1m2 0h2m1 0h3m1 0h1m3 0h1m7 0h1m2 0h2m1 0h2m3 0h2m-37 1h3m4 0h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m4 0h3m-35 1h2m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h5m4 0h3m-37 1h1m3 0h1m2 0h5m1 0h1m1 0h1m8 0h1m1 0h1m2 0h1m2 0h3m1 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m6 0h1m1 0h1m1 0h9m1 0h3m-29 1h1m4 0h3m2 0h5m4 0h2m3 0h1m1 0h1m-35 1h7m1 0h3m3 0h4m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h4m1 0h1m1 0h1m3 0h1m1 0h7m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m1 0h1m1 0h1m1 0h1m2 0h3m3 0h3m-37 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m6 0h2m1 0h1m1 0h1m4 0h2m2 0h1m-37 1h1m5 0h1m5 0h1m1 0h1m1 0h3m1 0h1m3 0h1m7 0h5m-37 1h7m1 0h9m2 0h2m1 0h3m3 0h2m1 0h1m1 0h1m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>What pain is and why it matters</td><td>2–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Nociceptors and their types</td><td>6–7</td><td>3</td></tr>
+    <tr><td>3</td><td>Pain fibers and double pain</td><td>8–9</td><td>4</td></tr>
+    <tr><td>4</td><td>Signal transduction at free nerve endings</td><td>10–12</td><td>5</td></tr>
+    <tr><td>5</td><td>Peptide release and neurogenic inflammation</td><td>13–16</td><td>6</td></tr>
+    <tr><td>6</td><td>Chemical mediators and peripheral sensitization</td><td>17–19</td><td>7</td></tr>
+    <tr><td>7</td><td>Dorsal horn responses and central sensitization</td><td>20–23</td><td>8</td></tr>
+    <tr><td>8</td><td>Central sensitization syndrome and phantom limb pain</td><td>24–26</td><td>9</td></tr>
+    <tr><td>9</td><td>The three spinothalamic pain pathways</td><td>27–29</td><td>10</td></tr>
+    <tr><td>10</td><td>Gate control theory and electrical stimulation</td><td>33–34</td><td>11</td></tr>
+    <tr><td>11</td><td>Opioid analgesia and descending pain suppression</td><td>35–37</td><td>12</td></tr>
+    <tr><td>12</td><td>Cannabinoids and common analgesic agents</td><td>38–40</td><td>13</td></tr>
+    <tr><td>13</td><td>Somatic and visceral pain: the appendicitis case</td><td>42–45</td><td>14</td></tr>
+    <tr><td>14</td><td>Referred pain</td><td>46–49</td><td>15</td></tr>
+    <tr><td>15</td><td>Neuropathic pain and a trigeminal neuralgia case</td><td>51–54</td><td>16</td></tr>
+    <tr><td>16</td><td>Mechanisms of neuropathic pain and a post-herpetic case</td><td>55–56</td><td>17</td></tr>
+    <tr><td>17</td><td>Analgesic agents for neuropathic pain</td><td>57</td><td>18</td></tr>
+    <tr><td>18</td><td>Nociplastic pain and the pain definition revisited</td><td>58–59</td><td>19</td></tr>
+    <tr><td></td><td>Summary 1</td><td>2–26</td><td>20</td></tr>
+    <tr><td></td><td>Summary 2</td><td>27–59</td><td>21</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 1 of 18</span><span><b>Pages 2–4</b> · p. 2</span></div>
+  <h1>What pain is and why it matters</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="17-pain-and-analgesia-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="17-pain-and-analgesia-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="17-pain-and-analgesia-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition <small>p2</small></h2>
+      <ul>
+        <li>Pain is an unpleasant <span class="k">sensory and emotional</span> experience.</li>
+        <li>It is associated with <span class="k">actual or potential</span> tissue damage.</li>
+      </ul>
+      <h2>Role of pain <small>p3</small></h2>
+      <ul>
+        <li>A noxious stimulus is signalled to the brain with the message “Get out of this situation immediately!”</li>
+        <li>Pain serves the <span class="k">well-being and survival</span> of an organism.</li>
+      </ul>
+      <h2>Stages of pain processing <small>p3</small></h2>
+      <ul>
+        <li>Stage 1: <span class="k">{transduction}</span></li>
+        <li>Stage 2: <span class="k">{transmission}</span></li>
+        <li>{modulation} sits between stages 2 and 3</li>
+        <li>Stage 3: <span class="k">{perception}</span></li>
+      </ul>
+      <h2>Example of tissue damage <small>p4</small></h2>
+      <ul>
+        <li>Diabetic foot runs from stage 0 (no defect), 1 (superficial ulcer), 2 (deep ulcer), 3 (<span class="k">osteitis</span>), 4 (partial gangrene of the foot) to 5 (<span class="k">gangrene of the whole foot</span>).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which stage of pain processing sits between transmission and perception? <span class="src">Check</span></li>
+      <li>The definition of pain links the experience to which kind of tissue damage? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Modulation, shown between stages 2 and 3.</p>
+    <p><b>2.</b> Actual or potential tissue damage.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 2 of 18</span><span><b>Pages 6–7</b> · p. 3</span></div>
+  <h1>Nociceptors and their types</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="17-pain-and-analgesia-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="17-pain-and-analgesia-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>What a nociceptor is <small>p6</small></h2>
+      <ul>
+        <li>“Nocer” (Latin) means to injure or to hurt.</li>
+        <li>Nociceptors detect signals from damaged tissue or the <span class="k">threat of damage</span>.</li>
+        <li>They are <span class="k">free nerve endings</span> in skin, muscle, joints, bones and viscera.</li>
+      </ul>
+      <h2>Types by stimulus <small>p7</small></h2>
+      <ul>
+        <li>Mechanical: activated by high-intensity mechanical force.</li>
+        <li>Thermal: activated by extreme temperature, usually above <span class="k">45</span> °C or below <span class="k">5</span> °C.</li>
+        <li>Chemical: activated by noxious chemical stimuli.</li>
+        <li><span class="k">Polymodal</span>: activated by high-intensity mechanical force, thermal and chemical stimuli.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>แช่มือในน้ำอุ่น -> น้ำร้อน พบว่า sensation ของ warm -> thermal pain ผ่าน mechanism ใด <span class="gloss">(Hand dipped in warm, then hot water: the sensation changes from warm to thermal pain. By which mechanism?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Supramaximal stimulation of warm receptor</span><span>B. Suprathreshold stimulation of thermal receptor</span><span>C. Increase amplitude of thermo-sensitive receptor potential</span><span>D. Increase number of activated thermos-sensitive sensory neuron</span><span>E. Increase frequency of action potential in thermos-sensitive sensory neuron</span></div></li>
+      <li>ชายคนนึงยื่นมือลงไปใน Tub 37 °C เมื่อเพิ่มอุณหภูมิเป็น 44 °C จึงรู้สึกเจ็บและเอามือออก What mechanism explains this phenomenon? <span class="gloss">(A man puts his hand in a 37 °C tub; at 44 °C it hurts and he withdraws it)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Increase number of activated thermos-sensitive sensory neuron</span><span>B. Recruitment of high-threshold warm temperature</span><span>C. Increase amplitude of thermo-sensitive receptor potential</span><span>D. Activate thermal nociceptor at high temperature</span><span>E. Increase frequency of receptor AP</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Extreme heat activates thermal nociceptors, so pain arises from suprathreshold stimulation. Recall note: the recalled option says receptor; nociceptor is meant.</p>
+    <p><b>2. D</b> Thermal nociceptors respond to extreme temperature (usually above 45 °C); the other options describe warm-receptor coding, not pain.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 3 of 18</span><span><b>Pages 8–9</b> · p. 4</span></div>
+  <h1>Pain fibers and double pain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="17-pain-and-analgesia-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="17-pain-and-analgesia-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Aδ-fiber <small>p8</small></h2>
+      <ul>
+        <li>Larger diameter.</li>
+        <li><span class="k">Myelinated</span>, with faster conduction velocity (5–30 m/s).</li>
+        <li>Smaller receptive field (well-localized), giving <span class="k">sharp</span> pain.</li>
+      </ul>
+      <h2>C-fiber <small>p8</small></h2>
+      <ul>
+        <li>Smaller diameter.</li>
+        <li><span class="k">Unmyelinated</span>, with slower conduction velocity (under 1 m/s).</li>
+        <li>Larger receptive field (<span class="k">poorly-localized</span>), giving dull-aching pain.</li>
+      </ul>
+      <h2>Double pain sensation <small>p9</small></h2>
+      <ul>
+        <li>Aδ fibers and their nociceptors give <span class="k">first pain</span>, an early narrow peak.</li>
+        <li>C fibers and their nociceptors give <span class="k">second pain</span>, a later broader peak.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which type of nerve fiber is unmyelinated? <span class="src">AC78</span>
+        <div class="opts"><span>A. Motor fiber</span><span>B. Fast pain fiber</span><span>C. Slow pain fiber</span><span>D. Fine touch fiber</span><span>E. Proprioceptive fiber</span></div></li>
+      <li>Which nerve fiber has smallest diameter? <span class="src">AC73</span>
+        <div class="opts"><span>A. Motor fiber</span><span>B. Fast pain fiber</span><span>C. Slow pain fiber</span><span>D. Fine touch fiber</span><span>E. Proprioceptive fiber</span></div></li>
+      <li>Fiber ไหนส่งกระแสประสาทช้าที่สุด <span class="gloss">(Which fiber conducts slowest?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Slow pain fiber</span><span>B. Fast pain fiber</span><span>C. Tactile fiber</span><span>D. Autonomic fiber</span></div></li>
+      <li>จากความรู้เรื่อง pain physiology ความเชื่อมโยงใดถูกต้องที่สุด <span class="gloss">(Which link in pain physiology is most correct?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. A beta fiber first pain</span><span>B. A delta fiber - second pain</span><span>C. C fiber - poorly localizing pain</span><span>D. Dorsal root ganglion - central sensitization</span><span>E. Dorsal horn - peripheral sensitization</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Slow pain fibers are C-fibers, which are unmyelinated, whereas Aδ-fibers (fast pain) are myelinated.</p>
+    <p><b>2. C</b> C-fibers have the smaller diameter of the two pain fibers, so slow pain fibers are the smallest listed.</p>
+    <p><b>3. A</b> C-fibers conduct under 1 m/s, against 5–30 m/s for Aδ-fibers.</p>
+    <p><b>4. C</b> C-fibers have large receptive fields, so pain is poorly localized. Aδ gives first pain. Recall note: the key corrects options A, B and D, E, and C stands.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 4 of 18</span><span><b>Pages 10–12</b> · p. 5</span></div>
+  <h1>Signal transduction at free nerve endings</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="17-pain-and-analgesia-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="17-pain-and-analgesia-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="17-pain-and-analgesia-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>How stimuli become signals <small>p10</small></h2>
+      <ul>
+        <li>Free nerve endings hold <span class="k">membrane proteins</span> that convert mechanical, thermal and chemical stimuli into a depolarizing electrical potential.</li>
+        <li>Proteins named:<ul><li><span class="k">Transient receptor potential (TRP)</span> ion channel</li><li>Tetrodotoxin-resistant Na channel (<span class="k">SCN9A</span>)</li><li>PTX3 channel</li><li>Mas-related GPRC</li></ul></li>
+      </ul>
+      <h2>Channel examples <small>p11</small></h2>
+      <ul>
+        <li>TRP channels on the free nerve ending: TRPV1, TRPV4, TRPM8, TRPA1.</li>
+        <li>TRPV1 is tied to temperature and <span class="k">heat pain</span>; PIEZO2 to touch and proprioception.</li>
+        <li>The 2021 Nobel Prize in Physiology or Medicine (David Julius, Ardem Patapoutian) honoured receptors for temperature and touch.</li>
+      </ul>
+      <h2>Activation of nociceptors <small>p12</small></h2>
+      <ul>
+        <li>Mechanical stimuli and chemical stimuli (for example <span class="k">prostaglandin</span>) activate these proteins.</li>
+        <li>Nociceptors are then activated, and the pain signal is transmitted.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A woman presented with reduced sensitivity to cold sensations and reports difficulty feeling a cooling effect when applying menthol-based products. She has a history of peripheral neuropathy, and her symptoms suggest impaired functioning of specific thermoreceptors involved in detecting cold stimuli. Which of the following receptors/channels is most relevant to the sensory transduction affected in this case? <span class="src">AC80</span>
+        <div class="opts"><span>A. TRPA5</span><span>B. TRPV1</span><span>C. PIEZO1</span><span>D. TRPM8</span><span>E. PIEZO2</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> TRPM8 is a TRP channel listed on page 11; its cold and menthol role is not in the handout. TRPV1 is heat; PIEZO2 is touch.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 5 of 18</span><span><b>Pages 13–16</b> · p. 6</span></div>
+  <h1>Peptide release and neurogenic inflammation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="17-pain-and-analgesia-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="17-pain-and-analgesia-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="17-pain-and-analgesia-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="17-pain-and-analgesia-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Peptide release <small>p13</small></h2>
+      <ul>
+        <li>A nociceptive stimulus drives pain signal transmission and an <span class="k">axon reflex</span> back along the nerve branches.</li>
+        <li>The endings release <span class="k">CGRP</span> (calcitonin gene-related peptide) and <span class="k">SP</span> (substance P).</li>
+      </ul>
+      <h2>Vascular effects <small>p14–16</small></h2>
+      <ul>
+        <li>The two peptides act on a nearby vessel → <span class="k">vasodilation</span> and leakage.</li>
+        <li>A <span class="k">mast cell</span> then appears at the inflamed vessel.</li>
+        <li>The whole sequence is {neurogenic inflammation}.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two peptides released by the nociceptor endings start neurogenic inflammation? <span class="src">Check</span></li>
+      <li>Which two vascular changes follow the peptide release? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> CGRP (calcitonin gene-related peptide) and SP (substance P).</p>
+    <p><b>2.</b> Vasodilation and leakage, after which a mast cell joins.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 6 of 18</span><span><b>Pages 17–19</b> · p. 7</span></div>
+  <h1>Chemical mediators and peripheral sensitization</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="17-pain-and-analgesia-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="17-pain-and-analgesia-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="17-pain-and-analgesia-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Mediators <small>p17</small></h2>
+      <ul>
+        <li>Released in the inflamed area: histamine, BK, <span class="k">PG</span>, leukotrienes, 5-HT, Ach, <span class="k">nerve growth factor (NGF)</span>, ATP, protease and H<sup>+</sup>.</li>
+      </ul>
+      <h2>Sensitization in the periphery <small>p18–19</small></h2>
+      <ul>
+        <li>{peripheral sensitization} contains:<ul><li>{neurogenic inflammation}</li><li>Sensitization of the nociceptor</li><li>Activation or sensitization of <span class="k">adjacent nociceptors</span></li></ul></li>
+        <li>It is an increased responsiveness and <span class="k">reduced threshold</span> of peripheral nociceptors after repetitive or persistent noxious stimuli.</li>
+      </ul>
+      <h2>Altered responses <small>p19</small></h2>
+      <ul>
+        <li><span class="k">Hyperalgesia</span>: an increased response to a noxious stimulus.</li>
+        <li><span class="k">Allodynia</span>: a painful response to a non-painful stimulus, one that never activates nociceptive nerve fibers.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A student came to hospital with left ankle injury, mild swollen, passive motion of ankle cause of pain. Which mechanism causes such pain? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Sensitization of nociceptor</span><span>B. Sensitization of dorsal horn cell</span><span>C. Cross-modality transmission the touch receptor</span><span>D. Activation of wide dynamic range neuron in spinal cord</span><span>E. Convergence of impulse onto spinal nociceptor neuron</span></div></li>
+      <li>A 25-year-old man comes to the hospital after having boiling water burned at his left hand. Examination of his left hand shows redness, minor swelling and no blisters. Touching on the skin surrounding the inflamed area causes pain sensation. What is the mechanism explaining pain after light touch in this patient? <span class="src">AC67–71 · AC69–74 · AC70</span>
+        <div class="opts"><span>A. Sensitization of nociceptor</span><span>B. Sensitization of dorsal horn neurons</span><span>C. Cross-modality transmission of the touch receptor</span><span>D. Activation of wide kinetic range neurons in spinal cord</span><span>E. Convergence of impulse onto spinal nociceptive neurons</span></div></li>
+      <li>คนไข้มีประวัติเคยเป็นโรคงูสวัสดิ์นานแล้ว แต่ต่อมา คนไข้มีอาการเจ็บบริเวณที่เคยมีงูสวัสดิ์ขึ้น อาการเจ็บ เกิดขึ้น เมื่อมีการลูบเบาๆ หรือ เพียงแค่โดนเป่า แพทย์ตรวจดูอาการ บริเวณที่เจ็บพบเพียงรอยแผลเป็น ไม่พบอาการอักเสบ ใดๆ ถามว่าการเจ็บที่เกิดขึ้นอธิบายได้ด้วยอะไร <span class="gloss">(Old shingles; now pain when the skin is stroked or blown on, only a scar. What explains the pain?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. allodynia</span><span>B. hyperalgesia</span><span>C. double pain sensation</span><span>D. peripheral sensitization</span><span>E. distal suppression</span></div></li>
+      <li>Which pair is correct: hyperalgesia versus allodynia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Injury releases mediators that lower nociceptor threshold, so movement hurts. Recall note: the AC69 key circles D after a live session, but the handout supports A.</p>
+    <p><b>2. A</b> Peripheral sensitization of adjacent nociceptors lowers threshold. Recall note: the AC70 key circles D (live session); other keys mark A. Shorter recalls kept A.</p>
+    <p><b>3. A</b> Pain from a non-painful touch is allodynia; hyperalgesia is an exaggerated response to a noxious stimulus.</p>
+    <p><b>4.</b> Hyperalgesia: increased response to a noxious stimulus. Allodynia: pain from a non-painful stimulus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 7 of 18</span><span><b>Pages 20–23</b> · p. 8</span></div>
+  <h1>Dorsal horn responses and central sensitization</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="17-pain-and-analgesia-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="17-pain-and-analgesia-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="17-pain-and-analgesia-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="17-pain-and-analgesia-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Nociceptor versus other receptors <small>p20</small></h2>
+      <ul>
+        <li>Threshold:<ul><li>Nociceptor: <span class="k">high</span></li><li>Other receptors: low</li></ul></li>
+        <li>Adaptation to suprathreshold stimuli:<ul><li>Nociceptor: <span class="k">increased gain</span></li><li>Other receptors: decreased gain</li></ul></li>
+      </ul>
+      <h2>Dorsal horn <small>p21–22</small></h2>
+      <ul>
+        <li>Aδ and C fibers both reach the dorsal horn.</li>
+        <li>Repetitive stimulation of C fibers makes the number of spikes climb with each stimulus<br>* whereas Aδ fibers keep a flat response.</li>
+      </ul>
+      <h2>Central changes <small>p23</small></h2>
+      <ul>
+        <li>{central sensitization} is increased responsiveness of nociceptive neurons in the central nervous system → hyperalgesia, allodynia and <span class="k">chronic or persistent pain</span>.</li>
+        <li>Mechanisms: neuropeptides (SP, CGRP) and <span class="k">NMDA-mediated signaling</span>.</li>
+        <li>Also listed: disinhibition (interneuron dysfunction) and microglia activation.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following measures can inhibit wind-up phenomenon at nociceptive receptor in dorsal horn? <span class="src">AC75 · AC76</span>
+        <div class="opts"><span>A. Repeated stimulation of C fiber</span><span>B. Repeated stimulation of A delta fiber</span><span>C. Inhibition of C fiber</span><span>D. Inhibition of A delta fiber</span><span>E. Inhibition of A beta fiber</span></div></li>
+      <li>Why does an anesthesiologist have to block the right brachial plexus nerve while amputating the patient's right hand? <span class="src">AC78 · AC79 · AC80 · AC81</span>
+        <div class="opts"><span>A. To prevent peripheral sensitization</span><span>B. To prevent central sensitization</span><span>C. To prevent neurogenic inflammation at surgical site</span><span>D. To prevent nociceptive receptor activation during surgical site</span><span>E. To prevent pain signal transduction during surgery</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Repeated C-fiber input raises dorsal horn spikes (page 22), Aδ does not; so removing C-fiber input stops it. Wind-up is not named in the handout.</p>
+    <p><b>2. B</b> A block stops repeated nociceptive input reaching the spinal cord, preventing central sensitization. AC78 asked this with opioids; same answer.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 8 of 18</span><span><b>Pages 24–26</b> · p. 9</span></div>
+  <h1>Central sensitization syndrome and phantom limb pain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="17-pain-and-analgesia-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="17-pain-and-analgesia-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="17-pain-and-analgesia-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Syndrome features <small>p24–25</small></h2>
+      <ul>
+        <li>Repeated nociceptive stimuli → sensitization of central nociceptive neurons, on a <span class="k">background of susceptibility</span> (genetics?).</li>
+        <li>Features:<ul><li>Chronic or persistent pain</li><li>Pain perception in response to non-nociceptive stimuli</li><li>Psychiatric problems</li><li>Loss of function, decreased QoL</li></ul></li>
+        <li>Examples: <span class="k">chronic migraine</span>, chronic myofascial pain syndrome, <span class="k">fibromyalgia</span>, burning mouth syndrome, chronic pelvic pain.</li>
+      </ul>
+      <h2>Missing-limb pain <small>p26</small></h2>
+      <ul>
+        <li>Phantom limb pain is felt in the missing part of the limb, drawn with electric, burning and stabbing symbols.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name two features of central sensitization syndrome. <span class="src">Check</span></li>
+      <li>Name two example diseases characterized by central sensitization syndrome. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S9E12 “Walking on a Dream” (phantom limb pain): Arizona Robbins has phantom limb pain after her amputation, and tries mirror therapy, then biofeedback, and has Alex stab her prosthetic foot with a scalpel.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Any two: chronic pain, pain from non-nociceptive stimuli, psychiatric problems, loss of function.</p>
+    <p><b>2.</b> Any two: chronic migraine, myofascial pain, fibromyalgia, burning mouth syndrome, chronic pelvic pain.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 9 of 18</span><span><b>Pages 27–29</b> · p. 10</span></div>
+  <h1>The three spinothalamic pain pathways</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="17-pain-and-analgesia-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="17-pain-and-analgesia-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="17-pain-and-analgesia-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neospinothalamic <small>p29</small></h2>
+      <ul>
+        <li><span class="k">Lateral</span> spinothalamic tract, projecting contralaterally.</li>
+        <li>No brainstem connection; thalamic synapse at the VPL nucleus.</li>
+        <li>Cortical synapse at the primary somatosensory cortex (1ry SSC).</li>
+        <li>Gives immediate sharp pain with <span class="k">exact location</span>.</li>
+      </ul>
+      <h2>Paleospinothalamic <small>p29</small></h2>
+      <ul>
+        <li><span class="k">Anterior</span> spinothalamic tract, projecting bilaterally.</li>
+        <li>Brainstem synapse with periaqueductal grey and reticular formation; thalamic synapse at intralaminar nuclei.</li>
+        <li>Cortical synapse at 1ry SSC, cingulate and insular cortex.</li>
+        <li>Gives a delayed component with emotional and visceral responses.</li>
+      </ul>
+      <h2>Archispinothalamic <small>p29</small></h2>
+      <ul>
+        <li><span class="k">Multisynaptic propriospinal</span> pathway, projecting bilaterally.</li>
+        <li>Brainstem and thalamic synapses and cortical targets as above.</li>
+        <li>Gives emotional, visceral and autonomic responses.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Nociceptive pathway ใด เกี่ยวกับ spatial discrimination กับ pain <span class="gloss">(Which nociceptive pathway relates to spatial discrimination of pain?)</span> <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. Spinothalamic</span><span>B. Propiospinal</span><span>C. Mesencephalicspinal</span><span>D. Spinomesencephalic</span><span>E. Spinoreticular</span></div></li>
+      <li>Which pathway has no brainstem connection, and where does it synapse in the thalamus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The neospinothalamic (lateral spinothalamic) tract gives sharp pain with exact location. Also asked without options in AC67–71.</p>
+    <p><b>2.</b> Neospinothalamic pathway; VPL nucleus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 10 of 18</span><span><b>Pages 33–34</b> · p. 11</span></div>
+  <h1>Gate control theory and electrical stimulation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="17-pain-and-analgesia-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="17-pain-and-analgesia-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Gate circuit <small>p33</small></h2>
+      <ul>
+        <li>Nociceptive C-fiber: excites (+) the projection neuron and inhibits (−) the interneuron.</li>
+        <li>Non-nociceptive <span class="k">Aβ-fiber</span>: excites (+) the interneuron.</li>
+        <li>The <span class="k">interneuron (I)</span> inhibits (−) the projection neuron, which goes to the spinothalamic tract.</li>
+        <li>So Aβ input ↑ interneuron activity and ↓ projection neuron output.</li>
+      </ul>
+      <h2>Skin stimulation <small>p34</small></h2>
+      <ul>
+        <li><span class="k">Transcutaneous electrical nerve stimulation</span> (TENS) is shown as electrode pads placed on the skin of the back.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ใน gate control hypothesis ข้อใด activate projection neuron <span class="gloss">(In gate control, which activates the projection neuron?)</span> <span class="src">AC67–71 · AC69–74</span>
+        <div class="opts"><span>A. Facilitate primary nociceptive primary afferent</span><span>B. Inhibit inhibitory neuron by myelinated fiber</span></div></li>
+      <li>Which is the most important mechanism which inhibits projection neurons according to gate control theory? <span class="src">AC67–71 · AC69–74</span>
+        <div class="opts"><span>A. Pre-synaptic inhibition from primary afferent neuron</span><span>B. Post-synaptic inhibition from interneurons</span><span>C. Post-synaptic inhibition from low-threshold afferent neurons</span></div></li>
+      <li>Which of the following is an application of gate control theory of relieving pain? <span class="src">AC72 · AC75 · AC76</span>
+        <div class="opts"><span>A. Blowing on the wound</span><span>B. Taking an opioid analgesia</span><span>C. Electrical stimulation of raphe nuclei</span><span>D. Taking a cannabis oil</span><span>E. Electrical stimulation of periaqueductal gray</span></div></li>
+      <li>What of the following is consistent with gate control theory for relieving pain? <span class="src">AC73</span>
+        <div class="opts"><span>A. Electrical stimulation to raphe nuclei</span><span>B. Electrical stimulation to locus coeruleus</span><span>C. Electrical stimulation to A beta neuron</span><span>D. Electrical stimulation to lateral spinothalamic tract</span><span>E. Electrical stimulation to periaqueductal gray</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> C-fiber input excites the projection neuron; Aβ excites the inhibitory interneuron. Recall note: only two options recalled.</p>
+    <p><b>2. B</b> The interneuron (I) inhibits the projection neuron. Recall note: AC69–74 recalled only two options with the same key.</p>
+    <p><b>3. A</b> Touch-type Aβ input excites the inhibitory interneuron (not in the handout for blowing). Other options act by descending or drug routes. AC72 said licking.</p>
+    <p><b>4. C</b> Stimulating Aβ excites the inhibitory interneuron, as TENS does. Raphe, locus coeruleus and PAG belong to descending suppression.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 11 of 18</span><span><b>Pages 35–37</b> · p. 12</span></div>
+  <h1>Opioid analgesia and descending pain suppression</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="17-pain-and-analgesia-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="17-pain-and-analgesia-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="17-pain-and-analgesia-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Opioid receptors and action <small>p36</small></h2>
+      <ul>
+        <li>Opioids act via a <span class="k">G-protein coupling</span> mechanism.</li>
+        <li>Three receptor types: <span class="k">mu (μ)</span>, delta (δ) and kappa (κ).</li>
+        <li>Inhibit presynaptic Ca<sup>2+</sup> influx → ↓ neurotransmitter release.</li>
+        <li>Increase postsynaptic K<sup>+</sup> conductance → hyperpolarization.</li>
+      </ul>
+      <h2>Opioid sources <small>p35–36</small></h2>
+      <ul>
+        <li>Endogenous: <span class="k">β-endorphins</span>, enkephalins, dynorphins.</li>
+        <li>Exogenous: <span class="k">morphine</span>, codeine, pethidine, fentanyl, tramadol.</li>
+      </ul>
+      <h2>Descending suppression <small>p37</small></h2>
+      <ul>
+        <li>Periaqueductal grey (PAG): endogenous opioids.</li>
+        <li>Locus coeruleus (LC): <span class="k">norepinephrine (NE)</span>.</li>
+        <li>Raphe nuclei (RN): <span class="k">serotonin (5-HT)</span>.</li>
+        <li>The pathways descend to the TCC and dorsal horn; the PAG also drives LC and RN.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Morphine uses which type of receptor? <span class="src">AC81</span>
+        <div class="opts"><span>A. μ(Mu)-Receptor</span><span>B. Muscarinic receptor</span><span>C. Acetylcholine receptor</span><span>D. Nicotinic receptor</span><span>E. GABA receptor</span></div></li>
+      <li>Which brainstem nucleus uses serotonin in descending pain suppression? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Morphine is an exogenous opioid, and opioids act on mu, delta and kappa receptors.</p>
+    <p><b>2.</b> The raphe nuclei (RN).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 12 of 18</span><span><b>Pages 38–40</b> · p. 13</span></div>
+  <h1>Cannabinoids and common analgesic agents</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="17-pain-and-analgesia-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="17-pain-and-analgesia-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="17-pain-and-analgesia-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cannabinoid analgesia <small>p39</small></h2>
+      <ul>
+        <li>Two receptor types: <span class="k">CB1</span> and CB2.</li>
+        <li>Modulate pain by inhibiting several cellular signaling pathways via a G-protein mechanism.</li>
+        <li><span class="k">Synergistic</span> analgesic effect with opioids (different receptors, similar target).</li>
+        <li>They can also act on the TRP channel.</li>
+        <li>Endogenous: anandamide (AEA) and 2-arachidonoylglycerol (2-AG).</li>
+        <li>Exogenous: THC and CBD.</li>
+      </ul>
+      <h2>Common agents <small>p40</small></h2>
+      <ul>
+        <li>Anti-inflammatory drugs: steroid and non-steroid (<span class="k">NSAIDs</span>).</li>
+        <li>Acetaminophen (paracetamol), opioid analgesics, cannabinoid (THC, CBD).</li>
+        <li>Neurotransmitter modulators: tricyclic antidepressants, SSRI, SNRI, 5-HT agonist.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following medication classes exert its analgesic effect on the peripheral rather than central nervous system? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Cannabinoids</span><span>B. Opioids</span><span>C. NSAIDs</span><span>D. Tricyclic antidepressants</span><span>E. Anticonvulsants</span></div></li>
+      <li>Which drug is best in preventing peripheral sensitization? <span class="src">AC72 · AC73 · AC77 · AC78</span>
+        <div class="opts"><span>A. NSAIDS</span><span>B. Opioids</span><span>C. Cannabinoids</span><span>D. Tricyclic antidepressants</span><span>E. Anticonvulsants</span></div></li>
+      <li>Name the two endogenous cannabinoids and the two receptor types. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> NSAIDs act at the inflamed periphery; the others act centrally (not in the handout).</p>
+    <p><b>2. A</b> Anti-inflammatory drugs limit the inflammatory mediators that sensitize nociceptors (not in the handout). Earlier years asked reducing sensitization and neurogenic inflammation.</p>
+    <p><b>3.</b> Anandamide and 2-AG; CB1 and CB2.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 13 of 18</span><span><b>Pages 42–45</b> · p. 14</span></div>
+  <h1>Somatic and visceral pain: the appendicitis case</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="17-pain-and-analgesia-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="17-pain-and-analgesia-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="17-pain-and-analgesia-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="17-pain-and-analgesia-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Types <small>p42</small></h2>
+      <ul>
+        <li>Nociceptive pain is divided into somatic, visceral and referred pain.</li>
+      </ul>
+      <h2>Visceral pain <small>p43</small></h2>
+      <ul>
+        <li><span class="k">Poorly localized</span>, with few and scattered free nerve endings.</li>
+        <li>Lack of organized visceral representation on the cerebral cortex.</li>
+        <li>Usually accompanied by an autonomic response.</li>
+        <li>Noxious stimuli: tissue inflammation or damage, <span class="k">smooth muscle spasm</span>, distention of tissue.</li>
+      </ul>
+      <h2>Acute appendicitis course <small>p44–45</small></h2>
+      <ul>
+        <li>First (12 hours before arrival): dull central pain around the umbilicus that cannot be pointed at, with nausea and anorexia.</li>
+        <li>Later (2 hours before): heavy pain in the right lower abdomen that can be pointed at, with fever; <span class="k">somatic pain</span> at <span class="k">McBurney's point</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why does early appendicitis pain feel dull and hard to point at, while the later pain is easy to locate? <span class="src">Check</span></li>
+      <li>Name three noxious stimuli for visceral pain. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Early pain is visceral: few scattered endings, poorly localized. Later pain is somatic at McBurney's point.</p>
+    <p><b>2.</b> Any three: tissue inflammation, tissue damage, smooth muscle spasm, distention of tissue.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 14 of 18</span><span><b>Pages 46–49</b> · p. 15</span></div>
+  <h1>Referred pain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="17-pain-and-analgesia-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="17-pain-and-analgesia-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="17-pain-and-analgesia-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="17-pain-and-analgesia-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Myocardial infarction case <small>p46</small></h2>
+      <ul>
+        <li>Man, 60: sudden severe central-left chest pain with radiation to the <span class="k">inner left arm</span>, sweating and palpitations.</li>
+        <li>ECG: <span class="k">ST-elevated</span> myocardial infarction of the lateral wall.</li>
+      </ul>
+      <h2>Mechanism <small>p47</small></h2>
+      <ul>
+        <li>Skin and visceral nociceptive afferents, via the dorsal root ganglion, reach the <span class="k">same dorsal horn neuron</span>, which projects to the thalamus.</li>
+      </ul>
+      <h2>Patterns <small>p48–49</small></h2>
+      <ul>
+        <li>Patterns are shown for heart, for kidney with upper ureter, and for liver capsule with gallbladder.</li>
+        <li>Some organs have no nociceptors.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following induces convergent pain? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Ischemic heart → chest pain</span></div></li>
+      <li>ชายอายุ 45 ไปออกกำลังกายแล้ว ปวดแน่น บริเวณหน้าอก แล้วก็ปวดกราม ไหล่ซ้ายและแขน ด้านในซ้าย ไปหาหมอแล้ว หมอบอกว่าผิดปกติ เกี่ยวกับเส้นเลือดหัวใจ ถามว่ากลไกใดทำให้ เกิด ความเจ็บปวดนี้ <span class="gloss">(A 45-year-old has chest, jaw, left shoulder and inner left arm pain from a cardiac vessel problem. Which mechanism?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Sensitize</span><span>B. Sympathetic</span><span>C. Convergence of signal ของ somatic กับ visceral</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Visceral heart input converges with skin input on the same dorsal horn neuron. Recall note: only the keyed option was recalled.</p>
+    <p><b>2. C</b> Referred pain arises from convergence of visceral and somatic input on one dorsal horn neuron. Recall note: only three options recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 15 of 18</span><span><b>Pages 51–54</b> · p. 16</span></div>
+  <h1>Neuropathic pain and a trigeminal neuralgia case</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="17-pain-and-analgesia-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="17-pain-and-analgesia-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="17-pain-and-analgesia-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="17-pain-and-analgesia-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition <small>p51</small></h2>
+      <ul>
+        <li>Pain caused or initiated by a <span class="k">primary lesion or dysfunction</span> in the nervous system (ISAP 1994).</li>
+      </ul>
+      <h2>Case <small>p52–53</small></h2>
+      <ul>
+        <li>Woman, 40: 2 months of stabbing right facial pain from in front of the ear to the chin, like an electric shock.</li>
+        <li>Each attack lasts under 1 minute with complete relief between; triggered by <span class="k">tooth brushing</span> and chewing.</li>
+        <li>Later attacks are more frequent and severe, with burning on touch between attacks.</li>
+        <li>MRI shows the trigeminal nerve, basilar artery and AICA.</li>
+      </ul>
+      <h2>Vessel and nerve <small>p54</small></h2>
+      <ul>
+        <li>Diagrams and MRI contrast simple neurovascular contact with <span class="k">neurovascular compression</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A young woman had frequent attacks of intermittent sharp shooting, electrical shock-like pain in her right cheeks for 3 months. The attacks were precipitated by toothbrushing and chewing. Which type of pain is this? <span class="src">AC76</span>
+        <div class="opts"><span>A. Somatic pain</span><span>B. Referred pain</span><span>C. Visceral pain</span><span>D. Nociceptive pain</span><span>E. Neurogenic pain</span></div></li>
+      <li>A young woman had frequent attacks of intermittent sharp shooting, electrical shock-like pain in her right cheeks for 3 months. The attacks were precipitated by toothbrushing and chewing. Which of the following pathophysiology is directly involved in this condition? <span class="src">AC80</span>
+        <div class="opts"><span>A. Trigeminal nerve palsy</span><span>B. Nociceptor activation</span><span>C. Neurogenic inflammation</span><span>D. Peripheral sensitization</span><span>E. Alpha Beta fiber activation</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> A nerve disorder causes this pain, so it is neuropathic (the option calls it neurogenic).</p>
+    <p><b>2. E</b> Light touch triggers the attacks through nerve-fiber mechanisms (ephaptic transmission, p55). Recall note: the short key says A, the long key says E; E fits the lecture.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 16 of 18</span><span><b>Pages 55–56</b> · p. 17</span></div>
+  <h1>Mechanisms of neuropathic pain and a post-herpetic case</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="17-pain-and-analgesia-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="17-pain-and-analgesia-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Possible mechanisms <small>p55</small></h2>
+      <ul>
+        <li>{ectopic impulse generation} and <span class="k">ephaptic transmission</span>.</li>
+        <li>Examples: trigeminal neuralgia and painful diabetic neuropathy.</li>
+        <li>Diagrams: an artery contacts the nerve, myelin is lost there, and impulses arise at the site and spread to neighbouring fibers.</li>
+      </ul>
+      <h2>Post-herpetic case <small>p56</small></h2>
+      <ul>
+        <li>Woman, 50: grouped vesicles on the forehead (left side) and burning pain, diagnosed <span class="k">herpes zoster ophthalmicus</span>; rash and pain settled with treatment.</li>
+        <li>One week before arrival: dark scars, yet worse burning pain, at times like an electric shock; <span class="k">paracetamol</span> does not help.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A young woman had frequent attacks of intermittent sharp shooting, electrical shock-like pain in her right cheeks for 3 months. The attacks were precipitated by toothbrushing and chewing. Which of the following pathophysiology directly involved in this condition? <span class="src">AC75 · AC77 · AC78 · AC81</span>
+        <div class="opts"><span>A. Convergence of nociceptor activation</span><span>B. Stimulation of free nerve endings</span><span>C. Neurogenic inflammation</span><span>D. Alpha beta fiber stimulation</span><span>E. Spontaneous impulse of trigeminal nerve</span></div></li>
+      <li>Which of the following is classified as neuropathic pain? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Allodynia in burning area</span><span>B. Burning feet in diabetic patients</span><span>C. Movement induced pain in patient with gout arthritis</span><span>D. Arm and jaw pain in patient with ischemic heart disease</span><span>E. Exercise induced pain in patient with peripheral vascular disease</span></div></li>
+      <li>Which two details of the post-herpetic case show the pain is not ordinary tissue injury? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Trigeminal neuralgia rests on ectopic (spontaneous) impulses. AC77 worded the key as dysfunction of neural structure; AC81 repeated E.</p>
+    <p><b>2. B</b> Painful diabetic neuropathy is a listed neuropathic example. Heart pain is referred; gout and vascular pain are nociceptive.</p>
+    <p><b>3.</b> Burning pain returns after the rash heals, with scars only, and paracetamol does not help.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 17 of 18</span><span><b>Pages 57</b> · p. 18</span></div>
+  <h1>Analgesic agents for neuropathic pain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="57"><img src="17-pain-and-analgesia-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Agent list <small>p57</small></h2>
+      <ul>
+        <li>Anti-inflammatory drugs (steroid and NSAIDs) are struck out of the list.</li>
+        <li>Still listed: acetaminophen (paracetamol), opioid analgesics, cannabinoid (THC, CBD).</li>
+        <li>Neurotransmitter modulators: <span class="k">tricyclic antidepressants</span>, SSRI, SNRI, 5-HT agonist.</li>
+        <li>Added in blue: <span class="k">antiseizure medications</span> (carbamazepine, phenytoin, gabapentin, pregabalin).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following agents should have efficacy in relief pain in trigerminal neuralgia ? <span class="src">AC74</span>
+        <div class="opts"><span>A. NSAIDs</span><span>B. paracetamol</span><span>C. corticosteroid</span><span>D. tricyclic antidepressant</span><span>E. anticonvulsant</span></div></li>
+      <li>Which drug is not effective in treating neuropathic pain? <span class="src">AC77 · AC78 · AC79</span>
+        <div class="opts"><span>A. NSAIDs</span><span>B. Opioids</span><span>C. Cannabinoids</span><span>D. Tricyclic antidepressants</span><span>E. Anticonvulsants</span></div></li>
+      <li>A 60-year-old female has been diagnosed as having ischemic cerebrovascular disease affecting right thalamus. 2 months after the event, she develops burning and aching sensation in her left side of the body. Which medication is most appropriate in this patient? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. Anti-epileptics eg. pregabalin</span><span>B. Narcotic analgesics eg. morphine</span><span>C. Non-narcotic analgesics eg. aspirin</span><span>D. GABA-A receptor enhancers eg. barbiturate</span><span>E. NSAID eg. ibuprofen</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Antiseizure medications are listed for neuropathic pain; anti-inflammatory drugs are struck out. Tricyclics are also listed, but anticonvulsant was keyed.</p>
+    <p><b>2. A</b> Anti-inflammatory drugs, including NSAIDs, are struck out. AC79 asked the same about trigeminal neuralgia symptoms.</p>
+    <p><b>3. A</b> Pregabalin is a listed antiseizure agent for neuropathic pain. Recall note: one recalled key says B (morphine); the AC70 key and the lecture support A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Topic 18 of 18</span><span><b>Pages 58–59</b> · p. 19</span></div>
+  <h1>Nociplastic pain and the pain definition revisited</h1>
+  <div class="slides">
+    <figure class="slide" data-page="58"><img src="17-pain-and-analgesia-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="17-pain-and-analgesia-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition and two pain types <small>p58</small></h2>
+      <ul>
+        <li>Pain: an unpleasant sensory and emotional experience associated with actual or potential tissue damage, or described in terms of such damage.</li>
+        <li>Nociceptive pain is linked to the tissue-damage part; neuropathic pain to the “described in terms of such damage” part.</li>
+      </ul>
+      <h2>Nociplastic pain <small>p59</small></h2>
+      <ul>
+        <li>Persistent pain arising from <span class="k">altered nociception</span> (ISAP 2017).</li>
+        <li>No clear evidence of <span class="k">actual or threatened</span> tissue damage activating peripheral nociceptors.</li>
+        <li>No evidence of a disease or lesion of the somatosensory system.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which type of pain is the chronic migraine? <span class="src">AC79 · AC80</span>
+        <div class="opts"><span>A. Nociceptive pain</span><span>B. Visceral pain</span><span>C. Referred pain</span><span>D. Nociplastic pain</span><span>E. Neuropathic pain</span></div></li>
+      <li>Which two findings must be absent for pain to be called nociplastic? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Chronic migraine is an example of central sensitization syndrome (page 24), persistent pain without tissue damage or nerve lesion. AC79 asked only migraine.</p>
+    <p><b>2.</b> Clear evidence of tissue damage activating nociceptors, and evidence of disease or lesion of the somatosensory system.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Summary 1 of 2</span><span><b>Pages 2–26</b> · p. 20</span></div>
+  <h1>Summary: from noxious stimulus to central sensitization</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Stimulus to signal <small>p2–12</small></h2>
+      <ul>
+        <li>Pain is an unpleasant sensory and emotional experience tied to <span class="k">actual or potential tissue damage</span>.</li>
+        <li>Nociceptors are free nerve endings: mechanical, thermal, chemical and polymodal.</li>
+        <li>Aδ-fibers are myelinated and give sharp first pain; C-fibers are <span class="k">unmyelinated</span> and give dull second pain.</li>
+        <li>Membrane proteins such as <span class="k">TRP channels</span> turn noxious stimuli into depolarization.</li>
+      </ul>
+      <h2>Sensitization <small>p13–26</small></h2>
+      <ul>
+        <li>The axon reflex releases CGRP and SP → vasodilation and leakage.</li>
+        <li>Mediators drive {peripheral sensitization} → <span class="k">hyperalgesia</span> and allodynia.</li>
+        <li>{central sensitization} follows repeated input via neuropeptides and <span class="k">NMDA</span> signaling, causing chronic pain.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which fiber type gives first pain and which gives second pain? <span class="src">Check</span></li>
+      <li>Think: Why does light touch on skin beside a burn hurt? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Aδ-fibers give first pain; C-fibers give second pain.</p>
+    <p><b>2.</b> Mediators sensitize adjacent nociceptors and lower their threshold, so a non-painful touch hurts (allodynia).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Pain &amp; Analgesia · Summary 2 of 2</span><span><b>Pages 27–59</b> · p. 21</span></div>
+  <h1>Summary: pathways, modulation and kinds of pain</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Pathways and modulation <small>p27–40</small></h2>
+      <ul>
+        <li>The <span class="k">neospinothalamic</span> pathway carries sharp, well-located pain; the other two project bilaterally and add emotional responses.</li>
+        <li>In gate control, Aβ input excites the <span class="k">inhibitory interneuron</span>, which inhibits the projection neuron.</li>
+        <li>Opioids act on mu, delta and kappa receptors: ↓ presynaptic Ca<sup>2+</sup> influx, ↑ postsynaptic K<sup>+</sup> conductance.</li>
+        <li>Descending suppression: PAG, locus coeruleus (NE) and raphe nuclei (5-HT).</li>
+      </ul>
+      <h2>Kinds of pain <small>p42–59</small></h2>
+      <ul>
+        <li>Visceral pain is poorly localized; referred pain arises by <span class="k">convergence</span> on one dorsal horn neuron.</li>
+        <li>Neuropathic pain follows a lesion or dysfunction of the nervous system, for example trigeminal neuralgia with <span class="k">ectopic impulses</span>.</li>
+        <li>Nociplastic pain is persistent pain from <span class="k">altered nociception</span> without tissue damage or somatosensory lesion.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: In gate control, what does Aβ input do to the projection neuron, and how? <span class="src">Check</span></li>
+      <li>Think: A patient has electric-shock facial pain triggered by tooth brushing. Which pain type, and which drug class is listed? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> It reduces output by exciting the inhibitory interneuron, which inhibits the projection neuron.</p>
+    <p><b>2.</b> Neuropathic (trigeminal neuralgia); antiseizure medications are listed, whereas NSAIDs are struck out.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

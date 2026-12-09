@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neuronal Communication · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Neurophysiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Neuronal Communication</h1>
+  <p class="meta">Saknan Bongsebandhu-phubhakdi, Ph.D.</p>
+  <p class="meta">MDCU Neurophysiology for 1st year medical students, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026MAR23 01 neuronal communication.pdf (30 pages, PDF page numbering used)</p>
+  <p class="meta">13 topics · 12 past-paper items from AC67–AC81 · 1 summary page</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/02-neuronal-communication-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h5m1 0h1m1 0h1m3 0h2m2 0h2m3 0h7m-37 1h1m5 0h1m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m1 0h1m5 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m2 0h2m3 0h2m3 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h1m2 0h1m1 0h1m4 0h3m1 0h1m1 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h3m2 0h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-29 1h1m5 0h1m1 0h3m8 0h2m1 0h5m2 0h2m2 0h3m-33 1h2m5 0h1m5 0h2m1 0h1m2 0h2m2 0h2m3 0h2m1 0h2m-35 1h1m2 0h3m2 0h3m1 0h3m4 0h1m3 0h5m3 0h2m1 0h2m-36 1h1m2 0h2m3 0h3m1 0h1m2 0h1m2 0h2m5 0h2m1 0h1m6 0h1m-31 1h2m5 0h1m6 0h1m1 0h3m2 0h2m1 0h2m4 0h1m-37 1h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-33 1h2m1 0h1m1 0h1m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m-35 1h1m5 0h1m1 0h2m6 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m-36 1h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m9 0h2m2 0h4m1 0h2m-35 1h1m2 0h1m4 0h1m1 0h1m2 0h8m1 0h1m1 0h4m2 0h1m3 0h1m-33 1h1m1 0h2m2 0h2m3 0h2m1 0h4m2 0h1m1 0h3m1 0h2m1 0h2m2 0h1m-37 1h1m1 0h2m1 0h1m6 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h4m4 0h1m-35 1h1m1 0h5m3 0h3m1 0h2m2 0h1m1 0h1m2 0h2m2 0h2m1 0h3m-35 1h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h3m3 0h1m4 0h1m1 0h1m-35 1h1m3 0h3m1 0h1m1 0h1m3 0h3m4 0h2m3 0h4m1 0h3m2 0h1m-37 1h3m1 0h2m2 0h3m1 0h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m-36 1h3m1 0h5m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m4 0h2m-37 1h1m2 0h1m4 0h9m1 0h4m1 0h1m3 0h1m3 0h1m1 0h2m-35 1h1m1 0h1m1 0h9m1 0h2m2 0h1m2 0h1m4 0h2m1 0h1m1 0h1m3 0h2m-37 1h1m2 0h1m1 0h1m1 0h2m3 0h2m5 0h1m3 0h2m1 0h1m2 0h1m1 0h4m1 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m2 0h9m-29 1h1m4 0h1m1 0h7m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-36 1h7m2 0h2m1 0h1m1 0h3m2 0h1m1 0h3m4 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h3m2 0h1m3 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h3m1 0h1m2 0h1m1 0h9m1 0h3m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h2m1 0h3m2 0h1m1 0h2m-37 1h1m1 0h3m1 0h1m4 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h3m1 0h1m3 0h4m-37 1h1m5 0h1m5 0h3m3 0h1m3 0h1m1 0h1m3 0h1m1 0h1m1 0h2m2 0h1m-37 1h7m1 0h1m2 0h3m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Chemical synapse: transmission and termination</td><td>3–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Gap junctions and the two synapse types compared</td><td>5–6</td><td>3</td></tr>
+    <tr><td>3</td><td>Anesthetics: why chemical synapses are affected</td><td>7–8</td><td>4</td></tr>
+    <tr><td>4</td><td>Clinical correlation: CNS drugs and synaptic type</td><td>9</td><td>5</td></tr>
+    <tr><td>5</td><td>Direct and indirect gating: fast and slow communication</td><td>11–12</td><td>6</td></tr>
+    <tr><td>6</td><td>G protein coupling systems and the slow EPSP</td><td>13–14</td><td>7</td></tr>
+    <tr><td>7</td><td>Organophosphate poisoning: nicotinic and muscarinic effects</td><td>15–16</td><td>8</td></tr>
+    <tr><td>8</td><td>Glutamate and GABA receptors</td><td>18–19</td><td>9</td></tr>
+    <tr><td>9</td><td>Neurotransmitters and their receptor types</td><td>20</td><td>10</td></tr>
+    <tr><td>10</td><td>Benzodiazepine overdose and the GABA-A receptor</td><td>21–22</td><td>11</td></tr>
+    <tr><td>11</td><td>Step 1 questions: speed of signaling and termination</td><td>24–25</td><td>12</td></tr>
+    <tr><td>12</td><td>Step 1 questions: reuptake blocked and receptor type</td><td>26–27</td><td>13</td></tr>
+    <tr><td>13</td><td>Take-home messages</td><td>28</td><td>14</td></tr>
+    <tr><td></td><td>Summary</td><td>3–28</td><td>15</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 1 of 13</span><span><b>Pages 3–4</b> · p. 2</span></div>
+  <h1>Chemical synapse: transmission and termination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="02-neuronal-communication-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="02-neuronal-communication-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two ways to cross a synapse <small>p3</small></h2>
+      <ul>
+        <li>Chemical synapses pass current by <span class="k">neurotransmitter and receptor</span></li>
+        <li>Electrical synapses pass current through a <span class="k">gap junction</span></li>
+      </ul>
+      <h2>Steps of chemical transmission <small>p4</small></h2>
+      <ul>
+        <li>Step 1: <span class="k">{quantal release}</span> of neurotransmitter, which produces the <span class="k">synaptic delay</span></li>
+        <li>Step 2: the transmitter binds the <span class="k">postsynaptic receptor</span></li>
+        <li>Step 4: the transmitter binds <span class="k">presynaptic receptors</span> for feedback regulation of release</li>
+      </ul>
+      <h2>Termination of action <small>p4</small></h2>
+      <ul>
+        <li>Step 3a: <span class="k">{reuptake}</span> of the transmitter into the presynaptic terminal</li>
+        <li>Step 3b: <span class="k">{enzymatic degradation}</span> by an enzyme</li>
+        <li>Step 3c: <span class="k">{diffusion}</span> away from the synapse</li>
+        <li>The synapse is the fundamental computational unit of the nervous system</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which step of chemical transmission produces the synaptic delay? <span class="src">Check</span>
+        <div class="opts"><span>A. Quantal release of neurotransmitter</span><span>B. Reuptake into the presynaptic terminal</span><span>C. Enzymatic degradation</span><span>D. Diffusion away from the synapse</span></div></li>
+      <li>A transmitter is broken down by an enzyme in the cleft. Which termination route is this? <span class="src">Check</span>
+        <div class="opts"><span>A. Reuptake</span><span>B. Enzymatic degradation</span><span>C. Diffusion away</span><span>D. Feedback through presynaptic receptors</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Quantal release is step 1 and carries the synaptic delay; reuptake, degradation and diffusion come later and end the signal.</p>
+    <p><b>2. B</b> Enzymatic degradation is route 3b; reuptake returns transmitter to the terminal and diffusion carries it away.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 2 of 13</span><span><b>Pages 5–6</b> · p. 3</span></div>
+  <h1>Gap junctions and the two synapse types compared</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="02-neuronal-communication-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="02-neuronal-communication-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Gap-junction channel <small>p5</small></h2>
+      <ul>
+        <li>A pair of <span class="k">hemichannels</span>, one in each apposed cell</li>
+        <li>Connects the cytoplasm of the two cells within about <span class="k">4</span> nm</li>
+        <li>The pore opens when the subunits rotate about 0.9 nm at the cytoplasmic base, in a <span class="k">clockwise</span> direction</li>
+        <li>Transmission is <span class="k">bidirectional</span></li>
+        <li>Present in the neocortex, hippocampus, retina and spinal cord of vertebrates</li>
+      </ul>
+      <h2>Chemical versus electrical <small>p6</small></h2>
+      <ul>
+        <li>Chemical synapse:<ul><li>Cleft 20–40 nm, no cytoplasmic continuity</li><li>Presynaptic vesicles and active zones; postsynaptic receptors</li><li>Chemical transmitter; synaptic delay at least 0.3 ms, usually 1–5 ms or longer</li><li><span class="k">Unidirectional</span></li></ul></li>
+        <li>Electrical synapse:<ul><li>4 nm, cytoplasmic continuity present</li><li>Gap-junction channels carry ion current; delay <span class="k">virtually absent</span></li><li>Usually <span class="k">bidirectional</span></li></ul></li>
+        <li>A mixed synapse has both a chemical and an electrical component</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>วันหนึ่งมีผู้หญิงวัย30กว่าปีคนหนึ่งไมเกรนปวด หัวมากลาม ไปถึงขาและเเขนส่วนต้นไม่ได้ไปทำงาน มาเป็นเวลา10วัน เนื่องจากไปไม่ไหวอ่อนระทวยรวยแรงปวดหัวตุ๊บๆ เจ้านายบอก ว่าจะไล่ออกจึงเกิดอาการกลัวมีลักษณะใจหายวาบๆอยู่กลาง หน้าอก ลามไปถึงไหล่ซ้ายและกรามซ้ายจึงทำให้ต้องมาหาหมอ เพราะกลัวจะถูกไล่ออก พอไปพบหมอพอดีเป็นรุ่นพี่ที่รู้จักจึงถาม ไถ่ว่าเป็นอย่างไรบ้างสบายดีไหม ตามประสาคนรู้จักหลังจากนั้น จึงกลับบ้านนอน ถามว่าลักษณะเด่นของ Gap junction เกี่ยวข้องกับข้อใด <span class="gloss">(A long story of a woman with migraine and chest pain; the question asks which synapse type the gap junction belongs to)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Chemical synapse</span><span>B. Electrical synapse</span><span>C. Axoaxonic synapse</span><span>D. Axodendritic synapse</span><span>E. Dendritodendritic synapse</span></div></li>
+      <li>Which feature is found at electrical synapses but not at chemical synapses? <span class="src">Check</span>
+        <div class="opts"><span>A. Presynaptic vesicles and active zones</span><span>B. A 20–40 nm cleft</span><span>C. Cytoplasmic continuity between the cells</span><span>D. Unidirectional transmission</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Gap junctions are the electrical synapse: cytoplasmic continuity, ion current and virtually no delay. Chemical synapses use a cleft and a transmitter.</p>
+    <p><b>2. C</b> Only electrical synapses show cytoplasmic continuity; vesicles and active zones, a 20–40 nm cleft and one-way transmission describe chemical synapses.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 3 of 13</span><span><b>Pages 7–8</b> · p. 4</span></div>
+  <h1>Anesthetics: why chemical synapses are affected</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="02-neuronal-communication-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="02-neuronal-communication-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The micro-case <small>p7</small></h2>
+      <ul>
+        <li>A 35-year-old man under general anesthesia: chemical transmission in cortical circuits is markedly ↓ whereas electrical coupling between some neurons persists</li>
+      </ul>
+      <h2>Chemical synapses <small>p8</small></h2>
+      <ul>
+        <li>Signal runs by transmitter release: synaptic vesicle <span class="k">{exocytosis}</span> then activation of postsynaptic receptors</li>
+        <li>Drug targets: neurotransmitter release, postsynaptic receptors (e.g. <span class="k">GABA receptors</span>) and synaptic ion channels</li>
+        <li>Result → ↓ synaptic transmission and neuronal activity</li>
+      </ul>
+      <h2>Electrical synapses <small>p8</small></h2>
+      <ul>
+        <li>Direct cytoplasmic connection through gap junctions, so ions pass directly between cells with extremely rapid transmission</li>
+        <li>No dependence on neurotransmitters, so <span class="k">less susceptible</span> to pharmacologic modulation</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why do anesthetics have minimal effect on electrical synapses? <span class="src">Check</span>
+        <div class="opts"><span>A. They lack gap junctions</span><span>B. They do not rely on neurotransmitters</span><span>C. They transmit in one direction only</span><span>D. They have a long synaptic delay</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Electrical synapses pass ions through gap junctions and need no transmitter, so drugs that alter transmitter signaling barely affect them.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 4 of 13</span><span><b>Pages 9</b> · p. 5</span></div>
+  <h1>Clinical correlation: CNS drugs and synaptic type</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="02-neuronal-communication-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Drugs acting at chemical synapses <small>p9</small></h2>
+      <ul>
+        <li>CNS drugs acting mainly at chemical synapses: general anesthetics, sedatives, antidepressants and antipsychotics</li>
+        <li>These drugs modify <span class="k">neurotransmitter signaling</span>, thereby altering neuronal communication and brain function</li>
+      </ul>
+      <h2>Two synapse types in summary <small>p9</small></h2>
+      <ul>
+        <li>Chemical synapses are <span class="k">flexible</span> and pharmacologically modifiable</li>
+        <li>Electrical synapses are fast, direct and less drug-sensitive</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which synapse type is flexible and pharmacologically modifiable? <span class="src">Check</span>
+        <div class="opts"><span>A. Chemical</span><span>B. Electrical</span></div></li>
+      <li>CNS drugs alter neuronal communication mainly by modifying what? <span class="src">Check</span>
+        <div class="opts"><span>A. Neurotransmitter signaling</span><span>B. Gap-junction rotation</span><span>C. Axonal conduction speed</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Chemical synapses depend on release and receptors, which drugs can modify; electrical synapses are fast, direct and less drug-sensitive.</p>
+    <p><b>2. A</b> The lecture states that CNS drugs modify neurotransmitter signaling at chemical synapses, which alters neuronal communication and brain function.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 5 of 13</span><span><b>Pages 11–12</b> · p. 6</span></div>
+  <h1>Direct and indirect gating: fast and slow communication</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="02-neuronal-communication-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="02-neuronal-communication-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two ways a transmitter opens a channel <small>p11</small></h2>
+      <ul>
+        <li>Direct gating: the receptor is itself the <span class="k">ion channel</span></li>
+        <li>Indirect gating: a <span class="k">G protein-coupled receptor</span> acts through a G protein</li>
+        <li>The indirect route runs G protein → ⟨adenylyl cyclase⟩ → cAMP → ⟨PKA⟩ → effector function at the channel</li>
+      </ul>
+      <h2>Fast communication <small>p12</small></h2>
+      <ul>
+        <li>Direct gating over <span class="k">milliseconds</span></li>
+        <li>Ionotropic receptor with direct ion flow (EPSP, IPSP)</li>
+        <li>Small molecule transmitters, e.g. <span class="k">amino acid</span></li>
+        <li>Example: <span class="k">nicotinic</span> acetylcholine receptor (nAChR)</li>
+      </ul>
+      <h2>Slow communication <small>p12</small></h2>
+      <ul>
+        <li>Indirect gating over <span class="k">seconds to minutes</span></li>
+        <li><span class="k">G protein-coupled receptor</span> (metabotropic receptor) with a {second messenger cascade}</li>
+        <li>Amplification or modulation of excitability</li>
+        <li>Amine or large molecule peptide transmitters</li>
+        <li>Example: <span class="k">muscarinic</span> acetylcholine receptor (mAChR)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Receptor ใดมีผลมากที่สุดต่อ fast synaptic transmission <span class="gloss">(Which receptor contributes most to fast synaptic transmission?)</span> <span class="src">AC67–74</span>
+        <div class="opts"><span>A. Ionotropic receptor</span><span>B. Ion channel receptor</span><span>C. Nuclear hormone receptor</span><span>D. Tyrosine kinase receptor</span><span>E. G-protein coupled receptor</span></div></li>
+      <li>What are the most common messenger that are responding to fast neural communicating? <span class="src">AC67–74</span>
+        <div class="opts"><span>A. Peptide</span><span>B. Amino acid</span><span>C. Inolamine</span><span>D. Catecholamine</span><span>E. Acetylcholine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Ionotropic (ion channel) receptors open directly and act in milliseconds; G protein-coupled receptors are slow. Recall note: the 2020 key circles A and B, which name one class.</p>
+    <p><b>2. B</b> Fast communication uses small molecule transmitters such as amino acids; peptides and amines act slowly. Recall note: the 2020 key also circles E, since nicotinic ACh receptors are the fast example.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 6 of 13</span><span><b>Pages 13–14</b> · p. 7</span></div>
+  <h1>G protein coupling systems and the slow EPSP</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="02-neuronal-communication-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="02-neuronal-communication-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three G protein systems <small>p13</small></h2>
+      <ul>
+        <li>G<sub>αs</sub>/G<sub>αi/o</sub> {cAMP system}:<ul><li>Norepinephrine → β-adrenergic receptor → G<sub>s</sub> → <span class="k">⟨adenylyl cyclase⟩</span> → cAMP → ⟨cAMP-dependent protein kinase⟩</li></ul></li>
+        <li>G<sub>αq/11</sub> {phosphoinositol system}:<ul><li>ACh → type 1 muscarinic receptor → G<sub>q</sub> → ⟨PLCβ⟩ → <span class="k">IP<sub>3</sub></span> and DAG</li><li>IP<sub>3</sub> gives Ca<sup>2+</sup> release; DAG acts with ⟨PKC⟩</li></ul></li>
+        <li>G<sub>βγ</sub> direct G protein gating:<ul><li>ACh → type 2 muscarinic receptor → G<sub>βγ</sub> → G protein-gated K<sup>+</sup> channel (<span class="k">GIRK</span>) → K<sup>+</sup> efflux</li></ul></li>
+      </ul>
+      <h2>Fast versus slow EPSP <small>p14</small></h2>
+      <ul>
+        <li>Fast EPSP (milliseconds): ionotropic nicotinic AChR, inducing Na<sup>+</sup> influx</li>
+        <li>Slow EPSP (seconds to minutes): metabotropic muscarinic AChR</li>
+        <li>Muscarinic pathway: G protein → ⟨PLC⟩ → DAG and IP<sub>3</sub> at the M-type K<sup>+</sup> channel</li>
+        <li>The slow EPSP arises by <span class="k">blocking K<sup>+</sup> efflux</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 55-year-old woman experiences intermittent cramps and bloody defecation. Scopolamine 20 mg is administered to prepare for colonoscopy. Scopolamine acts on muscarinic receptors and blocks some effects of Ach. What is the side effect of scopolamine? <span class="src">AC74 · AC78</span>
+        <div class="opts"><span>A. Reduces action potential in vagus nerve</span><span>B. Diminishes opening of gap junctions in cardiac muscle cells</span><span>C. Attenuate slow excitatory postsynaptic potential in cardiac muscle</span><span>D. Has effect in intracellular hormone receptors that results in synaptogenesis in vagus nerve</span><span>E. Raises the equilibrium potential of Na which results in increase in fast excitatory postsynaptic potential in cardiac muscle</span></div></li>
+      <li>Secondary messenger ใดกระตุ้นให้เกิดการหลั่ง Ca2+ จาก lumen ของ ER <span class="gloss">(Which second messenger triggers Ca<sup>2+</sup> release from the ER lumen?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. IP3</span><span>B. cAMP</span><span>C. cGMP</span><span>D. Kinase</span><span>E. NO</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Muscarinic receptors are G protein-coupled and give the slow EPSP, so blocking them attenuates it. Recall note: AC74 recalled only ion-gated channel or GPCR, key GPCR.</p>
+    <p><b>2. A</b> On the slide IP3 is the messenger linked to Ca2+ release in the phosphoinositol system; DAG works with PKC. The ER lumen is not named.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 7 of 13</span><span><b>Pages 15–16</b> · p. 8</span></div>
+  <h1>Organophosphate poisoning: nicotinic and muscarinic effects</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="02-neuronal-communication-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="02-neuronal-communication-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Excess acetylcholine acts on two receptor types</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart TD
+  ACH["Excess acetylcholine"]
+  ACH -->|"ionotropic"| NIC["Nicotinic receptor<br/>ligand-gated channel"]
+  ACH -->|"G protein-coupled"| MUS["Muscarinic receptor"]
+  NIC --> NA["Na⁺ influx<br/>depolarization"]
+  NA --> FE["Fast EPSP"]
+  NIC -->|"effects"| FASC["Muscle fasciculations"]
+  MUS --> SM["Second messenger<br/>signaling"]
+  SM --> SE["Slow EPSP"]
+  MUS -->|"effects"| MC["Salivation, bronchospasm,<br/>bradycardia"]
+  class FASC,MC dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>The micro-case <small>p15</small></h2>
+      <ul>
+        <li>A farmer exposed to insecticide develops excessive salivation, bronchospasm with wheezing, abdominal cramping and fasciculations</li>
+        <li>Examination shows ↑ <span class="k">parasympathetic activity</span> and intermittent muscle twitching</li>
+      </ul>
+      <h2>Nicotinic receptors <small>p16</small></h2>
+      <ul>
+        <li>Ionotropic ligand-gated channels: rapid <span class="k">Na<sup>+</sup> influx</span> → depolarization → fast EPSPs</li>
+        <li>Clinical effects: <span class="k">muscle fasciculations</span> and neuromuscular activation</li>
+      </ul>
+      <h2>Muscarinic receptors <small>p16</small></h2>
+      <ul>
+        <li>G protein-coupled: <span class="k">second messenger</span> signaling modulates ion channels indirectly → slow EPSPs from prolonged changes in excitability</li>
+        <li>Clinical effects: salivation, bronchospasm and <span class="k">bradycardia</span></li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Pesticide exposure with drooling, wheeze, a slow pulse and twitching points to organophosphate poisoning, an acetylcholinesterase inhibitor; atropine reverses the muscarinic signs.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the followings is toxic result of acetylcholine activity via nicotinic receptor? <span class="src">AC67–74</span>
+        <div class="opts"><span>A. Hypersalivation</span><span>B. Sinus bradycardia</span><span>C. Muscle fasciculation</span><span>D. Pupillary constriction</span><span>E. Intestinal hypermotility</span></div></li>
+      <li>After excess acetylcholine, which receptor type produces the slow EPSPs? <span class="src">Check</span>
+        <div class="opts"><span>A. Nicotinic ionotropic receptors</span><span>B. Muscarinic G protein-coupled receptors</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S1E8 “Poison” (organophosphate poisoning): House and his team investigate the mysterious poisoning of student Matt Davis until a second teen arrives with the same symptoms but little else in common.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Nicotinic effects are muscle fasciculations and neuromuscular activation; hypersalivation and bradycardia are muscarinic effects.</p>
+    <p><b>2. B</b> Muscarinic receptors signal through second messengers and give slow EPSPs; nicotinic channels give fast EPSPs by Na+ influx.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 8 of 13</span><span><b>Pages 18–19</b> · p. 9</span></div>
+  <h1>Glutamate and GABA receptors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="02-neuronal-communication-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="02-neuronal-communication-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Glutamate receptors <small>p18</small></h2>
+      <ul>
+        <li>Main excitatory transmission in the CNS</li>
+        <li>Ionotropic: AMPA/kainate and NMDA (N-methyl-D-aspartate) receptors:<ul><li>AMPAR → ↑ <span class="k">Na<sup>+</sup> influx</span></li><li>NMDAR → ↑ <span class="k">Ca<sup>2+</sup> and Na<sup>+</sup></span> influxes</li><li>NMDAR carries a Mg<sup>2+</sup> block</li></ul></li>
+        <li>Metabotropic (mGluRs):<ul><li>Group I (G<sub>q</sub>, ↑ IP<sub>3</sub> and DAG) <span class="k">increases NMDAR activity</span></li><li>Groups II and III (G<sub>i</sub>, ↓ cAMP) <span class="k">decreases NMDAR activity</span></li></ul></li>
+      </ul>
+      <h2>GABA receptors <small>p19</small></h2>
+      <ul>
+        <li>Main inhibitory transmission in the CNS; GABA is gamma-aminobutyric acid</li>
+        <li>Ionotropic GABA<sub>A</sub> channel directly ↑ <span class="k">Cl<sup>−</sup> influx</span></li>
+        <li>Modulatory sites on GABA<sub>A</sub>: barbiturate, benzodiazepine and steroid sites (+), picrotoxin site (−)</li>
+        <li>Metabotropic GABA<sub>B</sub> receptor acts indirectly:<ul><li>↑ <span class="k">K<sup>+</sup> efflux</span></li><li>↓ Ca<sup>2+</sup> influx</li><li>Inhibits ⟨adenylyl cyclase⟩</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Neurotransmitter ใดที่ใช้สร้างกลิ่น fast IPSP ใน CNS <span class="gloss">(Which neurotransmitter generates the fast IPSP in the CNS?)</span> <span class="src">AC67–74</span>
+        <div class="opts"><span>A. GABA</span><span>B. Serotonin</span><span>C. Glutamate</span></div></li>
+      <li>A patient presented with symptoms of migraine with high postsynaptic calcium concentration. Which of the following can help alleviate high calcium influx? (Modified question) <span class="src">AC78</span>
+        <div class="opts"><span>A. AMPA receptor antagonist</span><span>B. NMDA receptor antagonist</span><span>C. GABA A receptor antagonist</span><span>D. GABA B receptor antagonist</span><span>E. 5-HT receptor agonist</span></div></li>
+      <li>A drug opens GABA<sub>A</sub> channels. Which ion flows, and what is the effect? <span class="src">Check</span>
+        <div class="opts"><span>A. Na<sup>+</sup> in: excitation</span><span>B. Cl<sup>−</sup> in: inhibition</span><span>C. K<sup>+</sup> out: excitation</span><span>D. Ca<sup>2+</sup> in: inhibition</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> GABA acts on ionotropic GABA-A to raise Cl- influx, the fast inhibitory response; glutamate is excitatory. Recall note: the Thai word for smell is probably a misrecall of wave.</p>
+    <p><b>2. B</b> NMDAR admits Ca2+ and Na+, so blocking it cuts Ca2+ influx; the lecture lists AMPAR for Na+ influx and GABA-A for Cl-.</p>
+    <p><b>3. B</b> GABA-A is an ionotropic channel that directly increases Cl- influx, which inhibits the neuron.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 9 of 13</span><span><b>Pages 20</b> · p. 10</span></div>
+  <h1>Neurotransmitters and their receptor types</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="02-neuronal-communication-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Amino acids <small>p20</small></h2>
+      <ul>
+        <li>Glutamate: ionotropic (excitatory) and metabotropic</li>
+        <li>GABA: ionotropic (inhibitory) and metabotropic</li>
+        <li>Glycine: <span class="k">ionotropic only</span>, inhibitory</li>
+      </ul>
+      <h2>Biogenic amines <small>p20</small></h2>
+      <ul>
+        <li>Dopamine, norepinephrine, epinephrine and histamine have <span class="k">no ionotropic receptor</span></li>
+        <li>Serotonin: the ionotropic receptor is <span class="k">5-HT<sub>3</sub></span> (excitatory), plus metabotropic receptors</li>
+        <li>5-HT is 5-hydroxytryptamine</li>
+      </ul>
+      <h2>Purinergic, acetylcholine and peptides <small>p20</small></h2>
+      <ul>
+        <li>Adenosine and neuropeptides: <span class="k">metabotropic only</span></li>
+        <li>ATP: ionotropic (excitatory) and metabotropic</li>
+        <li>Acetylcholine: ionotropic (excitatory) and metabotropic</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following receptors functions by changing the conductance of its channel? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. D1 dopaminergic receptor</span><span>B. Beta-2 adrenergic receptor</span><span>C. Alpha-1 adrenergic receptor</span><span>D. AMPA glutamatergic receptor</span><span>E. Muscarinic acetylcholine receptor</span></div></li>
+      <li>Neurotransmitter ใดออกฤทธิ์เพื่อยับยั้งกระแสประสาท <span class="gloss">(Which neurotransmitter acts to inhibit neural conduction?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. ATP</span><span>B. Glycine</span><span>C. Glutamate</span><span>D. Aspartate</span><span>E. Histamine</span></div></li>
+      <li>Which transmitter has only metabotropic receptors? <span class="src">Check</span>
+        <div class="opts"><span>A. GABA</span><span>B. Glycine</span><span>C. Serotonin</span><span>D. Norepinephrine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> AMPA receptors are ionotropic channels; dopamine and norepinephrine have only metabotropic receptors, as does muscarinic ACh. Recall note: AC70 recalled four options with a stray first line; its key C is AMPA too.</p>
+    <p><b>2. B</b> The slide lists glycine as ionotropic inhibitory; ATP and glutamate are excitatory, histamine has only a metabotropic receptor, aspartate is not on the slide.</p>
+    <p><b>3. D</b> Norepinephrine has no ionotropic receptor on the slide; GABA, glycine and serotonin each have one.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 10 of 13</span><span><b>Pages 21–22</b> · p. 11</span></div>
+  <h1>Benzodiazepine overdose and the GABA-A receptor</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="02-neuronal-communication-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="02-neuronal-communication-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The micro-case <small>p21</small></h2>
+      <ul>
+        <li>A 24-year-old woman after an unknown quantity of sleeping pills has marked sedation, slurred speech, ataxia and reduced responsiveness</li>
+        <li>Vital signs are stable, pupils are normal and reactive, and there is no focal deficit</li>
+        <li>Key question: which synaptic mechanism explains her reduced CNS excitability?</li>
+      </ul>
+      <h2>Mechanism <small>p22</small></h2>
+      <ul>
+        <li>Benzodiazepines enhance the GABA<sub>A</sub> receptor, an ionotropic Cl<sup>−</sup> channel</li>
+        <li>They bind an <span class="k">allosteric site</span> on GABA<sub>A</sub></li>
+        <li>They increase the <span class="k">frequency</span> of Cl<sup>−</sup> channel opening</li>
+        <li>Enhanced Cl<sup>−</sup> influx → membrane <span class="k">hyperpolarization</span> → ↓ probability of action potential</li>
+        <li>Result: ↑ inhibitory transmission and global CNS depression</li>
+      </ul>
+      <h2>Clinical correlation <small>p22</small></h2>
+      <ul>
+        <li>Enhanced GABAergic inhibition gives sedation, anxiolysis, muscle relaxation and anticonvulsant effects</li>
+        <li>Severe overdose causes respiratory depression</li>
+        <li>Antidote: <span class="k">flumazenil</span>, a competitive antagonist at the benzodiazepine binding site</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not direct GABA-A stimulation: benzodiazepines raise how often the channel opens and do not open it themselves.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient took benzodiazepines, a class of sedative drugs, to treat his insomnia. These drugs facilitate inhibitory actions by binding to which type of receptor? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Ion receptor</span><span>B. G-protein-coupled receptor</span><span>C. Tyrosine kinase receptor</span><span>D. Intracellular hormone receptor</span><span>E. Cytokine receptor</span></div></li>
+      <li>What is the mechanism of Benzodiazepines ? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Increased frequency of Cl influx from GABA-A</span><span>B. Direct stimulation of GABA channel</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Benzodiazepines bind the GABA-A receptor, an ionotropic Cl- channel, so the receptor type is an ion channel receptor, not G protein-coupled.</p>
+    <p><b>2. A</b> They bind an allosteric site and raise how often the Cl- channel opens; they do not stimulate it directly. Recall note: AC80's recalled key D read decreases Cl- influx, which contradicts the lecture; AC81's key is blank.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 11 of 13</span><span><b>Pages 24–25</b> · p. 12</span></div>
+  <h1>Step 1 questions: speed of signaling and termination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="02-neuronal-communication-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="02-neuronal-communication-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Which receptor is fastest? <small>p24</small></h2>
+      <ul>
+        <li>A response within milliseconds points to an <span class="k">ionotropic ligand-gated channel</span></li>
+        <li>Ionotropic receptors open ion channels directly, with no second messenger cascade</li>
+        <li>Speed depends on the <span class="k">receptor mechanism</span>, not on the neurotransmitter</li>
+      </ul>
+      <h2>Termination of transmitter action <small>p25</small></h2>
+      <ul>
+        <li>Pesticide exposure with excessive salivation, bronchospasm and fasciculations: {neurotransmitter degradation} is impaired</li>
+        <li>Organophosphates inhibit <span class="k">⟨acetylcholinesterase⟩</span></li>
+        <li>ACh persists in the cleft → <span class="k">continuous receptor activation</span></li>
+        <li>Signal termination is as important as signal initiation</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which feature lets an ionotropic receptor act within milliseconds? <span class="src">Check</span>
+        <div class="opts"><span>A. A second messenger cascade</span><span>B. Direct opening of an ion channel</span><span>C. Gene transcription</span><span>D. Protein synthesis</span></div></li>
+      <li>Why do the effects of acetylcholine persist after organophosphate exposure? <span class="src">Check</span>
+        <div class="opts"><span>A. Release of acetylcholine increases</span><span>B. Acetylcholine is not degraded</span><span>C. Receptors are internalized</span><span>D. Axonal conduction is blocked</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Ionotropic receptors are the channel, so no second messenger cascade is needed and the response takes milliseconds.</p>
+    <p><b>2. B</b> Organophosphates inhibit acetylcholinesterase, so ACh stays in the cleft and keeps activating receptors.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 12 of 13</span><span><b>Pages 26–27</b> · p. 13</span></div>
+  <h1>Step 1 questions: reuptake blocked and receptor type</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="02-neuronal-communication-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="02-neuronal-communication-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Reuptake blocked <small>p26</small></h2>
+      <ul>
+        <li>A serotonin reuptake inhibitor gives <span class="k">prolonged serotonin action</span> in the cleft</li>
+        <li>Reuptake blockade ↑ transmitter availability and lengthens postsynaptic receptor activation</li>
+        <li>Receptor downregulation may occur chronically, <span class="k">not immediately</span></li>
+      </ul>
+      <h2>Ionotropic versus metabotropic <small>p27</small></h2>
+      <ul>
+        <li>Metabotropic receptors are distinguished by <span class="k">second messenger systems</span></li>
+        <li>They activate G proteins and trigger intracellular cascades, with slower onset and longer-lasting effects</li>
+        <li>They modulate excitability rather than directly generating fast synaptic currents</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A drug blocks the reuptake transporter of a transmitter. What happens first to the transmitter's action in the cleft? <span class="src">Check</span>
+        <div class="opts"><span>A. It is shortened</span><span>B. It is prolonged</span><span>C. It is unchanged</span><span>D. Postsynaptic receptors are downregulated at once</span></div></li>
+      <li>Which receptor property accounts for a slower, longer-lasting effect? <span class="src">Check</span>
+        <div class="opts"><span>A. A built-in pore</span><span>B. Coupling to G proteins and second messengers</span><span>C. Direct Na<sup>+</sup> influx</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Blocking reuptake leaves more transmitter in the cleft for longer; downregulation is a chronic change, not the immediate effect.</p>
+    <p><b>2. B</b> Metabotropic receptors use G proteins and second messengers, giving slower onset and longer effects; direct Na+ influx belongs to ionotropic channels.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Topic 13 of 13</span><span><b>Pages 28</b> · p. 14</span></div>
+  <h1>Take-home messages</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="02-neuronal-communication-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Take-home messages <small>p28</small></h2>
+      <ul>
+        <li>Neuronal communication is defined by electrical signals and by <span class="k">chemical specificity</span></li>
+        <li>Receptors determine the <span class="k">speed, strength and duration</span> of signaling</li>
+        <li>Neurological and psychiatric diseases often reflect <span class="k">imbalances in neurotransmitter systems</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which property of a synapse is set by its receptor type? <span class="src">Check</span>
+        <div class="opts"><span>A. Speed, strength and duration of signaling</span><span>B. Number of mitochondria in the terminal</span><span>C. Length of the axon</span></div></li>
+      <li>Neurological and psychiatric diseases often reflect what? <span class="src">Check</span>
+        <div class="opts"><span>A. Imbalances in neurotransmitter systems</span><span>B. Loss of all gap junctions</span><span>C. Absence of synaptic delay</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Receptors determine the speed, strength and duration of neural signaling, as the take-home message states.</p>
+    <p><b>2. A</b> The lecture's take-home message: neurological and psychiatric diseases often reflect imbalances in neurotransmitter systems.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal communication · Summary</span><span><b>Pages 3–28</b> · p. 15</span></div>
+  <h1>Summary</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Synapses and their termination <small>p3–9</small></h2>
+      <ul>
+        <li>Chemical synapses use neurotransmitter and receptor, with a synaptic delay of usually <span class="k">1–5 ms</span> and one-way transmission</li>
+        <li>Electrical synapses use <span class="k">gap junction</span> channels, with virtually no delay and usually two-way transmission</li>
+        <li>Transmitter action ends by reuptake, enzymatic degradation or diffusion</li>
+        <li>Anesthetics and other CNS drugs act mainly at chemical synapses</li>
+      </ul>
+      <h2>Receptor types and acetylcholine <small>p11–16</small></h2>
+      <ul>
+        <li>Ionotropic receptors give <span class="k">fast</span> signaling over milliseconds, e.g. nicotinic AChR with Na<sup>+</sup> influx</li>
+        <li>Metabotropic receptors give <span class="k">slow</span> signaling over seconds to minutes, e.g. muscarinic AChR</li>
+        <li>Excess ACh causes nicotinic fasciculations and muscarinic salivation, bronchospasm and bradycardia</li>
+      </ul>
+      <h2>Glutamate, GABA and benzodiazepines <small>p18–22</small></h2>
+      <ul>
+        <li>Glutamate is the main excitatory transmitter; <span class="k">NMDAR</span> admits Ca<sup>2+</sup> and Na<sup>+</sup></li>
+        <li>GABA is the main inhibitory transmitter; GABA<sub>A</sub> directly raises Cl<sup>−</sup> influx</li>
+        <li>Benzodiazepines raise the <span class="k">frequency</span> of Cl<sup>−</sup> channel opening; the antidote is flumazenil</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: What is the usual synaptic delay at a chemical synapse? <span class="src">Check</span></li>
+      <li>Quiz: Which receptor class gives the fast EPSP and which gives the slow EPSP? <span class="src">Check</span></li>
+      <li>Think: After pesticide exposure a patient has both fasciculations and bradycardia. Why do both occur? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Usually 1–5 ms or longer, at least 0.3 ms; electrical synapses have virtually none.</p>
+    <p><b>2.</b> Ionotropic receptors give the fast EPSP; metabotropic receptors give the slow EPSP.</p>
+    <p><b>3.</b> Excess ACh acts on both nicotinic receptors (fasciculations) and muscarinic receptors (bradycardia).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1877 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neurobiochemistry &amp; neurotransmitters · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Biochemistry and Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Neurobiochemistry &amp; neurotransmitters</h1>
+  <p class="meta">Lecturers: อ. พญ.ศศิวิมล วีระเมธีกุล (ชีวเคมี); ผศ. นพ.เสกข์ แทนประเสริฐสุข (สรีรวิทยา); คณะแพทยศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย; 27 March 2025</p>
+  <p class="meta">Source: 2026MAR27 Neurobiochem Neurotransmitter_SV_ST (recorded lecture).pdf (142 pages, PDF page numbering used)</p>
+  <p class="meta">42 topics · 44 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/13-neurobiochemistry-and-neurotransmitters-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m7 0h3m1 0h2m3 0h1m2 0h2m3 0h1m2 0h7m-41 1h1m5 0h1m2 0h1m1 0h1m1 0h5m2 0h2m1 0h2m1 0h4m4 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m6 0h2m4 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h1m1 0h2m1 0h5m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m3 0h1m3 0h1m5 0h2m2 0h4m3 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h2m7 0h1m1 0h2m1 0h1m2 0h3m1 0h1m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h1m2 0h1m1 0h4m2 0h4m5 0h2m1 0h1m-33 1h1m2 0h1m1 0h2m1 0h3m5 0h1m4 0h3m1 0h4m2 0h1m1 0h1m1 0h1m-36 1h2m1 0h1m3 0h2m1 0h6m1 0h2m1 0h2m2 0h2m2 0h1m3 0h3m2 0h2m1 0h1m-40 1h1m2 0h1m1 0h8m3 0h5m3 0h1m2 0h1m1 0h2m3 0h5m-38 1h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h2m2 0h1m1 0h2m4 0h3m2 0h1m-39 1h1m1 0h1m2 0h3m2 0h3m1 0h1m1 0h2m2 0h4m1 0h1m3 0h1m1 0h5m1 0h1m-38 1h2m3 0h1m5 0h2m2 0h2m3 0h3m1 0h1m1 0h1m2 0h1m1 0h2m5 0h2m-37 1h1m2 0h3m1 0h1m5 0h1m2 0h1m1 0h4m1 0h1m3 0h1m3 0h2m1 0h1m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h2m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m-37 1h1m1 0h2m2 0h1m5 0h1m1 0h1m1 0h2m2 0h4m2 0h1m2 0h1m5 0h1m1 0h1m2 0h1m-41 1h2m1 0h2m4 0h2m2 0h1m3 0h2m4 0h4m1 0h3m3 0h2m3 0h2m-41 1h2m2 0h1m1 0h8m1 0h3m2 0h1m5 0h1m2 0h1m4 0h1m1 0h2m1 0h2m-39 1h1m2 0h1m2 0h1m3 0h2m5 0h1m1 0h1m1 0h2m2 0h3m1 0h1m3 0h1m1 0h1m1 0h1m-39 1h2m1 0h1m1 0h2m3 0h4m2 0h1m2 0h2m1 0h1m2 0h1m1 0h1m5 0h1m3 0h2m-40 1h2m3 0h1m3 0h2m2 0h3m1 0h1m2 0h1m7 0h2m3 0h2m4 0h2m-40 1h1m2 0h3m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m7 0h10m-38 1h4m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m1 0h6m1 0h1m1 0h1m2 0h1m2 0h1m-37 1h1m2 0h2m1 0h2m4 0h1m2 0h1m3 0h1m1 0h3m3 0h1m2 0h3m2 0h1m1 0h2m-41 1h1m6 0h4m2 0h2m1 0h1m2 0h2m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m3 0h1m1 0h1m-40 1h1m1 0h1m3 0h2m2 0h2m2 0h3m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h3m2 0h2m-41 1h1m1 0h3m3 0h1m2 0h1m1 0h2m2 0h3m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m-37 1h3m2 0h3m1 0h1m1 0h1m3 0h1m1 0h1m2 0h3m1 0h1m3 0h2m2 0h1m6 0h2m-39 1h2m1 0h1m3 0h1m1 0h1m1 0h3m3 0h2m2 0h2m3 0h2m3 0h3m3 0h2m-41 1h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h2m2 0h1m5 0h1m4 0h1m1 0h1m1 0h2m-39 1h1m4 0h2m1 0h1m2 0h2m2 0h2m2 0h1m2 0h1m1 0h1m2 0h2m1 0h2m2 0h1m2 0h1m-40 1h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h2m4 0h2m2 0h5m1 0h7m1 0h1m1 0h1m-33 1h3m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m3 0h2m2 0h1m3 0h2m1 0h2m-41 1h7m2 0h2m5 0h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h2m5 0h2m1 0h2m1 0h1m1 0h3m1 0h2m3 0h1m3 0h1m1 0h3m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h8m2 0h5m3 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m2 0h5m8 0h1m1 0h2m1 0h2m1 0h1m-40 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m3 0h1m1 0h1m4 0h1m3 0h1m3 0h1m2 0h2m-41 1h1m5 0h1m3 0h1m2 0h3m1 0h1m2 0h3m2 0h2m1 0h3m1 0h1m1 0h2m3 0h1m-40 1h7m1 0h2m5 0h1m1 0h1m2 0h3m4 0h3m1 0h3m1 0h3m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <div style="display:flex;gap:6mm;align-items:flex-start">
+  <table class="toc" style="width:50%">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Neurons and the glial cell family</td><td>4–5</td><td>2</td></tr>
+    <tr><td>2</td><td>What each glial cell does</td><td>6–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Brain composition and lipids</td><td>9–12</td><td>4</td></tr>
+    <tr><td>4</td><td>Lipid make-up of myelin</td><td>13–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Myelin proteins, inherited disease</td><td>16–17</td><td>7</td></tr>
+    <tr><td>6</td><td>Demyelinating diseases and MS</td><td>18–20</td><td>8</td></tr>
+    <tr><td>7</td><td>Guillain–Barré syndrome</td><td>21–22</td><td>9</td></tr>
+    <tr><td>8</td><td>Brain energy demand and the BBB</td><td>24–27</td><td>10</td></tr>
+    <tr><td>9</td><td>Barrier routes; GLUT-1 deficiency</td><td>28–30</td><td>11</td></tr>
+    <tr><td>10</td><td>Glucose uses in the brain</td><td>31–34</td><td>12</td></tr>
+    <tr><td>11</td><td>Back-up fuels in the brain</td><td>35–37</td><td>13</td></tr>
+    <tr><td>12</td><td>Neuron–astrocyte metabolic coupling</td><td>38–39</td><td>15</td></tr>
+    <tr><td>13</td><td>Chemical transmission, classes</td><td>41–44</td><td>16</td></tr>
+    <tr><td>14</td><td>Release and inactivation</td><td>45–46</td><td>17</td></tr>
+    <tr><td>15</td><td>Glutamate and GABA in the CNS</td><td>48–51</td><td>18</td></tr>
+    <tr><td>16</td><td>GABA receptors; alcohol withdrawal</td><td>52–54</td><td>19</td></tr>
+    <tr><td>17</td><td>ACh synthesis and the NMJ</td><td>56–59</td><td>20</td></tr>
+    <tr><td>18</td><td>From ACh binding to termination</td><td>60–62</td><td>21</td></tr>
+    <tr><td>19</td><td>Botulism: case and SNARE target</td><td>63–65</td><td>22</td></tr>
+    <tr><td>20</td><td>Botulinum toxin and Botox</td><td>66–68</td><td>23</td></tr>
+    <tr><td>21</td><td>Snake neurotoxin envenomation</td><td>69–71</td><td>24</td></tr>
+    <tr><td>22</td><td>Nicotinic receptor and NMBAs</td><td>72–75</td><td>25</td></tr>
+  </table>
+  <table class="toc" style="width:50%">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>23</td><td>Succinylcholine block mechanism</td><td>76–79</td><td>26</td></tr>
+    <tr><td>24</td><td>Fasciculations and recap</td><td>80–82</td><td>27</td></tr>
+    <tr><td>25</td><td>Myasthenia gravis: case</td><td>83–84</td><td>28</td></tr>
+    <tr><td>26</td><td>Myasthenia gravis: tests, therapy</td><td>85–88</td><td>29</td></tr>
+    <tr><td>27</td><td>Organophosphorus poisoning: case</td><td>89–91</td><td>30</td></tr>
+    <tr><td>28</td><td>Nicotinic and muscarinic receptors</td><td>92–95</td><td>31</td></tr>
+    <tr><td>29</td><td>Organophosphorus mechanism, signs</td><td>96–98</td><td>32</td></tr>
+    <tr><td>30</td><td>AChE inhibitors; failure points</td><td>99–101</td><td>33</td></tr>
+    <tr><td>31</td><td>Cholinergic systems and Alzheimer</td><td>102–105</td><td>34</td></tr>
+    <tr><td>32</td><td>Catecholamine synthesis, storage</td><td>107–109</td><td>35</td></tr>
+    <tr><td>33</td><td>Catecholamine inactivation</td><td>110–112</td><td>36</td></tr>
+    <tr><td>34</td><td>Dopamine in disease: first look</td><td>113–115</td><td>37</td></tr>
+    <tr><td>35</td><td>Parkinson's disease features</td><td>116–118</td><td>38</td></tr>
+    <tr><td>36</td><td>Dopamine pathways and receptors</td><td>119–121</td><td>39</td></tr>
+    <tr><td>37</td><td>Levodopa and the blood–brain barrier</td><td>122–125</td><td>40</td></tr>
+    <tr><td>38</td><td>Parkinson drugs; dopamine–ACh</td><td>126–129</td><td>42</td></tr>
+    <tr><td>39</td><td>Schizophrenia and antipsychotics</td><td>130–133</td><td>43</td></tr>
+    <tr><td>40</td><td>Tyramine and noradrenergic system</td><td>134–136</td><td>45</td></tr>
+    <tr><td>41</td><td>Serotonin synthesis, projections</td><td>137–138</td><td>46</td></tr>
+    <tr><td>42</td><td>Serotonin receptors and drugs</td><td>139–140</td><td>47</td></tr>
+    <tr><td></td><td>Summary 1</td><td>4–39</td><td>48</td></tr>
+    <tr><td></td><td>Summary 2</td><td>41–140</td><td>49</td></tr>
+  </table>
+  </div>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 1 of 42</span><span><b>Pages 4–5</b> · p. 2</span></div>
+  <h1>Neurons and the glial cell family</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cell populations <small>p. 4</small></h2>
+      <ul><li>Neurons number about 10<sup>11</sup>.</li><li><span class="k">Glial cells</span> outnumber neurons by <span class="k">10–50 times</span>.</li><li>The four glial types are oligodendrocytes, Schwann cells, astrocytes and microglia.</li></ul>
+      <h2>Neuron structure <small>p. 5</small></h2>
+      <ul><li>A cell body (soma) holds the <span class="k">nucleus</span>.</li><li>A <span class="k">long axon</span> with branches leaves the cell body, and multiple <span class="k">short dendrites</span> receive input.</li><li>Landmarks along the neuron: axon hillock, initial segment of the axon, node of Ranvier and terminal buttons.</li><li>The synapse is the axon–dendrite connection where <span class="k">neurotransmission</span> occurs.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Where does neurotransmission occur? <span class="src">Check</span></li>
+      <li>By how many times do glial cells outnumber neurons? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. at the synapse, the axon–dendrite connection.</b> The slide defines the synapse as the axon–dendrite connection where neurotransmission occurs.</p>
+    <p><b>2. 10 to 50 times.</b> The slide gives neurons about 10<sup>11</sup> and glial cells 10–50 times that number.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 2 of 42</span><span><b>Pages 6–8</b> · p. 3</span></div>
+  <h1>What each glial cell does</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Four glial types <small>p. 6</small></h2>
+      <ul><li><span class="k">Astrocytes</span> are the most common glia in the CNS and give physical and nutritional support.</li><li>Schwann cells form myelin in the PNS, and one cell serves only <span class="k">one axon</span>.</li><li>Oligodendrocytes form myelin in the CNS, and one cell serves <span class="k">multiple neurons</span>.</li><li><span class="k">Microglia</span> are the immune cells of the nervous system and support neuronal survival and function.</li></ul>
+      <h2>Matching cell to job <small>p. 7–8</small></h2>
+      <ul><li>Metabolic support: astrocyte.</li><li>Myelin sheath formation: oligodendrocyte and Schwann cell.</li><li>Phagocytic cells (CNS macrophages): <span class="k">microglia</span>.</li></ul>
+      <div class="aid"><p>x.) not Schwann cell, which makes PNS myelin for a single axon; the oligodendrocyte makes CNS myelin for several neurons.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cells are known as brain macrophage? <span class="src">AC67–71</span><div class="opts"><span>A. Microglia</span><span>B. Radial glia</span><span>C. Schwann’s cell</span><span>D. Astrocyte</span><span>E. Oligodendrocyte</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Microglia are the phagocytic CNS macrophages. Radial glia, Schwann cells, astrocytes and oligodendrocytes are not described as macrophages.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 3 of 42</span><span><b>Pages 9–12</b> · p. 4</span></div>
+  <h1>Brain composition and lipids</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>White and gray matter <small>p. 9</small></h2>
+      <ul><li>White matter: lipid 54.9%, protein 39.0%.</li><li>Gray matter: protein 55.3%, lipid 32.7%.</li></ul>
+      <h2>Brain lipids <small>p. 10</small></h2>
+      <ul><li>The brain has the <span class="k">second highest</span> lipid content after adipose tissue, and lipid is about 50% of its dry weight.</li><li>Lipids serve as structural components (myelin, vesicle turnover) and as biomessengers (signal transduction), and are <span class="k">not for storage</span>.</li><li>The blood–brain barrier inhibits lipid entry, so all lipids are <span class="k">synthesized within the CNS</span>.</li></ul>
+      <h2>Lipid classes and abundance <small>p. 11–12</small></h2>
+      <ul><li><span class="k">Phospholipids</span> are the most abundant brain lipids.</li><li>Cholesterol is the second most abundant substance; about 25% of body cholesterol is in nervous tissue.</li><li>Brain galactolipids: cerebrosides, sulfatides and gangliosides.</li><li>Omega-3 and omega-6 PUFAs are essential for brain development, neuroprotection and anti-inflammatory processes.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why must the brain make all of its own lipids? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. the blood–brain barrier inhibits lipid entry.</b> p. 10: the barrier inhibits entry of lipids into the CNS, so all lipids are synthesized within the CNS.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 4 of 42</span><span><b>Pages 13–15</b> · p. 5</span></div>
+  <h1>Lipid make-up of myelin</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Myelin versus brain tissue <small>p. 13</small></h2>
+      <ul><li>Myelin is <span class="k">70% lipid</span> and 30% protein.</li><li>Cerebroside is 22.7% of myelin but 5.4% of gray matter.</li><li>Phospholipid is 43.1% in myelin and 69.5% in gray matter.</li></ul>
+      <h2>Cerebrosides <small>p. 14</small></h2>
+      <ul><li>A glycolipid: sphingosine + fatty acid + sugar.</li><li>The level is <span class="k">directly proportional</span> to the amount of myelin and almost absent from other tissues.</li><li>Galactosylcerebroside carries a single <span class="k">galactose</span> on the hydroxyl group of sphingosine.</li></ul>
+      <h2>Gangliosides <small>p. 15</small></h2>
+      <ul><li>Sphingosine + fatty acid + complex oligosaccharide with <span class="k">sialic acid</span> (N-acetylneuraminic acid).</li><li>An important component of peripheral nerves.</li><li>Sit in the outer leaflet of plasma membranes for cell–cell recognition, adhesion and signal transduction.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the predominant type of lipid of the myelin sheath and is almost completely absent from other cell-type membrane lipids? <span class="src">AC70 · AC76 · AC77 · AC78</span><div class="opts"><span>A. Cholesterol</span><span>B. Cerebroside</span><span>C. Ganglioside</span><span>D. Plasmalogen</span><span>E. Phospholipid</span></div></li>
+      <li>Neuraminic acid (sialic acid) is an important composition of which of the following? <span class="src">AC67–71 · AC69</span><div class="opts"><span>A. Sulfatide</span><span>B. Ganglioside</span><span>C. Plasmalogen</span><span>D. Sphingomyelin</span><span>E. Galactocerebroside</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Cerebroside tracks the amount of myelin and is almost absent elsewhere. Cholesterol and phospholipids occur in many membranes. AC70 worded the option as galactocerebroside.</p>
+    <p><b>2. B</b> Gangliosides carry the complex oligosaccharide with sialic acid (N-acetylneuraminic acid). Sulfatide, plasmalogen, sphingomyelin and galactocerebroside do not.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 4 of 42 (continued)</span><span><b>Pages 13–15</b> · p. 6</span></div>
+  <h1>Lipid make-up of myelin (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is correct regarding neuronal membrane lipids? <span class="src">AC72</span><div class="opts"><span>A. Major lipids in membrane are glycolipids</span><span>B. Plasmalogen is the most prominent form of ethanolamine phosphatides</span><span>C. Myelin has high protein to lipid ratio compared with normal plasma membrane</span><span>D. Cerebrosides are almost completely absent from other cell-type membrane lipids</span><span>E. Glucocerebroside is the most predominant cerebroside in neuronal cell membrane</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Cerebrosides are almost absent from other tissues. Phospholipids, not glycolipids, are the main membrane lipids, and myelin is only 30% protein. Recall note: the recalled key text corrects A to phospholipids, C to low protein and E to galactocerebroside; the lecture supports D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 5 of 42</span><span><b>Pages 16–17</b> · p. 7</span></div>
+  <h1>Myelin proteins, inherited disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Proteins that build compact myelin <small>p. 16</small></h2>
+      <ul><li><span class="k">Proteolipid protein</span> (PLP) in the CNS and <span class="k">protein zero</span> (P0) in the PNS are very hydrophobic and protrude extracellularly.</li><li>They aid compaction through hydrophobic interactions.</li><li><span class="k">Myelin basic protein</span> (MBP) stabilizes the structure from within by binding negative charges on both sides.</li></ul>
+      <h2>Inherited demyelinating neuropathy <small>p. 17</small></h2>
+      <ul><li>A P0 mutation causes <span class="k">Charcot–Marie–Tooth</span> polyneuropathy syndrome.</li><li>A PLP mutation causes <span class="k">Pelizaeus–Merzbacher</span> disease and X-linked spastic paraplegia type 2.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A mutation of which protein causes Charcot–Marie–Tooth polyneuropathy? <span class="src">Check</span></li>
+      <li>Which compaction protein is used in the CNS and which in the PNS? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. protein zero (P0).</b> Slide: protein zero mutation gives Charcot–Marie–Tooth; PLP mutation gives Pelizaeus–Merzbacher and spastic paraplegia type 2.</p>
+    <p><b>2. PLP in the CNS, protein zero in the PNS.</b> Slide: proteolipid (PLP) in CNS or protein zero (P0) in PNS aids compaction by hydrophobic interactions.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 6 of 42</span><span><b>Pages 18–20</b> · p. 8</span></div>
+  <h1>Demyelinating diseases and MS</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>What demyelination does <small>p. 18–19</small></h2>
+      <ul><li>Damage to the myelin sheath disrupts <span class="k">nerve conduction</span> and causes neurological symptoms.</li><li>CNS: multiple sclerosis (MS), neuromyelitis optica (NMO/NMOSD), ADEM and PML.</li><li>PNS: Guillain–Barré syndrome (GBS) and CIDP.</li><li>The immune system mistakenly attacks myelin or myelin-producing cells.</li></ul>
+      <h2>Multiple sclerosis <small>p. 20</small></h2>
+      <ul><li>The immune system attacks myelin and oligodendrocytes in the brain and spinal cord.</li><li><span class="k">Plaque formation</span> disrupts conduction.</li><li>Targets are myelin basic protein (MBP) and myelin oligodendrocyte glycoprotein (<span class="k">MOG</span>).</li><li>Oligodendrocytes are stimulated to remyelinate the damaged axon, and <span class="k">remission</span> follows.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 20-year-old man had experienced with visual disturbance and Dx ว่า เป็น Multiple sclerosis โรคนี้สร้างความเสียหายแก่เซลล์ชนิดใด <span class="gloss">(A 20-year-old man had visual disturbance and was diagnosed with multiple sclerosis; which cell type does this disease damage?)</span> <span class="src">AC67–71</span><div class="opts"><span>A. Neuron</span><span>B. Astrocyte</span><span>C. Endothelial cell</span><span>D. Ependymal cell</span><span>E. Oligodendrocyte</span></div></li>
+      <li>Which two proteins does the immune system target in MS? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> MS is an immune attack on myelin and oligodendrocytes, the CNS myelin-forming cells. Neurons, astrocytes, endothelial and ependymal cells are not the named targets.</p>
+    <p><b>2. myelin basic protein (MBP) and myelin oligodendrocyte glycoprotein (MOG).</b> Slide lists MBP and MOG as the targeted proteins.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 7 of 42</span><span><b>Pages 21–22</b> · p. 9</span></div>
+  <h1>Guillain–Barré syndrome</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Mechanism <small>p. 21</small></h2>
+      <ul><li>The immune system attacks myelin in the PNS (Schwann cells).</li><li><span class="k">Rapid-onset</span> muscle weakness starts in the legs and spreads upward.</li><li>Infection triggers <span class="k">molecular mimicry</span>: antibodies against pathogens cross-react with peripheral nerve components.</li><li>Targets are <span class="k">gangliosides</span>, myelin and Schwann cells.</li></ul>
+      <h2>Subtypes and antibodies <small>p. 22</small></h2>
+      <ul><li>Acute inflammatory demyelinating polyneuropathy: no IgG autoantibody listed.</li><li>Acute motor axonal neuropathy: antibodies to GM1 and GD1a.</li><li>Miller Fisher syndrome: antibodies to <span class="k">GQ1b</span> and GT1a.</li></ul>
+      <div class="aid"><p>x.) not multiple sclerosis, which attacks CNS myelin and oligodendrocytes; Guillain–Barré syndrome attacks PNS myelin and Schwann cells.</p><p>[USMLE] Ascending weakness with areflexia after a diarrheal illness, with raised CSF protein and a normal cell count, points to Guillain–Barré syndrome.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Guillain-Barré syndrome is caused by which of the following autoantibodies? <span class="gloss">(AC73 Thai stem: Guillain–Barré syndrome has autoantibodies against what?)</span> <span class="src">AC73 · AC77</span><div class="opts"><span>A. Cerebroside</span><span>B. Ganglioside</span><span>C. Sphingomyelin</span><span>D. Proteolipid protein</span><span>E. Myelin basic protein</span></div></li>
+      <li>A patient presents with chronic diarrhea and weakness at her legs which progressed to her arms in a few hours. She had experienced diarrhea 3 weeks prior. She experiences reduced sensation bilaterally and has areflexia. Electromyography reveals reduced NCV. A CSF examination shows increased protein levels and normal WBC count. What is the pathophysiology of this disease? <span class="src">AC79 · AC80 · AC81</span><div class="opts"><span>A. Deficiency of myelin basic protein</span><span>B. Damage peripheral ganglioside</span><span>C. Deficiency of protein zero</span><span>D. Deficiency of cerebroside in central nervous system</span><span>E. Dysfunction of nicotinic acetylcholine receptors</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Guillain–Barré autoantibodies target gangliosides of peripheral nerves. Cerebroside, sphingomyelin, PLP and MBP are not the named targets.</p>
+    <p><b>2. B</b> Post-diarrheal ascending weakness, areflexia and high CSF protein fit Guillain–Barré: autoimmune damage of peripheral gangliosides. MBP and protein zero deficiency are inherited or CNS problems. Recall note: the AC81 version keys D (myelin basic protein deficiency), but the lecture supports an immune attack on peripheral gangliosides (its option C); AC79 keys the ganglioside option.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 8 of 42</span><span><b>Pages 24–27</b> · p. 10</span></div>
+  <h1>Brain energy demand and the BBB</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Energy demand <small>p. 24</small></h2>
+      <ul><li>The brain is 2% of body weight but takes <span class="k">20% of oxygen</span> and <span class="k">25% of glucose</span>.</li><li>Neurons spend it on electrochemical gradients for action potentials, synaptic potentials and the resting potential.</li></ul>
+      <h2>Fuel delivery <small>p. 25–26</small></h2>
+      <ul><li>The blood–brain barrier (BBB) protects the brain against blood-borne toxic agents.</li><li>Specific carriers are needed except for very <span class="k">lipophilic molecules</span>, water, oxygen and carbon dioxide.</li><li>The BBB is special brain <span class="k">endothelial cells</span> with basal lamina and astrocyte foot processes.</li></ul>
+      <h2>Brain capillary <small>p. 27</small></h2>
+      <ul><li>A physical and enzymatic barrier.</li><li><span class="k">Tight junctions</span> restrict entry of hydrophilic molecules, and pinocytosis is reduced.</li><li>Drug-metabolizing enzymes such as ⟨MAO⟩ and ⟨cytochrome P450⟩ add an enzymatic barrier.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which molecules cross the BBB without a specific carrier? <span class="src">Check</span></li>
+      <li>Name two features that make a brain capillary a physical and enzymatic barrier. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. very lipophilic molecules, water, oxygen and carbon dioxide.</b> Slide: specific carriers are needed except for very lipophilic molecules, water, oxygen and carbon dioxide.</p>
+    <p><b>2. tight junctions and reduced pinocytosis; enzymes such as MAO and cytochrome P450.</b> p. 27: tight junctions restrict hydrophilic entry, pinocytosis is reduced, and drug-metabolizing enzymes are present.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 9 of 42</span><span><b>Pages 28–30</b> · p. 11</span></div>
+  <h1>Barrier routes; GLUT-1 deficiency</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Routes across the BBB <small>p. 28</small></h2>
+      <ul><li>Tight junctions block the paracellular pathway for water-soluble agents.</li><li>The transcellular lipophilic pathway carries lipid-soluble agents and O<sub>2</sub>.</li><li><span class="k">Transport proteins</span> carry glucose, amino acids and nucleosides.</li><li><span class="k">Receptor-mediated transcytosis</span> carries insulin and transferrin.</li></ul>
+      <h2>Carriers for nutrients <small>p. 29</small></h2>
+      <ul><li>Glucose: GLUT-1 at the BBB endothelium and glial cells; <span class="k">GLUT-3</span> in neurons.</li><li>Lactate, pyruvate, acetate and ketone bodies: monocarboxylic transporters, slower than GLUT.</li><li>Large neutral amino acids (phenylalanine, tyrosine, tryptophan and others): the L-system (<span class="k">LAT1</span>).</li><li>Small neutral amino acids are restricted from entry.</li></ul>
+      <h2>GLUT-1 deficiency syndrome <small>p. 30</small></h2>
+      <ul><li>A mutation of the <span class="k">SLC2A1</span> gene, which encodes GLUT-1.</li><li>CSF glucose is low despite normal blood glucose (CSF to blood ratio under 0.4).</li><li>Seizures begin in the first month, with developmental delay and ataxia or dystonia.</li><li>Treatment is a <span class="k">ketogenic diet</span>: ketones fuel the brain and spare its glucose requirement.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>An infancy was sent to the hospital after having a seizure. His lab investigation shows normal blood glucose but low glucose concentration in the CSF. Genetic testing show SLC2A mutation which is the gene that encoding GLUT-1. Which of the following management should be done in the patient? (modified choices) <span class="src">AC79 · AC80 · AC81</span><div class="opts"><span>A. Prescribing a glucose diet</span><span>B. Prescribing a ketogenic diet</span><span>C. Prescribing antibiotics</span><span>D. Prescribing Levodopa</span><span>E. Prescribing Norepinephrine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> GLUT-1 (SLC2A1) deficiency is treated with a ketogenic diet: ketones replace glucose as brain fuel. Dietary glucose still crosses the faulty barrier poorly.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 10 of 42</span><span><b>Pages 31–34</b> · p. 12</span></div>
+  <h1>Glucose uses in the brain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Why the brain needs glucose <small>p. 31–32</small></h2>
+      <ul><li>Glucose is the main energy substrate.</li><li>Uses: energy, <span class="k">neurotransmitter precursors</span> (acetylcholine, glutamate, GABA), glycolipids and glycoproteins of neural membranes, and glycogen in astrocytes.</li></ul>
+      <h2>Pathways fed by glucose <small>p. 33</small></h2>
+      <ul><li>{Glycogen synthesis}, {glycolysis}, the {pentose phosphate pathway}, the {TCA cycle} and {oxidative phosphorylation}.</li><li>{Glycolysis} can end in lactate.</li></ul>
+      <h2>From glucose to neurotransmitters <small>p. 34</small></h2>
+      <ul><li>3-Phosphoglycerate → serine → <span class="k">glycine</span> (with FH<sub>4</sub>).</li><li>Pyruvate enters the mitochondrial {TCA cycle}.</li><li><span class="k">Oxaloacetate</span> → aspartate.</li><li>α-Ketoglutarate → glutamate → GABA.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which TCA cycle intermediate gives rise to glutamate, and which neurotransmitter does glutamate lead to? <span class="src">Check</span></li>
+      <li>Name the amino acid neurotransmitter made from 3-phosphoglycerate through serine. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. α-ketoglutarate; GABA.</b> The pathway slide runs α-KG → glutamate → GABA; oxaloacetate gives aspartate.</p>
+    <p><b>2. glycine.</b> The slide shows 3-phosphoglycerate → serine → glycine.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 11 of 42</span><span><b>Pages 35–37</b> · p. 13</span></div>
+  <h1>Back-up fuels in the brain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Alternative substrates <small>p. 35, 37</small></h2>
+      <ul><li>Ketone bodies are used in starvation (over 46 hr), diabetes and the <span class="k">breastfed neonate</span>.</li><li><span class="k">Lactate</span> is used for example in vigorous exercise, formed from glucose in the brain or imported from the circulation.</li></ul>
+      <h2>Brain during starvation <small>p. 36</small></h2>
+      <ul><li>The brain uses ketone bodies as the main source, supplying <span class="k">2/3</span> of its energy requirement.</li><li>Brain: glucose less, ketone body more, and fatty acid not used.</li><li>Fuel table, nervous system: glucose ++, fatty acids –, ketones ++.</li></ul>
+      <h2>Whole-body response <small>p. 36</small></h2>
+      <ul><li>Liver: {glycogenolysis} absent as glycogen is depleted, {gluconeogenesis} ↓ (protein spared) and {ketogenesis} ↑↑.</li><li>Adipose: {lipolysis} ↑↑.</li><li>Muscle: fatty acid main, ketone body less.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following compound is NOT neuron's fuel source? <span class="src">AC71 · AC73</span><div class="opts"><span>A. Lactic acid</span><span>B. Glucose</span><span>C. Fatty acid</span><span>D. Acetoacetate</span><span>E. Beta-Hydroxybutyrate</span></div></li>
+      <li>After the Haitian earthquake, many children are starving. What is the primary fuel source of these children's brains? <span class="src">AC67–71 · AC70</span><div class="opts"><span>A. Glucose</span><span>B. Fatty Acid</span><span>C. Glutamate</span><span>D. Catecholamine</span><span>E. β-Hydroxybutyric acid</span></div></li>
+      <li>Which of the following choices is incorrect regarding fuel metabolism of the brain? <span class="src">AC80</span><div class="opts"><span>A. lipid is stored for brain metabolic use</span><span>B. Brain uses ketone bodies during fasting</span><span>C. brain may use lactate during vigorous exercise</span><span>D. brain use glucose as the main energy substances</span><span>E. glucose can transport across blood brain barrier via GLUT1</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Brain fuels are glucose, ketone bodies (acetoacetate, β-hydroxybutyrate) and lactate. The brain does not use fatty acid, which the slide crosses out.</p>
+    <p><b>2. E</b> In starvation the brain uses ketone bodies as its main fuel, supplying 2/3 of its energy. β-Hydroxybutyrate is a ketone body. Recall note: the AC70 key table is undecided (A? E?); the lecture supports E.</p>
+    <p><b>3. A</b> Lipid is not for storage (p. 10); the brain uses ketone bodies in fasting, lactate in vigorous exercise, and glucose via GLUT1.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 11 of 42 (continued)</span><span><b>Pages 35–37</b> · p. 14</span></div>
+  <h1>Back-up fuels in the brain (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ชายคนหนึ่งอยู่ในสภาวะอดอาหารเป็นเวลานาน จะไม่พบอาการในข้อใด <span class="gloss">(A man fasts for a long time; which finding would NOT be seen?)</span> <span class="src">AC67–71</span><div class="opts"><span>A. Urea เพิ่มขึ้นในปัสสาวะ <span class="gloss">(urea increases in urine)</span></span><span>B. ตับลด gluconeogenesis <span class="gloss">(liver lowers gluconeogenesis)</span></span><span>C. Muscle protein ถูกสลายลดลง <span class="gloss">(muscle protein breakdown decreases)</span></span><span>D. Muscle ใช้ fatty acid มากกว่า ketone bodies <span class="gloss">(muscle uses fatty acid more than ketone bodies)</span></span><span>E. Brain ใช้ ketone bodies แทนส่วน glucose ที่ลดลง <span class="gloss">(brain uses ketone bodies in place of the lost glucose)</span></span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Gluconeogenesis falls and protein is spared, so urea does not rise. Muscle uses fatty acid mainly, and the brain uses ketone bodies.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 12 of 42</span><span><b>Pages 38–39</b> · p. 15</span></div>
+  <h1>Neuron–astrocyte metabolic coupling</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Exchange between the cells <small>p. 38</small></h2>
+      <ul><li>Astrocytes take up glucose via GLUT1 and export <span class="k">lactate</span> to neurons through MCT transporters.</li><li>Neurons take up glucose via GLUT3 and make ATP in their mitochondria.</li><li>Released glutamate is taken up by astrocytic EAATs and converted to glutamine by ⟨glutamine synthetase⟩.</li><li>Neurons convert glutamine back to glutamate with ⟨glutaminase⟩.</li></ul>
+      <h2>Different metabolic profiles <small>p. 39</small></h2>
+      <ul><li>Astrocytes: active {glycolysis}, with ⟨PFK-2⟩ present, ⟨PFK-1⟩ stimulated, and ⟨PDH⟩ of <span class="k">low activity</span>.</li><li>Neurons: active {TCA cycle} and {oxidative phosphorylation}, with ⟨PDH⟩ of <span class="k">high activity</span>.</li><li>Neurons lack ⟨PFK-2⟩ (crossed out) and glycogen.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following cellular mechanisms couples glucose utilization? <span class="src">AC67–71</span><div class="opts"><span>A. Up-taking glutamate by astrocytes</span><span>B. Docking synaptic vesicles at the active zone</span><span>C. Enwrapping axons by oligodendrocytes</span><span>D. Forming Bernerg's band proliferative by Schwann cells</span><span>E. Shunting extracellular Ca2+ and K+ into CSF by ependymal cells</span></div></li>
+      <li>ข้อใดคือความสำคัญของ lactate shuttle ระหว่าง neuron กับ astrocyte <span class="gloss">(What is the significance of the lactate shuttle between neuron and astrocyte?)</span> <span class="src">AC72</span><div class="opts"><span>A. neuron is the only cell that can store glycogen</span><span>B. Activity of Pyruvate Dehydrogenase in astrocyte is higher than neuron</span><span>C. Astrocyte มีbeta oxidation มาก glycolysis น้อย</span><span>D. Neuron มีPFK2 activity ตํ่ากว่า Astrocyte</span><span>E. PK1 ใน neuron มีaffinity ต่อ substrate (PEP) ตํ่ากว่า ใน astrocyte</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Astrocytic uptake of glutamate (EAATs) returns glutamine to neurons, coupling neuronal activity to glucose use. Vesicle docking, myelination and ependymal shunting do not couple metabolism.</p>
+    <p><b>2. D</b> The slide crosses out ⟨PFK-2⟩ in neurons, so neuronal ⟨PFK-2⟩ activity is lower. Astrocytes, not neurons, store glycogen and have low ⟨PDH⟩ activity. Recall note: the AC72 key circles both D and E and the MDCU72 answer file marks D only; the lecture supports D, and the PK affinity in E is not taught.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 13 of 42</span><span><b>Pages 41–44</b> · p. 16</span></div>
+  <h1>Chemical transmission, classes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>History and signalling <small>p. 41–42</small></h2>
+      <ul><li>Otto Loewi and Sir Henry Hallett Dale: the “Vagusstoff”, Nobel Prize in Physiology or Medicine 1936.</li><li>The signal runs electrically along the axon, then chemically: neurotransmitter binds a <span class="k">receptor</span> on the target.</li></ul>
+      <h2>Classes of neurotransmitter <small>p. 43</small></h2>
+      <ul><li>Small molecules: glutamate; GABA and glycine; acetylcholine; monoamines; purines (ATP, adenosine).</li><li>Monoamines: catecholamines (dopamine, norepinephrine), <span class="k">serotonin</span> (5-HT) and histamine.</li><li><span class="k">Neuropeptides</span> include endogenous opioids and substance P; the gaseous one is <span class="k">nitric oxide</span>.</li></ul>
+      <h2>Small molecule versus peptide <small>p. 44</small></h2>
+      <ul><li>Small molecules are made in the terminal by enzymes carried down the axon and enter vesicles through <span class="k">transporter proteins</span>.</li><li>Peptides are made in the cell body as a propeptide in a vesicle, then cleaved in the terminal.</li><li>Ca<sup>2+</sup> influx through voltage-gated channels triggers exocytosis for both.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which class do dopamine and norepinephrine belong to? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. monoamines, specifically catecholamines.</b> p. 43: monoamines include catecholamines (dopamine, norepinephrine), serotonin and histamine.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 14 of 42</span><span><b>Pages 45–46</b> · p. 17</span></div>
+  <h1>Release and inactivation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Release <small>p. 45</small></h2>
+      <ul><li>An action potential brings <span class="k">Ca<sup>2+</sup> entry</span> into the presynaptic terminal.</li><li>Storage vesicles release their neurotransmitter into the synaptic cleft.</li><li>The transmitter acts on receptors of the postsynaptic neuron.</li></ul>
+      <h2>Inactivation <small>p. 46</small></h2>
+      <ul><li><span class="k">Reuptake</span> back into the presynaptic neuron.</li><li>Enzymatic degradation by ⟨acetylcholinesterase⟩ (AChE), ⟨catecholamine-O-methyl transferase⟩ (COMT) or ⟨monoamine oxidase⟩ (MAO).</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Alpha-Latrotoxin causes extremely influx of Ca<sup>2+</sup>. What will happened next? <span class="src">AC67–71</span><div class="opts"><span>A. Fusion of vesicle and membrane</span></div></li>
+      <li>Name the two ways a neurotransmitter is inactivated. <span class="src">Check</span></li>
+      <li>Which enzyme degrades acetylcholine, and which two degrade catecholamines? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Ca<sup>2+</sup> entry into the presynaptic terminal triggers vesicle fusion and transmitter release (p. 45). Recall note: only the keyed option was recalled.</p>
+    <p><b>2. reuptake into the presynaptic neuron, and enzymatic degradation.</b> p. 46: reuptake and enzymatic degradation (AChE, COMT, MAO).</p>
+    <p><b>3. AChE; COMT and MAO.</b> p. 46 lists AChE, COMT and MAO as degrading enzymes; the later slides tie COMT and MAO to catecholamines.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 15 of 42</span><span><b>Pages 48–51</b> · p. 18</span></div>
+  <h1>Glutamate and GABA in the CNS</h1>
+  <div class="slides">
+    <figure class="slide" data-page="48"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Main transmitters of the CNS <small>p. 48–49</small></h2>
+      <ul><li>Glutamate is the main excitatory neurotransmitter of the CNS, responsible for <span class="k">75%</span> of excitatory neurotransmission.</li><li>GABA is the main <span class="k">inhibitory</span> neurotransmitter of the brain.</li><li>Glutamate opens Na<sup>+</sup> channels for an EPSP, whereas GABA opens Cl<sup>−</sup> channels for an IPSP.</li><li>EPSP and IPSP add by <span class="k">spatial summation</span>.</li></ul>
+      <h2>Glutamate receptors and cell injury <small>p. 50–51</small></h2>
+      <ul><li><span class="k">AMPA receptors</span> pass Na<sup>+</sup> and produce depolarization (EPSP).</li><li><span class="k">NMDA receptors</span> pass Ca<sup>2+</sup> and have Mg<sup>2+</sup> sitting at the channel.</li><li>Excess glutamate drives Ca<sup>2+</sup> build-up inside the neuron, with the ⟨Na/K ATPase⟩ pump (3 Na<sup>+</sup> out, 2 K<sup>+</sup> in) highlighted: <span class="k">excitotoxicity</span>.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Under ischemic conditions, the accumulation of which neurotransmitter can cause neurotoxicity? <span class="src">AC67–71 · AC70 · AC77 · AC78</span><div class="opts"><span>A. GABA</span><span>B. Glutamate</span><span>C. Dopamine</span><span>D. Acetylcholine</span><span>E. Norepinephrine</span></div></li>
+      <li>Which of the following is most likely the etiology of patients with glutamate intoxicity? <span class="src">AC80</span><div class="opts"><span>A. Damage from cellular hypoxia</span><span>B. Cleavage of SNARE by botulinum toxin</span><span>C. Autoantibody to presynaptic voltage-gated Ca2+ channel</span><span>D. Overstimulation of glutamate receptor leads to calcium efflux causing cell death</span><span>E. Excessive potassium influx activate caspase cascade leading to cell death</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Excess glutamate overstimulates receptors and floods cells with Ca<sup>2+</sup>, causing neurotoxicity in ischemia. GABA and the others are not the excitotoxic transmitter.</p>
+    <p><b>2. A</b> The AC80 key gives cellular hypoxia (not in the handout). Option D is wrong because glutamate overstimulation brings Ca<sup>2+</sup> in, not out. Recall note: the lecture slides show excitotoxicity from receptor overstimulation with Ca<sup>2+</sup> influx but never name hypoxia; the answer follows the AC80 key.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 16 of 42</span><span><b>Pages 52–54</b> · p. 19</span></div>
+  <h1>GABA receptors; alcohol withdrawal</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>GABA receptors <small>p. 52</small></h2>
+      <ul><li>⟨GAD⟩ converts glutamate to GABA.</li><li>The <span class="k">GABA<sub>A</sub> receptor</span> is a pentamer of α, β and γ subunits that passes Cl<sup>−</sup>.</li><li>The GABA<sub>B</sub> receptor signals downstream.</li></ul>
+      <h2>GABA<sub>A</sub> positive allosteric modulators <small>p. 53</small></h2>
+      <ul><li>GABA binds between the α and β subunits.</li><li><span class="k">Barbiturates</span> act on the β subunit.</li><li><span class="k">Benzodiazepines</span> act at the α–γ interface.</li><li><span class="k">Ethanol</span> acts on the α subunit.</li></ul>
+      <h2>Alcohol withdrawal syndrome <small>p. 54</small></h2>
+      <ul><li>Sympathetic hyperactivity and the withdrawal seizure (rum-fit) begin from about 6 hr.</li><li>Alcoholic <span class="k">hallucinosis</span> begins from about 12 hr.</li><li><span class="k">Delirium tremens</span> follows at about 48 to 96 hr.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which three agents are positive allosteric modulators of the GABA<sub>A</sub> receptor? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. barbiturates, benzodiazepines and ethanol.</b> p. 53 labels barbiturates, benzodiazepines and ethanol on the receptor subunits.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 17 of 42</span><span><b>Pages 56–59</b> · p. 20</span></div>
+  <h1>ACh synthesis and the NMJ</h1>
+  <div class="slides">
+    <figure class="slide" data-page="56"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Acetylcholine metabolism <small>p. 56</small></h2>
+      <ul><li>Acetyl-CoA + choline → acetylcholine (ACh) by ⟨choline acetyltransferase⟩ (ChAT), releasing CoA.</li><li>ACh is broken into choline + acetic acid by ⟨acetylcholinesterase⟩ (AChE).</li></ul>
+      <h2>Neuromuscular junction (NMJ) steps <small>p. 57–59</small></h2>
+      <ul><li>⟨ChAT⟩ makes ACh in the axon terminal, and the vesicular transporter <span class="k">VAChT</span> loads it into vesicles.</li><li>Voltage-gated Ca<sup>2+</sup> channels open when the action potential arrives, and <span class="k">Ca<sup>2+</sup> entry</span> drives vesicle release.</li><li>ACh binds the nicotinic receptor (nAChR) on the muscle fiber.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which enzyme makes acetylcholine from acetyl-CoA and choline? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. choline acetyltransferase (ChAT).</b> p. 56: ChAT joins acetyl-CoA and choline; AChE breaks ACh into choline and acetic acid.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 18 of 42</span><span><b>Pages 60–62</b> · p. 21</span></div>
+  <h1>From ACh binding to termination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>From ACh to muscle contraction signal <small>p. 60</small></h2>
+      <ul><li>ACh opens nAChR, and <span class="k">Na<sup>+</sup> enters</span> the muscle fiber.</li><li>The depolarization is the <span class="k">end plate potential</span>.</li><li>It opens voltage-gated Na<sup>+</sup> channels and triggers the muscle action potential.</li></ul>
+      <h2>Termination <small>p. 61</small></h2>
+      <ul><li>⟨AChE⟩ splits ACh into choline + acetate in the cleft.</li><li>Choline is <span class="k">taken back into the terminal</span> for reuse.</li></ul>
+      <h2>NMJ disorders tied to ACh physiology <small>p. 62</small></h2>
+      <ul><li>Botulism, snake neurotoxin envenomation, myasthenia gravis and organophosphorus poisoning.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following variables does the least affect the amplitude of end plate current? <span class="src">AC69</span><div class="opts"><span>A. Conductance of nicotinic receptor</span><span>B. Number of opened nicotinic receptor</span><span>C. Total number of nicotinic receptor on sarcolemma</span><span>D. Probability of opening of nicotinic receptor</span><span>E. Conductance of voltage-gated control of sodium channel</span></div></li>
+      <li>What does acetylcholinesterase do at the NMJ? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> End plate current flows through opened nicotinic receptors, so their conductance, number and opening probability set it; voltage-gated Na<sup>+</sup> channels act later.</p>
+    <p><b>2. splits ACh into choline and acetate, ending the signal.</b> p. 61 shows ⟨AChE⟩ producing choline + acetate in the cleft.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 19 of 42</span><span><b>Pages 63–65</b> · p. 22</span></div>
+  <h1>Botulism: case and SNARE target</h1>
+  <div class="slides">
+    <figure class="slide" data-page="63"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Case <small>p. 63</small></h2>
+      <ul><li>A 40-year-old woman has weakness after eating canned bamboo: eyelids and ocular muscles, then limbs, then respiratory difficulty.</li></ul>
+      <h2>Diagnosis: botulism <small>p. 64</small></h2>
+      <ul><li>Caused by ingestion of <span class="k">botulinum toxin</span> (BoNT) in improperly canned food, where Clostridium botulinum overgrows.</li><li>Weakness runs from cranial (ocular-bulbar) muscles to limb muscles to <span class="k">respiratory muscles</span>.</li><li>Prevention: acidification and boiling.</li></ul>
+      <h2>Target of BoNT <small>p. 65</small></h2>
+      <ul><li>BoNT cleaves the <span class="k">SNARE proteins</span> (synaptobrevin, SNAP-25, syntaxin).</li></ul>
+      <div class="aid"><p>[USMLE] Descending symmetric weakness beginning with ptosis and diplopia after canned or preserved food, with normal sensation, is botulism.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the action of botulinum toxin? <span class="src">AC67–71 · AC70 · AC73 · AC77</span><div class="opts"><span>A. Stimulation of dopamine release</span><span>B. Inhibition of dopamine release</span><span>C. Stimulation of acetylcholine release</span><span>D. Inhibition of acetylcholine release</span><span>E. Stimulation of acetylcholine synthesis</span></div></li>
+      <li>A previous healthy man has developed bilateral ptosis following by generalized muscle weakness after consuming homemade canned bamboo. Which of the following pathophysiologic is the cause? <span class="src">AC75 · AC76 · AC81</span><div class="opts"><span>A. Excess acetylcholine in synapse</span><span>B. Inhibit nicotinic receptor</span><span>C. Inhibit muscarinic receptor</span><span>D. Inhibit acetylcholine release from terminal nerve</span><span>E. Stimulate acetylcholine release from terminal nerve</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Botulinum toxin blocks ACh release by cleaving SNARE proteins. A spoiled-canned-fish variant asked which transmitter is inhibited: acetylcholine.</p>
+    <p><b>2. D</b> Canned-food ptosis then generalized weakness is botulism: toxin blocks ACh release by cleaving SNARE. AC81 asked the mechanism; its key was the SNARE option. Recall note: the AC81 version asks the toxin's mechanism and keys the SNARE option.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 20 of 42</span><span><b>Pages 66–68</b> · p. 23</span></div>
+  <h1>Botulinum toxin and Botox</h1>
+  <div class="slides">
+    <figure class="slide" data-page="66"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Serotypes <small>p. 66</small></h2>
+      <ul><li>BoNT has several serotypes (A to G) with many subtypes in a family tree.</li></ul>
+      <h2>Botox <small>p. 67</small></h2>
+      <ul><li>The toxin has a <span class="k">heavy chain</span> and a light chain, about 150 kDa.</li><li>With a non-toxic associated protein it is about 900 kDa.</li><li>The associated protein gives toxin stability, prevents proteolysis and shapes binding kinetics.</li><li>Generic name: <span class="k">onabotulinum toxin A</span>; trade name Botox.</li></ul>
+      <h2>Summary <small>p. 68</small></h2>
+      <ul><li>BoNT cleaves SNARE proteins, preventing release of ACh from the presynaptic terminal.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Tetranospasmin, a neutotoxin produced by clostridium tenani, alters the transmission in the spinal cord by cleaving synaptobrevin. Which of the following is affected by this toxin? <span class="src">AC70</span><div class="opts"><span>A. Exocytosis of synaptic vesicles.</span><span>B. Retrieving the vesicles in presynaptic terminal.</span><span>C. Storage of the synaptic vesicles.</span><span>D. Release transmitters from synapse.</span></div></li>
+      <li>What is the generic name of Botox? <span class="src">Check</span></li>
+      <li>What does BoNT do to the presynaptic terminal? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Synaptobrevin is a SNARE protein; cleaving SNAREs blocks vesicle fusion, so exocytosis fails, as with BoNT (p. 68).</p>
+    <p><b>2. onabotulinum toxin A.</b> p. 67 gives onabotulinum toxin A as the generic name and Botox as the trade name.</p>
+    <p><b>3. cleaves SNARE proteins and prevents ACh release.</b> p. 68 states that BoNT cleaves SNARE proteins, preventing ACh release.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 21 of 42</span><span><b>Pages 69–71</b> · p. 24</span></div>
+  <h1>Snake neurotoxin envenomation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="69"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure>
+    <figure class="slide" data-page="70"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure>
+    <figure class="slide" data-page="71"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/071.jpg" alt=""><figcaption>p. 71</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Case <small>p. 69</small></h2>
+      <ul><li>A 20-year-old man has ptosis after a cobra bite, then generalized limb weakness, then respiratory failure in the ER.</li></ul>
+      <h2>Alpha-neurotoxin <small>p. 70</small></h2>
+      <ul><li>Cobra and banded krait carry an “<span class="k">alpha neurotoxin</span>”.</li></ul>
+      <h2>NMJ sequence <small>p. 71</small></h2>
+      <ul><li>The NMJ sequence is shown again: ACh release, nAChR binding, end plate potential, muscle action potential and ⟨AChE⟩ breakdown.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two snakes does the slide name as sources of alpha neurotoxin? <span class="src">Check</span></li>
+      <li>What happens after the cobra bite in the case, and in what order? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. cobra and banded krait.</b> p. 70 shows a cobra and a banded krait under the label alpha neurotoxin.</p>
+    <p><b>2. ptosis, then generalized limb weakness, then respiratory failure.</b> p. 69 lists ptosis first, then limb weakness on the way to hospital, then respiratory failure in the ER.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 22 of 42</span><span><b>Pages 72–75</b> · p. 25</span></div>
+  <h1>Nicotinic receptor and NMBAs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="72"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure>
+    <figure class="slide" data-page="73"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure>
+    <figure class="slide" data-page="74"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/074.jpg" alt=""><figcaption>p. 74</figcaption></figure>
+    <figure class="slide" data-page="75"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/075.jpg" alt=""><figcaption>p. 75</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Muscle nicotinic receptor <small>p. 72</small></h2>
+      <ul><li>The NMJ nAChR is built from δ, α1, β1, γ/ε and a second α1 subunit.</li><li>ACh binds the two α1 subunits.</li></ul>
+      <h2>Curare and blockers <small>p. 73–74</small></h2>
+      <ul><li>‘Curare’ gives the drug stems <span class="k">-curium</span> and <span class="k">-curonium</span>.</li><li>Non-depolarizing NMBAs carry these stems.</li><li>The depolarizing NMBA is <span class="k">succinylcholine</span>.</li></ul>
+      <h2>NMJ cycle <small>p. 75</small></h2>
+      <ul><li>The cycle is shown again: ACh release, nAChR opening, end plate potential and ⟨AChE⟩ breakdown.</li></ul>
+      <div class="aid"><p>x.) not the same class: the depolarizing NMBA depolarizes the end plate, whereas the curare-type drugs are non-depolarizing.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which suffixes mark non-depolarizing neuromuscular blocking agents? <span class="src">Check</span></li>
+      <li>Which NMBA is depolarizing? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. -curium and -curonium.</b> p. 74 groups -curium and -curonium as non-depolarizing and succinylcholine as depolarizing.</p>
+    <p><b>2. succinylcholine.</b> p. 74 names succinylcholine as the depolarizing NMBA.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 23 of 42</span><span><b>Pages 76–79</b> · p. 26</span></div>
+  <h1>Succinylcholine block mechanism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="76"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/076.jpg" alt=""><figcaption>p. 76</figcaption></figure>
+    <figure class="slide" data-page="77"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/077.jpg" alt=""><figcaption>p. 77</figcaption></figure>
+    <figure class="slide" data-page="78"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/078.jpg" alt=""><figcaption>p. 78</figcaption></figure>
+    <figure class="slide" data-page="79"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/079.jpg" alt=""><figcaption>p. 79</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Voltage-gated Na<sup>+</sup> channel <small>p. 76</small></h2>
+      <ul><li>It has an <span class="k">activation gate</span> (m gate) and an <span class="k">inactivation gate</span> (h gate).</li><li>Resting → activate → inactivate; the channel deinactivates only when the membrane potential is negative enough.</li></ul>
+      <h2>Normal junction versus succinylcholine <small>p. 77–78</small></h2>
+      <ul><li>Normally ACh is cleared by ⟨AChE⟩ into choline + acetate.</li><li>Succinylcholine binds the nAChR and keeps the end plate depolarized.</li></ul>
+      <h2>Why the channel stays shut <small>p. 79</small></h2>
+      <ul><li>Succinylcholine <span class="k">prolongedly stimulates</span> nAChR.</li><li>The end plate potential becomes less negative, not negative enough to open the h gate.</li><li>The Na<sup>+</sup> channel cannot return to resting state (cannot deinactivate): <span class="k">depolarization block</span>.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why does succinylcholine produce a block even though it depolarizes the end plate? <span class="src">Check</span></li>
+      <li>Which Na+ channel gate must reopen for the channel to return to rest? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. the Na+ channel cannot deinactivate because the end plate is not negative enough.</b> p. 79: prolonged nAChR stimulation keeps the membrane less negative, so the h gate stays closed.</p>
+    <p><b>2. the inactivation (h) gate.</b> p. 76: deinactivation needs the membrane potential to be negative enough; slide 79 ties the block to the h gate.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 24 of 42</span><span><b>Pages 80–82</b> · p. 27</span></div>
+  <h1>Fasciculations and recap</h1>
+  <div class="slides">
+    <figure class="slide" data-page="80"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/080.jpg" alt=""><figcaption>p. 80</figcaption></figure>
+    <figure class="slide" data-page="81"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/081.jpg" alt=""><figcaption>p. 81</figcaption></figure>
+    <figure class="slide" data-page="82"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/082.jpg" alt=""><figcaption>p. 82</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Succinylcholine effect <small>p. 80</small></h2>
+      <ul><li><span class="k">Muscle fasciculations</span> appear after succinylcholine administration.</li></ul>
+      <h2>Recap: two NMJ disorders <small>p. 82</small></h2>
+      <ul><li>BoNT cleaves SNARE proteins and stops ACh release from the presynaptic terminal.</li><li>Alpha-neurotoxin from cobra, king cobra and banded krait directly <span class="k">blocks nAChR</span> at the NMJ.</li></ul>
+      <div class="aid"><p>x.) not the same site: botulinum toxin acts on the presynaptic terminal, whereas snake alpha-neurotoxin blocks the postsynaptic nAChR.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man was bitten by a snake. Later, he developed ptosis and limb weakness. What is the pathophysiology of these symptoms? <span class="src">AC77 · AC80 · AC81</span><div class="opts"><span>A. Inhibition of acetylcholine release</span><span>B. Excessive acetylcholine in the synaptic cleft</span><span>C. Inhibition of the nicotinic acetylcholine receptor</span><span>D. Impairment of cholinergic projection in the CNS</span><span>E. Depolarization block of voltage-gated sodium channels</span></div></li>
+      <li>Which two toxins are recapped here and where does each act? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Cobra alpha-neurotoxin directly blocks the nicotinic receptor at the NMJ. Botulinum toxin, not snake toxin, inhibits ACh release. Recall note: the AC80 short key says inhibition of ACh release but its long key says nAChR blockade; the lecture supports nAChR blockade.</p>
+    <p><b>2. BoNT at the presynaptic terminal (SNARE); alpha-neurotoxin at the muscle nAChR.</b> p. 82: BoNT cleaves SNARE proteins and stops ACh release; alpha-neurotoxin directly blocks nAChR.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 25 of 42</span><span><b>Pages 83–84</b> · p. 28</span></div>
+  <h1>Myasthenia gravis: case</h1>
+  <div class="slides">
+    <figure class="slide" data-page="83"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/083.jpg" alt=""><figcaption>p. 83</figcaption></figure>
+    <figure class="slide" data-page="84"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/084.jpg" alt=""><figcaption>p. 84</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Case <small>p. 83</small></h2>
+      <ul><li>A 25-year-old woman has intermittent ptosis for 3 months, worse in the afternoon or evening and better with rest or sleep.</li><li>Diplopia sometimes accompanies it, with no limb weakness; ptosis is induced by looking upward.</li></ul>
+      <h2>Myasthenia gravis (MG) <small>p. 84</small></h2>
+      <ul><li>An immune-mediated disease with an <span class="k">autoantibody</span> to the α1 subunit of nAChR, called ‘AChR Ab’.</li><li>Associated conditions: <span class="k">thymoma</span> and some thyroid diseases.</li><li>Ocular MG: ptosis and diplopia.</li><li>Generalized MG: ocular MG plus bulbar, respiratory or proximal weakness.</li><li>Weakness shows <span class="k">fatigability</span> and may worsen toward the end of the day.</li></ul>
+      <div class="aid"><p>[USMLE] Fatigable ptosis and diplopia that improve with rest, with anti-AChR antibodies, suggest myasthenia gravis, which is linked to thymic tumors.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 25-year-old woman was presented with bilateral intermittent ptosis which usually worsens in the afternoon and evening. She also has antibodies to nicotinic acetylcholine receptors (Anti-nAChR) in her serum. What is the diagnosis? <span class="src">AC78 · AC79 · AC81</span><div class="opts"><span>A. Chronic organophosphate poisoning</span><span>B. Myasthenia gravis</span><span>C. Oculomotor nerve palsy</span><span>D. Horner’s syndrome</span><span>E. Brainstem lesion</span></div></li>
+      <li>What is abnormality of Myasthenia gravis? <span class="src">AC67–71</span><div class="opts"><span>A. Fluctuating weakness</span><span>B. Autonomic dysfunction</span><span>C. Proximal muscle weakness</span><span>D. Glove-stock syndrome</span><span>E. Selective loss of proprioceptive</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S2E6 “Spin” (myasthenia gravis, pure red cell aplasia, thymoma): A famous cyclist, Jeff Forrester, collapses during a race and is brought to Princeton-Plainsboro; he admits to several illegal medications and techniques, but none of them causes his sickness.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Intermittent ptosis that worsens later in the day plus anti-nAChR antibodies is myasthenia gravis. Chronic organophosphate poisoning and nerve palsies lack that antibody.</p>
+    <p><b>2. A</b> MG shows fatigability: weakness fluctuates and worsens toward the end of the day. Glove-stocking loss and proprioceptive loss are sensory problems.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 26 of 42</span><span><b>Pages 85–88</b> · p. 29</span></div>
+  <h1>Myasthenia gravis: tests, therapy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="85"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/085.jpg" alt=""><figcaption>p. 85</figcaption></figure>
+    <figure class="slide" data-page="86"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/086.jpg" alt=""><figcaption>p. 86</figcaption></figure>
+    <figure class="slide" data-page="87"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/087.jpg" alt=""><figcaption>p. 87</figcaption></figure>
+    <figure class="slide" data-page="88"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/088.jpg" alt=""><figcaption>p. 88</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Repetitive nerve stimulation (RNS) <small>p. 85–86</small></h2>
+      <ul><li>RNS (RepStim) at a low rate of 3–5 Hz.</li><li>A normal response is shown first, then the <span class="k">decremental response</span> of MG, where each stimulus gives a smaller response.</li></ul>
+      <h2>Diagnostic tests <small>p. 87–88</small></h2>
+      <ul><li>Ptosis is examined at rest and after looking upward for 1 minute.</li><li>Tests: RNS, ice pack test, <span class="k">blood for AChR Ab</span> and edrophonium test.</li></ul>
+      <h2>Management <small>p. 88</small></h2>
+      <ul><li>An ⟨acetylcholinesterase⟩ inhibitor (<span class="k">pyridostigmine</span>).</li><li>Immunosuppressive agents.</li><li>Search for and treat associated conditions.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following lab results is MOST reliable in diagnosing myasthenia gravis? <span class="src">AC80</span><div class="opts"><span>A. Serum acetylcholine level</span><span>B. Serum acetylcholinesterase</span><span>C. Thyroid hormone</span><span>D. Viral infection</span><span>E. Antibody to acetylcholine receptor</span></div></li>
+      <li>Which first-line drug class does the slide list for MG, and which drug? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Antibody to the acetylcholine receptor is the diagnostic blood test. Serum ACh, serum cholinesterase, thyroid hormone and viral infection do not diagnose MG.</p>
+    <p><b>2. acetylcholinesterase inhibitor, pyridostigmine.</b> p. 88 lists an acetylcholinesterase inhibitor (pyridostigmine) first in management.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 27 of 42</span><span><b>Pages 89–91</b> · p. 30</span></div>
+  <h1>Organophosphorus poisoning: case</h1>
+  <div class="slides">
+    <figure class="slide" data-page="89"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/089.jpg" alt=""><figcaption>p. 89</figcaption></figure>
+    <figure class="slide" data-page="90"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/090.jpg" alt=""><figcaption>p. 90</figcaption></figure>
+    <figure class="slide" data-page="91"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/091.jpg" alt=""><figcaption>p. 91</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Recap of three disorders <small>p. 89</small></h2>
+      <ul><li>BoNT cleaves SNARE proteins.</li><li>Alpha-neurotoxin blocks nAChR directly.</li><li>Myasthenia gravis: nAChR autoantibodies cause nAChR dysfunction.</li></ul>
+      <h2>Case <small>p. 90–91</small></h2>
+      <ul><li>A 50-year-old woman intentionally ingested insecticide.</li><li>Symptoms: abdominal pain, profuse <span class="k">sweating</span>, diarrhea, excessive salivation, lacrimation, urinary incontinence and generalized weakness.</li><li>Signs: <span class="k">bradycardia</span> (HR 50/min), bilateral miosis, hyperactive bowel sound and muscle fasciculation.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man was sent to the hospital after accidentally eating insecticide. His symptoms included abdominal pain, profound sweating, diarrhea, excessive salivation, lacrimation, urinary incontinence and generalized weakness. Examination reveals bradycardia (HR 50/min), bilateral miosis and hyperactive bowel sound. Muscle fasciculation is also observed. What is the mechanism of insecticide? <span class="src">AC79</span><div class="opts"><span>A. Increased Ach in synaptic cleft</span><span>B. Decreased Ach in synaptic cleft</span><span>C. Directly block nAChR in NMJ</span><span>D. Directly stimulate nAChR in NMJ</span><span>E. Destroy nAChR</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S1E8 “Poison” (organophosphate poisoning): House and his team investigate the mysterious poisoning of high-school student Matt Davis, until another teen arrives with the same symptoms but almost nothing else in common with Matt.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Insecticide with sweating, diarrhea, salivation and lacrimation means excess ACh from AChE inactivation. The other options reduce ACh or act on nAChR.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 28 of 42</span><span><b>Pages 92–95</b> · p. 31</span></div>
+  <h1>Nicotinic and muscarinic receptors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="92"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/092.jpg" alt=""><figcaption>p. 92</figcaption></figure>
+    <figure class="slide" data-page="93"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/093.jpg" alt=""><figcaption>p. 93</figcaption></figure>
+    <figure class="slide" data-page="94"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/094.jpg" alt=""><figcaption>p. 94</figcaption></figure>
+    <figure class="slide" data-page="95"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/095.jpg" alt=""><figcaption>p. 95</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two receptor families <small>p. 92</small></h2>
+      <ul><li>Acetylcholine acts on nicotinic AChR and on muscarinic AChR.</li></ul>
+      <h2>Muscarinic receptor <small>p. 93–94</small></h2>
+      <ul><li>M1, M3 and M5 couple to G<sub>q/11</sub>: ↑ ⟨PLCβ⟩, ↑ intracellular Ca<sup>2+</sup>, ↑ ⟨MAP kinases⟩, ↓ M current.</li><li>M2 and M4 couple to G<sub>i/o</sub>: ↓ ⟨adenylyl cyclase⟩, ↑ GIRK channels, ↓ voltage-operated Ca<sup>2+</sup> channels.</li><li>The mushroom <span class="k">Amanita muscarina</span> is pictured with the receptor.</li></ul>
+      <h2>Peripheral mAChR activation <small>p. 95</small></h2>
+      <ul><li>Iris: <span class="k">miosis</span>; ciliary muscle: contraction for near vision.</li><li>Glands: thin watery secretion; sweat gland: diaphoresis.</li><li>Bronchi: constriction and ↑ secretion; heart: bradycardia and ↓ conduction.</li><li>GI tract: ↑ tone and secretion; bladder: detrusor contraction; both with sphincter relaxation.</li></ul>
+      <div class="aid"><p>x.) not a muscarinic sign: muscle fasciculation, which is a nicotinic effect at the NMJ.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is a toxic result of acetylcholine activity via nicotinic receptor? <span class="src">AC76</span><div class="opts"><span>A. Hypersalivation</span><span>B. Sinus bradycardia</span><span>C. Muscle fasciculation</span><span>D. Pupillary constriction</span><span>E. Intestinal hypermotility</span></div></li>
+      <li>Name two peripheral effects of muscarinic receptor activation. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Muscle fasciculation is the nicotinic effect at the NMJ. Hypersalivation, bradycardia, miosis and intestinal hypermotility are muscarinic effects.</p>
+    <p><b>2. any two: miosis, bradycardia, bronchoconstriction, sweating, secretion.</b> p. 95 lists miosis, ciliary contraction, secretion, bronchoconstriction, bradycardia, GI and bladder effects and sweating.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 29 of 42</span><span><b>Pages 96–98</b> · p. 32</span></div>
+  <h1>Organophosphorus mechanism, signs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="96"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/096.jpg" alt=""><figcaption>p. 96</figcaption></figure>
+    <figure class="slide" data-page="97"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/097.jpg" alt=""><figcaption>p. 97</figcaption></figure>
+    <figure class="slide" data-page="98"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/098.jpg" alt=""><figcaption>p. 98</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Mechanism <small>p. 96</small></h2>
+      <ul><li>An organophosphorus compound such as DFP (diisopropyl fluorophosphate) reacts with the serine at the active site and <span class="k">inactivates ⟨AChE⟩</span>.</li><li>ACh builds up: excessive ACh in the synapse.</li></ul>
+      <h2>Clinical features <small>p. 97</small></h2>
+      <ul><li>Muscarinic: nausea, vomiting, diarrhea, salivation, lacrimation, ↑ bronchial secretion, bronchoconstriction, miosis, urinary and fecal incontinence.</li><li>Nicotinic: <span class="k">muscle weakness</span> and fasciculation.</li><li>Central: headache, dizziness, ataxia, confusion, seizure and coma.</li></ul>
+      <h2>Nerve gas <small>p. 98</small></h2>
+      <ul><li>A newspaper front page reports a gas attack in Japan.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดถูกเกี่ยวกับ effect of organophosphate <span class="gloss">(Which is correct about the effect of organophosphate?)</span> <span class="src">AC72</span><div class="opts"><span>A. Excess Acetylcholine</span><span>B. Inhibit nicotinic receptor</span><span>C. Inactivate Acetylcholine</span><span>D. Inhibit muscarinic receptor</span><span>E. Increase Acetylcholinesterate</span></div></li>
+      <li>A patient has been bitten by an unknown kind of snake. Her symptoms at the emergency room include hypersalivation, lacrimation, diarrhea and generalized muscle weakness with fasciculation. Which of the following is the most likely pathogenesis? <span class="src">AC75 · AC76</span><div class="opts"><span>A. Excessive acetylcholine in the synapse</span><span>B. Inhibition of nicotinic acetylcholine receptor</span><span>C. Inhibition of muscarinic acetylcholine receptor</span><span>D. Stimulation of presynaptic acetylcholine release</span><span>E. Inhibition of presynaptic acetylcholine release</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Organophosphate inactivates ⟨AChE⟩, so ACh accumulates. It does not inhibit nicotinic or muscarinic receptors, nor raise ⟨AChE⟩.</p>
+    <p><b>2. A</b> Hypersalivation, lacrimation and diarrhea (muscarinic) with weakness and fasciculation (nicotinic) mean excess ACh in the synapse, as in organophosphate toxicity.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 30 of 42</span><span><b>Pages 99–101</b> · p. 33</span></div>
+  <h1>AChE inhibitors; failure points</h1>
+  <div class="slides">
+    <figure class="slide" data-page="99"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/099.jpg" alt=""><figcaption>p. 99</figcaption></figure>
+    <figure class="slide" data-page="100"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/100.jpg" alt=""><figcaption>p. 100</figcaption></figure>
+    <figure class="slide" data-page="101"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/101.jpg" alt=""><figcaption>p. 101</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Four NMJ disorders by failure point</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  REL["ACh release<br/>from terminal"] --> CLEFT["ACh in synapses<br/>and NMJs"]
+  CLEFT --> NACHR["nAChR in NMJ"]
+  BOT["Botulism"] -.->|"BoNT cleaves SNARE"| REL
+  OP["Organophosphorus<br/>poisoning"] -.->|"inactivates ⟨AChE⟩"| CLEFT
+  SNAKE["Snake neurotoxin<br/>envenomation"] -.->|"alpha-neurotoxin blocks"| NACHR
+  MG["Myasthenia gravis"] -.->|"nAChR autoantibodies"| NACHR
+  class BOT,OP,SNAKE,MG dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>AChE inhibitors <small>p. 99–100</small></h2>
+      <ul><li>Organophosphorus compounds: DFP and nerve gas Sarin.</li><li>Carbamate series: carbamate insecticides, neostigmine, <span class="k">pyridostigmine</span>, rivastigmine.</li><li>Others: donepezil and galantamine.</li></ul>
+      <h2>Recap of four NMJ disorders <small>p. 101</small></h2>
+      <ul><li>BoNT cleaves SNARE proteins, preventing ACh release.</li><li>Alpha-neurotoxin blocks nAChR.</li><li>nAChR autoantibodies cause nAChR dysfunction.</li><li>Organophosphorus compounds inactivate ⟨AChE⟩, giving <span class="k">excessive ACh</span> in synapses and NMJs.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which disorder causes excess ACh in synapses and NMJs? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. organophosphorus poisoning.</b> p. 101: inactivation of ⟨AChE⟩ gives an excessive amount of ACh in synapses and NMJs.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 31 of 42</span><span><b>Pages 102–105</b> · p. 34</span></div>
+  <h1>Cholinergic systems and Alzheimer</h1>
+  <div class="slides">
+    <figure class="slide" data-page="102"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/102.jpg" alt=""><figcaption>p. 102</figcaption></figure>
+    <figure class="slide" data-page="103"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/103.jpg" alt=""><figcaption>p. 103</figcaption></figure>
+    <figure class="slide" data-page="104"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/104.jpg" alt=""><figcaption>p. 104</figcaption></figure>
+    <figure class="slide" data-page="105"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/105.jpg" alt=""><figcaption>p. 105</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>CNS cholinergic systems <small>p. 102–103</small></h2>
+      <ul><li>The basal forebrain cholinergic system serves <span class="k">learning and memory</span>, via the nucleus basalis of Meynert and septal nuclei to the entorhinal cortex and hippocampus.</li><li>The brainstem cholinergic system serves <span class="k">sleep and wakefulness</span> (laterodorsal tegmental and pedunculopontine nuclei).</li></ul>
+      <h2>Alzheimer's disease (AD) <small>p. 104</small></h2>
+      <ul><li>A neurodegenerative disorder with neuronal degeneration in multiple brain regions.</li><li><span class="k">Main symptom</span> is dementia: cognitive deficits, usually in multiple domains, impairing daily activities.</li><li>Degeneration involves the basal forebrain cholinergic system → deficits in memory and learning.</li></ul>
+      <h2>AChE inhibitors in dementia <small>p. 105</small></h2>
+      <ul><li>Rivastigmine, donepezil and galantamine improve memory function in some dementia syndromes (AD, vascular dementia, Parkinson's disease dementia).</li><li>The effect is <span class="k">not sustained</span> because neuronal degeneration continues.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why do AChE inhibitors not stop dementia from progressing? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S7E13 “Don't Deceive Me (Please Don't Go)” (Alzheimer's disease): Derek starts his Alzheimer's clinical trial with Meredith as his assistant.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. the effect is not sustained; neuronal degeneration is still ongoing.</b> p. 105 states that the effect is not sustained because neuron degeneration continues.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 32 of 42</span><span><b>Pages 107–109</b> · p. 35</span></div>
+  <h1>Catecholamine synthesis, storage</h1>
+  <div class="slides">
+    <figure class="slide" data-page="107"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/107.jpg" alt=""><figcaption>p. 107</figcaption></figure>
+    <figure class="slide" data-page="108"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/108.jpg" alt=""><figcaption>p. 108</figcaption></figure>
+    <figure class="slide" data-page="109"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/109.jpg" alt=""><figcaption>p. 109</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Catecholamines <small>p. 107</small></h2>
+      <ul><li>Catechol (benzene ring with <span class="k">two adjacent –OH</span>) + amine: dopamine, norepinephrine and epinephrine.</li><li>The precursor is tyrosine, from diet or made in the liver from phenylalanine by ⟨phenylalanine hydroxylase⟩.</li></ul>
+      <h2>Synthesis steps <small>p. 108</small></h2>
+      <ul><li>L-Tyrosine → L-DOPA by ⟨tyrosine hydroxylase⟩ (BH4), the <span class="k">rate-limiting step</span>.</li><li>L-DOPA → dopamine by ⟨DOPA decarboxylase⟩ (PLP, vitamin B6).</li><li>Dopamine → norepinephrine by ⟨dopamine β-hydroxylase⟩ (DBH; vitamin C, copper) within vesicles.</li><li>Norepinephrine → epinephrine by ⟨PNMT⟩, using SAM (B12, folate).</li></ul>
+      <h2>Vesicle storage <small>p. 109</small></h2>
+      <ul><li>Dopamine enters vesicles through <span class="k">VMAT2</span> (vesicle monoamine transporter 2).</li><li>Inside, dopamine forms a complex with ATP and acidic proteins (<span class="k">chromogranins</span>) beside ⟨DBH⟩, which converts it to NE.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Immnunohistochemical identification of the neurons demonstrated positive staining of tyrosine hydroxylase, dopamine beta- hydroxylate(DBH) but NOT phenylethanolamine N- methyltransferase(PNMT). Which neurotransmitter is produced in these neurons? <span class="src">AC67–71 · AC70</span><div class="opts"><span>A. GABA</span><span>B. Serotonin</span><span>C. Dopamine</span><span>D. Epinephrine</span><span>E. Norepinephrine</span></div></li>
+      <li>A 60-year-old man presents with a resting tremor in his right upper extremity that has progressively worsened over the past 3 years. He recently had a positron emission tomography scan using a radioactive marker, which showed a reduction of a chemical substance metabolism. Which of the following amino acids is the precursor of that chemical substance? <span class="src">AC77 · AC78</span><div class="opts"><span>A. Tryptophan</span><span>B. Tyrosine</span><span>C. Glutamate</span><span>D. Glutamine</span><span>E. Methionine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Tyrosine hydroxylase and DBH positive makes dopamine → norepinephrine, but no PNMT means it stops before epinephrine. Dopamine lacks DBH.</p>
+    <p><b>2. B</b> A tremor with reduced dopamine metabolism points to Parkinson disease. Catecholamines, including dopamine, derive from tyrosine; tryptophan feeds serotonin.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 33 of 42</span><span><b>Pages 110–112</b> · p. 36</span></div>
+  <h1>Catecholamine inactivation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="110"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/110.jpg" alt=""><figcaption>p. 110</figcaption></figure>
+    <figure class="slide" data-page="111"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/111.jpg" alt=""><figcaption>p. 111</figcaption></figure>
+    <figure class="slide" data-page="112"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/112.jpg" alt=""><figcaption>p. 112</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two ways to end the signal <small>p. 110</small></h2>
+      <ul><li><span class="k">Re-uptake</span> into the presynaptic membrane is the majority route.</li><li>Enzymatic inactivation: oxidation by ⟨MAO⟩ (mostly neuronal) and methylation by ⟨COMT⟩ (mostly extraneuronal: liver, kidneys, smooth muscle).</li></ul>
+      <h2>End-products <small>p. 111</small></h2>
+      <ul><li>Dopamine → DOPAC (intraneuronal ⟨MAO⟩) → <span class="k">homovanillic acid</span> (HVA) with ⟨COMT⟩.</li><li>Norepinephrine → DHPG (⟨MAO⟩) → <span class="k">vanillylmandelic acid</span> (VMA) with ⟨COMT⟩.</li><li>CSF HVA indicates dopamine degradation and is decreased in the brains of patients with Parkinson disease.</li></ul>
+      <h2>MAO inhibitors <small>p. 112</small></h2>
+      <ul><li>⟨MAO⟩ acts by oxidative deamination.</li><li>Inhibitors: <span class="k">selegiline</span> and rasagiline.</li><li>Tyramine is normally degraded by ⟨MAO⟩-A.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the end-product in enzymatic inactivation of Norepinephrine? <span class="src">AC77</span><div class="opts"><span>A. Homovanillic acid</span><span>B. Monoamine oxidase</span><span>C. 5-hydroxyindoleacetic acid</span><span>D. 3,4-dihydroxyphenylacetic acid</span><span>E. Vanillylmandelic acid</span></div></li>
+      <li>Which molecular component in cerebrospinal fluid is decreased in the brains of patients with Parkinson’s disease? <span class="src">AC73</span><div class="opts"><span>A. 5-hydroxyindolacetic acid</span><span>B. Normetanephrine</span><span>C. Metanephrine</span><span>D. Vanillylmandelic acid</span><span>E. Homovanillic acid</span></div></li>
+      <li>A female patient was prescribed a drug for her symptoms. Her doctor also told her not to eat cheese because it might cause sudden hypertension. What type of drug was this patient most likely prescribed? <span class="src">AC73 · AC75 · AC77 · AC78</span><div class="opts"><span>A. Anticholinergic drug</span><span>B. MAO inhibitor</span><span>C. Dopamine agonist</span><span>D. Acetylcholinesterase inhibitor</span><span>E. Dopamine receptor antagonist</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Norepinephrine goes through ⟨MAO⟩ to DHPG and then ⟨COMT⟩ to VMA. HVA is the dopamine end-product, and DOPAC is an intermediate.</p>
+    <p><b>2. E</b> CSF homovanillic acid reflects dopamine degradation and falls in Parkinson disease. VMA belongs to norepinephrine.</p>
+    <p><b>3. B</b> MAO inhibitors block tyramine breakdown, so cheese tyramine can cause sudden hypertension. The AC73 stem (cheese, dry-aged beef) recalled only this option.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 34 of 42</span><span><b>Pages 113–115</b> · p. 37</span></div>
+  <h1>Dopamine in disease: first look</h1>
+  <div class="slides">
+    <figure class="slide" data-page="113"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/113.jpg" alt=""><figcaption>p. 113</figcaption></figure>
+    <figure class="slide" data-page="114"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/114.jpg" alt=""><figcaption>p. 114</figcaption></figure>
+    <figure class="slide" data-page="115"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/115.jpg" alt=""><figcaption>p. 115</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Catecholamine neurotransmitters <small>p. 113</small></h2>
+      <ul><li>The two catecholamine neurotransmitters listed are dopamine and norepinephrine.</li></ul>
+      <h2>Clinical applications of dopamine <small>p. 114</small></h2>
+      <ul><li><span class="k">Loss</span> of dopaminergic neurons: Parkinson's disease.</li><li><span class="k">Excess</span> dopaminergic activity in schizophrenia: overstimulation of limbic D2 dopamine receptors.</li><li><span class="k">Amphetamine</span> causes release of dopamine and norepinephrine.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which disease follows loss of dopaminergic neurons, and which follows excess dopaminergic activity? <span class="src">Check</span></li>
+      <li>What does amphetamine do to catecholamines? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Parkinson's disease; schizophrenia.</b> p. 114: loss of dopaminergic neurons gives Parkinson's disease; limbic D2 overstimulation underlies schizophrenia.</p>
+    <p><b>2. causes release of dopamine and norepinephrine.</b> p. 114 states that amphetamine causes release of dopamine and norepinephrine.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 35 of 42</span><span><b>Pages 116–118</b> · p. 38</span></div>
+  <h1>Parkinson's disease features</h1>
+  <div class="slides">
+    <figure class="slide" data-page="116"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/116.jpg" alt=""><figcaption>p. 116</figcaption></figure>
+    <figure class="slide" data-page="117"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/117.jpg" alt=""><figcaption>p. 117</figcaption></figure>
+    <figure class="slide" data-page="118"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/118.jpg" alt=""><figcaption>p. 118</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Disease basics <small>p. 116–117</small></h2>
+      <ul><li>The <span class="k">second most common</span> neurodegenerative disease after Alzheimer's disease.</li><li>Dopaminergic cells of the substantia nigra pars compacta (SNc) degenerate, along with multiple other cell types in the CNS and PNS.</li><li>Dopamine and multiple neurotransmitters are deficient, and symptoms are motor and non-motor.</li></ul>
+      <h2>Motor features <small>p. 118</small></h2>
+      <ul><li><span class="k">Bradykinesia</span> and rest tremor.</li><li>Postural instability and flexed posture.</li><li><span class="k">Freezing of gait</span>.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which brainstem cells degenerate in Parkinson's disease? <span class="src">Check</span></li>
+      <li>Name three motor features shown for Parkinson's disease. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. dopaminergic cells of the substantia nigra pars compacta (SNc).</b> p. 117: dopaminergic cells in the SNc in the brainstem degenerate.</p>
+    <p><b>2. any three: bradykinesia, rest tremor, postural instability, flexed posture, freezing of gait.</b> p. 118 pictures bradykinesia, rest tremor, postural instability, flexed posture and freezing of gait.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 36 of 42</span><span><b>Pages 119–121</b> · p. 39</span></div>
+  <h1>Dopamine pathways and receptors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="119"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/119.jpg" alt=""><figcaption>p. 119</figcaption></figure>
+    <figure class="slide" data-page="120"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/120.jpg" alt=""><figcaption>p. 120</figcaption></figure>
+    <figure class="slide" data-page="121"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/121.jpg" alt=""><figcaption>p. 121</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Four dopamine pathways <small>p. 119</small></h2>
+      <ul><li><span class="k">Nigrostriatal</span>: SNc to striatum, voluntary movement production.</li><li>Mesocortical: VTA to prefrontal cortex, for cognition, memory and learning, and motivation.</li><li>Mesolimbic: VTA to the limbic forebrain, especially the nucleus accumbens, for emotion, perception and reward.</li><li>Tuberoinfundibular: hormonal regulation, where dopamine inhibits prolactin (PRL) release.</li></ul>
+      <h2>Dopamine receptors <small>p. 120</small></h2>
+      <ul><li>D1-like (D1, D5): <span class="k">↑ cAMP</span> and stimulate.</li><li>D2-like (D2, D3, D4): <span class="k">↓ cAMP</span> and inhibit.</li></ul>
+      <h2>Striatal circuit <small>p. 121</small></h2>
+      <ul><li>The SNc supplies the striatum (caudate and putamen).</li><li>The D1 receptor is excitatory, whereas the D2 receptor is inhibitory.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pathway runs from the SNc to the striatum and produces voluntary movement? <span class="src">Check</span></li>
+      <li>Which dopamine receptor family raises cAMP, and which lowers it? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. the nigrostriatal pathway.</b> p. 119 labels the nigrostriatal pathway SNc to striatum, for voluntary movement production.</p>
+    <p><b>2. D1-like raises; D2-like lowers.</b> p. 120: D1-like (D1, D5) ↑ cAMP and stimulate; D2-like (D2, D3, D4) ↓ cAMP and inhibit.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 37 of 42</span><span><b>Pages 122–125</b> · p. 40</span></div>
+  <h1>Levodopa and the blood–brain barrier</h1>
+  <div class="slides">
+    <figure class="slide" data-page="122"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/122.jpg" alt=""><figcaption>p. 122</figcaption></figure>
+    <figure class="slide" data-page="123"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/123.jpg" alt=""><figcaption>p. 123</figcaption></figure>
+    <figure class="slide" data-page="124"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/124.jpg" alt=""><figcaption>p. 124</figcaption></figure>
+    <figure class="slide" data-page="125"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/125.jpg" alt=""><figcaption>p. 125</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The problem <small>p. 122</small></h2>
+      <ul><li>Parkinson's disease is dopamine depletion, so dopamine should be added.</li><li>Dopamine itself is held back by the <span class="k">BBB</span>.</li></ul>
+      <h2>Levodopa route <small>p. 123</small></h2>
+      <ul><li>Levodopa crosses the BBB through the <span class="k">LAT</span> carrier.</li><li>In the brain, ⟨AAAD⟩ converts levodopa to dopamine.</li></ul>
+      <h2>Peripheral conversion and its block <small>p. 124–125</small></h2>
+      <ul><li>⟨AAAD⟩ also converts levodopa to dopamine in the periphery, where dopamine cannot enter the brain.</li><li><span class="k">Carbidopa</span> and benserazide block the peripheral ⟨AAAD⟩ step.</li></ul>
+      <div class="aid"><p>[USMLE] Levodopa is given with a peripheral ⟨decarboxylase⟩ inhibitor so that more levodopa reaches the brain and less dopamine forms outside it.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How could levodopa increase concentration of dopamine in the brain? <span class="gloss">(AC73 Thai stem: how can levodopa increase dopamine in the brain?)</span> <span class="src">AC73 · AC76</span><div class="opts"><span>A. Passively diffuse across blood brain barrier</span><span>B. Pass through blood brain barrier via specific receptor</span><span>C. Levodopa is changed into dopamine before passively diffuse across blood brain barrier</span><span>D. Levodopa is changed into dopamine before pass through blood brain barrier via specific receptor</span><span>E. Bind with albumin and pass across blood brain barrier</span></div></li>
+      <li>What is the reason that gives Levodopa instead of dopamine in treatment of Parkinson's disease? <span class="src">AC71 · AC81</span><div class="opts"><span>A. dopamine can not pass through BBB, but Levodopa can pass through BBB via specific receptor</span><span>B. Levodopa is more potent than dopamine in CNS</span><span>C. Peripheral dopamine causes more side effects</span><span>D. Levodopa is changed into dopamine before passing through blood brain barrier</span><span>E. It binds with albumin and pass across blood brain barrier</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Levodopa crosses the BBB by a specific carrier (the L-system transporter) and is converted to dopamine in the brain. Dopamine itself does not cross. Recall note: the key says “specific receptor”, but the slides show the LAT transporter (carrier); the keyed option is still the intended answer.</p>
+    <p><b>2. A</b> Dopamine cannot cross the BBB, but levodopa does through the LAT carrier. The AC71 recall only noted the answer as “passes the BBB”. Recall note: the key says “specific receptor”; the slides show the LAT transporter.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 37 of 42 (continued)</span><span><b>Pages 122–125</b> · p. 41</span></div>
+  <h1>Levodopa and the blood–brain barrier (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>L-dopa ผ่าน blood-brain barrier ได้อย่างไร <span class="gloss">(How does L-dopa pass the blood–brain barrier?)</span> <span class="src">AC67–71 · AC70</span><div class="opts"><span>A. ผ่าน L-system transporter ของ endothelium ทั้งในด้านที่ติดกับ blood และด้านที่ติดกับ brain แล้วค่อยไป metabolized เป็น dopamine ใน brain <span class="gloss">(crosses by the L-system transporter of the endothelium on both blood and brain sides, then is metabolized to dopamine in the brain)</span></span><span>B. ผ่าน L-system transporter ของ endothelium ในด้านที่ติดกับ blood แล้วถูก metabolized to dopamine ใน endothelial cell แล้ว dopamine ค่อยผ่านจาก endothelium ไป brain <span class="gloss">(enters by the L-system transporter on the blood side, is metabolized to dopamine in the endothelial cell, then dopamine passes into the brain)</span></span><span>C. ถูก metabolize เป็น dopamine ใน blood ก่อน แล้ว ค่อยถูกลำเลียงผ่าน transporter in endothelium เข้า brain <span class="gloss">(is metabolized to dopamine in the blood first, then carried across by an endothelial transporter)</span></span><span>D. L-dopa แพร่จาก blood เข้าไปใน brain เลย <span class="gloss">(diffuses straight from blood into the brain)</span></span></div></li>
+      <li>What is the treatment of Parkinson’s disease? (modified choices) <span class="src">AC79</span><div class="opts"><span>A. Dopamine</span><span>B. Acetylcholine</span><span>C. Tryptophan</span><span>D. Levodopa</span><span>E. Glutamate</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Levodopa uses the LAT (L-system) carrier into the brain, where ⟨AAAD⟩ makes dopamine. Dopamine formed in blood cannot cross. Recall note: AC70 printed this item without a key; the lecture supports A.</p>
+    <p><b>2. D</b> Levodopa, the dopamine precursor that crosses the BBB, is the Parkinson's treatment. Dopamine itself cannot enter the brain, and the others are not dopaminergic replacement.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 38 of 42</span><span><b>Pages 126–129</b> · p. 42</span></div>
+  <h1>Parkinson drugs; dopamine–ACh</h1>
+  <div class="slides">
+    <figure class="slide" data-page="126"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/126.jpg" alt=""><figcaption>p. 126</figcaption></figure>
+    <figure class="slide" data-page="127"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/127.jpg" alt=""><figcaption>p. 127</figcaption></figure>
+    <figure class="slide" data-page="128"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/128.jpg" alt=""><figcaption>p. 128</figcaption></figure>
+    <figure class="slide" data-page="129"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/129.jpg" alt=""><figcaption>p. 129</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Where Parkinson's drugs act <small>p. 126</small></h2>
+      <ul><li>Benserazide and carbidopa inhibit the peripheral ⟨decarboxylase⟩.</li><li>Entacapone, opicapone and tolcapone inhibit ⟨COMT⟩.</li><li>Rasagiline, selegiline and safinamide inhibit ⟨MAO⟩-B.</li><li><span class="k">Dopamine agonists</span>: pramipexole, ropinirole and piribedil at D2; apomorphine and rotigotine at D2 and D1.</li></ul>
+      <h2>Dopamine and acetylcholine <small>p. 127–129</small></h2>
+      <ul><li>Before levodopa, a centrally acting <span class="k">anticholinergic</span> (muscarinic antagonist) was commonly used to relieve parkinsonism.</li><li>Normally dopamine from the nigrostriatal neuron sends an inhibitory signal to the cholinergic interneuron.</li><li>In Parkinson's disease that inhibition is lost, giving motor behavior impairment.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which drug class acts on ⟨COMT⟩ in Parkinson's disease? <span class="src">Check</span></li>
+      <li>What was used to relieve parkinsonism before levodopa? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. entacapone, opicapone and tolcapone.</b> p. 126 lists entacapone, opicapone and tolcapone as ⟨COMT⟩ inhibitors.</p>
+    <p><b>2. a centrally acting anticholinergic (muscarinic antagonist).</b> pp. 127 and 129 describe the anticholinergic agent as the main treatment before levodopa.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 39 of 42</span><span><b>Pages 130–133</b> · p. 43</span></div>
+  <h1>Schizophrenia and antipsychotics</h1>
+  <div class="slides">
+    <figure class="slide" data-page="130"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/130.jpg" alt=""><figcaption>p. 130</figcaption></figure>
+    <figure class="slide" data-page="131"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/131.jpg" alt=""><figcaption>p. 131</figcaption></figure>
+    <figure class="slide" data-page="132"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/132.jpg" alt=""><figcaption>p. 132</figcaption></figure>
+    <figure class="slide" data-page="133"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/133.jpg" alt=""><figcaption>p. 133</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Excess dopamine in schizophrenia <small>p. 130–131</small></h2>
+      <ul><li>Excessive dopaminergic effect in the <span class="k">mesolimbic</span> pathway causes psychotic symptoms: hallucination, delusion and disorganized thought.</li></ul>
+      <h2>Antipsychotic drugs <small>p. 132</small></h2>
+      <ul><li>A pure D2 antagonist at that pathway gives reduced positive symptoms.</li></ul>
+      <h2>Side effects of D2 blockade <small>p. 133</small></h2>
+      <ul><li>D2 blockade in the nigrostriatal pathway produces extrapyramidal side effects (<span class="k">EPS</span>) and parkinsonism.</li><li>An <span class="k">anticholinergic drug</span> reduces EPS and parkinsonism from antipsychotics.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เป็น parkinson's disease ให้อะไรแล้วอาการแย่ลง <span class="gloss">(AC74 Thai stem: in a patient with Parkinson's disease, what given makes symptoms worse? AC73 asked antipsychotic versus muscarinic antagonist.)</span> <span class="src">AC73 · AC74</span><div class="opts"><span>A. Levodopa</span><span>B. MAO inhibitor</span><span>C. Dopamine agonist</span><span>D. Anticholinergic</span><span>E. Dopamine antagonist</span></div></li>
+      <li>A medical student accidentally took the medications prescribed for his grandmother. Later, he developed symptoms of Parkinson’s disease. Which drug did he most likely take? <span class="src">AC77 · AC78</span><div class="opts"><span>A. GABA agonist</span><span>B. Anticholinergic drug</span><span>C. Dopamine agonist</span><span>D. Dopamine antagonist</span><span>E. Depolarizing neuromuscular blocking agents</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S6E3 “I Always Feel Like Somebody's Watchin' Me” (schizophrenia): Tom Crowley, a paranoid schizophrenic, will not trust the doctors treating his mother after a car accident.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Dopamine antagonists (antipsychotics) block D2 receptors and worsen parkinsonism. Levodopa, MAO inhibitors, agonists and anticholinergics help Parkinson disease.</p>
+    <p><b>2. D</b> A dopamine antagonist (antipsychotic) blocks D2 receptors and causes parkinsonism. An anticholinergic would relieve it.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 39 of 42 (continued)</span><span><b>Pages 130–133</b> · p. 44</span></div>
+  <h1>Schizophrenia and antipsychotics (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient presents with schizophrenia. After taking antipsychotic drug, he shows motor slowness and generaized muscle rigidity. Which of the following drug needed to relieving his motor symptoms? <span class="src">AC75 · AC76</span><div class="opts"><span>A. Levodopa</span><span>B. MAO inhibitor</span><span>C. Dopamine agonist</span><span>D. Anticholinergic</span><span>E. Dopamine antagonist</span></div></li>
+      <li>Which association is true? <span class="src">AC71</span><div class="opts"><span>A. Schizophrenia - excessive dopamine in mesolimbic system</span><span>B. Parkinson - Ach depletion in nigrostriatal pathway</span><span>C. Alzhimer - dopamine depletion in striatum</span><span>D. Organophosphate intoxication - Ach depletion in synapse</span><span>E. Botulinum - Excessive Ach in NMJ</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Antipsychotic parkinsonism comes from D2 blockade; an anticholinergic drug reduces EPS. Levodopa and dopamine agonists could worsen psychosis.</p>
+    <p><b>2. A</b> Schizophrenia reflects excessive mesolimbic dopamine. Parkinson disease is dopamine loss, Alzheimer is cholinergic loss, and organophosphate gives excess ACh.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 40 of 42</span><span><b>Pages 134–136</b> · p. 45</span></div>
+  <h1>Tyramine and noradrenergic system</h1>
+  <div class="slides">
+    <figure class="slide" data-page="134"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/134.jpg" alt=""><figcaption>p. 134</figcaption></figure>
+    <figure class="slide" data-page="135"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/135.jpg" alt=""><figcaption>p. 135</figcaption></figure>
+    <figure class="slide" data-page="136"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/136.jpg" alt=""><figcaption>p. 136</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Termination at the synapse <small>p. 135</small></h2>
+      <ul><li>Reuptake by the dopamine transporter (DAT) and norepinephrine transporter (NET).</li><li>Degradation by ⟨COMT⟩ and ⟨MAO⟩.</li><li>⟨MAO⟩-A acts on DA, NE and 5-HT, whereas ⟨MAO⟩-B acts on <span class="k">DA only</span>.</li></ul>
+      <h2>Cheese reaction <small>p. 135</small></h2>
+      <ul><li>Normally tyramine is degraded by ⟨MAO⟩.</li><li>With ⟨MAO⟩ inhibition, tyramine can cause a <span class="k">hypertensive crisis</span>.</li><li>Tyramine enters peripheral nerve terminals and replaces catecholamines, so <span class="k">circulating catecholamines</span> surge.</li></ul>
+      <h2>Noradrenergic projections <small>p. 136</small></h2>
+      <ul><li>The locus coeruleus sends the <span class="k">dorsal noradrenergic bundle</span> forward for attention, arousal and vigilance.</li><li>Projections to the cerebellum serve posture and balance.</li><li>Projections to the medulla and spinal cord serve pain modulation.</li></ul>
+      <div class="aid"><p>x.) not ⟨MAO⟩-A: ⟨MAO⟩-B acts only on dopamine, whereas ⟨MAO⟩-A acts on dopamine, norepinephrine and serotonin.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why can cheese cause a hypertensive crisis in a patient taking an MAO inhibitor? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. tyramine is not degraded and replaces catecholamines in nerve terminals, causing a catecholamine surge.</b> p. 135 explains tyramine entering terminals and replacing catecholamines, surging circulating catecholamines.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 41 of 42</span><span><b>Pages 137–138</b> · p. 46</span></div>
+  <h1>Serotonin synthesis, projections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="137"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/137.jpg" alt=""><figcaption>p. 137</figcaption></figure>
+    <figure class="slide" data-page="138"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/138.jpg" alt=""><figcaption>p. 138</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Synthesis and inactivation <small>p. 137</small></h2>
+      <ul><li>Tryptophan enters the serotonergic neuron.</li><li>⟨Tryptophan hydroxylase⟩ (<span class="k">rate limiting</span>) → 5-hydroxytryptophan.</li><li>⟨Aromatic L-amino acid decarboxylase⟩ → serotonin (5-hydroxytryptamine, 5-HT).</li><li>VMAT loads 5-HT into vesicles, the 5-HT<sub>1D</sub> autoreceptor senses release, the 5-HT transporter takes it back, and ⟨MAO⟩ degrades it.</li></ul>
+      <h2>Central projections <small>p. 138</small></h2>
+      <ul><li>Serotonergic neurons sit in the <span class="k">raphe nuclei</span>.</li><li>They control mood, impulse, eating, sleep, vascular tone and pain signal transmission.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Patients with depression lack which substrate that is use to create neurotransmitter? <span class="src">AC75</span><div class="opts"><span>A. Acetylcholine</span><span>B. Tyrosine</span><span>C. Tryptophan</span><span>D. Glutamine</span><span>E. Alpha-ketoglutarate</span></div></li>
+      <li>Raphe nuclei ใช้ neurotransmitter อะไร <span class="gloss">(Which neurotransmitter do the raphe nuclei use?)</span> <span class="src">AC67–71</span><div class="opts"><span>A. Histamine</span><span>B. Norepinephrine</span><span>C. Dopamine</span><span>D. Serotonin</span><span>E. Acetylcholine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Serotonin is made from tryptophan via ⟨tryptophan hydroxylase⟩. The tryptophan–depression link is not on the slides (not in the handout).</p>
+    <p><b>2. D</b> The raphe nuclei are the serotonergic projection source for mood, impulse, eating and sleep. Locus coeruleus, not raphe, is noradrenergic.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Topic 42 of 42</span><span><b>Pages 139–140</b> · p. 47</span></div>
+  <h1>Serotonin receptors and drugs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="139"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/139.jpg" alt=""><figcaption>p. 139</figcaption></figure>
+    <figure class="slide" data-page="140"><img src="13-neurobiochemistry-and-neurotransmitters-handoutPM-slides/140.jpg" alt=""><figcaption>p. 140</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>5-HT receptor families <small>p. 139</small></h2>
+      <ul><li>5-HT<sub>1</sub> and 5-HT<sub>5</sub> are G-protein coupled and inhibitory.</li><li>5-HT<sub>2</sub>, 5-HT<sub>4</sub>, 5-HT<sub>6</sub> and 5-HT<sub>7</sub> are G-protein coupled and excitatory.</li><li><span class="k">5-HT<sub>3</sub></span> is the ligand-gated cation channel and is excitatory.</li></ul>
+      <h2>Drugs on NE and 5-HT transporters <small>p. 140</small></h2>
+      <ul><li>SNRIs (venlafaxine, duloxetine) and tricyclics (nortriptyline, amitriptyline) target <span class="k">NET and SERT</span>.</li><li>SSRIs (fluoxetine, sertraline) target <span class="k">SERT</span>, for mood problems, depression, anxiety and obsession-compulsion.</li><li>SNRIs and tricyclics are used for mood problems, depression, anxiety and chronic pain.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which 5-HT receptor is a ligand-gated cation channel? <span class="src">Check</span></li>
+      <li>Which transporter do SSRIs target, and which two do SNRIs target? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 5-HT3.</b> p. 139 lists 5-HT3 as the ligand-gated cation channel; the others are G-protein coupled.</p>
+    <p><b>2. SERT; NET and SERT.</b> p. 140: SSRIs target SERT; SNRIs target NET and SERT.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Summary 1 of 2</span><span><b>Pages 4–39</b> · p. 48</span></div>
+  <h1>Summary 1: metabolism of the nervous system</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Cells, myelin and demyelination <small>p. 4–22</small></h2>
+      <ul><li>Oligodendrocytes make CNS myelin and Schwann cells make PNS myelin, while <span class="k">microglia</span> are the CNS macrophages.</li><li>Myelin is 70% lipid, and <span class="k">cerebroside</span> level tracks the amount of myelin.</li><li>Guillain–Barré syndrome: antibodies to gangliosides attack PNS myelin.</li><li>Multiple sclerosis: immune attack on myelin and oligodendrocytes in the CNS.</li></ul>
+      <h2>Brain fuel and the barrier <small>p. 24–39</small></h2>
+      <ul><li>The brain is 2% of body weight but uses 20% of oxygen and 25% of glucose.</li><li>GLUT-1 carries glucose across the BBB, and the L-system (<span class="k">LAT1</span>) carries large neutral amino acids.</li><li>GLUT-1 deficiency: low CSF glucose with normal blood glucose, treated with a ketogenic diet.</li><li>In starvation ketone bodies supply <span class="k">2/3</span> of brain energy.</li><li>Astrocytes run {glycolysis} and pass lactate to neurons, which run the {TCA cycle} and {oxidative phosphorylation}.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which transporter carries large neutral amino acids across the BBB? <span class="src">Check</span></li>
+      <li>Think: Why does a ketogenic diet help a child with GLUT-1 deficiency? <span class="src">Check</span></li>
+      <li>Think: A patient has ascending leg weakness after a diarrheal illness. Which molecules do the autoantibodies target? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> LAT1, the L-system carrier. p. 29 lists it for phenylalanine, tyrosine, tryptophan and other large neutral amino acids.</p>
+    <p><b>2.</b> Ketone bodies fuel the brain and spare its glucose requirement, which the faulty GLUT-1 cannot meet (p. 30).</p>
+    <p><b>3.</b> Gangliosides of peripheral nerves, through molecular mimicry with a pathogen (p. 21).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neurobiochemistry &amp; neurotransmitters · Summary 2 of 2</span><span><b>Pages 41–140</b> · p. 49</span></div>
+  <h1>Summary 2: neurotransmitters</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Glutamate, GABA and acetylcholine <small>p. 48–105</small></h2>
+      <ul><li>Glutamate is the main excitatory transmitter, and excess drives Ca<sup>2+</sup> <span class="k">excitotoxicity</span>.</li><li>GABA<sub>A</sub> is enhanced by barbiturates, benzodiazepines and ethanol.</li><li>NMJ failure points: botulism blocks ACh release (SNARE), snake alpha-neurotoxin blocks nAChR, myasthenia gravis has nAChR antibodies, organophosphates inactivate ⟨AChE⟩.</li><li>Organophosphorus poisoning gives muscarinic, nicotinic and central effects, while <span class="k">⟨AChE⟩ inhibitors</span> only partly help Alzheimer's disease.</li></ul>
+      <h2>Monoamines <small>p. 107–140</small></h2>
+      <ul><li>Tyrosine → L-DOPA → dopamine → norepinephrine → epinephrine, with ⟨tyrosine hydroxylase⟩ rate-limiting.</li><li>Parkinson's disease: <span class="k">levodopa</span> crosses the BBB by LAT, and carbidopa blocks peripheral ⟨AAAD⟩.</li><li>Schizophrenia has excess mesolimbic dopamine, and D2 antagonists cause EPS that an anticholinergic relieves.</li><li>⟨MAO⟩ inhibitors plus tyramine risk a hypertensive crisis, and serotonin is made from <span class="k">tryptophan</span>.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which NMJ disorder is caused by autoantibodies to the nicotinic receptor? <span class="src">Check</span></li>
+      <li>Think: Why is carbidopa given together with levodopa? <span class="src">Check</span></li>
+      <li>Think: Why does an antipsychotic cause parkinsonism, and what relieves it? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Myasthenia gravis (p. 84), with a decremental response on repetitive nerve stimulation.</p>
+    <p><b>2.</b> It blocks peripheral ⟨AAAD⟩, so less levodopa becomes dopamine outside the brain (p. 124–125).</p>
+    <p><b>3.</b> D2 blockade in the nigrostriatal pathway; an anticholinergic drug reduces it (p. 133).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

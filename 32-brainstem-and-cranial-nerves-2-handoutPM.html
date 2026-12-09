@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brainstem &amp; cranial nerves II · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Brainstem &amp; cranial nerves II</h1>
+  <p class="meta">Sithiporn Agthong MD, PhD · Department of Anatomy, Faculty of Medicine, CU</p>
+  <p class="meta">Source: 2026APR16 Brainstem 2-slide.pdf (27 pages, PDF page numbering used)</p>
+  <p class="meta">11 topics · 21 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/32-brainstem-and-cranial-nerves-2-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h2m2 0h1m3 0h1m1 0h1m1 0h2m4 0h1m7 0h7m-41 1h1m5 0h1m1 0h2m5 0h3m1 0h2m3 0h1m3 0h1m1 0h2m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m1 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h1m6 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m2 0h3m3 0h2m1 0h2m1 0h3m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m6 0h6m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h2m2 0h3m2 0h3m2 0h6m2 0h1m-32 1h1m2 0h8m4 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m3 0h1m2 0h1m1 0h3m-38 1h2m3 0h5m3 0h2m1 0h1m2 0h2m2 0h2m1 0h3m3 0h2m-37 1h7m1 0h4m2 0h1m1 0h3m1 0h1m2 0h1m3 0h4m5 0h1m1 0h1m-39 1h1m2 0h1m1 0h1m1 0h4m1 0h4m1 0h1m2 0h1m1 0h3m1 0h1m2 0h4m1 0h4m-36 1h1m3 0h5m2 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h2m3 0h1m1 0h1m-34 1h1m1 0h2m2 0h3m1 0h1m5 0h4m9 0h1m2 0h1m1 0h3m2 0h1m-41 1h1m3 0h1m1 0h2m2 0h1m1 0h2m2 0h1m2 0h2m2 0h9m1 0h2m5 0h1m-41 1h2m1 0h1m1 0h1m3 0h1m3 0h2m1 0h1m3 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-41 1h2m4 0h1m1 0h1m5 0h2m6 0h1m2 0h3m3 0h3m-33 1h2m2 0h1m11 0h3m1 0h2m4 0h1m1 0h5m2 0h2m-37 1h2m3 0h1m3 0h1m1 0h1m2 0h1m1 0h3m3 0h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m-39 1h1m1 0h1m2 0h4m1 0h5m2 0h1m1 0h1m3 0h1m4 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-41 1h1m5 0h6m1 0h1m1 0h2m1 0h1m2 0h1m3 0h1m2 0h2m3 0h3m1 0h2m-38 1h2m6 0h1m3 0h3m3 0h1m1 0h5m1 0h1m2 0h3m2 0h4m-38 1h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-31 1h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m6 0h1m1 0h1m4 0h2m2 0h1m-41 1h1m1 0h2m2 0h1m1 0h1m5 0h3m2 0h1m4 0h1m2 0h1m3 0h2m1 0h2m1 0h1m-37 1h1m2 0h2m1 0h3m2 0h1m2 0h1m1 0h2m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-39 1h3m1 0h1m3 0h1m1 0h3m1 0h2m1 0h3m3 0h4m1 0h8m2 0h1m-40 1h3m1 0h1m2 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2m1 0h4m-39 1h1m3 0h1m2 0h1m2 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m-40 1h2m2 0h2m1 0h1m4 0h1m7 0h1m1 0h5m1 0h4m2 0h1m1 0h4m-40 1h3m1 0h4m2 0h1m2 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h5m1 0h1m6 0h1m-41 1h2m3 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h2m2 0h1m2 0h1m2 0h2m1 0h4m-41 1h2m1 0h1m1 0h3m3 0h3m3 0h1m6 0h1m1 0h1m1 0h2m2 0h9m-33 1h4m1 0h2m1 0h5m2 0h1m1 0h3m1 0h2m1 0h1m3 0h2m-38 1h7m1 0h1m2 0h1m4 0h1m4 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h4m-40 1h1m5 0h1m1 0h6m2 0h1m1 0h2m5 0h1m1 0h1m1 0h1m2 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h7m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m3 0h11m2 0h1m3 0h1m-40 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h2m2 0h1m5 0h1m1 0h3m3 0h1m1 0h2m1 0h1m1 0h1m-41 1h1m5 0h1m2 0h4m1 0h7m2 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m-41 1h7m1 0h7m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m3 0h1m3 0h2"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Levels of the cranial nerve nuclei</td><td>2–3</td><td>2</td></tr>
+    <tr><td>2</td><td>Cranial nerve palsies by brainstem level</td><td>4–5</td><td>3</td></tr>
+    <tr><td>3</td><td>Medial and lateral structures; arterial supply</td><td>6–7</td><td>4</td></tr>
+    <tr><td>4</td><td>Extrinsic versus intrinsic brainstem lesions</td><td>8</td><td>5</td></tr>
+    <tr><td>5</td><td>Midbrain lesions: Parinaud and Weber syndromes</td><td>10–11</td><td>6</td></tr>
+    <tr><td>6</td><td>Uncal herniation</td><td>12–13</td><td>7</td></tr>
+    <tr><td>7</td><td>Medial and lateral inferior pontine syndromes</td><td>15–16</td><td>8</td></tr>
+    <tr><td>8</td><td>Locked-in syndrome (pseudocoma)</td><td>17</td><td>9</td></tr>
+    <tr><td>9</td><td>Medial and lateral medullary syndromes</td><td>19–20</td><td>10</td></tr>
+    <tr><td>10</td><td>Coma and the clinical criteria of brain death</td><td>22–23</td><td>11</td></tr>
+    <tr><td>11</td><td>Doll’s eyes, ancillary tests and causes of brain death</td><td>24–27</td><td>12</td></tr>
+    <tr><td></td><td>Summary 1: levels, localization and herniation</td><td>2–13</td><td>13</td></tr>
+    <tr><td></td><td>Summary 2: pons, medulla and brain death</td><td>15–27</td><td>14</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 1 of 11</span><span><b>Pages 2–3</b> · p. 2</span></div>
+  <h1>Levels of the cranial nerve nuclei</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Midbrain <small>p2</small></h2>
+      <ul>
+        <li>Superior colliculus level:<ul><li>Edinger-Westphal nucleus (CN III): <span class="k">parasympathetic</span> of CN III</li><li>Oculomotor nucleus (CN III): extraocular muscles except SO and LR</li></ul></li>
+        <li>Inferior colliculus level: <span class="k">trochlear</span> nucleus (CN IV), motor to superior oblique</li>
+      </ul>
+      <h2>Midpons (CN V nuclei) <small>p2</small></h2>
+      <ul>
+        <li>Mesencephalic nucleus: proprioceptive sensation of face; extends to rostral pons and midbrain</li>
+        <li>Chief (main) sensory nucleus: <span class="k">fine touch</span> of face</li>
+        <li>Nucleus of the spinal tract: <span class="k">pain</span> of face; extends to caudal pons, medulla and upper cervical cord</li>
+        <li>Motor nucleus: muscles of <span class="k">mastication</span></li>
+      </ul>
+      <h2>Caudal pons and pontomedullary junction <small>p3</small></h2>
+      <ul>
+        <li>Abducens nucleus (CN VI): motor to <span class="k">lateral rectus</span></li>
+        <li>Parabducens nucleus (PPRF, CN VI): <span class="k">horizontal conjugate eye movement</span></li>
+        <li>Facial nucleus (CN VII): motor to facial muscles</li>
+        <li>Superior salivatory nucleus (CN VII): lacrimal, submandibular and sublingual glands</li>
+        <li>Pontomedullary junction: inferior salivatory nucleus (CN IX), <span class="k">parotid gland</span></li>
+      </ul>
+      <h2>Medulla and cervical cord <small>p3</small></h2>
+      <ul>
+        <li>Nucleus ambiguus (CN IX, X and cranial part of XI): muscles of <span class="k">pharynx and larynx</span></li>
+        <li>Dorsal motor nucleus of CN X: <span class="k">parasympathetic</span> of CN X</li>
+        <li>Hypoglossal nucleus (CN XII): tongue muscles</li>
+        <li>Solitary nucleus (CN VII, IX, X): <span class="k">taste and visceral sensation</span></li>
+        <li>Cervical cord: accessory nucleus (spinal part of CN XI), motor to <span class="k">trapezius and sternocleidomastoid</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which nucleus supplies the lateral rectus, and at which level of the brainstem does it lie? <span class="src">Check</span></li>
+      <li>Which nucleus sends parasympathetic secretomotor fibres to the parotid gland, and where does it lie? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Abducens nucleus (CN VI), in the caudal pons.</p>
+    <p><b>2.</b> Inferior salivatory nucleus (CN IX), at the pontomedullary junction.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 2 of 11</span><span><b>Pages 4–5</b> · p. 3</span></div>
+  <h1>Cranial nerve palsies by brainstem level</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Midbrain (CN III and IV) <small>p4</small></h2>
+      <ul>
+        <li>CN III: diplopia, <span class="k">lateral squint</span>, ptosis, dilated pupil, ↓ light reflex</li>
+        <li>CN IV: difficulty looking down, especially going <span class="k">downstairs</span></li>
+      </ul>
+      <h2>Mid-pons and caudal pons <small>p4</small></h2>
+      <ul>
+        <li>CN V (mid-pons): ↓ sensation of face, ↓ <span class="k">corneal reflex</span></li>
+        <li>CN VI (caudal pons): diplopia, <span class="k">medial squint</span></li>
+        <li>CN VII (caudal pons): weakness of ipsilateral facial muscles</li>
+        <li>CN VIII (caudal pons): <span class="k">neurosensory hearing loss</span></li>
+      </ul>
+      <h2>Medulla (CN IX to XII) <small>p4</small></h2>
+      <ul>
+        <li>CN IX and X: ↓ gag reflex, <span class="k">uvula deviation</span> (contralateral), hoarseness</li>
+        <li>CN XI: weakness of trapezius and sternocleidomastoid</li>
+        <li>CN XII: ipsilateral <span class="k">tongue atrophy</span> and deviation to the same side</li>
+      </ul>
+      <h2>Alternating hemianesthesia <small>p5</small></h2>
+      <ul>
+        <li>Pattern from the spinal nucleus of CN V and the lateral spinothalamic tract, drawn at mid pons</li>
+        <li><span class="k">Ipsilateral face</span> with contralateral body: alternating hemianesthesia</li>
+        <li>Contralateral face with contralateral body: <span class="k">contralateral hemianesthesia</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 25 years old man has diplopia and missing steps when walking down the stairs. What nerve is likely to paralyzed? <span class="src">AC72</span>
+        <div class="opts"><span>A. optic nerve</span><span>B. oculomotor nerve</span><span>C. trochlear nerve</span><span>D. abducen nerve</span><span>E. facial nerve</span></div></li>
+      <li>Footballer โดนกระแทกที่หัว His head titled to the periphery. Vertical diplopia ตอนลงบันได อะไรเสีย <span class="gloss">(A footballer is hit on the head; vertical diplopia when going downstairs. Which nerve is lost?)</span> <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. CN III</span><span>B. CN IV</span><span>C. CN V</span><span>D. CN VI</span><span>E. CN VII</span></div></li>
+      <li>A 25-year-old man has been carried to the emergency room. He has ptosis, pupil dilation, no motor &amp; sensory loss. Lesion? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. CN III</span><span>B. CN V</span><span>C. CN VII</span><span>D. CN IX</span><span>E. CN XI</span></div></li>
+      <li>A 60-year-old man มีhypertension มาด้วยอาการ bilateral weakness of both arms and legs, quadriparesis, medial squint of both eyes. Where is the lesion? <span class="gloss">(A 60-year-old man who has hypertension presents with bilateral weakness of both arms and legs, quadriparesis and medial squint of both eyes. Where is the lesion?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. midpons</span><span>B. midbrain</span><span>C. rostral pons</span><span>D. caudal pons</span><span>E. rostral medulla</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Trochlear (CN IV) palsy gives difficulty looking down, especially going downstairs; oculomotor palsy gives ptosis and a dilated pupil instead.</p>
+    <p><b>2. B</b> CN IV: trouble looking down going downstairs. CN VI palsy gives medial squint instead. The stem wording varies slightly between years.</p>
+    <p><b>3. A</b> Ptosis with a dilated pupil is CN III (midbrain); CN V, VII, IX and XI do not give this pair.</p>
+    <p><b>4. D</b> Medial squint means a CN VI palsy, and CN VI is at the caudal pons; midpons is CN V, midbrain CN III and IV.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 3 of 11</span><span><b>Pages 6–7</b> · p. 4</span></div>
+  <h1>Medial and lateral structures; arterial supply</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Medial structures (the lecture’s rule of 4) <small>p6</small></h2>
+      <ul>
+        <li>All begin with M:<ul><li>Motor pathway (<span class="k">pyramidal tract</span>)</li><li><span class="k">Medial lemniscus</span></li><li>Motor nuclei and CNs: CN 3, 6 and 12</li></ul></li>
+        <li>CN 5, 7, 9, 10 and 11 lie in the lateral brainstem</li>
+      </ul>
+      <h2>Lateral structures <small>p6</small></h2>
+      <ul>
+        <li>All begin with S:<ul><li><span class="k">Spinocerebellar</span> pathways</li><li>Spinothalamic pathway</li><li>Sensory nucleus of CN V and VIII</li><li><span class="k">Sympathetic</span> pathway</li></ul></li>
+      </ul>
+      <h2>Arterial supply by level <small>p7</small></h2>
+      <ul>
+        <li>Paramedian branches:<ul><li>Rostral pons, midpons, caudal pons: paramedian branches of basilar a.</li><li>Medulla: <span class="k">anterior spinal a.</span></li></ul></li>
+        <li>Circumferential branches:<ul><li>Midbrain: posterior cerebral a.</li><li>Rostral pons: superior cerebellar a.</li><li>Midpons: short circumferential branches of basilar a.</li><li>Caudal pons: <span class="k">AICA</span></li><li>Medulla: <span class="k">PICA</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In a course of the corticospinal tract through the brainstem, which groups of the cranial nerves is closely related to it? <span class="src">AC76</span>
+        <div class="opts"><span>A. CN II, IV, V</span><span>B. CN III, V, VI</span><span>C. CN III, V, XII</span><span>D. CN III, VI, VII</span><span>E. CN III, VI, XII</span></div></li>
+      <li>Which artery gives the circumferential branch to the medulla, and which gives its paramedian branch? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Medial structures include the pyramidal tract and CN 3, 6 and 12; CN 5, 7, 9, 10 and 11 are lateral.</p>
+    <p><b>2.</b> PICA (circumferential) and the anterior spinal artery (paramedian).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 4 of 11</span><span><b>Pages 8</b> · p. 5</span></div>
+  <h1>Extrinsic versus intrinsic brainstem lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Extrinsic lesions <small>p8</small></h2>
+      <ul>
+        <li><span class="k">Multiple CN palsies</span></li>
+        <li>Unilateral hearing loss</li>
+        <li>No or late long-tract signs: hemiparesis, hemianesthesia</li>
+        <li>Cerebellopontine angle is the extrinsic site circled</li>
+      </ul>
+      <h2>Intrinsic lesions <small>p8</small></h2>
+      <ul>
+        <li>Early presence of long-tract signs</li>
+        <li><span class="k">No hearing loss</span></li>
+        <li>Early <span class="k">deterioration of consciousness</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is not a sign or symptom of intrabrainstem lesion ? <span class="src">AC74 · AC77</span>
+        <div class="opts"><span>A. Unconciousness</span><span>B. Decerebrate rigidity</span><span>C. Neurosensory hearing loss</span><span>D. Alternating hemiparesis</span><span>E. Loss of conjugated eyes moment</span></div></li>
+      <li>A patient has left facial hypalgesia, left facial palsy (LMN type) and left neurosensory hearing loss. Where is the location of lesion? <span class="src">AC67–71 · AC76 · AC78</span>
+        <div class="opts"><span>A. Diencephalon</span><span>B. Tectum of midbrain</span><span>C. Interpeduncular fossa</span><span>D. Cerebellopontine angle</span><span>E. Internal acoustic meatus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Unilateral hearing loss marks an extrinsic lesion; intrinsic lesions give early long-tract signs and early loss of consciousness, with no hearing loss.</p>
+    <p><b>2. D</b> Hearing loss plus several CN signs means an extrinsic lesion at the cerebellopontine angle. Recall note: AC76 key printed A, C; lecturer key D.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 5 of 11</span><span><b>Pages 10–11</b> · p. 6</span></div>
+  <h1>Midbrain lesions: Parinaud and Weber syndromes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Midbrain lesions: causes <small>p10</small></h2>
+      <ul>
+        <li>Occlusion of the mesencephalic branches of the posterior cerebral artery</li>
+        <li>Aneurysms of the posterior cerebral arterial circle</li>
+        <li>Tumors of the pineal region</li>
+        <li>Hydrocephalus</li>
+      </ul>
+      <h2>Posterior midbrain (Parinaud) syndrome <small>p10</small></h2>
+      <ul>
+        <li>Frequent cause: <span class="k">pinealoma</span> or germinoma of the pineal region</li>
+        <li>Superior colliculus and pretectal area (compression of tectum):<ul><li>Impaired <span class="k">upward gaze</span> (the text also lists paralysis of downward gaze)</li><li>Absence of convergence</li><li>Pupillary disturbances, light reflex (including accommodation)</li></ul></li>
+        <li>Cerebral aqueduct: noncommunicating hydrocephalus from the pineal tumor</li>
+      </ul>
+      <h2>Medial midbrain (Weber) syndrome <small>p11</small></h2>
+      <ul>
+        <li>Cause: occlusion of midbrain branches of the posterior cerebral artery; aneurysms of the cerebral arterial circle</li>
+        <li>Oculomotor nerve roots (intra-axial fibers) involved</li>
+        <li>Corticobulbar tracts: contralateral weakness of the lower face (CN VII), facial palsy of <span class="k">UMN type</span></li>
+        <li>Corticospinal tracts: <span class="k">contralateral hemiparesis</span> of trunk and limbs</li>
+        <li>Also named alternating (superior) oculomotor hemiplegia</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 12-year-old boy is brought to the physician because of a history of headaches and a 6-day history of nausea and vomiting. Examination shows bilateral papilledema. He walks with a wide-based gait. An MRI of the brain shows a tumor in the pineal region compressing the brainstem and leading to hydrocephalus. This patient most likely has impairment of which of the following oculomotor functions? <span class="src">AC76</span>
+        <div class="opts"><span>A. Abduction</span><span>B. Horizontal pursuit</span><span>C. Optokinetic nystagmus</span><span>D. Upward gaze</span><span>E. Vestibulo-ocular reflex</span></div></li>
+      <li>A 60-year-old female presented with contralateral hemiplegia and ipsilateral ptosis, mydriasis and lateral squint of ipsilateral eye. Which condition describe this syndrome? <span class="src">AC76</span>
+        <div class="opts"><span>A. Horner's syndrome</span><span>B. Wallenberg syndrome</span><span>C. Abducens hemiplegia alternans</span><span>D. Oculomotor hemiplegia alternans</span><span>E. Hypoglossal hemiplegia alternans</span></div></li>
+      <li>Which function is not likely impaired in the Parinaud syndrome? <span class="src">AC78 · AC79</span>
+        <div class="opts"><span>A. Lateral gaze</span><span>B. Upward gaze</span><span>C. Pupillary light reflex</span><span>D. Convergence of eyes</span><span>E. Accommodation reflex</span></div></li>
+      <li>The patient has impairment of upward gaze with convergence and light reflex. Where is the most lesion likely at? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Pons</span><span>B. Midbrain</span><span>C. Medulla</span><span>D. Frontal eye field</span><span>E. Thalamus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> A pineal-region tumor compressing the tectum gives Parinaud syndrome: paralysis of upward gaze, absent convergence and pupillary disturbance.</p>
+    <p><b>2. D</b> Oculomotor roots plus corticospinal tract give ipsilateral CN III signs with contralateral hemiplegia: alternating (superior) oculomotor hemiplegia (Weber syndrome).</p>
+    <p><b>3. A</b> Parinaud syndrome impairs upward gaze, convergence and the light and accommodation reflexes; lateral gaze (PPRF, caudal pons) is spared.</p>
+    <p><b>4. B</b> Parinaud syndrome (posterior midbrain) impairs upward gaze, convergence and light reflex. Recall note: AC80 short key says medulla; its long key says midbrain.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 6 of 11</span><span><b>Pages 12–13</b> · p. 7</span></div>
+  <h1>Uncal herniation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Herniation and its types <small>p12</small></h2>
+      <ul>
+        <li>Herniation: mass effect pushes intracranial structures from one compartment into another</li>
+        <li>Types drawn: subfalcine, central, uncal transtentorial and tonsillar herniation</li>
+        <li>Transtentorial (tentorial, uncal) herniation:<ul><li>Medial temporal lobe (uncus) moves inferiorly through the <span class="k">tentorial notch</span></li><li>Compresses the midbrain</li></ul></li>
+      </ul>
+      <h2>Classical triad <small>p13</small></h2>
+      <ul>
+        <li><span class="k">Ipsilateral fixed dilated pupil</span> (compression of ipsilateral CN III)</li>
+        <li><span class="k">Contralateral hemiparesis</span> (compression of ipsilateral pyramidal tract)</li>
+        <li>Coma (compression of <span class="k">reticular formation</span>)</li>
+      </ul>
+      <h2>Kernohan phenomenon <small>p13</small></h2>
+      <ul>
+        <li>In some cases the contralateral cerebral peduncle is compressed against the <span class="k">tentorial notch</span></li>
+        <li>Result: <span class="k">ipsilateral hemiparesis</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What of the following is least to happen in uncal herniation ? <span class="src">AC81</span>
+        <div class="opts"><span>A. Ipsilateral hemiparesis</span><span>B. Contralateral hemiparesis</span><span>C. Coma</span><span>D. Ipsilateral CN3 palsy</span><span>E. Miosis</span></div></li>
+      <li>A mass pushes the uncus through the tentorial notch. Which cranial nerve is compressed to give the fixed dilated pupil, and on which side? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Answer uncertain. The key says A: Kernohan phenomenon (ipsilateral hemiparesis) occurs only in some cases. But miosis (E) contradicts the lecture’s fixed dilated pupil.</p>
+    <p><b>2.</b> CN III, on the same side as the herniating uncus.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 7 of 11</span><span><b>Pages 15–16</b> · p. 8</span></div>
+  <h1>Medial and lateral inferior pontine syndromes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Medial inferior pontine syndrome <small>p15</small></h2>
+      <ul>
+        <li>Vascular lesions of the pons: occlusion of the basilar artery or its branches</li>
+        <li>Cause: occlusion of the <span class="k">paramedian branches</span> of the basilar artery</li>
+        <li>Abducens nerve roots: ipsilateral lateral rectus paralysis (CN 6, motor)</li>
+        <li>Corticobulbar tracts: contralateral weakness of the lower face</li>
+        <li>Corticospinal tracts: <span class="k">contralateral hemiparesis</span> of trunk and extremities</li>
+        <li>Base of pons (middle cerebellar peduncle): ipsilateral limb and gait ataxia</li>
+        <li>Medial lemniscus: contralateral loss of conscious proprioception, fine touch and vibration</li>
+      </ul>
+      <h2>Lateral inferior pontine (AICA) syndrome <small>p16</small></h2>
+      <ul>
+        <li>Cause: occlusion of a <span class="k">branch of the basilar artery</span></li>
+        <li>Facial nerve (CN 7):<ul><li>Ipsilateral facial paralysis</li><li>Loss of taste from anterior two-thirds of tongue</li><li>Loss of corneal and stapedial reflexes</li></ul></li>
+        <li>Cochlear and vestibular nuclei (CN 8, sensory):<ul><li>Unilateral central nerve deafness</li><li>Nystagmus, nausea, vomiting and vertigo</li></ul></li>
+        <li>Spinal trigeminal tract: ipsilateral loss of pain and temperature from the face</li>
+        <li>Spinothalamic tracts: contralateral loss of pain and temperature from trunk and extremities</li>
+        <li>Middle and inferior cerebellar peduncles: ipsilateral limb and gait dystaxia</li>
+        <li>Descending sympathetic tract: ipsilateral <span class="k">Horner syndrome</span></li>
+        <li>Face plus contralateral body loss = <span class="k">alternating hemianesthesia</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which area is the most possibly affected by lesion at lateral pons? <span class="src">AC80</span>
+        <div class="opts"><span>A. MLF</span><span>B. Vestibular nucleus</span><span>C. Reticular formation</span><span>D. Pyramidal tract</span><span>E. Abducens nucleus</span></div></li>
+      <li>A 65-year-old man came to the hospital with history of hypertension with weakness of right upper &amp; lower limbs and diplopia. Examination reveals right hemiparesis, medial squint of left eye. Which structure is likely to be impaired? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Left midbrain</span><span>B. Right midbrain</span><span>C. Right midpons</span><span>D. Right caudal pons</span><span>E. Left caudal pons</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Vestibular nuclei are hit in the lateral inferior pontine (AICA) syndrome; the pyramidal tract and abducens nerve roots belong to the medial syndrome.</p>
+    <p><b>2. E</b> Left abducens roots (left medial squint) and left corticospinal tract (right hemiparesis) point to a left medial lesion of the caudal pons.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 8 of 11</span><span><b>Pages 17</b> · p. 9</span></div>
+  <h1>Locked-in syndrome (pseudocoma)</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Locked-in syndrome <small>p17</small></h2>
+      <ul>
+        <li>Cause: infarction of the base of the superior pons</li>
+        <li>Basilar artery occlusion</li>
+        <li>Can also result from <span class="k">central pontine myelinolysis</span></li>
+        <li>Infarcted structures:<ul><li>Corticobulbar tracts</li><li>Corticospinal tracts</li><li>Result: quadriplegia and paralysis of the lower cranial nerves</li></ul></li>
+        <li>Involves <span class="k">bilateral</span> corticospinal and corticobulbar tracts, especially above CN V</li>
+        <li>CN III and IV spared</li>
+        <li>Communication only by <span class="k">blinking</span> or <span class="k">moving the eyes vertically</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tracts are infarcted in locked-in syndrome, and how can the patient still communicate? <span class="src">Check</span></li>
+      <li>Which cranial nerves are spared in locked-in syndrome? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S5E19 “Locked In” (locked-in syndrome secondary to leptospirosis): House, hurt in a motorcycle accident, shares a hospital room with Lee, a patient completely paralysed after a bicycling accident (the show’s version).</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Corticobulbar and corticospinal tracts of the base of the superior pons; communication is by blinking or vertical eye movements.</p>
+    <p><b>2.</b> CN III and IV, which is why vertical eye movements remain.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 9 of 11</span><span><b>Pages 19–20</b> · p. 10</span></div>
+  <h1>Medial and lateral medullary syndromes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Medial medullary syndrome <small>p19</small></h2>
+      <ul>
+        <li>Cause: occlusion of the <span class="k">anterior spinal artery</span></li>
+        <li>Corticospinal tract: contralateral hemiparesis of trunk and extremities</li>
+        <li>Medial lemniscus: contralateral loss of conscious proprioception, fine touch and vibratory sensation</li>
+        <li>Hypoglossal nerve roots (CN 12, motor): ipsilateral <span class="k">flaccid paralysis of the tongue</span></li>
+      </ul>
+      <h2>Lateral medullary syndrome (Wallenberg) <small>p20</small></h2>
+      <ul>
+        <li>Cause: occlusion of the vertebral artery or a medullary branch such as <span class="k">PICA</span></li>
+        <li>Vestibular nuclei (CN 8, sensory): nystagmus, nausea, vomiting and vertigo</li>
+        <li>Inferior cerebellar peduncle: ipsilateral dystaxia, dysmetria and dysdiadochokinesia</li>
+        <li>Nucleus ambiguus (CN 9, 10): ipsilateral laryngeal, pharyngeal and palatal paralysis</li>
+        <li>Gag reflex:<ul><li>Efferent limb lost (nucleus ambiguus)</li><li>Afferent limb lost (glossopharyngeal roots)</li></ul></li>
+        <li>Vagal roots: same deficits as nucleus ambiguus</li>
+        <li>Spinothalamic tract: contralateral loss of pain and temperature from trunk and extremities</li>
+        <li>Spinal trigeminal tract: ipsilateral loss of pain and temperature from the face</li>
+        <li>Descending sympathetic tract: ipsilateral <span class="k">Horner syndrome</span></li>
+      </ul>
+      <div class="aid">
+        <p>x.) not the medial medullary syndrome, which gives contralateral hemiparesis and ipsilateral tongue paralysis.</p>
+        <p>[USMLE] Wallenberg syndrome: ipsilateral facial and contralateral body pain and temperature loss with dysphagia and hoarseness, from vertebral artery occlusion.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A defect in which structure can cause ipsilateral facial pain loss and contralateral limb pain loss? <span class="src">AC77</span>
+        <div class="opts"><span>A. Internal capsule</span><span>B. Medial brainstem</span><span>C. Lateral brainstem</span><span>D. Medial medulla</span><span>E. Lateral medulla</span></div></li>
+      <li>A patient presents with left hemiparesis and atrophy of right side of tongue. Where is likely the lesion? <span class="src">AC78</span>
+        <div class="opts"><span>A. Pons</span><span>B. Medulla</span><span>C. Midbrain</span><span>D. Cerebellum</span><span>E. Motor cortex</span></div></li>
+      <li>A patient presents with symptoms of difficulty in swallowing, hoarseness, nausea, vomiting and problems with balance and gait. Which of the following areas are most likely affected? <span class="src">AC80</span>
+        <div class="opts"><span>A. Lateral dorsal medulla</span><span>B. Ventral medulla</span><span>C. Lateral pons</span><span>D. Ventral pons</span><span>E. Anterior ⅔ of spinal cord</span></div></li>
+      <li>The patient has alternative hemianesthesia, ptosis, miosis, loss of gag reflex. Where is the most lesion likely at? <span class="src">AC81</span>
+        <div class="opts"><span>A. Lateral medulla lesion</span><span>B. Medial medulla lesion</span><span>C. Lateral inferior pontine</span><span>D. Medial inferior pontine</span><span>E. Posterior central gyrus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Lateral medullary syndrome: ipsilateral face pain loss (spinal trigeminal) with contralateral body pain loss (spinothalamic). “Lateral brainstem” is too general.</p>
+    <p><b>2. B</b> Left hemiparesis from the right pyramidal tract plus right tongue atrophy from right CN XII roots: medial medulla (lecturer’s note).</p>
+    <p><b>3. A</b> Lateral dorsal medulla: nucleus ambiguus (swallowing, hoarseness), vestibular nuclei (nausea, vomiting) and cerebellar peduncle (gait).</p>
+    <p><b>4. A</b> Alternating hemianesthesia, Horner syndrome (ptosis, miosis) and lost gag reflex make the lateral medullary (PICA, Wallenberg) syndrome.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 10 of 11</span><span><b>Pages 22–23</b> · p. 11</span></div>
+  <h1>Coma and the clinical criteria of brain death</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Coma <small>p22</small></h2>
+      <ul>
+        <li>Most severe form of reduced arousal</li>
+        <li>Usually considered when <span class="k">GCS ≤8</span></li>
+        <li>Causes:<ul><li>Dysfunction of upper brainstem (upper pons or midbrain, RAS)</li><li>Bilateral diencephalic dysfunction (a part of RAS)</li><li>Diffuse lesions in both cerebral hemispheres (cortical or subcortical white matter)</li></ul></li>
+        <li>Evaluating brainstem functions is essential for localizing lesions</li>
+      </ul>
+      <h2>Brain death: absent brainstem reflexes <small>p23</small></h2>
+      <ul>
+        <li>Brain death is permanent loss of functions of the entire brain</li>
+        <li>Clinical criterion 1, absence of brainstem reflexes:<ul><li><span class="k">Fixed pupils</span></li><li>Absent corneal reflexes (afferent CN V, efferent CN VII)</li><li>Absent oculocephalic (doll’s eyes) reflex</li><li>Absent vestibulo-ocular reflex (caloric test)</li><li>Absent gag reflex (afferent CN IX, efferent CN X)</li><li>No cough response to bronchial suctioning</li></ul></li>
+      </ul>
+      <h2>Brain death: other criteria and mimics <small>p23</small></h2>
+      <ul>
+        <li>Criterion 2: <span class="k">apnea</span>, absence of spontaneous breathing after ↑ PaCO₂ (hypercarbia) and acidosis</li>
+        <li>Criterion 3: coma, no cortical-mediated motor responses to pain</li>
+        <li>Exclude mimics: drugs, hypothermia, shock, metabolic</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Absence in which reflex is not the criteria of brain death? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Negative Doll’s eye</span><span>B. Absent Corneal reflex</span><span>C. Absent of Vestibulo-ocular reflex</span><span>D. Absent of Gag reflex</span><span>E. Absent of Deep tendon reflex</span></div></li>
+      <li>Absence of which reflex not in the criteria to diagnose brain death? <span class="src">AC78</span>
+        <div class="opts"><span>A. Palmomental reflex</span><span>B. Gag reflex</span><span>C. Accommodation reflex</span><span>D. Light reflex</span><span>E. Vestibulo-ocular reflex</span></div></li>
+      <li>Which cranial nerves normally involve in blinking reflex? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. CN V, VII</span><span>B. CN II, III</span><span>C. CN IV, V</span><span>D. CN IV, VI</span><span>E. CN Vi, VII</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Fixed pupils and the corneal, doll’s eyes, vestibulo-ocular and gag reflexes are listed criteria; deep tendon reflex is not listed.</p>
+    <p><b>2. A</b> Gag, light and vestibulo-ocular reflexes are listed criteria. Recall note: accommodation is not listed either; the lecturer’s key says palmomental (not in the handout).</p>
+    <p><b>3. A</b> Corneal reflex: afferent CN V, efferent CN VII; the blinking reflex is this reflex (not in the handout).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Topic 11 of 11</span><span><b>Pages 24–27</b> · p. 12</span></div>
+  <h1>Doll’s eyes, ancillary tests and causes of brain death</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="32-brainstem-and-cranial-nerves-2-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Doll’s eyes reflex <small>p24</small></h2>
+      <ul>
+        <li>Pathway labels: vestibular ganglion, vestibular nuclei, medial longitudinal fasciculus (ascending and descending components), oculomotor, trochlear and abducent nuclei, vestibulospinal tract</li>
+      </ul>
+      <h2>Ancillary tests (blood flow-based) <small>p25–26</small></h2>
+      <ul>
+        <li>Used only when the clinical exam cannot be fully performed</li>
+        <li>Four-vessel catheter angiography:<ul><li>Absent filling where the internal carotid and vertebral arteries enter the skull base</li><li>Angiogram of right internal carotid artery: cervical, petrous and proximal cavernous parts show stagnation of contrast without intracranial filling</li></ul></li>
+        <li>Radionuclide cerebral blood flow scan (e.g. SPECT):<ul><li><span class="k">No tracer uptake</span> in the brain parenchyma within the skull</li></ul></li>
+      </ul>
+      <h2>Causes and final common pathway <small>p27</small></h2>
+      <ul>
+        <li><span class="k">Traumatic brain injury</span></li>
+        <li>Intracranial hemorrhage</li>
+        <li>Anoxic brain injury (usually due to cardiopulmonary arrest)</li>
+        <li>Cycle drawn:<ul><li>Neuronal cell damage</li><li>Tissue edema</li><li>Increased intracranial pressure</li><li><span class="k">Reduced cerebral perfusion pressure</span></li><li>Anoxic brain injury, then back to neuronal cell damage</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>When are ancillary blood-flow tests used for brain death? <span class="src">Check</span></li>
+      <li>Name the three causes of brain death that are listed. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Only when the clinical exam cannot be fully performed.</p>
+    <p><b>2.</b> Traumatic brain injury, intracranial hemorrhage, and anoxic brain injury (usually due to cardiopulmonary arrest).</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Summary 1 of 2</span><span><b>Pages 2–13</b> · p. 13</span></div>
+  <h1>Summary: levels, localization and herniation</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Levels of nuclei and palsies <small>p2–5</small></h2>
+      <ul>
+        <li>CN III and IV: <span class="k">midbrain</span>; CN V: mid-pons</li>
+        <li>CN VI, VII and VIII: <span class="k">caudal pons</span></li>
+        <li>CN IX, X, XI and XII: medulla</li>
+        <li>Alternating hemianesthesia: ipsilateral face, contralateral body</li>
+      </ul>
+      <h2>Localizing the lesion <small>p6–8</small></h2>
+      <ul>
+        <li>Medial: pyramidal tract, medial lemniscus, <span class="k">CN 3, 6 and 12</span></li>
+        <li>Lateral: spinocerebellar, spinothalamic, sensory nucleus of CN V and VIII, sympathetic</li>
+        <li>Extrinsic: multiple CN palsies and <span class="k">unilateral hearing loss</span></li>
+        <li>Intrinsic: early long-tract signs and early loss of consciousness</li>
+      </ul>
+      <h2>Midbrain and herniation <small>p10–13</small></h2>
+      <ul>
+        <li>Parinaud: impaired <span class="k">upward gaze</span>, convergence and light reflex</li>
+        <li>Weber: oculomotor roots with contralateral lower face weakness and hemiparesis</li>
+        <li>Uncal herniation triad: ipsilateral dilated pupil, contralateral hemiparesis, <span class="k">coma</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: At which brainstem level do CN VI, VII and VIII palsies arise? <span class="src">Check</span></li>
+      <li>Quiz: Name the three signs of the classical triad of uncal herniation. <span class="src">Check</span></li>
+      <li>Think: A patient has multiple cranial nerve palsies and unilateral hearing loss but no long-tract signs. Is the lesion extrinsic or intrinsic, and why? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Caudal pons (CN VI medial squint, VII facial weakness, VIII hearing loss).</p>
+    <p><b>2.</b> Ipsilateral fixed dilated pupil, contralateral hemiparesis, and coma.</p>
+    <p><b>3.</b> Extrinsic: multiple CN palsies and unilateral hearing loss with no or late long-tract signs are extrinsic features.</p>
+  </div></div>
+</section>
+<section class="page">
+  <div class="top"><span>Brainstem &amp; cranial nerves II · Summary 2 of 2</span><span><b>Pages 15–27</b> · p. 14</span></div>
+  <h1>Summary: pons, medulla and brain death</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Pontine and medullary syndromes <small>p15–20</small></h2>
+      <ul>
+        <li>Medial inferior pontine: <span class="k">paramedian branches</span> of basilar a.; ipsilateral lateral rectus paralysis, contralateral hemiparesis</li>
+        <li>Lateral inferior pontine: AICA; ipsilateral facial paralysis, hearing loss, Horner syndrome</li>
+        <li>Locked-in: base of superior pons, <span class="k">basilar a. occlusion</span>; communication by blinking and vertical eye movements</li>
+        <li>Medial medullary: anterior spinal a.; contralateral hemiparesis, ipsilateral tongue paralysis</li>
+        <li>Lateral medullary: PICA or vertebral a.; ipsilateral face and contralateral body pain loss, Horner, lost gag reflex</li>
+      </ul>
+      <h2>Coma and brain death <small>p22–27</small></h2>
+      <ul>
+        <li>Coma: usually <span class="k">GCS ≤8</span></li>
+        <li>Brain death: absent brainstem reflexes, apnea, coma</li>
+        <li>Ancillary tests: angiography, <span class="k">radionuclide scan</span>, only if the clinical exam is incomplete</li>
+        <li>Causes: traumatic brain injury, intracranial hemorrhage, anoxic brain injury</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Name the three clinical criteria of brain death. <span class="src">Check</span></li>
+      <li>Think: A patient has ipsilateral facial pain and temperature loss, contralateral body loss, ipsilateral Horner syndrome and hoarseness. Which syndrome and artery? <span class="src">Check</span></li>
+      <li>Think: Why can a locked-in patient still blink and move the eyes vertically? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Absent brainstem reflexes, apnea after raised PaCO₂ with acidosis, and coma.</p>
+    <p><b>2.</b> Lateral medullary (Wallenberg) syndrome, from the vertebral artery or PICA.</p>
+    <p><b>3.</b> The lesion spares CN III and IV, so vertical eye movements remain.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

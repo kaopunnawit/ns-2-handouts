@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reticular formation · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Reticular formation</h1>
+  <p class="meta">Sithiporn Agthong MD,PhD</p>
+  <p class="meta">Source: 2026APR10 Reticular formation-slide.pdf (35 pages, PDF page numbering used)</p>
+  <p class="meta">15 topics · 14 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/28-reticular-formation-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m5 0h1m2 0h2m1 0h2m1 0h1m1 0h1m4 0h1m1 0h7m-37 1h1m5 0h1m3 0h3m2 0h1m1 0h2m1 0h3m4 0h1m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h3m2 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h6m1 0h2m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m5 0h5m3 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h2m2 0h1m1 0h4m2 0h2m2 0h4m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h2m4 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-29 1h1m1 0h5m3 0h1m1 0h2m2 0h2m1 0h1m2 0h5m3 0h5m-33 1h2m3 0h1m1 0h2m1 0h4m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m-31 1h2m2 0h4m2 0h2m7 0h5m2 0h1m1 0h4m-35 1h1m1 0h1m3 0h4m2 0h2m5 0h1m1 0h1m2 0h4m2 0h2m2 0h1m-37 1h1m2 0h1m2 0h2m2 0h8m5 0h4m2 0h2m1 0h1m1 0h3m-37 1h5m3 0h1m1 0h2m1 0h1m2 0h4m1 0h1m1 0h1m4 0h1m2 0h1m3 0h1m-35 1h1m1 0h1m1 0h2m1 0h2m4 0h3m1 0h1m1 0h2m2 0h2m1 0h1m2 0h4m2 0h1m-37 1h2m1 0h3m1 0h3m1 0h1m2 0h3m1 0h2m1 0h2m5 0h2m1 0h2m2 0h1m-36 1h2m1 0h2m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h2m-36 1h1m1 0h1m2 0h1m1 0h1m1 0h3m2 0h4m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h3m-31 1h3m2 0h5m3 0h1m3 0h1m4 0h1m2 0h1m2 0h1m1 0h2m-36 1h2m1 0h1m2 0h1m1 0h3m4 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h3m1 0h1m2 0h1m-36 1h1m1 0h2m1 0h3m3 0h3m1 0h2m2 0h1m1 0h2m1 0h3m1 0h2m1 0h3m-35 1h4m3 0h1m2 0h1m2 0h1m2 0h1m1 0h3m2 0h1m1 0h2m1 0h1m4 0h1m-29 1h3m1 0h1m1 0h1m1 0h4m5 0h1m3 0h8m2 0h1m-37 1h3m2 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h4m2 0h1m1 0h7m2 0h1m-36 1h1m4 0h3m4 0h1m1 0h1m2 0h1m1 0h2m1 0h11m1 0h1m1 0h1m-37 1h1m2 0h1m1 0h1m1 0h1m2 0h6m2 0h3m2 0h1m4 0h1m2 0h1m2 0h1m-35 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h2m4 0h4m1 0h1m3 0h2m-37 1h1m1 0h1m2 0h1m4 0h1m1 0h4m4 0h3m1 0h1m2 0h1m1 0h1m1 0h1m3 0h2m-37 1h1m2 0h1m2 0h2m2 0h1m4 0h1m1 0h1m4 0h4m1 0h6m1 0h1m1 0h1m-29 1h1m1 0h1m5 0h6m1 0h1m4 0h1m3 0h2m1 0h1m-36 1h7m2 0h1m4 0h2m4 0h3m5 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h3m2 0h1m1 0h2m2 0h3m1 0h1m2 0h1m1 0h1m3 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m1 0h2m1 0h1m1 0h9m1 0h3m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h4m2 0h1m1 0h3m1 0h2m1 0h2m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m3 0h4m-37 1h1m5 0h1m2 0h1m1 0h3m1 0h2m1 0h5m4 0h3m2 0h1m3 0h1m-37 1h7m1 0h1m4 0h1m3 0h1m1 0h1m4 0h3m3 0h1m1 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Slides</th><th>Page</th></tr>
+    <tr><td>1</td><td>What the reticular formation is</td><td>2–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Raphe, medial and lateral zones</td><td>6–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Reticular nuclei in the diencephalon and midbrain</td><td>9–10</td><td>4</td></tr>
+    <tr><td>4</td><td>Reticular nuclei in the pons and medulla</td><td>11–12</td><td>5</td></tr>
+    <tr><td>5</td><td>Afferent and efferent connections</td><td>13–14</td><td>6</td></tr>
+    <tr><td>6</td><td>Motor function: the reticulospinal tracts</td><td>15–17</td><td>7</td></tr>
+    <tr><td>7</td><td>Sensory input and pain modulation</td><td>18–20</td><td>8</td></tr>
+    <tr><td>8</td><td>The RAS, cholinergic and noradrenergic systems</td><td>21–22</td><td>9</td></tr>
+    <tr><td>9</td><td>Histaminergic and serotonergic systems</td><td>23–24</td><td>10</td></tr>
+    <tr><td>10</td><td>Sleep stages and the REM-on circuit</td><td>25–26</td><td>11</td></tr>
+    <tr><td>11</td><td>The sleep-wake switch: NREM-on cells, SCN and perifornical area</td><td>27–28</td><td>12</td></tr>
+    <tr><td>12</td><td>Narcolepsy and the sleep disorder categories</td><td>29–30</td><td>13</td></tr>
+    <tr><td>13</td><td>Parasomnias, REM sleep behavior disorder and sleep duration</td><td>31–32</td><td>14</td></tr>
+    <tr><td>14</td><td>Disturbances of consciousness</td><td>33–34</td><td>15</td></tr>
+    <tr><td>15</td><td>The reticular formation in brief</td><td>35</td><td>16</td></tr>
+    <tr><td></td><td>Summary 1</td><td>2–24</td><td>17</td></tr>
+    <tr><td></td><td>Summary 2</td><td>25–35</td><td>18</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 1 of 15</span><span><b>Pages 2–5</b> · p. 2</span></div>
+  <h1>What the reticular formation is</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="28-reticular-formation-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="28-reticular-formation-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="28-reticular-formation-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="28-reticular-formation-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Location and role <small>p2–3</small></h2>
+      <ul><li>Groups of neurons scattered within the <span class="k">core of the brain stem</span></li><li>Extends from the diencephalon to the medulla</li><li>No sharp boundaries</li><li>Unlabelled brain stem sections circle it in the core of the stem</li><li>Responsible for:<ul><li><span class="k">Arousal</span></li><li><span class="k">Vital functions</span>: heart rate, blood pressure, respiration</li></ul></li></ul>
+      <h2>Cell processes <small>p4</small></h2>
+      <ul><li>Extensive and complex cell processes</li><li>Large fields of dendrites receive many inputs from:<ul><li><span class="k">Ascending sensory pathways</span></li><li><span class="k">Descending motor axons</span></li></ul></li></ul>
+      <h2>Neuron sizes and zones <small>p5</small></h2>
+      <ul><li><span class="k">Parvocellular</span> neurons are small</li><li>Magnocellular neurons are medium to large</li><li><span class="k">Gigantocellular</span> neurons are the largest</li><li>Three zones along the brain stem axis, medial to lateral:<ul><li><span class="k">Raphe nuclei</span></li><li>Medial zone</li><li>Lateral zone</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the three zones of the reticular formation from medial to lateral. <span class="src">Check</span></li>
+      <li>Which size class of reticular neurons is the largest? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Raphe nuclei, medial zone, lateral zone.</b> The slide lists three zones along the brain stem axis, from medial to lateral.</p>
+    <p><b>2. Gigantocellular.</b> Parvocellular neurons are small, magnocellular medium to large, gigantocellular the largest.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 2 of 15</span><span><b>Pages 6–8</b> · p. 3</span></div>
+  <h1>Raphe, medial and lateral zones</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="28-reticular-formation-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="28-reticular-formation-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="28-reticular-formation-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Raphe nuclei <small>p6</small></h2>
+      <ul><li>Close to the midline</li><li>Major neurotransmitter: <span class="k">serotonin</span></li></ul>
+      <h2>Medial zone <small>p7</small></h2>
+      <ul><li>Lateral to the raphe nuclei</li><li>Examples:<ul><li>Caudal and oral pontine reticular nucleus</li><li>Gigantocellular reticular nucleus in the medulla</li></ul></li><li>Major source of long ascending and descending projections:<ul><li><span class="k">Central tegmental tract</span> → diencephalon</li><li><span class="k">Reticulospinal tracts</span> → spinal cord</li></ul></li></ul>
+      <h2>Lateral zone <small>p8</small></h2>
+      <ul><li>Lateral to the medial zone</li><li>Examples: lateral and parvocellular reticular nuclei in the medulla</li><li><span class="k">Major input center</span>, with afferents from:<ul><li>Spinal cord</li><li>Cranial nerves</li><li>Cerebrum</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Raphe nuclei primarily produce which of the following neurotransmitters? <span class="src">AC69 · AC75 · AC77 · AC80</span>
+        <div class="opts"><span>A. Norepinephrine</span><span>B. Serotonin</span><span>C. Acetylcholine</span><span>D. Dopamine</span><span>E. GABA</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Raphe nuclei are serotonergic. Norepinephrine is the tempting wrong option; it comes from the locus ceruleus. AC69 and AC80 rotated the options.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 3 of 15</span><span><b>Pages 9–10</b> · p. 4</span></div>
+  <h1>Reticular nuclei in the diencephalon and midbrain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="28-reticular-formation-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="28-reticular-formation-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diencephalon <small>p9</small></h2>
+      <ul><li>Thalamic nuclei in the reticular formation:<ul><li><span class="k">Intralaminar nuclei</span> (e.g. centromedian nucleus)</li><li>Midline nuclei</li><li>Reticular nucleus</li></ul></li></ul>
+      <h2>Midbrain <small>p10</small></h2>
+      <ul><li>Less prominent</li><li>Example: <span class="k">periaqueductal gray</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the thalamic nuclei that the lecture counts as reticular formation. <span class="src">Check</span></li>
+      <li>Which midbrain structure is given as the example of reticular formation? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Intralaminar (e.g. centromedian), midline and reticular nuclei.</b> The diencephalon slide lists these three groups of thalamic nuclei.</p>
+    <p><b>2. Periaqueductal gray.</b> The midbrain slide calls the reticular formation less prominent and gives this example.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 4 of 15</span><span><b>Pages 11–12</b> · p. 5</span></div>
+  <h1>Reticular nuclei in the pons and medulla</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="28-reticular-formation-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="28-reticular-formation-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pons <small>p11</small></h2>
+      <ul><li>Raphe nucleus</li><li>Nucleus reticularis pontis caudalis and oralis</li><li><span class="k">Locus ceruleus</span>:<ul><li>Rostral pons, near the 4<sup>th</sup> ventricle</li><li><span class="k">Norepinephrine</span></li></ul></li><li>Paramedian pontine reticular formation:<ul><li><span class="k">Horizontal conjugate eye movement</span></li></ul></li></ul>
+      <h2>Medulla <small>p12</small></h2>
+      <ul><li>Median: raphe nucleus</li><li>Medial: <span class="k">nucleus gigantocellularis</span></li><li>Lateral: lateral reticular nucleus and parvocellular reticular nucleus</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following tracts / structures secretes norepinephrine? <span class="src">AC72 · AC76 · AC78 · AC79</span>
+        <div class="opts"><span>A. Basal forebrain bundle</span><span>B. Locus Coeruleus</span><span>C. Mammillary body</span><span>D. Substantia nigra</span><span>E. Raphe nucleus</span></div></li>
+      <li>What neurotransmitter is used by locus coerulens. <span class="src">AC81</span>
+        <div class="opts"><span>A. Norepinephrine</span><span>B. Epinephrine</span><span>C. GABA</span><span>D. serotonin</span><span>E. Acethylcholine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The locus ceruleus in the rostral pons makes norepinephrine. The raphe nucleus is serotonergic. AC72 and AC78 reworded the stem and reordered the options.</p>
+    <p><b>2. A</b> Locus ceruleus neurons are noradrenergic, so norepinephrine. Recall note: the recaller reconstructed options B to E from memory.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 5 of 15</span><span><b>Pages 13–14</b> · p. 6</span></div>
+  <h1>Afferent and efferent connections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="28-reticular-formation-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="28-reticular-formation-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Afferent connections <small>p13</small></h2>
+      <ul><li>Spinal cord: <span class="k">spinoreticular</span> and spinothalamic tracts</li><li>Cranial nerve nuclei</li><li>Cerebellum: <span class="k">cerebelloreticular fiber</span></li><li>Subthalamus, hypothalamus and dorsal thalamus</li><li>Basal ganglia</li><li>Cerebral cortex</li></ul>
+      <h2>Efferent connections <small>p14</small></h2>
+      <ul><li>Spinal cord: <span class="k">medial and lateral reticulospinal tracts</span></li><li>Cranial nerve nuclei</li><li>Cerebellum</li><li>Subthalamus, hypothalamus and dorsal thalamus</li><li>Basal ganglia</li><li>Cerebral cortex: <span class="k">reticular activating system</span> (RAS)</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tracts bring spinal cord input to the reticular formation? <span class="src">Check</span></li>
+      <li>Which system carries the reticular formation's output to the cerebral cortex? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Spinoreticular and spinothalamic tracts.</b> The afferent slide lists both tracts for the spinal cord input.</p>
+    <p><b>2. The reticular activating system (RAS).</b> The efferent slide names the RAS for the cerebral cortex.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 6 of 15</span><span><b>Pages 15–17</b> · p. 7</span></div>
+  <h1>Motor function: the reticulospinal tracts</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="28-reticular-formation-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="28-reticular-formation-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="28-reticular-formation-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Motor control <small>p15–16</small></h2>
+      <ul><li>Controls:<ul><li>Muscle tone and posture</li><li>Reflex activity</li><li>Specific patterns of <span class="k">locomotion</span>, e.g. walking, running</li></ul></li><li>Two major descending pathways: medial and lateral reticulospinal tracts</li><li>Premotor and motor cortex project to both origins:<ul><li><span class="k">Nucleus reticularis pontis oralis</span> gives the medial tract</li><li>Nucleus gigantocellularis gives the lateral tract</li></ul></li></ul>
+      <h2>Medial reticulospinal tract <small>p17</small></h2>
+      <ul><li>From the <span class="k">pontine</span> reticular formation</li><li>Facilitates spinal motor neurons that innervate <span class="k">axial and extensor muscles</span> to maintain posture</li><li>Also carries motor fibers from the midbrain locomotor region</li></ul>
+      <h2>Lateral reticulospinal tract <small>p17</small></h2>
+      <ul><li>From the <span class="k">medullary</span> reticular formation</li><li>Produces a <span class="k">loss of tone</span> during REM sleep by inhibiting the firing of motor neurons</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which reticulospinal tract arises from the medullary reticular formation, and what does it do in REM sleep? <span class="src">Check</span></li>
+      <li>Which tract facilitates motor neurons of axial and extensor muscles, and where does it arise? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Lateral tract; it inhibits motor neurons.</b> It inhibits the firing of motor neurons, so muscle tone is lost during REM sleep.</p>
+    <p><b>2. Medial reticulospinal tract; pontine reticular formation.</b> It maintains posture by facilitating those motor neurons.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 7 of 15</span><span><b>Pages 18–20</b> · p. 8</span></div>
+  <h1>Sensory input and pain modulation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="28-reticular-formation-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="28-reticular-formation-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="28-reticular-formation-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sensory input <small>p18</small></h2>
+      <ul><li>Receives input from all sensory pathways:<ul><li>Pain from the body, via the <span class="k">spinoreticular tract</span></li><li>Sensation associated with CN V, VIII (auditory), IX and X (gustatory, visceral), including olfactory and visual stimuli</li></ul></li><li>Projects to the <span class="k">intralaminar thalamic nuclei</span><ul><li>These project widely to the cerebral cortex for activation</li></ul></li></ul>
+      <h2>Pain modulation <small>p19–20</small></h2>
+      <ul><li>Labelled along the lateral spinothalamic tract: periaqueductal gray, red nucleus, gigantocellularis, raphe, lateral reticular nucleus</li><li>{pain modulation} descends to the dorsal horn of the spinal cord:<ul><li>Periaqueductal gray in the midbrain projects down to the medulla</li><li><span class="k">Nucleus raphe magnus</span>: serotonergic projection</li><li><span class="k">Locus ceruleus</span>: noradrenergic projection</li></ul></li><li>Both act on an interneuron containing <span class="k">enkephalin</span></li><li>The interneuron acts at opiate receptors (marked −) on the pathway to the second-order spinothalamic neuron</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tract brings pain from the body to the reticular formation? <span class="src">Check</span></li>
+      <li>Which two descending projections reach the dorsal horn to modulate pain, and which interneuron do they act on? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Spinoreticular tract.</b> The sensory slide names the spinoreticular tract for pain from the body.</p>
+    <p><b>2. Raphe magnus (serotonin), locus ceruleus (norepinephrine); enkephalin interneuron.</b> Both serotonergic and noradrenergic inputs excite an enkephalin-containing interneuron.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 8 of 15</span><span><b>Pages 21–22</b> · p. 9</span></div>
+  <h1>The RAS, cholinergic and noradrenergic systems</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="28-reticular-formation-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="28-reticular-formation-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Reticular activating system (RAS) <small>p21</small></h2>
+      <ul><li>RAS → <span class="k">arousal</span> (alertness)</li><li>Components: pontomesencephalic reticular formation, midline and intralaminar thalamic nuclei, hypothalamus, basal forebrain</li></ul>
+      <h2>Cholinergic system <small>p22</small></h2>
+      <ul><li><span class="k">Acetylcholine</span></li><li>Located in the basal forebrain and in the reticular formation of the midbrain–pons</li><li>The midbrain–pons group projects to the thalamus and has an <span class="k">arousal</span> effect</li></ul>
+      <h2>Noradrenergic system <small>p22</small></h2>
+      <ul><li>Noradrenaline (norepinephrine)</li><li>Mainly in the locus ceruleus, near the 4<sup>th</sup> ventricle in the <span class="k">rostral pons</span></li><li>↑ activity during <span class="k">wakefulness</span>, ↓ activity during sleep</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Noradrenergic nucleus, which originates arousal, is located in which part of brain? <span class="src">AC69</span>
+        <div class="opts"><span>A. Locus ceruleus</span><span>B. Basal nucleus of Meynert</span><span>C. Ventral tegmental area</span><span>D. Substantia nigra pars compacta</span><span>E. Globus palliidus</span></div></li>
+      <li>Which area is not necessary for maintenance consciousness <span class="src">AC71</span>
+        <div class="opts"><span>A. Pons</span><span>B. Midbrain</span><span>C. Thalamus</span><span>D. Basal ganglion</span><span>E. Cerebral cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The noradrenergic arousal nucleus is the locus ceruleus in the rostral pons. The other options are not noradrenergic arousal sources.</p>
+    <p><b>2. D</b> The RAS runs through the pontomesencephalic reticular formation and thalamus to the cortex. Basal ganglia are not among its listed components.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 9 of 15</span><span><b>Pages 23–24</b> · p. 10</span></div>
+  <h1>Histaminergic and serotonergic systems</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="28-reticular-formation-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="28-reticular-formation-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Histaminergic system <small>p23</small></h2>
+      <ul><li>Histamine</li><li>Mainly in the <span class="k">tuberomamillary nucleus</span> of the posterior hypothalamus</li><li>Maintains the alert state</li><li><span class="k">Nonselective antihistamines</span> cause drowsiness</li></ul>
+      <h2>Serotonergic system <small>p24</small></h2>
+      <ul><li>Serotonin</li><li>Located in the raphe nuclei (midbrain, pons, medulla)</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure produces histamine for arousal reaction? <span class="src">AC69</span>
+        <div class="opts"><span>A. Hypothalamus</span><span>B. Cerebellum</span><span>C. Medulla oblongata</span><span>D. Pituitary gland</span><span>E. Epithalamus</span></div></li>
+      <li>What is the side effect of antihistamine? <span class="src">AC69</span>
+        <div class="opts"><span>A. Antagonizing of pedunculopontine nucleus</span><span>B. Antagonizing of tuberomammillary nucleus</span><span>C. Activatng GABA neuron</span><span>D. Antagonizing of mammillothalamic tract</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Histamine for alertness comes from the tuberomamillary nucleus of the posterior hypothalamus. The other options are not histaminergic.</p>
+    <p><b>2. B</b> Nonselective antihistamines cause drowsiness by blocking the histamine alert system of the tuberomamillary nucleus. Recall note: option B is loosely worded.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 10 of 15</span><span><b>Pages 25–26</b> · p. 11</span></div>
+  <h1>Sleep stages and the REM-on circuit</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="28-reticular-formation-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="28-reticular-formation-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sleep cycle <small>p25</small></h2>
+      <ul><li>Stages: wake, NREM (N1, N2, N3) and REM</li><li>NREM and REM alternate about every <span class="k">90 min</span></li><li>NREM sleep:<ul><li>Unconscious, or bland thoughts</li><li>Low sympathetic tone</li><li>Large, slow EEG waves</li><li>Deep NREM sleep is abundant in children and gradually decreases across adulthood</li></ul></li><li>REM sleep:<ul><li><span class="k">Vivid, story-like dreams</span></li><li>Bursts of fast saccadic eye movements</li></ul></li></ul>
+      <h2>REM-on circuit <small>p26</small></h2>
+      <ul><li>REM-on cells of the pontine reticular formation (e.g. the <span class="k">sublaterodorsal nucleus</span>, SLD)</li><li>They excite (+) the cerebral cortex (e.g. basal forebrain, hippocampus) → <span class="k">waking state-like EEG</span></li><li>They excite (+) the motor nuclei of ocular movement</li><li>They excite (+) descending pathways via the ventral medial medulla (vmM), which inhibit (−) the lower motor neurons (LMN) → <span class="k">loss of muscle tone</span></li><li>Functions of REM sleep:<ul><li>Motor learning</li><li>Consolidation of spatial and emotional memories</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Through which structure do REM-on cells inhibit the lower motor neurons, and what is the result? <span class="src">Check</span></li>
+      <li>How often do NREM and REM sleep alternate in the sleep cycle shown? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Ventral medial medulla and descending pathways; loss of muscle tone.</b> REM-on cells excite descending pathways via the vmM, which inhibit lower motor neurons.</p>
+    <p><b>2. About every 90 minutes.</b> The hypnogram marks 90 min between REM episodes.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 11 of 15</span><span><b>Pages 27–28</b> · p. 12</span></div>
+  <h1>The sleep-wake switch: NREM-on cells, SCN and perifornical area</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="28-reticular-formation-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="28-reticular-formation-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>NREM-on cells <small>p27</small></h2>
+      <ul><li>The <span class="k">preoptic area</span> and anterior hypothalamus hold the NREM-on cells</li><li>Histaminergic neurons lie in the posterior hypothalamus</li><li>The NREM-on cells act on them through <span class="k">GABA</span>, marked − (inhibitory)</li></ul>
+      <h2>Suprachiasmatic nucleus <small>p28</small></h2>
+      <ul><li>Sets the <span class="k">circadian rhythm</span> ("internal clock")</li><li>Influenced by <span class="k">retinal input</span> (light-dark cycle)</li></ul>
+      <h2>Perifornical area <small>p28</small></h2>
+      <ul><li>Perifornical area of the hypothalamus (posterior lateral hypothalamus) produces the peptide <span class="k">orexin (hypocretin)</span></li><li>It activates the RAS, especially <span class="k">cholinergic neurons</span></li><li>Deficiency → narcolepsy (one type of hypersomnia)</li><li>Orexin neurons also excite (+) the tuberomamillary nucleus (histaminergic neurons)</li><li>Wakefulness is driven (+) by the histaminergic neurons and by the cholinergic, locus ceruleus (noradrenergic) and raphe (serotonergic) group</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of the brain synthesizes the peptide "orexin (hypocretin)" whose deficiency causes narcolepsy? <span class="src">AC70</span>
+        <div class="opts"><span>A. Pons</span><span>B. Medulla</span><span>C. Midbrain</span><span>D. Thalamus</span><span>E. Hypothalamus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The perifornical area of the hypothalamus produces orexin (hypocretin); its deficiency causes narcolepsy. Pons, medulla, midbrain and thalamus do not.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 12 of 15</span><span><b>Pages 29–30</b> · p. 13</span></div>
+  <h1>Narcolepsy and the sleep disorder categories</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="28-reticular-formation-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="28-reticular-formation-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Narcolepsy <small>p29</small></h2>
+      <ul><li>Excessive daytime sleepiness</li><li><span class="k">Rapid onset of REM sleep</span></li><li>Type 1: with cataplexy, due to <span class="k">hypocretin/orexin deficiency</span></li><li>Type 2: without cataplexy</li></ul>
+      <h2>Cataplexy <small>p29</small></h2>
+      <ul><li><span class="k">Sudden loss of muscle tone</span> during strong emotions, especially positive ones (e.g. laughing, excitement)</li><li>Mechanism: strong positive emotions (medial prefrontal cortex, amygdala) → ↓ activity in regions that inhibit REM sleep → ↑ activity in regions that promote REM sleep → motor neurons inhibited</li></ul>
+      <h2>Disorder categories <small>p30</small></h2>
+      <ul><li>Seven categories:<ul><li><span class="k">Insomnia</span></li><li>Sleep-related breathing disorders</li><li>Excessive daytime sleepiness (hypersomnia): narcolepsy with cataplexy, narcolepsy without cataplexy, idiopathic hypersomnia</li><li>Circadian rhythm sleep disorders</li><li><span class="k">Parasomnias</span></li><li>Sleep-related movement disorders</li><li>Other (environmental sleep disorder)</li></ul></li></ul>
+      <div class="aid"><p>[USMLE] Classic vignette: a young adult with daytime sleepiness and sudden weakness when laughing has narcolepsy type 1.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which sleep disorder is characterized by sudden onset of REM sleep during waking state due to deficiency of hypocretin? <span class="src">AC78</span>
+        <div class="opts"><span>A. Parasomnia</span><span>B. Insomnia</span><span>C. Sleep walking</span><span>D. Narcolepsy</span><span>E. REM sleep behavior disorders</span></div></li>
+      <li>Deficiency of which substance is a cause of narcolepsy with cataplexy? <span class="src">AC73</span>
+        <div class="opts"><span>A. Hypocretin</span><span>B. Histamine</span><span>C. Serotonin</span><span>D. Acetylcholine</span><span>E. Norepinephrine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Narcolepsy: rapid REM onset, with hypocretin/orexin deficiency in type 1. Parasomnias and REM sleep behavior disorder are not. The lecturer's paper reordered the options.</p>
+    <p><b>2. A</b> Type 1 narcolepsy, with cataplexy, is due to hypocretin (orexin) deficiency. The slide names no other transmitter deficiency as its cause.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 13 of 15</span><span><b>Pages 31–32</b> · p. 14</span></div>
+  <h1>Parasomnias, REM sleep behavior disorder and sleep duration</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="28-reticular-formation-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="28-reticular-formation-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>NREM parasomnias <small>p31</small></h2>
+      <ul><li><span class="k">Somnambulism</span> (sleepwalking):<ul><li>More common in children than in adults</li><li>Usually occurs early in sleep</li><li>The patient may get out of bed, dress, open doors and mumble</li></ul></li><li><span class="k">Sleep (night) terrors</span>:<ul><li>Usually in children soon after falling asleep</li><li>The child wakes frightened, screaming, with a racing heart and rapid breathing</li><li>The child cannot recall the event; sleepwalking may accompany it<br>* whereas a nightmare has no autonomic signs, is usually recalled and usually occurs in REM sleep</li></ul></li></ul>
+      <h2>REM sleep behavior disorder <small>p31</small></h2>
+      <ul><li>Degeneration of cells in the sublaterodorsal nucleus and ventral medial medulla, whose descending fibers normally inhibit spinal motor neurons in REM sleep</li><li>With cortex activation, <span class="k">muscle tone stays high</span> and movement occurs in REM sleep</li><li><span class="k">Patients act out dreams</span> (shouting, laughing, hitting, kicking, jumping), a danger to themselves and the bed partner</li><li>Linked to neurodegeneration in <span class="k">synucleinopathies</span>, e.g. Parkinson's disease, dementia with Lewy bodies</li></ul>
+      <h2>Sleep duration <small>p32</small></h2>
+      <ul><li>Sleeping <span class="k">6 hours or less</span> → 4 times more likely to have a common cold (Prather et al., 2015)</li><li>Joint consensus of the American Academy of Sleep Medicine and Sleep Research Society (2015): adults should regularly sleep <span class="k">7 hours</span> per night</li><li>Results of inadequate sleep: lower performance, slowed reaction time, risk of depression, risk of anxiety disorder, overweight or obesity, high blood pressure, risk of heart disease, risk of diabetes, poor immune system function</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which parasomnias does the lecture class as NREM parasomnias? <span class="src">Check</span></li>
+      <li>How does a nightmare differ from a night terror? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Sleepwalking (somnambulism) and sleep (night) terrors.</b> The Thai text lists both under NREM parasomnia; REM sleep behavior disorder is listed separately.</p>
+    <p><b>2. No autonomic signs; dream usually recalled; usually in REM sleep.</b> Night terrors bring autonomic signs and no recall; nightmares do not.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 14 of 15</span><span><b>Pages 33–34</b> · p. 15</span></div>
+  <h1>Disturbances of consciousness</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="28-reticular-formation-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="28-reticular-formation-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Extracranial (metabolic) causes <small>p33</small></h2>
+      <ul><li><span class="k">Hypoglycemia</span></li><li><span class="k">Hypoxia</span></li><li>Hypotension or shock</li></ul>
+      <h2>Intracranial causes <small>p33</small></h2>
+      <ul><li>Diffuse cortical abnormality:<ul><li><span class="k">Brain edema</span></li><li>Generalized seizure</li></ul></li><li>Brain stem lesions:<ul><li>Trauma</li><li>Hemorrhage from stroke</li><li><span class="k">Uncal herniation</span></li></ul></li></ul>
+      <h2>Grading <small>p34</small></h2>
+      <ul><li>Various terms: drowsiness, stupor, coma</li><li><span class="k">Glasgow coma scale</span>: E = eye opening, M = motor response, V = verbal response</li><li>Scores: eye opening 1 to 4, verbal response 1 to 5, motor response 1 to 6</li><li>Maximum score <span class="k">15</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ความผิดปกติใด ไม่เป็นสาเหตุของภาวะ Coma <span class="gloss">(Which abnormality is not a cause of coma?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Hypotension</span><span>B. Hypoglycemia</span><span>C. Uncal herniation</span><span>D. Lacunar infarction</span><span>E. Diffuse brain edema</span></div></li>
+      <li>What do the letters E, M and V of the Glasgow coma scale stand for, and what is its maximum score? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The slide lists hypotension or shock, hypoglycemia, brain edema and uncal herniation as causes. Lacunar infarction is not listed.</p>
+    <p><b>2. Eye opening, motor response, verbal response; 15.</b> The slide table sums to 4 + 5 + 6 = 15.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Topic 15 of 15</span><span><b>Pages 35</b> · p. 16</span></div>
+  <h1>The reticular formation in brief</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="28-reticular-formation-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Organization <small>p35</small></h2>
+      <ul><li>Spans all levels of the brain stem</li><li>Medial zone: origin of <span class="k">long output tracts</span></li><li>Lateral zone: <span class="k">input center</span></li><li>Communicates with almost every part of the brain and the spinal cord</li></ul>
+      <h2>Functions <small>p35</small></h2>
+      <ul><li>Reticulospinal tracts: <span class="k">tone, posture, autonomic regulation</span></li><li>Vital centers in the <span class="k">medulla</span>: cardiovascular and respiratory centers</li><li>RAS → cortex → normal level of consciousness</li><li>Damage of the RAS in the rostral brain stem → <span class="k">coma</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Damage to which part of the brain can cause hypotension and loss of spontaneous breathing? <span class="src">AC69 · AC70 · AC71 · AC77</span>
+        <div class="opts"><span>A. Pons</span><span>B. Medulla</span><span>C. Midbrain</span><span>D. Thalamus</span><span>E. Hypothalamus</span></div></li>
+      <li>Which structure has both respiratory and circulatory centers? <span class="src">AC80</span>
+        <div class="opts"><span>A. Thalamus</span><span>B. Cortex</span><span>C. Medulla</span><span>D. Pons</span><span>E. Midbrain</span></div></li>
+      <li>Reticular formation ไม่เกี่ยวข้องกับข้อใดต่อไปนี้ <span class="gloss">(The reticular formation is not involved in which of the following?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Muscle tone</span><span>B. Respiration</span><span>C. Heart rate</span><span>D. Eye movement</span><span>E. Temperature</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The vital cardiovascular and respiratory centers lie in the medulla. Pons is the tempting wrong option. AC69 worded it “respiratory failure”.</p>
+    <p><b>2. C</b> The medulla holds the cardiovascular and respiratory vital centers. Pons, thalamus, cortex and midbrain do not.</p>
+    <p><b>3. E</b> The lecture links it to muscle tone, vital functions (respiration, heart rate) and eye movement; temperature is not taught (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Summary</span><span><b>Pages 2–24</b> · p. 17</span></div>
+  <h1>Summary 1: structure, connections and functions</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Structure <small>p2–12</small></h2>
+      <ul><li>Neurons in the core of the brain stem with <span class="k">no sharp boundaries</span></li><li>Three zones, medial to lateral: <span class="k">raphe nuclei</span> (serotonin), medial zone (long output tracts), lateral zone (input center)</li><li>Locus ceruleus in the rostral pons is the pontine source of <span class="k">norepinephrine</span></li></ul>
+      <h2>Motor function <small>p13–17</small></h2>
+      <ul><li>Medial reticulospinal tract (pontine) facilitates <span class="k">axial and extensor</span> motor neurons for posture</li><li>Lateral reticulospinal tract (medullary) inhibits motor neurons, causing <span class="k">loss of tone</span> in REM sleep</li></ul>
+      <h2>Sensory function and pain <small>p18–20</small></h2>
+      <ul><li>Input from all sensory pathways, including pain via the spinoreticular tract, reaches the <span class="k">intralaminar thalamic nuclei</span></li><li>{pain modulation}: raphe magnus and locus ceruleus fibers act on an <span class="k">enkephalin</span> interneuron</li></ul>
+      <h2>Arousal systems <small>p21–24</small></h2>
+      <ul><li>Acetylcholine: basal forebrain and midbrain–pons</li><li>Histamine: <span class="k">tuberomamillary nucleus</span></li><li>Serotonin: the raphe system</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which neurotransmitter do the raphe nuclei use? <span class="src">Check</span></li>
+      <li>Think: Why do nonselective antihistamines cause drowsiness? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Serotonin.</b> The raphe nuclei are the serotonergic system.</p>
+    <p><b>2. They block histamine, which maintains the alert state.</b> Histamine from the tuberomamillary nucleus keeps the alert state, so blocking it causes drowsiness.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Reticular formation · Summary</span><span><b>Pages 25–35</b> · p. 18</span></div>
+  <h1>Summary 2: sleep and consciousness</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Sleep circuits <small>p25–28</small></h2>
+      <ul><li>REM-on cells of the pontine reticular formation excite the cortex (<span class="k">waking state-like EEG</span>) and, via the ventral medial medulla, inhibit lower motor neurons</li><li>The preoptic area holds the NREM-on cells, and the suprachiasmatic nucleus sets the <span class="k">circadian rhythm</span></li><li>Orexin (hypocretin) from the perifornical area activates the RAS, and its deficiency → <span class="k">narcolepsy</span></li></ul>
+      <h2>Sleep disorders and duration <small>p29–32</small></h2>
+      <ul><li>Excessive daytime sleepiness and rapid onset of REM sleep are the features; type 1 adds <span class="k">cataplexy</span></li><li>In REM sleep behavior disorder, <span class="k">patients act out dreams</span> because muscle tone stays high</li><li>Adults should regularly sleep <span class="k">7 hours</span></li></ul>
+      <h2>Consciousness <small>p33–35</small></h2>
+      <ul><li>Causes are metabolic (hypoglycemia, hypoxia, hypotension or shock) or intracranial (cortical, brain stem)</li><li>The <span class="k">Glasgow coma scale</span> has a maximum score of <span class="k">15</span></li><li>Damage of the RAS in the rostral brain stem → coma</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: What is the maximum Glasgow coma scale score? <span class="src">Check</span></li>
+      <li>Think: Why does muscle tone stay high in REM sleep behavior disorder? <span class="src">Check</span></li>
+      <li>Think: What follows damage to the RAS in the rostral brain stem, and why? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 15.</b> Eye 4, verbal 5 and motor 6 add to the maximum.</p>
+    <p><b>2. Failed inhibition of spinal motor neurons.</b> Cell loss in the SLD and vmM removes the descending inhibition that normally switches off tone in REM sleep.</p>
+    <p><b>3. Coma; the RAS drives the cortex to a normal level of consciousness.</b> Without that ascending drive, the cortex is not kept at a normal level of consciousness.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

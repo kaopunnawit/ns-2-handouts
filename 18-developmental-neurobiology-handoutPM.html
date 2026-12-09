@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Developmental Neurobiology · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Pharmacology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Developmental Neurobiology</h1>
+  <p class="meta">Nipan Israsena MD, PhD</p>
+  <p class="meta">Department of Pharmacology, Faculty of Medicine, Chulalongkorn university</p>
+  <p class="meta">Source: 2026MAR31 Developmental neurobiology.pdf (63 pages, PDF page numbering used)</p>
+  <p class="meta">18 topics · 17 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/18-developmental-neurobiology-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h1m1 0h2m1 0h1m3 0h1m2 0h1m4 0h1m2 0h2m3 0h7m-41 1h1m5 0h1m1 0h6m1 0h1m1 0h1m7 0h2m3 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m3 0h1m4 0h7m1 0h1m4 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m3 0h2m1 0h1m7 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m4 0h1m1 0h9m2 0h5m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h1m4 0h1m2 0h3m3 0h1m2 0h2m3 0h1m-33 1h1m5 0h1m1 0h2m1 0h2m2 0h3m7 0h2m2 0h1m1 0h1m1 0h2m2 0h3m-39 1h5m3 0h1m3 0h2m1 0h1m2 0h1m1 0h3m2 0h2m1 0h3m3 0h2m2 0h2m-41 1h1m1 0h2m2 0h2m2 0h1m2 0h1m2 0h1m4 0h1m4 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h2m1 0h1m2 0h3m3 0h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h3m2 0h3m-33 1h2m4 0h3m5 0h1m2 0h1m1 0h1m2 0h1m4 0h1m1 0h1m5 0h1m-39 1h1m4 0h1m1 0h1m8 0h1m2 0h1m3 0h2m3 0h1m2 0h4m1 0h1m1 0h1m-41 1h2m2 0h3m1 0h1m1 0h2m2 0h1m5 0h2m1 0h2m2 0h2m4 0h1m3 0h1m-38 1h2m1 0h3m3 0h3m1 0h2m3 0h1m1 0h1m2 0h1m4 0h1m4 0h1m1 0h1m1 0h2m1 0h1m-40 1h1m3 0h3m1 0h1m1 0h2m2 0h3m5 0h5m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-40 1h2m2 0h2m2 0h3m3 0h1m3 0h4m1 0h1m3 0h3m1 0h8m1 0h1m-41 1h3m2 0h2m1 0h1m3 0h1m1 0h1m2 0h3m3 0h1m1 0h3m3 0h1m1 0h4m1 0h1m1 0h1m-40 1h1m1 0h1m3 0h4m1 0h1m1 0h3m4 0h1m1 0h1m2 0h5m1 0h3m1 0h2m2 0h1m-40 1h2m3 0h1m9 0h1m1 0h1m1 0h4m7 0h1m1 0h1m4 0h1m1 0h1m-41 1h1m1 0h1m1 0h2m4 0h3m2 0h1m3 0h1m1 0h5m1 0h1m2 0h3m2 0h2m1 0h1m-39 1h2m4 0h2m5 0h1m1 0h2m3 0h1m1 0h1m2 0h3m2 0h1m2 0h1m-34 1h1m4 0h1m1 0h1m1 0h5m6 0h1m2 0h1m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-38 1h1m2 0h2m1 0h1m2 0h1m2 0h4m3 0h1m4 0h1m2 0h1m3 0h2m1 0h1m2 0h3m-39 1h3m3 0h2m2 0h1m1 0h2m1 0h6m1 0h1m3 0h2m1 0h2m2 0h4m1 0h2m-40 1h1m3 0h3m1 0h3m1 0h2m5 0h3m3 0h2m2 0h1m1 0h1m-33 1h2m1 0h2m3 0h4m1 0h1m4 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2m1 0h4m-40 1h7m1 0h1m7 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m5 0h2m-39 1h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h2m1 0h3m1 0h2m2 0h3m1 0h1m1 0h3m1 0h7m-41 1h2m1 0h1m1 0h5m2 0h1m1 0h1m1 0h1m3 0h2m1 0h1m4 0h2m1 0h1m1 0h1m6 0h1m-41 1h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m3 0h2m-41 1h1m1 0h1m3 0h1m1 0h4m3 0h3m1 0h1m2 0h1m1 0h3m2 0h1m1 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h4m1 0h1m2 0h2m1 0h3m4 0h1m3 0h3m-39 1h7m2 0h1m1 0h1m1 0h1m1 0h3m3 0h1m2 0h4m2 0h3m1 0h1m1 0h2m1 0h1m-40 1h1m5 0h1m4 0h2m1 0h1m1 0h3m3 0h1m2 0h1m1 0h1m4 0h1m3 0h2m2 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h2m1 0h11m1 0h2m-41 1h1m1 0h3m1 0h1m3 0h2m3 0h2m1 0h3m1 0h3m2 0h3m5 0h1m1 0h3m-40 1h1m1 0h3m1 0h1m2 0h4m4 0h2m3 0h1m4 0h1m1 0h1m1 0h7m-38 1h1m5 0h1m4 0h3m3 0h2m4 0h2m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m-41 1h7m1 0h7m1 0h3m3 0h1m2 0h2m1 0h2m5 0h2m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>The scale of the developing human brain</td><td>2–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Stages of neurogenesis and the germ layers</td><td>6–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Ectoderm derivatives, the neural tube and the neural crest</td><td>9–11</td><td>4</td></tr>
+    <tr><td>4</td><td>Spemann's organizer and the first neural inducer</td><td>12–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Inhibiting BMP induces neural tissue</td><td>16–19</td><td>6</td></tr>
+    <tr><td>6</td><td>From Sox to proneural bHLH genes</td><td>20–23</td><td>7</td></tr>
+    <tr><td>7</td><td>Proneural clusters and Notch–Delta lateral inhibition</td><td>24–25</td><td>8</td></tr>
+    <tr><td>8</td><td>Two patterning axes, brain regions and homeodomain proteins</td><td>26–29</td><td>9</td></tr>
+    <tr><td>9</td><td>Hox genes and the hindbrain rhombomeres</td><td>30–33</td><td>10</td></tr>
+    <tr><td>10</td><td>Morphogen gradients and the Wnt pathway</td><td>34–36</td><td>11</td></tr>
+    <tr><td>11</td><td>Wnt, retinoic acid and anterior–posterior patterning</td><td>37–40</td><td>12</td></tr>
+    <tr><td>12</td><td>Neural tube closure and Hedgehog signalling</td><td>41–44</td><td>13</td></tr>
+    <tr><td>13</td><td>Dorsal–ventral patterning by BMP and Shh</td><td>45–48</td><td>14</td></tr>
+    <tr><td>14</td><td>Motor neurons from ES cells and cortical A-P gradients</td><td>49–51</td><td>15</td></tr>
+    <tr><td>15</td><td>Pax6 mutants and forebrain signalling centres</td><td>52–54</td><td>16</td></tr>
+    <tr><td>16</td><td>Shh loss, cyclopamine and cyclopia</td><td>55–57</td><td>17</td></tr>
+    <tr><td>17</td><td>Dopaminergic neurons for Parkinson's disease</td><td>58–60</td><td>18</td></tr>
+    <tr><td>18</td><td>Retinal and brain organoids</td><td>61–62</td><td>19</td></tr>
+    <tr><td></td><td>Summary 1 of 2</td><td>6–25</td><td>20</td></tr>
+    <tr><td></td><td>Summary 2 of 2</td><td>26–62</td><td>21</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 1 of 18</span><span><b>Pages 2–5</b> · p. 2</span></div>
+  <h1>The scale of the developing human brain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="18-developmental-neurobiology-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="18-developmental-neurobiology-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="18-developmental-neurobiology-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="18-developmental-neurobiology-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>From egg to embryo <small>p2</small></h2>
+      <ul>
+        <li>An egg plus a sperm develops into an embryo, pictured at <span class="k">5, 6 and 8 weeks</span>.</li>
+        <li>The 5-week embryo is labelled with the eye, heart, arm bud, leg bud, tail bud, liver, umbilical cord and rudimentary vertebra.</li>
+      </ul>
+      <h2>Numbers in the brain <small>p3–4</small></h2>
+      <ul>
+        <li>A newborn brain holds about <span class="k">100 billion neurons</span>, of more than <span class="k">5000 types</span>.</li>
+        <li>For comparison, the Milky Way contains 100–400 billion stars.</li>
+        <li>The brain has more than <span class="k">1×10<sup>15</sup> synapses</span>.</li>
+      </ul>
+      <h2>Animation of brain development <small>p5</small></h2>
+      <ul>
+        <li>An animation shows brain development from conception through birth.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How many neurons does a newborn brain contain, and about how many types are there? <span class="src">Check</span></li>
+      <li>Roughly how many synapses does the brain contain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> About 100 billion neurons of more than 5000 types.</p>
+    <p><b>2.</b> More than 1×10<sup>15</sup> synapses.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 2 of 18</span><span><b>Pages 6–8</b> · p. 3</span></div>
+  <h1>Stages of neurogenesis and the germ layers</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="18-developmental-neurobiology-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="18-developmental-neurobiology-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="18-developmental-neurobiology-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Eight stages of neurogenesis <small>p6</small></h2>
+      <ul>
+        <li>The stages run in this order:<ul><li><span class="k">Induction and patterning</span></li><li>Birth and migration</li><li><span class="k">Specification</span></li><li>Guidance of axonal growth cones</li><li>Formation of synaptic connections</li><li>Binding of trophic factors for survival</li><li>Competitive rearrangement of functional synapses</li><li>Continued synaptic plasticity</li></ul></li>
+      </ul>
+      <h2>Induction and patterning defined <small>p7</small></h2>
+      <ul>
+        <li>{Neural induction} specifies a region of embryonic ectoderm that will form the <span class="k">neural plate</span> on the dorsal surface of the embryo.</li>
+        <li>{Neural patterning} divides the neural tube into <span class="k">distinct regions</span> that form the different areas of the nervous system.</li>
+      </ul>
+      <h2>Three germ layers <small>p8</small></h2>
+      <ul>
+        <li>The gastrula gives three germ layers: ectoderm (external), mesoderm (middle) and endoderm (internal), plus germ cells (sperm and egg).</li>
+        <li>Ectoderm gives <span class="k">neurons of the brain</span>, skin cells of the epidermis and pigment cells.</li>
+        <li>Mesoderm gives cardiac, skeletal and gut smooth muscle, kidney tubule cells and red blood cells.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which germ layer gives rise to epidermal skin cells and to neurons of the brain? <span class="src">Check</span></li>
+      <li>What does neural induction specify, and where? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Ectoderm (the external layer).</p>
+    <p><b>2.</b> A region of embryonic ectoderm on the dorsal surface of the embryo, which will form the neural plate.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 3 of 18</span><span><b>Pages 9–11</b> · p. 4</span></div>
+  <h1>Ectoderm derivatives, the neural tube and the neural crest</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="18-developmental-neurobiology-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="18-developmental-neurobiology-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="18-developmental-neurobiology-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three ectodermal territories <small>p9</small></h2>
+      <ul>
+        <li>Outer ectoderm (epidermis) gives epidermis, hair, nails, <span class="k">sebaceous glands</span>, lens and cornea.</li>
+        <li>The neural crest gives the peripheral nervous system, <span class="k">melanocytes</span>, facial cartilage and dentine of teeth.</li>
+        <li>Neural crest peripheral derivatives include Schwann cells, neuroglial cells, the sympathetic and parasympathetic systems and the adrenal medulla.</li>
+        <li>The neural tube gives the brain, <span class="k">neural pituitary</span>, spinal cord, motor neurons and retina.</li>
+      </ul>
+      <h2>Forming the tube <small>p10–11</small></h2>
+      <ul>
+        <li>The neural plate rolls up into a tube, separating from the rest of the ectoderm.</li>
+        <li>The involuting cells condense to form the <span class="k">notochord</span> just underneath the neural plate.</li>
+        <li>A group of cells known as the neural crest arises at the point of fusion of the neural tube.</li>
+        <li>The neural tube gives rise to the brain and spinal cord, and neural crest cells give rise to the PNS and additional organs.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not neural crest: lens and cornea come from outer ectoderm, and the retina comes from the neural tube.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดไม่ได้เจริญมาจาก neural crest cell <span class="gloss">(Which does NOT develop from neural crest cells?)</span> <span class="src">AC67–71 · AC73</span>
+        <div class="opts"><span>A. facial cartilage</span><span>B. adrenal medulla</span><span>C. lens</span><span>D. Sympathetic neuron</span><span>E. Schwann cell</span></div></li>
+      <li>Which structure condenses just beneath the neural plate, and where does the neural crest arise? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Lens arises from outer ectoderm; the others are neural crest derivatives. A variant option, retinal glia, also fails: retina comes from the neural tube.</p>
+    <p><b>2.</b> The notochord forms beneath the neural plate; the neural crest arises at the point of fusion of the neural tube.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 4 of 18</span><span><b>Pages 12–15</b> · p. 5</span></div>
+  <h1>Spemann's organizer and the first neural inducer</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="18-developmental-neurobiology-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="18-developmental-neurobiology-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="18-developmental-neurobiology-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="18-developmental-neurobiology-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Animal cap experiment <small>p12</small></h2>
+      <ul>
+        <li>An isolated animal cap from a pregastrula forms <span class="k">epidermis</span>.</li>
+        <li>An isolated animal cap from a gastrula forms neural tissue.</li>
+      </ul>
+      <h2>Spemann's organizer <small>p13–14</small></h2>
+      <ul>
+        <li>{Organizer grafts} induce a <span class="k">secondary axis</span>: the host forms a secondary gut, pronephros, somite, neural tube and notochord.</li>
+        <li>Hans Spemann speculated that the ectoderm became fated to generate neural tissue through tissue rearrangements at {gastrulation}.</li>
+        <li>He thought the inducer of neural tissue might come from the <span class="k">involuting mesoderm</span>.</li>
+      </ul>
+      <h2>Noggin <small>p15</small></h2>
+      <ul>
+        <li>Noggin was the first neural inducer identified.</li>
+        <li>It specifically induces <span class="k">neural genes</span> without inducing mesodermal genes.</li>
+        <li>Chordin and follistatin (which inhibits activin) are listed beside it.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is neural inducer? (modified choices but same concept) <span class="src">AC79</span>
+        <div class="opts"><span>A. Noggin</span><span>B. RA</span><span>C. Wnt</span><span>D. Shh</span><span>E. FGF</span></div></li>
+      <li>What does an isolated animal cap from a gastrula form, and what does one from a pregastrula form? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Noggin is the first neural inducer identified. FGF is only an additional inducer in chick; RA and Wnt pattern, and Shh is ventral.</p>
+    <p><b>2.</b> A gastrula cap forms neural tissue; a pregastrula cap forms epidermis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 5 of 18</span><span><b>Pages 16–19</b> · p. 6</span></div>
+  <h1>Inhibiting BMP induces neural tissue</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="18-developmental-neurobiology-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="18-developmental-neurobiology-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="18-developmental-neurobiology-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="18-developmental-neurobiology-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Blocking a TGF-β receptor <small>p16</small></h2>
+      <ul>
+        <li>A truncated activin receptor still binds activin but lacks its <span class="k">intracellular domain</span>, so it blocks signal transduction.</li>
+        <li>Animal caps from oocytes injected with it develop into neural tissue without added neural inducer.</li>
+        <li>This suggested that inhibiting the pathway is how neural inducers function.</li>
+      </ul>
+      <h2>Dissociation and BMP4 <small>p17</small></h2>
+      <ul>
+        <li>Intact animal caps form epidermis.</li>
+        <li>Caps that are <span class="k">dissociated</span> form neural tissue.</li>
+        <li>Separated cells given BMP4 form epidermis again.</li>
+      </ul>
+      <h2>Current model of neural induction <small>p18</small></h2>
+      <ul>
+        <li>Involuting mesodermal cells of the IMZ release cerberus, chordin, noggin and follistatin.</li>
+        <li>These interfere with activation of the <span class="k">BMP receptor</span> by BMPs in the ectoderm and block the anti-neuralizing effect of BMP4.</li>
+        <li>The region then develops as neural tissue, giving brain, spinal cord and most of the peripheral nervous system.</li>
+      </ul>
+      <h2>Another inducer in chick <small>p19</small></h2>
+      <ul>
+        <li>In chick embryo, neural induction occurs <span class="k">prior to gastrulation</span>.</li>
+        <li>Blocking FGF signaling prevents the early phase of neural induction.</li>
+        <li>BMP antagonists do not appear sufficient for neural induction.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following induces neuron induction ? <span class="src">AC81</span>
+        <div class="opts"><span>A. Activate BMP4 by ectoderm</span><span>B. Inhibit BMP by protein organizer</span><span>C. Inhibition of SOX</span><span>D. Activation of HES</span><span>E. Decrease of Notch ligand</span></div></li>
+      <li>What do dissociated animal cap cells become, and what happens when BMP4 is added? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Organizer proteins (noggin, chordin, follistatin) block BMP, freeing ectoderm to become neural. Activating BMP4 gives epidermis.</p>
+    <p><b>2.</b> Dissociated cells become neural tissue; with BMP4 they become epidermis.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 6 of 18</span><span><b>Pages 20–23</b> · p. 7</span></div>
+  <h1>From Sox to proneural bHLH genes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="18-developmental-neurobiology-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="18-developmental-neurobiology-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="18-developmental-neurobiology-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="18-developmental-neurobiology-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Signals that choose epidermis or neural fate <small>p20</small></h2>
+      <ul>
+        <li>On the epidermal side, BMP acts through Smad and Gata, and Wnt acts through Frizzled and <span class="k">Msx</span>, which blocks Sox.</li>
+        <li>On the neural side, noggin, chordin and follistatin block BMP.</li>
+        <li>FGF acts through its receptor to turn on Sox, which switches on pro-neural bHLH genes.</li>
+      </ul>
+      <h2>Basic helix-loop-helix proteins <small>p21–22</small></h2>
+      <ul>
+        <li>A basic region of typically 10 to 13 residues, just before the first α-helix, binds DNA.</li>
+        <li>The helices carry hydrophobic residues at every third or fourth position and present a hydrophobic surface.</li>
+        <li><span class="k">Myogenic</span> bHLH proteins can convert nerve cells and fibroblasts into muscles.</li>
+      </ul>
+      <h2>Proneural gene families <small>p23</small></h2>
+      <ul>
+        <li>A family tree groups neural bHLH proteins into E proteins, Atonal, Nato, Olig, NeuroD, Neurogenin, Achaete-Scute and Nscl.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which transcription factor, driven by FGF signalling, turns on the proneural bHLH genes? <span class="src">Check</span></li>
+      <li>What can myogenic bHLH proteins do to nerve cells and fibroblasts? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Sox, which then switches on the pro-neural bHLH genes.</p>
+    <p><b>2.</b> They can convert them into muscle.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 7 of 18</span><span><b>Pages 24–25</b> · p. 8</span></div>
+  <h1>Proneural clusters and Notch–Delta lateral inhibition</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="18-developmental-neurobiology-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="18-developmental-neurobiology-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Selecting one neuroblast <small>p24</small></h2>
+      <ul>
+        <li>Before a neuroblast delaminates, ectodermal cells in a <span class="k">proneural cluster</span> express the proneural genes achaete and scute.</li>
+        <li>One central cell expresses a higher level and, by {lateral inhibition}, blocks proneural gene expression in the cells around it.</li>
+        <li>Only that cell keeps expressing them and delaminates as the neuroblast.</li>
+      </ul>
+      <h2>Notch–Delta circuit <small>p25</small></h2>
+      <ul>
+        <li>In the signalling cell, <span class="k">ASC</span> drives neural genes and Delta.</li>
+        <li>Delta on its membrane binds Notch on the neighbouring cell.</li>
+        <li>In the neighbour, the Notch intracellular domain (ICD) with CSL induces <span class="k">HES</span>.</li>
+        <li>HES then blocks neural genes and Delta in that neighbour.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Notch signaling is important in neural induction phase of neurogenesis. Which of the following should be upregulated in cells expressing high level of notch ligand? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Proneural genes</span><span>B. Noggin</span><span>C. Hox</span><span>D. HES</span><span>E. Notch receptor</span></div></li>
+      <li>What happen to neural progenitor cell after notch signaling? <span class="src">AC79</span>
+        <div class="opts"><span>A. Increased notch ligand expression</span><span>B. Decrease delta ligand expression</span><span>C. Increase transcription factor HES</span><span>D. Cleave transcription factor ICD</span><span>E. Activating transcription factor CSL</span></div></li>
+      <li>What happens after Notch receptor of neural progenitor A binds to Notch ligand from nearby cells? <span class="src">AC80</span>
+        <div class="opts"><span>A. Notch ligand is cleaved and translocate to nucleus</span><span>B. Nearby cells increase expression level of notch ligand</span><span>C. Neural progenitor increases expression level of notch ligand</span><span>D. Neural progenitor increases expression level of proneural gene</span><span>E. Neural progenitor decreases expression level of notch receptor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> A cell with high Delta runs ASC, which drives neural genes and Delta; HES rises in the receiving neighbour instead.</p>
+    <p><b>2. C</b> Notch signalling releases ICD, which with CSL induces HES; HES then blocks neural genes and Delta. Recall note: the AC79 key file gives A, which the lecture contradicts; answer uncertain between C and B.</p>
+    <p><b>3. B</b> HES in progenitor A blocks neural genes and Delta, so the signalling neighbours keep the higher Delta. Recall note: the short key says E; the long key and the lecture support B.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 8 of 18</span><span><b>Pages 26–29</b> · p. 9</span></div>
+  <h1>Two patterning axes, brain regions and homeodomain proteins</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="18-developmental-neurobiology-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="18-developmental-neurobiology-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="18-developmental-neurobiology-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="18-developmental-neurobiology-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Axes of patterning <small>p26</small></h2>
+      <ul>
+        <li>Patterning runs along the anterior–posterior (A-P) axis and the dorsal–ventral polarity of the neural tube.</li>
+      </ul>
+      <h2>Regions of the neural tube <small>p27</small></h2>
+      <ul>
+        <li>The forebrain gives telencephalon and diencephalon, the <span class="k">midbrain</span> gives mesencephalon, and the hindbrain gives metencephalon (pons and cerebellum) and myelencephalon (medulla).</li>
+        <li>The tube shows cephalic, pontine and cervical flexures.</li>
+      </ul>
+      <h2>Homeodomain proteins <small>p28</small></h2>
+      <ul>
+        <li>They are critical for specifying anterior–posterior body axes throughout the animal kingdom.</li>
+        <li>The homeodomain has <span class="k">60 amino acids</span> arranged in a helix-turn-helix.</li>
+        <li>Its third helix extends into the major groove of the DNA.</li>
+      </ul>
+      <h2>Homeotic genes <small>p29</small></h2>
+      <ul>
+        <li>They are regulatory genes that determine where structures such as appendages develop during morphogenesis.</li>
+        <li>They seem to be the <span class="k">master genes</span> of development.</li>
+        <li>A mutant fly has legs growing out of its head.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How many amino acids form the homeodomain, and in what arrangement? <span class="src">Check</span></li>
+      <li>What do homeotic genes determine, and what did the mutant fly show? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 60 amino acids arranged in a helix-turn-helix.</p>
+    <p><b>2.</b> Where anatomical structures such as appendages develop; the mutant grew legs out of its head.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 9 of 18</span><span><b>Pages 30–33</b> · p. 10</span></div>
+  <h1>Hox genes and the hindbrain rhombomeres</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="18-developmental-neurobiology-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="18-developmental-neurobiology-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="18-developmental-neurobiology-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="18-developmental-neurobiology-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hox genes in fly and mouse <small>p30–31</small></h2>
+      <ul>
+        <li>Photographs compare a normal fly with a mutant fly bearing an extra pair of wings.</li>
+        <li>Drosophila Hox genes (lab, pb, Dfd, Scr, Antp, Ubx, abd-A, Abd-B) are expressed in order along head, thorax and abdomen.</li>
+        <li>The mouse has <span class="k">four complexes</span> of Hox genes (Hoxa, Hoxb, Hoxc, Hoxd), 39 genes in all, on four chromosomes.</li>
+        <li>They are expressed in distinct rostrocaudal domains of the embryo.</li>
+      </ul>
+      <h2>Hox genes and cranial nerve motor neurons <small>p32</small></h2>
+      <ul>
+        <li>The hindbrain is divided into rhombomeres r1 to r8.</li>
+        <li>Trigeminal motor neurons arise from r2–r3, facial from r4 and abducens from <span class="k">r5</span>.</li>
+        <li>Glossopharyngeal motor neurons arise from r6–r7 and vagus from r8.</li>
+      </ul>
+      <h2>Hoxa1 deletion <small>p33</small></h2>
+      <ul>
+        <li>Deleting Hoxa1 in mice causes complete loss of <span class="k">rhombomere 5</span> and a reduction of rhombomere 4.</li>
+        <li>Abducens motor neurons are absent in the mutant.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is responsible for A-P patterning of nervous system? <span class="src">AC71</span>
+        <div class="opts"><span>A. BMP</span><span>B. SHH</span><span>C. Hox gene</span><span>D. Proneural gene</span><span>E. bHLH transcription factor</span></div></li>
+      <li>Which rhombomere is completely lost, and which is reduced, after Hoxa1 deletion in mice? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Hox genes are expressed in rostrocaudal domains and set the A-P axis. BMP and Shh pattern dorsal–ventral; proneural and bHLH genes act in neurogenesis.</p>
+    <p><b>2.</b> Rhombomere 5 is lost and rhombomere 4 is reduced.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 10 of 18</span><span><b>Pages 34–36</b> · p. 11</span></div>
+  <h1>Morphogen gradients and the Wnt pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="18-developmental-neurobiology-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="18-developmental-neurobiology-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="18-developmental-neurobiology-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Morphogen <small>p34</small></h2>
+      <ul>
+        <li>A morphogen source forms a gradient, so cells nearer the source occupy <span class="k">more receptors</span>.</li>
+        <li>More activated transcription factor in the nucleus switches on more genes: cell 1 has genes A, B and C on, cell 2 has B and C, cell 3 has only C.</li>
+        <li>In the fly wing, the level of DPP sets nested domains of spalt, omb and vg.</li>
+      </ul>
+      <h2>Wnt and FGF4 gradient <small>p35</small></h2>
+      <ul>
+        <li>Wnt plus FGF4 rise towards the hindgut, and Wnt antagonists protect the foregut.</li>
+        <li>Foregut expresses <span class="k">Hhex</span>, midgut Pdx1 and hindgut Cdx.</li>
+      </ul>
+      <h2>Wnt pathway <small>p36</small></h2>
+      <ul>
+        <li>DKK, Cer1 and frzB block Wnt from reaching its receptor, a Frizzled with LRP.</li>
+        <li>Wnt signalling acts through Dsh, which blocks the complex of APC, axin and ⟨GSKβ⟩ that holds <span class="k">β-catenin</span>.</li>
+        <li>It enters the nucleus with TCF/LEF and drives transcription.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the morphogen model, why do cells nearer the source switch on more genes? <span class="src">Check</span></li>
+      <li>Which transcription factor marks the foregut, midgut and hindgut in the Wnt plus FGF4 gradient? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> They occupy more receptors, so more activated transcription factor reaches the nucleus.</p>
+    <p><b>2.</b> Hhex (foregut), Pdx1 (midgut) and Cdx (hindgut).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 11 of 18</span><span><b>Pages 37–40</b> · p. 12</span></div>
+  <h1>Wnt, retinoic acid and anterior–posterior patterning</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="18-developmental-neurobiology-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="18-developmental-neurobiology-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="18-developmental-neurobiology-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="18-developmental-neurobiology-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Head induction <small>p37</small></h2>
+      <ul>
+        <li>Injecting the <span class="k">Wnt inhibitor</span> cerberus into Xenopus embryos causes ectopic head formation.</li>
+        <li>FrzB, dickkopf plus a BMP inhibitor give an extra, large head.</li>
+      </ul>
+      <h2>A-P signals <small>p38–39</small></h2>
+      <ul>
+        <li>Candidate posteriorizing signals are <span class="k">Wnt, RA and FGF</span>.</li>
+        <li>Candidate anteriorizing signals are cerberus and dickkopf.</li>
+        <li>FGF4 from the node and retinoic acid from the mesoderm set transcription factor domains (Hoxa3, Hoxb4, Pdx1, CdxA) along the gut tube.</li>
+      </ul>
+      <h2>Loss of head structures <small>p40</small></h2>
+      <ul>
+        <li>In mice, noggin KO and dkk1 KO lack head and brain structure.</li>
+        <li>In Xenopus, injecting high RA fails to develop head structures, and <span class="k">anencephaly</span> is pictured.</li>
+      </ul>
+      <div class="aid">
+        <p>m.) WRF — Wnt, RA, FGF (the posteriorizing signals) (coined)</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The developing frog embryo was exposed to substance A which turn it into two-headed frog. What is the mechanism of substance A? <span class="src">AC67–71 · AC69 · AC74</span>
+        <div class="opts"><span>A. Inhibit wnt signaling</span><span>B. Inhibit BMPs signaling</span><span>C. Inhibit notch signaling</span><span>D. Promote FGF signaling</span><span>E. Promote retinoic acid signaling</span></div></li>
+      <li>Double axis in Xenopus is associated with a disruption in which of the following pathways? <span class="src">AC76</span>
+        <div class="opts"><span>A. Bone morphogenetic protein</span><span>B. Wnt/Beta catenin</span><span>C. Fibroblast growth factor</span><span>D. Notch</span><span>E. Sonic hedgehog</span></div></li>
+      <li>What is the result of injection of high dose retinoic acid in Xenopus <span class="src">AC71</span>
+        <div class="opts"><span>A. Anencephaly</span><span>B. Duplication of tail</span><span>C. Myelomeningocele</span><span>D. Duplication of head</span><span>E. Duplication of whole neural tube</span></div></li>
+      <li>Which of the following is a posteriorizing signal ? <span class="src">AC79 · AC80 · AC81</span>
+        <div class="opts"><span>A. Noggin</span><span>B. Shh</span><span>C. Low Wnt protein</span><span>D. Retinoic acid</span><span>E. BMP</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The Wnt inhibitor cerberus causes ectopic head formation. BMP inhibition adds to Wnt inhibition in extra, large heads, but Wnt is the keyed answer.</p>
+    <p><b>2. B</b> Recalled key B. The lecture ties Wnt inhibition to ectopic heads and organizer grafts to secondary axes.</p>
+    <p><b>3. A</b> High retinoic acid fails to develop head structures, giving anencephaly; duplicated heads follow Wnt inhibition, not retinoic acid.</p>
+    <p><b>4. D</b> Retinoic acid. Wnt, RA and FGF are the candidate posteriorizing signals, so low Wnt fails; noggin, BMP and Shh are not on that list. Recall note: AC79 keyed FGF and AC80 keyed Wnt plus RA, from the same list.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 12 of 18</span><span><b>Pages 41–44</b> · p. 13</span></div>
+  <h1>Neural tube closure and Hedgehog signalling</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="18-developmental-neurobiology-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="18-developmental-neurobiology-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="18-developmental-neurobiology-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="18-developmental-neurobiology-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neural tube defects <small>p41</small></h2>
+      <ul>
+        <li>The neural tube closes between 21 and 28 days, and <span class="k">spina bifida</span> is marked at 28 days.</li>
+        <li>Occulta, meningocele and myelomeningocele forms are pictured.</li>
+      </ul>
+      <h2>Hedgehog <small>p42–43</small></h2>
+      <ul>
+        <li>In the Drosophila larva, the hedgehog mutant replaces the segmental pattern with a lawn of denticles.</li>
+        <li>Vertebrates have three homologs: <span class="k">Desert, Indian and Sonic</span> hedgehog.</li>
+      </ul>
+      <h2>Shh signalling <small>p44</small></h2>
+      <ul>
+        <li>Shh binds Patched (Ptc), which works with Smoothened (Smo) and the Gli complex.</li>
+        <li>Without Hh, the <span class="k">Gli repressor</span> blocks the DNA.</li>
+        <li>With Hh, the Gli activator acts on the DNA.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the three vertebrate homologs of Drosophila hedgehog. <span class="src">Check</span></li>
+      <li>In Shh signalling, which form of Gli acts without Hh and which with Hh? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S7E20 “White Wedding” (spina bifida): Derek treats baby Zola's hydrocephalus and wants to adopt her, the episode in which spina bifida is the diagnosis.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Desert hedgehog, Indian hedgehog and Sonic hedgehog (Shh).</p>
+    <p><b>2.</b> The Gli repressor acts without Hh; the Gli activator acts with Hh.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 13 of 18</span><span><b>Pages 45–48</b> · p. 14</span></div>
+  <h1>Dorsal–ventral patterning by BMP and Shh</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="18-developmental-neurobiology-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="18-developmental-neurobiology-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="18-developmental-neurobiology-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="18-developmental-neurobiology-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two opposing signals <small>p45–46</small></h2>
+      <ul>
+        <li>The neural tube is exposed to BMPs from the dorsal epidermis and to Shh from the ventral <span class="k">notochord</span>.</li>
+        <li>A second one beside the intermediate neural tube induces a second floor plate and extra motor neurons.</li>
+        <li>Progenitor domains run V0, V1, V2, motor neuron (MN), V3 along the Shh gradient.</li>
+      </ul>
+      <h2>BMP and SHH antagonism <small>p47</small></h2>
+      <ul>
+        <li>BMP4 and BMP7 give dorsal cell types: neural crest stem cells, dorsal sensory neurons and dorsal relay interneurons.</li>
+        <li>SHH gives ventral cell types: motor neurons, ventral interneurons and <span class="k">oligodendrocytes</span>.</li>
+      </ul>
+      <h2>Human embryonic stem cells <small>p48</small></h2>
+      <ul>
+        <li>From the blastocyst, they are a self-renewing source of replacement cells for every tissue.</li>
+        <li>Neural cells are aimed at spinal cord injury and Parkinson's disease.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not Shh for the dorsal side: BMPs come from the dorsal epidermis, whereas Shh is ventral.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the source of SHH <span class="src">AC67–71 · AC70 · AC75</span>
+        <div class="opts"><span>A. Notochord</span><span>B. Dorsal ectoderm</span><span>C. Mesoderm</span><span>D. Surrounding cells</span></div></li>
+      <li>Which signaling molecule is responsible for patterning the ventral side of the neural tube during embryonic development? <span class="src">AC74 · AC81</span>
+        <div class="opts"><span>A. Shh</span><span>B. BMP</span><span>C. FGF</span><span>D. Wnt</span><span>E. Noggin</span></div></li>
+      <li>Anterior position of motor neurons in the spinal cord are controlled by which of the following molecule? <span class="src">AC76</span>
+        <div class="opts"><span>A. Wnt</span><span>B. Sonic hedgehog</span><span>C. Retinoic acid</span><span>D. Notch</span><span>E. Noggin</span></div></li>
+      <li>Which morphogen is highly associated with the patterning of the dorsal column of the spinal cord? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Wnt</span><span>B. Sonic hedgehog</span><span>C. Bone morphogenic protein</span><span>D. Retinoic acid</span><span>E. Fibroblast growth factor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Shh comes from the ventral notochord and floor plate. BMPs come from the dorsal epidermis, which makes dorsal ectoderm the tempting wrong option.</p>
+    <p><b>2. A</b> Shh from the ventral notochord patterns the ventral neural tube; BMP patterns the dorsal side. Recall note: AC74 asked dorsoventral patterning of the spinal cord and keyed Shh.</p>
+    <p><b>3. B</b> Motor neurons form ventrally in the Shh gradient, and a second notochord induces extra ones. Here anterior means ventral.</p>
+    <p><b>4. C</b> BMPs from the dorsal epidermis pattern the dorsal neural tube; Shh is ventral.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 14 of 18</span><span><b>Pages 49–51</b> · p. 15</span></div>
+  <h1>Motor neurons from ES cells and cortical A-P gradients</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="18-developmental-neurobiology-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="18-developmental-neurobiology-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="18-developmental-neurobiology-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>ES cell derived motor neurons <small>p49</small></h2>
+      <ul>
+        <li>Steps run: primitive ectoderm → {neural induction} → rostral neural → <span class="k">RA</span> ({caudalization}) → caudal neural → Shh ({ventralization}) → motor neurons.</li>
+        <li>The motor neuron marker HB9 is strongest with RA plus Hh.</li>
+      </ul>
+      <h2>Gradients set cortical areas <small>p50–51</small></h2>
+      <ul>
+        <li>A-P gradients of transcription factors establish discrete functional areas along the A-P axis of the developing brain.</li>
+        <li>Patterning centres release FGF8, Wnts and BMPs (hem) and Shh (MGE).</li>
+        <li><span class="k">Pax6</span> and Emx2 form opposite gradients, rostral to caudal.</li>
+        <li>Their relative concentration determines specific areal identities, such as M1, S1 and V1.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the ES cell protocol, which signal caudalizes and which ventralizes the neural cells? <span class="src">Check</span></li>
+      <li>Which two transcription factors form opposing rostrocaudal gradients that set areal identity? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> RA caudalizes; Shh ventralizes, giving motor neurons.</p>
+    <p><b>2.</b> Pax6 and Emx2.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 15 of 18</span><span><b>Pages 52–54</b> · p. 16</span></div>
+  <h1>Pax6 mutants and forebrain signalling centres</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="18-developmental-neurobiology-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="18-developmental-neurobiology-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="18-developmental-neurobiology-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pax6 and the eye <small>p52</small></h2>
+      <ul>
+        <li>Human PAX6 mutation gives <span class="k">opaque cornea</span>, absent iris, degenerate retina, opaque lens and raised eyeball pressure.</li>
+        <li>Mouse Pax6 loss gives a smaller eye, lens fused to cornea and no anterior chamber.</li>
+        <li>Zebrafish pax6b loss gives a smaller eye and lens and a malformed retina.</li>
+        <li>Drosophila ey loss gives no eye.</li>
+      </ul>
+      <h2>Forebrain transcription factors <small>p53</small></h2>
+      <ul>
+        <li>Pax6, Gsh1/2, Mash1, Dlx1/2 and Ngn1/2 interact in the telencephalon.</li>
+        <li>The vLGE becomes the striatum and the MGE becomes the <span class="k">pallidum</span>.</li>
+      </ul>
+      <h2>Signalling centres <small>p54</small></h2>
+      <ul>
+        <li>A rostral patterning centre at the septum secretes <span class="k">Fgfs</span>.</li>
+        <li>The cortical hem, a dorsal centre, secretes Wnts and BMPs.</li>
+        <li>The mid/hindbrain isthmus also secretes <span class="k">Fgfs</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name two eye defects that follow PAX6 mutation in humans. <span class="src">Check</span></li>
+      <li>Name the three embryonic signalling centres and what each secretes. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Any two: opaque cornea, absent iris, degenerate retina, opaque lens or raised eyeball pressure.</p>
+    <p><b>2.</b> Septum: Fgfs; cortical hem: Wnts and BMPs; mid/hindbrain isthmus: Fgfs.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 16 of 18</span><span><b>Pages 55–57</b> · p. 17</span></div>
+  <h1>Shh loss, cyclopamine and cyclopia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="18-developmental-neurobiology-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="18-developmental-neurobiology-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="18-developmental-neurobiology-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Shh and the eyes <small>p55</small></h2>
+      <ul>
+        <li>With less Shh the two eyes move closer together, and with none one eye remains at the midline.</li>
+      </ul>
+      <h2>Cyclopamine from a plant <small>p56</small></h2>
+      <ul>
+        <li>Cyclopamine is an <span class="k">Shh inhibitor</span>.</li>
+        <li>It comes from Veratrum californicum (<span class="k">corn lily</span>, false hellebore).</li>
+        <li>Exposure causes a <span class="k">single midline eye</span>, called cyclopia.</li>
+      </ul>
+      <h2>Shh knockout <small>p57</small></h2>
+      <ul>
+        <li>The Shh−/− mouse embryo has a single optic region where wild type has a pair.</li>
+        <li>A human infant with one central eye is pictured.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not an A-P patterning defect: cyclopia comes from loss of Shh, a dorsal–ventral signal.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Cyclopia is caused by a defect at which stage of neural development? <span class="src">AC67–71 · AC69 · AC77</span>
+        <div class="opts"><span>A. A-P patterning</span><span>B. Neural induction</span><span>C. Neural apoptosis</span><span>D. Neural crest migration</span><span>E. Dorsoventral patterning</span></div></li>
+      <li>Cyclopia is the result of disruption of which of the following signaling pathways? <span class="src">AC67–71 · AC71 · AC75 · AC78 · AC80</span>
+        <div class="opts"><span>A. Wnt</span><span>B. Sonic Hedgehog (Shh)</span><span>C. Bone morphogenetic protein (BMP)</span><span>D. FGF</span><span>E. Retinoic acid (RA)</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Cyclopia follows loss of Shh, a ventral signal, so it is a dorsoventral patterning defect, not A-P patterning or induction.</p>
+    <p><b>2. B</b> Shh loss or the Shh inhibitor cyclopamine causes cyclopia; Wnt, BMP, FGF and RA are not linked to it. Recall note: Thai versions rotated Notch and HOX as distractors.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 17 of 18</span><span><b>Pages 58–60</b> · p. 18</span></div>
+  <h1>Dopaminergic neurons for Parkinson's disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="58"><img src="18-developmental-neurobiology-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="18-developmental-neurobiology-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="18-developmental-neurobiology-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Parkinson's disease <small>p58</small></h2>
+      <ul>
+        <li>A stooped posture and midbrain sections compared with a normal section are pictured.</li>
+      </ul>
+      <h2>Shh gradient and neuron types <small>p59</small></h2>
+      <ul>
+        <li>Shh with BMP/WNT gradients sets the v0, v1, v2, pMN, v3 and floor plate (FP) domains.</li>
+        <li>The pMN domain (Olig2) gives motor neurons and the LGE gives GABA neurons.</li>
+      </ul>
+      <h2>Making dopaminergic neurons <small>p60</small></h2>
+      <ul>
+        <li>Human ES cells pass these steps (Kriks et al., Nature 2011):<ul><li>Inhibition of <span class="k">SMAD signaling</span></li><li>High sonic hedgehog levels give floor plate cells</li><li>Activation of WNT signaling gives midbrain floor plate cells</li><li>Differentiation with BDNF, ascorbic acid, GDNF, cAMP, TGFβ3 and DAPT gives dopaminergic neuron precursors</li></ul></li>
+        <li>Transplantation improves Parkinson-like symptoms, and a clinical trial follows.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the dopaminergic neuron protocol, which pathway is inhibited first and which is activated after high Shh? <span class="src">Check</span></li>
+      <li>The dopaminergic neurons produced show the characteristics of which tissue? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> SMAD signalling is inhibited first; WNT signalling is activated after high Shh.</p>
+    <p><b>2.</b> Floor plate tissue.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Topic 18 of 18</span><span><b>Pages 61–62</b> · p. 19</span></div>
+  <h1>Retinal and brain organoids</h1>
+  <div class="slides">
+    <figure class="slide" data-page="61"><img src="18-developmental-neurobiology-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="18-developmental-neurobiology-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Retina organoids <small>p61</small></h2>
+      <ul>
+        <li>Self-organizing optic-cup morphogenesis in three-dimensional culture (Yoshiki Sasai, Nature 2011).</li>
+        <li>The ES cell aggregate passes these stages:<ul><li>Day 1: induction of Rx<sup>+</sup> neuroepithelium</li><li>Day 7: <span class="k">evagination</span> gives a spherical vesicle</li><li>Day 9: invagination gives an optic cup</li></ul></li>
+      </ul>
+      <h2>Brain organoids <small>p62</small></h2>
+      <ul>
+        <li>hPSCs aggregate into an embryoid body.</li>
+        <li>Neural induction gives <span class="k">neuroectoderm</span>.</li>
+        <li>Maturation gives a brain organoid with layered structure (Nature 2013).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What does the Sasai protocol make from an ES cell aggregate? <span class="src">Check</span></li>
+      <li>What stage follows the embryoid body in the brain organoid protocol? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> An optic cup, self-organized in three-dimensional culture.</p>
+    <p><b>2.</b> Neural induction gives neuroectoderm, then maturation gives the brain organoid.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Summary</span><span><b>Pages 6–25</b> · p. 20</span></div>
+  <h1>Summary 1 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Neural induction <small>p6–19</small></h2>
+      <ul>
+        <li>{Neural induction} specifies ectoderm that forms the neural plate, then the neural tube (brain and spinal cord), with the <span class="k">neural crest</span> making the PNS.</li>
+        <li>The organizer releases BMP antagonists (noggin, chordin, follistatin, cerberus), so ectoderm becomes neural by <span class="k">blocking BMP</span>.</li>
+        <li>In chick, FGF is also needed for early induction.</li>
+      </ul>
+      <h2>Neurogenic genes <small>p20–25</small></h2>
+      <ul>
+        <li>BMP block plus FGF turns on <span class="k">Sox</span>, which switches on proneural bHLH genes.</li>
+        <li>In {lateral inhibition}, Delta in a high proneural cell activates Notch in neighbours, inducing HES, which blocks their neural genes and Delta.</li>
+        <li>One cell remains as the <span class="k">neuroblast</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which signal must be blocked in ectoderm for neural induction? <span class="src">Check</span></li>
+      <li>Think: Why do dissociated animal cap cells become neural unless BMP4 is added? <span class="src">Check</span></li>
+      <li>Quiz: Which transcription factor does Notch signalling induce to repress neural genes? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> BMP signalling, which the organizer proteins inhibit.</p>
+    <p><b>2.</b> Dissociation dilutes BMP signalling between cells, so the default is neural; added BMP4 restores epidermis.</p>
+    <p><b>3.</b> HES, induced by the Notch intracellular domain with CSL.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Developmental neurobiology · Summary</span><span><b>Pages 26–62</b> · p. 21</span></div>
+  <h1>Summary 2 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Anterior–posterior patterning <small>p26–40</small></h2>
+      <ul>
+        <li>Hox genes are homeodomain proteins that set the <span class="k">A-P axis</span>, as the Hoxa1 deletion shows (rhombomere 5 lost).</li>
+        <li>Wnt, RA and FGF are candidate posteriorizing signals, while <span class="k">cerberus and dickkopf</span> are anteriorizing.</li>
+        <li>Noggin KO and dkk1 KO mice lack head and brain structure, and high RA also removes the head.</li>
+      </ul>
+      <h2>Dorsal–ventral patterning <small>p41–57</small></h2>
+      <ul>
+        <li>BMPs from the dorsal epidermis and <span class="k">Shh</span> from the ventral notochord pattern the neural tube.</li>
+        <li>A second notochord induces a second floor plate and extra motor neurons.</li>
+        <li>Loss of Shh or cyclopamine exposure causes cyclopia.</li>
+      </ul>
+      <h2>Stem cell applications <small>p48–62</small></h2>
+      <ul>
+        <li>Human ES cells given SMAD inhibition, high Shh and WNT activation make <span class="k">dopaminergic</span> precursors for Parkinson's disease.</li>
+        <li>Organoids self-organize into an optic cup or a brain organoid.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which two ligands pattern the dorsal and ventral neural tube, and where does each come from? <span class="src">Check</span></li>
+      <li>Think: Why does an Shh inhibitor such as cyclopamine produce cyclopia? <span class="src">Check</span></li>
+      <li>Quiz: Which three signals are candidate posteriorizing signals? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> BMPs from the dorsal epidermis and Shh from the ventral notochord.</p>
+    <p><b>2.</b> Shh holds the eye fields apart; less Shh brings the eyes together and none leaves a single midline eye.</p>
+    <p><b>3.</b> Wnt, RA and FGF.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anatomy of the somatic sensations · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Anatomy of the somatic sensations</h1>
+  <p class="meta">Professor Vilai Chentanez · Department of Anatomy, Chulalongkorn University</p>
+  <p class="meta">Source: 2026MAR30 Anatomy of the somatic sensation.pdf (81 pages, PDF page numbering used)</p>
+  <p class="meta">27 topics · 25 AC items and 20 spot stations, AC67–81 · 1 summary page · 2 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/14-anatomy-of-somatic-sensation-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h3m1 0h2m3 0h2m4 0h1m2 0h4m4 0h7m-41 1h1m5 0h1m6 0h1m1 0h3m1 0h2m3 0h1m3 0h1m2 0h1m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m3 0h3m1 0h3m4 0h1m1 0h3m2 0h3m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h10m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h3m3 0h3m1 0h5m3 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h1m5 0h1m1 0h2m2 0h1m5 0h4m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m4 0h5m3 0h3m5 0h2m1 0h1m-33 1h1m3 0h1m1 0h4m1 0h1m3 0h3m1 0h3m5 0h1m1 0h1m2 0h6m2 0h1m-41 1h2m2 0h1m2 0h4m1 0h1m10 0h1m1 0h6m2 0h5m1 0h2m-41 1h5m1 0h2m6 0h1m1 0h3m2 0h1m1 0h2m1 0h2m1 0h1m2 0h1m7 0h1m-41 1h2m1 0h3m2 0h1m4 0h1m2 0h2m2 0h4m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m-34 1h4m1 0h4m2 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m2 0h1m3 0h2m-40 1h4m3 0h1m4 0h3m2 0h4m3 0h1m4 0h1m3 0h4m2 0h1m-40 1h1m1 0h11m1 0h1m1 0h1m2 0h3m3 0h2m1 0h2m2 0h5m1 0h2m-40 1h2m2 0h1m2 0h2m4 0h2m1 0h2m2 0h1m2 0h1m1 0h4m2 0h1m3 0h2m2 0h1m-37 1h7m6 0h1m1 0h5m4 0h2m1 0h2m2 0h1m1 0h1m2 0h1m-40 1h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h6m2 0h4m3 0h1m-40 1h1m2 0h1m1 0h1m1 0h2m1 0h2m2 0h3m2 0h1m2 0h2m2 0h1m1 0h2m1 0h4m1 0h1m2 0h1m-41 1h1m1 0h4m2 0h5m3 0h3m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m-37 1h1m1 0h5m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h1m1 0h1m3 0h2m1 0h2m-38 1h1m3 0h2m3 0h3m6 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-41 1h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h5m4 0h7m3 0h3m1 0h1m2 0h1m-37 1h1m6 0h1m1 0h1m1 0h1m1 0h6m1 0h1m2 0h1m1 0h3m3 0h1m1 0h1m1 0h1m-39 1h1m1 0h1m2 0h3m2 0h1m1 0h2m2 0h1m3 0h4m3 0h2m1 0h3m6 0h1m-38 1h3m1 0h2m1 0h2m1 0h2m2 0h2m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-40 1h2m1 0h5m3 0h2m1 0h2m1 0h1m1 0h2m1 0h2m1 0h4m2 0h1m2 0h2m3 0h1m-41 1h4m3 0h1m1 0h2m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m2 0h7m3 0h1m1 0h2m-38 1h1m2 0h1m3 0h2m5 0h1m2 0h3m6 0h1m3 0h1m5 0h1m-40 1h2m5 0h3m1 0h2m1 0h1m1 0h4m1 0h1m2 0h1m3 0h3m3 0h3m2 0h2m-39 1h2m2 0h1m1 0h1m1 0h3m1 0h2m2 0h2m3 0h4m1 0h2m3 0h1m2 0h3m1 0h1m-38 1h1m1 0h1m1 0h3m2 0h6m1 0h3m1 0h1m5 0h2m2 0h1m2 0h1m3 0h1m-41 1h3m2 0h2m5 0h1m4 0h1m2 0h3m1 0h1m2 0h1m1 0h1m2 0h6m1 0h2m-33 1h1m4 0h1m1 0h4m1 0h1m2 0h1m3 0h1m2 0h3m3 0h1m3 0h1m-41 1h7m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h7m1 0h1m1 0h2m1 0h1m1 0h5m-41 1h1m5 0h1m5 0h1m2 0h2m2 0h3m3 0h1m2 0h2m1 0h2m3 0h2m1 0h1m-40 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h2m4 0h8m-38 1h1m1 0h3m1 0h1m2 0h1m3 0h1m4 0h1m3 0h9m4 0h1m2 0h2m-40 1h1m1 0h3m1 0h1m2 0h2m4 0h1m1 0h2m1 0h1m2 0h2m2 0h2m1 0h4m6 0h1m-41 1h1m5 0h1m2 0h2m3 0h3m1 0h1m2 0h1m4 0h1m2 0h4m2 0h1m1 0h1m1 0h2m-41 1h7m1 0h3m1 0h3m2 0h6m4 0h3m1 0h3m1 0h2m1 0h2"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Somatic senses and light touch</td><td>3–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Stereognosis, graphesthesia, pressure and vibration</td><td>7–10</td><td>3</td></tr>
+    <tr><td>3</td><td>Proprioception: position and motion</td><td>11–13</td><td>4</td></tr>
+    <tr><td>4</td><td>Conscious and unconscious proprioception</td><td>14–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Pain, temperature and the three-neuron chain</td><td>16–18</td><td>6</td></tr>
+    <tr><td>6</td><td>Somatosensory receptors</td><td>19–20</td><td>7</td></tr>
+    <tr><td>7</td><td>Muscle receptors and nerve fibre size</td><td>21–23</td><td>8</td></tr>
+    <tr><td>8</td><td>Dermatomes</td><td>24–25</td><td>9</td></tr>
+    <tr><td>9</td><td>Spinal tracts and the dorsal column system</td><td>26–28</td><td>10</td></tr>
+    <tr><td>10</td><td>Dorsal columns and first-order neurons</td><td>29–31</td><td>11</td></tr>
+    <tr><td>11</td><td>Second-order neurons and the medial lemniscus</td><td>32–33</td><td>12</td></tr>
+    <tr><td>12</td><td>Third-order neurons and the somatosensory cortex</td><td>34–36</td><td>13</td></tr>
+    <tr><td>13</td><td>Dorsal spinocerebellar tract</td><td>37–40</td><td>14</td></tr>
+    <tr><td>14</td><td>Ventral spinocerebellar tract</td><td>41–43</td><td>15</td></tr>
+    <tr><td>15</td><td>Cuneocerebellar tract</td><td>44–45</td><td>16</td></tr>
+    <tr><td>16</td><td>Balance and dorsal column lesions</td><td>46–47</td><td>17</td></tr>
+    <tr><td>17</td><td>Romberg test and the kinds of ataxia</td><td>48–50</td><td>18</td></tr>
+    <tr><td>18</td><td>Spinal pain and temperature pathway</td><td>51–54</td><td>19</td></tr>
+    <tr><td>19</td><td>Slow pain and the ventral spinothalamic tract</td><td>55–56</td><td>21</td></tr>
+    <tr><td>20</td><td>Spinal cord lesions</td><td>57–59</td><td>22</td></tr>
+    <tr><td>21</td><td>Head sensation and trigeminal sensory nuclei</td><td>60–62</td><td>23</td></tr>
+    <tr><td>22</td><td>Cranial touch pathway</td><td>63–65</td><td>24</td></tr>
+    <tr><td>23</td><td>Cranial pain and temperature pathway</td><td>66–69</td><td>25</td></tr>
+    <tr><td>24</td><td>Brainstem and thalamic lesions</td><td>70–71</td><td>27</td></tr>
+    <tr><td>25</td><td>Pathway synopsis and medullary sections</td><td>72–74</td><td>28</td></tr>
+    <tr><td>26</td><td>Pons and midbrain sections</td><td>75–78</td><td>29</td></tr>
+    <tr><td>27</td><td>Diencephalon sections and cortical map</td><td>79–80</td><td>30</td></tr>
+    <tr><td></td><td>Summary</td><td>3–80</td><td>31</td></tr>
+    <tr><td></td><td>Spot review</td><td>32–80</td><td>32</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 1 of 27</span><span><b>Pages 3–6</b> · p. 2</span></div>
+  <h1>Somatic senses and light touch</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Classification of the senses <small>p3–4</small></h2>
+      <ul>
+        <li>Sensory systems are classified by <span class="k">structural complexity</span> into somatic (general) senses and special senses.</li>
+        <li>Somatic senses: touch (tactile), vibration, proprioception, pain, <span class="k">itch</span> and temperature.</li>
+        <li>Special senses: vision, hearing, taste, smell and <span class="k">equilibrium</span>.</li>
+      </ul>
+      <h2>Light touch and two-point sense <small>p5–6</small></h2>
+      <ul>
+        <li>Light touch (tactile sense): perceiving and localizing a <span class="k">mechanical</span> stimulus, such as a feather or cotton wisp on the skin.</li>
+        <li>It has three further phenomena: two-point sense, stereognosis and graphesthesia.</li>
+        <li>Two-point sense: telling whether one or two skin points are stimulated; the measure is the smallest separation told apart.<ul><li><span class="k">Tongue tip</span>: 1 mm</li><li>Fingertip: 2–4 mm</li><li>Back of the hand: 20 mm</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which region tells two touch points apart at the smallest separation: tongue tip, fingertip or back of the hand? <span class="src">Check</span></li>
+      <li>Name the three phenomena that light touch includes. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Tongue tip, about 1 mm; the fingertip needs 2–4 mm and the back of the hand 20 mm.</p>
+      <p><b>2.</b> Two-point sense, stereognosis and graphesthesia.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 2 of 27</span><span><b>Pages 7–10</b> · p. 3</span></div>
+  <h1>Stereognosis, graphesthesia, pressure and vibration</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cortical touch tests <small>p7–8</small></h2>
+      <ul>
+        <li>Stereognosis: recognizing an object by <span class="k">touch alone</span>, from its size, shape, surface texture and weight.</li>
+        <li>Graphesthesia: naming a number or letter written on the skin.</li>
+        <li>Both depend on <span class="k">memory</span>: the object or letter must be known beforehand.</li>
+        <li>Both also need good conduction, and they assess <span class="k">cortical sensory function</span>.</li>
+      </ul>
+      <h2>Pressure <small>p9</small></h2>
+      <ul>
+        <li>Pressure (deep touch) arises from stimulating <span class="k">subcutaneous structures</span> with a blunt object pressed firmly on the skin or on muscle.</li>
+      </ul>
+      <h2>Vibration <small>p10</small></h2>
+      <ul>
+        <li>A tuning fork vibrating about <span class="k">256</span> times per second is placed lightly on skin over a bony prominence.</li>
+        <li>The vibration is felt in the subcutaneous tissue.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two tests assess cortical sensory function, and what must the patient already know? <span class="src">Check</span></li>
+      <li>Where is a vibrating tuning fork placed to test vibration sense? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Stereognosis and graphesthesia; the patient must already know the object or the symbol, and conduction must be intact.</p>
+      <p><b>2.</b> Lightly on skin over a bony prominence; the vibration is felt in the subcutaneous tissue.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 3 of 27</span><span><b>Pages 11–13</b> · p. 4</span></div>
+  <h1>Proprioception: position and motion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Limb position and motion <small>p11–12</small></h2>
+      <ul>
+        <li><span class="k">Posture sense</span> (position sense): awareness of where the bony parts of the body are.</li>
+        <li>Motion sense: awareness of movement of the bony parts, felt from the <span class="k">joints</span>.</li>
+        <li>Test: with the <span class="k">eyes closed</span>, the patient states the position of a finger or toe.</li>
+        <li>Loss gives unsteady gait, poor balance and possible falls, called <span class="k">ataxia</span>.</li>
+      </ul>
+      <h2>Origin of the term <small>p13</small></h2>
+      <ul>
+        <li>Proprioception comes from the Latin proprius (for one's own) and perception.</li>
+        <li><span class="k">Charles Scott Sherrington</span> (1857–1952), Nobel Prize winner, introduced the term in 1906 in The Integrative Action of the Nervous System.</li>
+        <li>It has two kinds: conscious and unconscious.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How is limb position sense tested, and what does its loss cause? <span class="src">Check</span></li>
+      <li>Who introduced the term proprioception, and in which year? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> The patient names the position of a finger or toe with eyes closed; loss causes unsteady gait and falls, called ataxia.</p>
+      <p><b>2.</b> Charles Scott Sherrington, in 1906.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 4 of 27</span><span><b>Pages 14–15</b> · p. 5</span></div>
+  <h1>Conscious and unconscious proprioception</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Conscious proprioception <small>p14</small></h2>
+      <ul>
+        <li>Awareness of body position, for example knowing that the hand is raised.</li>
+        <li>Carried by the <span class="k">dorsal column–medial lemniscus pathway</span> to the <span class="k">cerebrum</span>.</li>
+      </ul>
+      <h2>Unconscious proprioception <small>p15</small></h2>
+      <ul>
+        <li>Position information that is not perceived, yet is needed to maintain normal muscle tone, posture and coordination.</li>
+        <li>It comes from muscle stretch and tension receptors and regulates motor output so that movement is smooth.</li>
+        <li>Carried by the <span class="k">spinocerebellar tract</span> to the <span class="k">cerebellum</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pathway carries conscious proprioception, and where does it end? <span class="src">Check</span></li>
+      <li>Where does unconscious proprioception travel, and what does it help regulate? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> The dorsal column–medial lemniscus pathway, ending in the cerebrum.</p>
+      <p><b>2.</b> Through spinocerebellar tracts to the cerebellum; it helps regulate muscle tone, posture and coordination.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 5 of 27</span><span><b>Pages 16–18</b> · p. 6</span></div>
+  <h1>Pain, temperature and the three-neuron chain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pain and temperature <small>p16</small></h2>
+      <ul>
+        <li>Pain has two kinds: fast pain and slow pain.</li>
+        <li>Fast pain is <span class="k">sharp</span> and well localized; tested with the point and head of a pin in turn.</li>
+        <li>Slow pain is a dull, <span class="k">diffuse</span> ache without clear location, as in a bruise.</li>
+        <li>Temperature (cold to hot) is tested with tubes of hot or cold water on the skin.</li>
+      </ul>
+      <h2>Three-neuron pathway <small>p17–18</small></h2>
+      <ul>
+        <li>First-order neuron: in a sensory ganglion.</li>
+        <li>Second-order neuron: in the spinal cord or brainstem, or both.</li>
+        <li>Third-order neuron: in the <span class="k">thalamus</span>.</li>
+        <li>Sensory ganglia: dorsal root ganglion (DRG) and the cranial nerve ganglia of V, VII, IX and X.</li>
+        <li>DRG neurons are <span class="k">pseudounipolar</span>: the central process enters the CNS; the peripheral process ends as a sensory receptor.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ความรู้สึกร้อนเย็นรับจากกลุ่มเซลล์ประสาทในข้อใด <span class="gloss">(Hot and cold sensation is received by which group of neurons?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Anterior horn cells</span><span>B. Spinal border cells</span><span>C. Dorsal root ganglion</span><span>D. Substantia nigra</span><span>E. Dorsal nucleus of Clark</span></div></li>
+      <li>In which structures do the first-, second- and third-order neurons of a somatosensory pathway lie? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. C</b> The first-order neuron sits in a sensory ganglion; for the body that is the dorsal root ganglion.</p>
+      <p><b>2.</b> First: sensory ganglia. Second: spinal cord or brainstem, or both. Third: thalamus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 6 of 27</span><span><b>Pages 19–20</b> · p. 7</span></div>
+  <h1>Somatosensory receptors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Mechanoreceptors <small>p19–20</small></h2>
+      <ul>
+        <li>Cutaneous and subcutaneous mechanoreceptors:<ul><li><span class="k">Meissner's corpuscles</span>: tactile, shape and surface (tactile discrimination)</li><li>Merkel disks: tactile, indentation</li><li>Hair follicle receptors: tactile in hairy skin</li><li>Ruffini endings: pressure</li><li><span class="k">Pacinian corpuscles</span>: vibration and deep pressure</li></ul></li>
+      </ul>
+      <h2>Nociceptors and thermoreceptors <small>p19</small></h2>
+      <ul>
+        <li>A-delta mechanical nociceptors (encapsulated): pinprick, sharp pain.</li>
+        <li><span class="k">C-polymodal</span> nociceptors (free nerve endings): slow pain, burning pain.</li>
+        <li>Thermoreceptors (free nerve endings): cold or warmth.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Fiber ไหนส่งกระแสประสาทช้าที่สุด <span class="gloss">(Which fibre conducts slowest?)</span> <span class="src">AC69–74</span>
+        <div class="opts"><span>A. Slow pain fiber</span><span>B. Fast pain fiber</span><span>C. Tactile fiber</span><span>D. Autonomic fiber</span></div></li>
+      <li>Which cell has unmyelinated axon fiber? <span class="src">AC72</span>
+        <div class="opts"><span>A. Motor neuron fiber</span><span>B. fast pain fiber</span><span>C. slow pain fiber</span><span>D. fine touch fiber</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. A</b> Slow pain uses C-polymodal free endings; mechanoreceptor fibres are larger and faster than nociceptor fibres. Revise: pp. 19, 23.</p>
+      <p><b>2. C</b> Slow pain travels on C fibres, which are unmyelinated (not in the handout); the other fibres are myelinated.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 7 of 27</span><span><b>Pages 21–23</b> · p. 8</span></div>
+  <h1>Muscle receptors and nerve fibre size</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Muscle and skeletal receptors <small>p21–22</small></h2>
+      <ul>
+        <li>Muscle spindle and Golgi tendon organ: position sense (proprioception).</li>
+        <li>They receive sensation from tendon and muscle.</li>
+      </ul>
+      <h2>Somatosensory nerve fibres <small>p23</small></h2>
+      <ul>
+        <li>Fibre diameter ranges from about 0.3 to 22 µm; larger fibres conduct faster.</li>
+        <li>Fibres from <span class="k">mechanoreceptors</span> are larger and faster than those from thermoreceptors and nociceptors.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Do fibres from mechanoreceptors or from thermoreceptors and nociceptors conduct faster? <span class="src">Check</span></li>
+      <li>Which receptors in muscle and tendon sense position (proprioception)? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Mechanoreceptor fibres; they are larger, and larger fibres conduct faster.</p>
+      <p><b>2.</b> The muscle spindle and the Golgi tendon organ, the proprioceptors of muscle and tendon.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 8 of 27</span><span><b>Pages 24–25</b> · p. 9</span></div>
+  <h1>Dermatomes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Dermatomes <small>p24–25</small></h2>
+      <ul>
+        <li>A dermatome is the skin area supplied by somatosensory fibres of one spinal nerve.</li>
+        <li>Neighbouring dermatomes overlap, yet they still help to localize the <span class="k">level of the lesion</span>.</li>
+        <li>Landmarks to know:<ul><li>C2: back of the head</li><li>C5: shoulder</li><li>C6: thumb</li><li>C7: middle finger</li><li>C8: little finger</li><li><span class="k">T4</span>: nipple</li><li><span class="k">T10</span>: umbilicus</li><li>L1: groin</li><li>L4: big toe</li><li>S1: small toe</li><li>S5: perianal area</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Sensory loss บริเวณหัวนม เกิดจากความผิดปกติของ dermatome ใด <span class="gloss">(Sensory loss at the nipple comes from which dermatome?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. T2</span><span>B. T4</span><span>C. T6</span><span>D. T8</span><span>E. T10</span></div></li>
+      <li>Which dermatome supplies the umbilicus, and which the thumb? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. B</b> T4 is the nipple dermatome; T10 is the umbilicus.</p>
+      <p><b>2.</b> T10 supplies the umbilicus; C6 supplies the thumb.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 9 of 27</span><span><b>Pages 26–28</b> · p. 10</span></div>
+  <h1>Spinal tracts and the dorsal column system</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neuron groups and tracts <small>p26</small></h2>
+      <ul>
+        <li>Each pathway has three neuron groups (sensory ganglion, spinal cord or brainstem, thalamus) and a tract linking them.</li>
+      </ul>
+      <h2>Tracts in the spinal cord <small>p27</small></h2>
+      <ul>
+        <li>Tracts lie in the white matter, in the dorsal, lateral and ventral funiculi.</li>
+        <li><span class="k">Ascending tracts</span> (sensory) carry general sensation from the cord to the brain.</li>
+        <li>Descending tracts (motor) carry commands from the brain to the cord.</li>
+        <li>In the cord diagram, dorsal columns carry deep touch, proprioception and vibration; the lateral spinothalamic tract carries pain and temperature; the ventral spinothalamic tract carries light touch.</li>
+      </ul>
+      <h2>Dorsal column–medial lemniscal system <small>p28</small></h2>
+      <ul>
+        <li>Main pathway for tactile discrimination, vibration, form recognition and <span class="k">conscious proprioception</span>.</li>
+        <li>Located in the dorsal column of the spinal cord.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man lost proprioception on his both legs. Which tract is most likely to be impaired? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. DCML</span><span>B. Cuneocerebellar tract</span><span>C. Dorsal spinocerebellar tract</span><span>D. Lateral spinothalamic tract</span><span>E. Lateral vestibulospinal tract</span></div></li>
+      <li>Which spinal cord tract carries pain and temperature, and which funiculus holds it? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. A</b> Conscious proprioception runs in the dorsal column–medial lemniscal system; the cerebellar tracts carry the unconscious kind.</p>
+      <p><b>2.</b> The lateral spinothalamic tract, in the lateral funiculus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 10 of 27</span><span><b>Pages 29–31</b> · p. 11</span></div>
+  <h1>Dorsal columns and first-order neurons</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The two fasciculi <small>p29</small></h2>
+      <ul>
+        <li>At high cord levels (C1–T6) the dorsal column divides into two bundles.</li>
+        <li><span class="k">Fasciculus gracilis</span> runs the whole length of the cord; sacral axons lie nearest the midline, then lumbar and lower thoracic axons.</li>
+        <li><span class="k">Fasciculus cuneatus</span> begins at T6 and above; it lies laterally and holds thoracic and cervical fibres.</li>
+      </ul>
+      <h2>Receptors and first-order neuron <small>p30–31</small></h2>
+      <ul>
+        <li>Receptors: Pacinian corpuscles, Meissner's corpuscles, joint receptors, muscle spindles and Golgi tendon organs.</li>
+        <li>First-order neuron: a dorsal root ganglion cell whose central process enters the cord to form the fasciculi.</li>
+        <li>Gracilis carries the <span class="k">lower limb</span>, cuneatus the <span class="k">upper limb</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which fasciculus carries the lower limb and which the upper limb? <span class="src">Check</span></li>
+      <li>From which cord level upward is fasciculus cuneatus found? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Fasciculus gracilis carries the lower limb; fasciculus cuneatus carries the upper limb.</p>
+      <p><b>2.</b> From T6 upward; fasciculus gracilis runs the whole length of the cord.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 11 of 27</span><span><b>Pages 32–33</b> · p. 12</span></div>
+  <h1>Second-order neurons and the medial lemniscus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Caudal medulla <small>p32</small></h2>
+      <ul>
+        <li>Second-order neurons: the gracile and cuneate <span class="k">nuclei</span> in the caudal medulla.</li>
+        <li>Their axons, the <span class="k">internal arcuate fibres</span>, cross to the opposite side at the sensory decussation and become the medial lemniscus.</li>
+      </ul>
+      <h2>Course of the medial lemniscus <small>p33</small></h2>
+      <ul>
+        <li>It rises through the caudal medulla, rostral medulla, caudal pons, mid pons and rostral pons.</li>
+        <li>It continues past the inferior colliculus and superior colliculus (midbrain) to the dorsal <span class="k">thalamus</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is responsible for conscious proprioceptive sensation? <span class="src">AC67–71 · AC75 · AC77 · AC79</span>
+        <div class="opts"><span>A. Medial lemniscus</span><span>B. Lateral lemniscus</span><span>C. Spinothalamic tract</span><span>D. Cuneocerebellar tract</span><span>E. Dorsal spinocerebellar tract</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac77-s03.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 3 · also AC69, AC75, AC76</span></li>
+      <li class="spotq">B. Where does it terminate to <span class="src">AC77 · Spot 3 · also AC69, AC75, AC76</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac78-s02.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure. <span class="src">AC78 · Spot 2 · also AC69, AC70</span></li>
+      <li class="spotq">B. Where is its origin? <span class="src">AC78 · Spot 2 · also AC69, AC70</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. A</b> Conscious proprioception rises in the medial lemniscus; the cerebellar tracts carry the unconscious kind.</p>
+      <p><b>2.</b> Medial lemniscus, the continuation of the internal arcuate fibres.</p>
+      <p><b>3.</b> VPL (ventral posterolateral nucleus) of the thalamus. AC75 asked only part A.</p>
+      <p><b>4.</b> Medial lemniscus.</p>
+      <p><b>5.</b> Nucleus gracilis and nucleus cuneatus, via the internal arcuate fibres.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 12 of 27</span><span><b>Pages 34–36</b> · p. 13</span></div>
+  <h1>Third-order neurons and the somatosensory cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Thalamus to cortex <small>p34</small></h2>
+      <ul>
+        <li>Third-order neurons: the ventral posterolateral nucleus (<span class="k">VPL</span>) of the thalamus.</li>
+        <li>VPL axons pass through the posterior limb of the internal capsule to the postcentral gyrus of the parietal lobe.</li>
+        <li>The postcentral gyrus is the primary somatosensory cortex.</li>
+      </ul>
+      <h2>Primary somatosensory cortex (S1) <small>p35–36</small></h2>
+      <ul>
+        <li>S1 has areas <span class="k">3a, 3b, 1 and 2</span>.</li>
+        <li>From areas 3, 1 and 2 the information passes to areas 5 and 7, the sensory association area.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Through which part of the internal capsule do VPL axons pass, and where do they end? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac77-s04.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 4</span></li>
+      <li class="spotq">B. Tell its function <span class="src">AC77 · Spot 4</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> The posterior limb, ending in the postcentral gyrus (primary somatosensory cortex).</p>
+      <p><b>2.</b> Postcentral gyrus, the primary somatosensory cortex.</p>
+      <p><b>3.</b> It perceives the various somatic sensations (areas 3, 1 and 2).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 13 of 27</span><span><b>Pages 37–40</b> · p. 14</span></div>
+  <h1>Dorsal spinocerebellar tract</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Unconscious proprioceptive pathway <small>p37</small></h2>
+      <ul>
+        <li>Three tracts link the cord and medulla with the cerebellum, carrying unconscious proprioceptive feedback: dorsal spinocerebellar, ventral spinocerebellar and cuneocerebellar.</li>
+      </ul>
+      <h2>Dorsal (posterior) spinocerebellar tract <small>p38–40</small></h2>
+      <ul>
+        <li>Found from L2 upward in the lateral funiculus; carries feedback from trunk and leg muscles so the cerebellum coordinates posture and leg movement.</li>
+        <li>Receptors: neuromuscular spindle and Golgi tendon organ.</li>
+        <li>Pathway:<ul><li>First-order: DRG, C8–S2</li><li>Second-order: <span class="k">nucleus of Clark</span> (nucleus dorsalis), C8–L3</li><li>The tract passes through the <span class="k">restiform body</span> (inferior cerebellar peduncle)</li><li>It ends in the cerebellar vermis of the same side</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient presents to the clinic with impaired proprioception and progressive limb ataxia. On further investigation, she was diagnosed with Friedreich’s ataxia. Which of the tracts is most likely to be impaired? <span class="src">AC80</span>
+        <div class="opts"><span>A. Dorsal Column medial lemniscus tract</span><span>B. Lateral Corticospinal tract</span><span>C. Dorsal spinocerebellar tract</span><span>D. Ventral Corticospinal tract</span><span>E. Corticobulbar tract</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. C</b> The key names the dorsal spinocerebellar tract (unconscious proprioception, legs); Friedreich's ataxia is not in the handout.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 14 of 27</span><span><b>Pages 41–43</b> · p. 15</span></div>
+  <h1>Ventral spinocerebellar tract</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ventral (anterior) spinocerebellar tract <small>p41–43</small></h2>
+      <ul>
+        <li>Found from the sacral level upward in the ventral part of the lateral funiculus.</li>
+        <li>It carries movement and posture information for all leg muscles, the result of descending motor pathways acting on motor neurons at that cord level.</li>
+        <li>Receptors: neuromuscular spindle and Golgi tendon organ.</li>
+        <li>Pathway:<ul><li>First-order: DRG, L1–S2</li><li>Second-order: <span class="k">spinal border cell</span> (lamina VII, lateral side), L1–S2</li><li>Its axons cross in the anterior white commissure</li><li>The tract passes through the <span class="k">brachium conjunctivum</span> (superior cerebellar peduncle)</li><li>It ends in the cerebellar vermis of the same side</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดไม่เกี่ยวข้องกับ dorsal spinocerebellar tract <span class="gloss">(Which is NOT related to the dorsal spinocerebellar tract?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Muscle spindle</span><span>B. Restiform body</span><span>C. Nucleus dorsalis</span><span>D. Spinal border cell</span><span>E. Golgi tendon organ</span></div></li>
+      <li>Station 14. A: (question not recalled) / B: มี tract อะไรผ่าน <span class="gloss">(Which tract passes through it? Answer to A: brachium conjunctivum)</span> <span class="src">AC71 · Spot 14</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. D</b> Spinal border cells belong to the ventral spinocerebellar tract; the dorsal tract uses nucleus dorsalis.</p>
+      <p><b>2.</b> Ventral spinocerebellar tract, which reaches the cerebellum through the brachium conjunctivum (superior cerebellar peduncle). Recall note: the wording of part A was not recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 15 of 27</span><span><b>Pages 44–45</b> · p. 16</span></div>
+  <h1>Cuneocerebellar tract</h1>
+  <div class="slides">
+    <figure class="slide" data-page="44"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cuneocerebellar tract <small>p44–45</small></h2>
+      <ul>
+        <li>It serves the same function as the dorsal spinocerebellar tract, but for the arm.</li>
+        <li>First-order neurons: DRG at C8 or T1 and above; their axons ascend in fasciculus cuneatus to the lower medulla.</li>
+        <li>Second-order neurons: the <span class="k">accessory (lateral) cuneate nucleus</span>, the homolog of nucleus dorsalis of Clarke.</li>
+        <li>Its axons form the tract and enter the cerebellum through the <span class="k">inferior cerebellar peduncle</span>.</li>
+        <li>They end in the arm region of the anterior lobe on the same side.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Where does the cuneocerebellar tract enter the cerebellum, and where does it end? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac76-s37.jpg" alt="Spot"><b>Spot</b></span>A. Identify nucleus A <span class="src">AC76 · Spot 37 · also AC70</span></li>
+      <li class="spotq">B. Tell its efferent fiber <span class="src">AC76 · Spot 37 · also AC70</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac79-s02.jpg" alt="Spot"><b>Spot</b></span>2.1 Which of the following choice is a nucleus of 2 order neuron of unconscious proprioception pathways? <span class="src">AC79 · Spot 2</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+      <li class="spotq">2.2 Which of the following choice conveys unconscious proprioception fiber to cerebellum? <span class="src">AC79 · Spot 2</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Through the inferior cerebellar peduncle, ending in the arm region of the anterior lobe on the same side.</p>
+      <p><b>2.</b> Lateral (accessory) cuneate nucleus.</p>
+      <p><b>3.</b> Cuneocerebellar tract. AC70 asked the afferent fibre: fasciculus cuneatus.</p>
+      <p><b>4. D</b> Letter only in the key; the question implies the accessory (lateral) cuneate nucleus.</p>
+      <p><b>5. A</b> Letter only in the key; the question implies the inferior cerebellar peduncle.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 16 of 27</span><span><b>Pages 46–47</b> · p. 17</span></div>
+  <h1>Balance and dorsal column lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Maintaining balance <small>p46</small></h2>
+      <ul>
+        <li>Balance needs three things: intact sensory pathways, sensorimotor integration centres and motor pathways.</li>
+        <li>Main sensory inputs: joint position sense (carried by the dorsal column), <span class="k">vision</span> and the vestibular apparatus.</li>
+        <li>At least <span class="k">two of the three</span> inputs must work for the brain to keep balance.</li>
+        <li>Integration occurs in the cerebellum via spinocerebellar tracts and in the cerebrum via the dorsal column–medial lemniscal system.</li>
+        <li>Motor pathways: corticospinal (pyramidal) tract and vestibulospinal tracts.</li>
+      </ul>
+      <h2>Dorsal column lesion <small>p47</small></h2>
+      <ul>
+        <li>Loss of proprioception causes poor balance (ataxia).</li>
+        <li>With eyes open, sight lets the patient place the feet, so he does not fall.</li>
+        <li>With eyes closed he <span class="k">falls</span>: joint position and sight are both lost, leaving only the vestibular apparatus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A woman has poor balance. If she closes her eyes, she will fall. She can sense pain and temperature. Which tract is impaired? <span class="src">AC67–71 · AC76 · AC77 · AC78 · AC79</span>
+        <div class="opts"><span>A. Dorsal spinocerebellar tract</span><span>B. Ventral spinocerebellar tract</span><span>C. Spinothalamic tract</span><span>D. Cuneocerebellar tract</span><span>E. Dorsal column-medial lemniscal system</span></div></li>
+      <li>A physical examination of a 50 year old man revealed a loss of proprioceptive sensation in the left lower limb. Romberg’s test was positive. Which of the following tracts was defective? <span class="src">AC77</span>
+        <div class="opts"><span>A. Internal arcuate fibers</span><span>B. Left dorsal spinocerebellar tract</span><span>C. Right dorsal spinocerebellar tract</span><span>D. Right dorsal column</span><span>E. Left dorsal column</span></div></li>
+      <li>A patient presents with an unsteady gait and impaired muscle coordination. On examination, the Romberg test is negative. Which of the following neural tracts is most likely impaired? <span class="src">AC81</span>
+        <div class="opts"><span>A. Dorsal column–medial lemniscus pathway</span><span>B. Spinothalamic tract</span><span>C. Corticospinal tract</span><span>D. Dorsal Spinocerebellar tract</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. E</b> Falling with eyes closed is a positive Romberg sign of dorsal column–medial lemniscal loss; intact pain and temperature exclude the spinothalamic tract. Recall note: AC76 keyed medial lemniscus as the site.</p>
+      <p><b>2. E</b> The dorsal column carries conscious proprioception uncrossed, so left-sided loss means the left dorsal column.</p>
+      <p><b>3. D</b> A negative Romberg test argues against dorsal column loss, leaving the dorsal spinocerebellar tract. Revise: pp. 38–40.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 17 of 27</span><span><b>Pages 48–50</b> · p. 18</span></div>
+  <h1>Romberg test and the kinds of ataxia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="48"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Romberg test <small>p48</small></h2>
+      <ul>
+        <li>Named after the German neurologist Moritz Heinrich Romberg (1795–1873).</li>
+        <li>The patient stands on both feet, eyes open, arms at the sides, then closes the eyes; sway or a fall is watched for.</li>
+        <li>A <span class="k">positive</span> test (sway) means sensory ataxia, with the lesion in the dorsal column.</li>
+      </ul>
+      <h2>Types of ataxia <small>p49–50</small></h2>
+      <ul>
+        <li>Ataxia: uncertain, awkward or clumsy movement from a coordination problem of the brain, ears or other nervous system parts.</li>
+        <li>Cerebellar type: a problem in the cerebellum, drawn as <span class="k">wide-based tottering</span>.</li>
+        <li>Sensory type: disrupted self-positioning sense (dorsal column–medial lemniscal system), drawn as <span class="k">trampling</span>.</li>
+        <li>Vestibular type: a problem of the inner ears, part of the sense of balance.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not cerebellar ataxia: falling only on eye closure points to the dorsal column.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient came to the hospital with severe ataxia. Investigations reveal that the lesion is not located in the cerebellum but rather in the dorsal column. Which of the following is the anticipated result of the Romberg test? <span class="src">AC74 · AC75–79</span>
+        <div class="opts"><span>A. Positive Romberg test with pseudoathetosis</span><span>B. Positive Romberg test with hyperesthesia</span><span>C. Negative Romberg test with pseudoathetosis</span><span>D. Negative Romberg test with hyperesthesia</span><span>E. The patient cannot do it on his own in the first place.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. A</b> Dorsal column loss gives sensory ataxia, so Romberg is positive; pseudoathetosis is not in the handout. Recall note: AC74 rotated the options.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 18 of 27</span><span><b>Pages 51–54</b> · p. 19</span></div>
+  <h1>Spinal pain and temperature pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fast and slow pain systems <small>p51</small></h2>
+      <ul>
+        <li>Fast pain: the <span class="k">neospinothalamic</span> system (lateral spinothalamic tract), in the lateral funiculus along the whole cord.</li>
+        <li>It carries pain and temperature from the opposite side of the body; receptors are nociceptors and thermoreceptors.</li>
+        <li>Slow pain: the paleospinothalamic and spinoreticulothalamic systems.</li>
+      </ul>
+      <h2>Three neurons <small>p52–54</small></h2>
+      <ul>
+        <li>First-order: DRG neurons enter by the <span class="k">tract of Lissauer</span>, run 1 segment up or down, and synapse in laminae I, II and V.</li>
+        <li>Second-order: laminae I, II and V; axons cross in the <span class="k">ventral white commissure</span> and rise as the lateral spinothalamic tract.</li>
+        <li>Third-order: VPL, then the posterior limb of the internal capsule, then the postcentral gyrus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which thalamic nucleus does the spinothalamic tract project? <span class="src">AC76</span>
+        <div class="opts"><span>A. Anterior thalamic nucleus</span><span>B. Dorsomedial thalamic nucleus</span><span>C. Ventral anterior thalamic nucleus</span><span>D. Ventral posteromedial thalamic nucleus</span><span>E. Ventral posterolateral thalamic nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. E</b> Third-order pain neurons lie in VPL; the posteromedial nucleus (VPM) serves the face.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 18 of 27 (continued)</span><span><b>Pages 51–54</b> · p. 20</span></div>
+  <h1>Spinal pain and temperature pathway (continued)</h1>
+  <div class="body">
+    <div class="concept">
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has bilateral loss of pain and temperature. Where is the lesion? <span class="src">AC78</span>
+        <div class="opts"><span>A. Anterior white commissure</span><span>B. Lateral spinothalamic tract</span><span>C. Dorsal column</span><span>D. Ventral column</span><span>E. Dorsal spinocerebellar tract</span></div></li>
+      <li>ข้อใดเกี่ยวข้องกับ spinothalamic tract <span class="gloss">(Which is related to the spinothalamic tract?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. 2 point discrimination</span><span>B. Spinal trigeminal nucleus</span><span>C. Anterior white commissure</span><span>D. Dorsal column of spinal cord</span><span>E. VPM</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac81-s03.jpg" alt="Spot"><b>Spot</b></span>5. Which structure conveys lateral spinothalamic tract? <span class="src">AC81 · Spot 3</span>
+        <div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+      <li class="spotq">6. Which structure conveys paleospinothalamic tract? <span class="src">AC81 · Spot 3</span>
+        <div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. A</b> Second-order pain axons cross in the anterior white commissure, so a lesion there cuts both sides.</p>
+      <p><b>2. C</b> Spinothalamic axons cross in the anterior white commissure; the dorsal column and two-point sense belong to touch.</p>
+      <p><b>3. a</b> The photo is a thalamic section; pin A sits on VPL, where the lateral spinothalamic (fast pain) tract ends.</p>
+      <p><b>4. b</b> Letter only in the key; pin B, medial to VPL, is taken as the thalamic target of the paleospinothalamic (slow pain) tract.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 19 of 27</span><span><b>Pages 55–56</b> · p. 21</span></div>
+  <h1>Slow pain and the ventral spinothalamic tract</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Central connections of slow pain <small>p55</small></h2>
+      <ul>
+        <li>Slow pain reaches the brain by a separate group of tracts: the paleospinothalamic and spinoreticulothalamic systems.</li>
+      </ul>
+      <h2>Ventral (anterior) spinothalamic tract <small>p56</small></h2>
+      <ul>
+        <li>Lies in the anterior funiculus and transmits <span class="k">crude touch</span> and pressure.</li>
+        <li>Information travels in slow-conducting Aδ and C fibres.</li>
+        <li>Fibres cross after ascending 1–2 segments; the synapse is placed in Lissauer's tract as printed.</li>
+        <li>First-order: DRG. Second-order: laminae I, II and V. Third-order: VPL.</li>
+        <li>Ends in the somatosensory cortex, areas 3, 1 and 2.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tract carries crude touch and pressure, and in which funiculus does it lie? <span class="src">Check</span></li>
+      <li>Which fibres carry the ventral spinothalamic tract, and where do they synapse after entering the cord? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> The ventral (anterior) spinothalamic tract, in the anterior funiculus.</p>
+      <p><b>2.</b> Slow-conducting Aδ and C fibres; they cross after ascending 1–2 segments, synapsing in Lissauer's tract as printed.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 20 of 27</span><span><b>Pages 57–59</b> · p. 22</span></div>
+  <h1>Spinal cord lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="57"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Dorsal column lesion <small>p57</small></h2>
+      <ul>
+        <li>A one-sided lesion causes <span class="k">ipsilateral</span> loss of tactile, pressure, vibration and conscious proprioception below it, with astereognosis.</li>
+        <li>Tabes dorsalis (syphilis) and pernicious anemia (vitamin B12 deficiency) degenerate the dorsal column.</li>
+        <li>Dorsal root lesions in the cauda equina degenerate fasciculus gracilis.</li>
+      </ul>
+      <h2>Hemicord lesion <small>p58</small></h2>
+      <ul>
+        <li>Brown-Séquard syndrome: a half-cord lesion with alternating somatosensory loss below it.</li>
+        <li>Same side: spastic weakness; loss of tactile, vibration and position senses.</li>
+        <li><span class="k">Contralateral</span>: loss of pain and temperature.</li>
+      </ul>
+      <h2>Commissural syndrome <small>p59</small></h2>
+      <ul>
+        <li>Syringomyelia: <span class="k">suspended hypalgesia</span>, bilateral loss of pain and temperature at the level.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is not occurred in hemicord lesion? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Alternating somatosensory loss</span><span>B. Ipsilateral loss of tactile sensation</span><span>C. Contralateral loss of vibration sense</span><span>D. Ipsilateral loss of limb position and motion sense</span><span>E. Contralateral loss of pain and temperature sense</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S7E3 “Unwritten” (trauma-related syringomyelia): House and his team race to diagnose author Alice Tanner, who had a seizure while attempting suicide, as a clue may lie in her newest manuscript.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. C</b> Vibration is lost on the lesion side with touch and position sense; only pain and temperature are lost contralaterally.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 21 of 27</span><span><b>Pages 60–62</b> · p. 23</span></div>
+  <h1>Head sensation and trigeminal sensory nuclei</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sensation from the head <small>p60</small></h2>
+      <ul>
+        <li>Trigeminal nerve: face, front scalp, orbit, nasal and oral cavities, teeth, sinuses and supratentorial dura mater.</li>
+        <li>Facial, glossopharyngeal and vagus nerves: external ear, back of the tongue and the tonsillar region.</li>
+      </ul>
+      <h2>Trigeminal sensory nuclei <small>p61–62</small></h2>
+      <ul>
+        <li>One long nuclear column runs from the superior colliculus down the brainstem into the spinal cord.</li>
+        <li>Principal nucleus: mid pons.</li>
+        <li>Spinal trigeminal nucleus: oral, interpolar and caudal parts.<ul><li>Oral and interpolar: trigeminal reflexes such as blinking and tear secretion</li><li><span class="k">Caudal part</span>: pain and temperature from the face; the spinal tract of the trigeminal nerve lies beside it</li></ul></li>
+        <li><span class="k">Mesencephalic nucleus</span>: proprioceptive reflexes from chewing muscles, teeth and extraocular muscles; a small column of unipolar cells from the principal nucleus level to the superior colliculus, beside the periaqueductal gray matter.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เซลล์ประสาทข้อใดทำหน้าที่เกี่ยวกับ proprioceptive reflex ของการเคี้ยวอาหาร <span class="gloss">(Which neurons serve the proprioceptive reflex of chewing?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Pretectal nucleus</span><span>B. Solitary nucleus</span><span>C. Spinal trigeminal ganglion</span><span>D. Principal trigeminal ganglion</span><span>E. Mesencephalic trigeminal ganglion</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. E</b> The mesencephalic trigeminal nucleus carries proprioceptive reflexes of chewing; the spinal nucleus serves pain, the principal nucleus touch.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 22 of 27</span><span><b>Pages 63–65</b> · p. 24</span></div>
+  <h1>Cranial touch pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="63"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Touch from the head <small>p63</small></h2>
+      <ul>
+        <li>Touch from the head is carried mostly by the trigeminal nerve to the trigeminal nuclei, then to the cerebrum.</li>
+        <li>Three groups of neurons run from receptor to cerebrum.</li>
+      </ul>
+      <h2>Three neuron groups <small>p64–65</small></h2>
+      <ul>
+        <li>First-order: large unipolar neurons of the <span class="k">trigeminal ganglion</span>.</li>
+        <li>Second-order: the <span class="k">principal (chief) sensory nucleus</span> of the trigeminal nerve.</li>
+        <li>Third-order: the ventral posteromedial thalamic nucleus (VPM).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which nucleus is associated with facial touch sensation? <span class="src">AC77</span>
+        <div class="opts"><span>A. Chief sensory nucleus</span><span>B. Facial nucleus</span><span>C. Spinal nucleus of CN V</span><span>D. Inferior olivary nucleus</span><span>E. Solitary nucleus</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac76-s39.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 39</span></li>
+      <li class="spotq">B. Tell its function <span class="src">AC76 · Spot 39</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. A</b> Head touch relays in the principal (chief) trigeminal nucleus; the spinal nucleus carries face pain and temperature.</p>
+      <p><b>2.</b> Chief (principal) sensory nucleus of CN V.</p>
+      <p><b>3.</b> Sensory nucleus of touch from the head and neck.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 23 of 27</span><span><b>Pages 66–69</b> · p. 25</span></div>
+  <h1>Cranial pain and temperature pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="66"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+    <figure class="slide" data-page="69"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>First- and second-order neurons <small>p66–67</small></h2>
+      <ul>
+        <li>First-order: small unipolar neurons of the trigeminal ganglion; central branches enter the pons as the sensory root of CN V.</li>
+        <li>The <span class="k">spinal trigeminal tract</span> descends to the medulla and the upper cervical Lissauer's tract.</li>
+        <li>Second-order: spinal trigeminal nucleus (caudal part); axons cross and ascend as the <span class="k">trigeminothalamic tract</span> beside the medial lemniscus.</li>
+      </ul>
+      <h2>Third-order neurons and lesion <small>p68–69</small></h2>
+      <ul>
+        <li>VPM: axons pass the posterior limb of the internal capsule to the facial region, in the <span class="k">lower part</span> of the postcentral gyrus.</li>
+        <li>A lesion of the <span class="k">spinal trigeminal tract</span> from the mid pons to the obex causes loss of pain and temperature on the same side.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ในการตรวจร่างกายชายคนหนึ่ง อายุ 55 ปี พบ loss of pain sensation ด้านซ้ายของหน้า ความผิดปกติ น่าจะเกิดขึ้นที่ใด <span class="gloss">(A 55-year-old man has loss of pain sensation on the left side of the face. Where is the lesion most likely?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Left spinal trigeminal tract</span><span>B. Left chief sensory nucleus</span><span>C. Right chief sensory nucleus</span><span>D. Left spinocerebellar tract</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. A</b> Facial pain descends uncrossed in the spinal trigeminal tract, so left-face loss means the left tract; the chief nucleus serves touch.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 23 of 27 (continued)</span><span><b>Pages 66–69</b> · p. 26</span></div>
+  <h1>Cranial pain and temperature pathway (continued)</h1>
+  <div class="body">
+    <div class="concept">
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Lesion of the right trigeminothalamic tract will cause which of the following symptoms? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Loss of pain and temperature on the right side of the face</span><span>B. Loss of pain and temperature on the left side of the face</span><span>C. Loss of all somatic sensations on the left side of the face</span><span>D. Loss of pain, temperature sensation, and proprioception of the upper limb</span><span>E. Loss of pain, temperature sensation, and proprioception of the lower limb</span></div></li>
+      <li>Somatosensory represent of the face คือส่วนไหน <span class="gloss">(Which part is the somatosensory representation of the face?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Medial postcentral gyrus</span><span>B. Lateral postcentral gyrus</span><span>C. Anterior paracentral lobule</span><span>D. Posterior paracentral lobule</span><span>E. Prefrontal cortex</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac77-s01.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 1</span></li>
+      <li class="spotq">B. Tell its function <span class="src">AC77 · Spot 1</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. B</b> Second-order face pain axons cross before ascending, so a right tract lesion gives left facial loss. Recall note: AC81 asked it as left facial loss.</p>
+      <p><b>2. B</b> VPM fibres reach the facial region at the lower, lateral part of the postcentral gyrus.</p>
+      <p><b>3.</b> VPM (ventral posteromedial nucleus).</p>
+      <p><b>4.</b> It receives sensation from the face and head and projects to the somatosensory cortex.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 24 of 27</span><span><b>Pages 70–71</b> · p. 27</span></div>
+  <h1>Brainstem and thalamic lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="70"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure>
+    <figure class="slide" data-page="71"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/071.jpg" alt=""><figcaption>p. 71</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lateral medullary lesion <small>p70</small></h2>
+      <ul>
+        <li>A lateral medullary lesion from the rostral medulla to the caudal pons causes ipsilateral facial pain loss and contralateral limb pain loss.</li>
+        <li>This pattern is called <span class="k">alternating pain and sensory loss</span>: the face is affected on the lesion side and the body on the opposite side.</li>
+      </ul>
+      <h2>Higher lesions <small>p71</small></h2>
+      <ul>
+        <li>Lateral brainstem lesion from the mid pons to the thalamus: contralateral hemianesthesia of face and body.</li>
+        <li>Thalamus or internal capsule lesion: contralateral hemianesthesia plus contralateral spastic hemiplegia (pyramidal tract).</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Ipsilateral facial and contralateral body pain and temperature loss is the lateral medullary (Wallenberg) syndrome, classically from posterior inferior cerebellar artery occlusion.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man has alternating hemianesthesia. Where is the lesion? <span class="src">AC67–74</span>
+        <div class="opts"><span>A. Caudal Medulla ด้านซ้าย</span><span>B. Caudal Medulla ด้านขวา</span><span>C. Dorsal tegmental ด้านซ้าย</span><span>D. Mid pons ด้านซ้าย</span><span>E. Mid pons ด้านขวา</span> <span class="gloss">(ด้านซ้าย = left side, ด้านขวา = right side)</span></div></li>
+      <li>A 35 year old patient came up with a loss of pain and temperature sensation on the left side of the face and the right side of the body and extremities. Which tract is impaired? <span class="src">AC77</span>
+        <div class="opts"><span>A. Left lateral spinothalamic tract and right spinal trigeminal tract</span><span>B. Left lateral spinothalamic tract and left spinal trigeminal tract</span><span>C. Right lateral spinothalamic tract and right spinal trigeminal tract</span><span>D. Right lateral spinothalamic tract and left spinal trigeminal tract</span><span>E. Left lateral spinothalamic tract and right vestibulospinal tract</span></div></li>
+      <li>A patient has ipsilateral facial pain loss and contralateral limb pain loss. Which structure has a lesion? (modified choices) <span class="src">AC79</span>
+        <div class="opts"><span>A. Anterior white commissure</span><span>B. Lateral medulla</span><span>C. Medial medulla</span><span>D. Internal capsule</span><span>E. Midbrain</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. A or B</b> The key circles both caudal medulla options; the stem gives no side. Recall note: slide 70 says rostral medulla to caudal pons.</p>
+      <p><b>2. B</b> Body pain crosses in the cord, so right-body loss is the left spinothalamic tract; face pain is uncrossed, so the left trigeminal tract.</p>
+      <p><b>3. B</b> A lateral medullary lesion gives ipsilateral facial and contralateral limb pain loss (alternating pain and sensory loss).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 25 of 27</span><span><b>Pages 72–74</b> · p. 28</span></div>
+  <h1>Pathway synopsis and medullary sections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="72"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure>
+    <figure class="slide" data-page="73"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure>
+    <figure class="slide" data-page="74"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/074.jpg" alt=""><figcaption>p. 74</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Synopsis of the pathways <small>p72</small></h2>
+      <ul>
+        <li>Cranial touch and proprioception relay in the principal trigeminal nucleus; cranial pain and temperature relay in the caudal spinal trigeminal nucleus.</li>
+        <li>Spinal touch and proprioception ascend in the gracile and cuneate tracts to the dorsal column nuclei, then cross by the internal arcuate fibres.</li>
+        <li>Spinal pain and temperature enter by Lissauer's tract and cross in the ventral white commissure to the spinothalamic tract.</li>
+        <li>All converge on the ventral posterior nucleus (medial and lateral parts), then the posterior limb of the internal capsule, then the SI cortex.</li>
+      </ul>
+      <h2>Caudal medulla <small>p73</small></h2>
+      <ul>
+        <li>Labelled: spinal trigeminal nucleus, nucleus gracilis, nucleus cuneatus, internal arcuate fibres, sensory decussation, motor decussation and hypoglossal nucleus.</li>
+      </ul>
+      <h2>Rostral medulla <small>p74</small></h2>
+      <ul>
+        <li>Labelled: lateral cuneate nucleus, spinal trigeminal tract, medial lemniscus, restiform body, hypoglossal nucleus, vestibular nucleus and CN IX.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the main brainstem landmarks the slides label on the rostral medulla. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Lateral cuneate nucleus, spinal trigeminal tract, medial lemniscus, restiform body, hypoglossal and vestibular nuclei, CN IX.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 26 of 27</span><span><b>Pages 75–78</b> · p. 29</span></div>
+  <h1>Pons and midbrain sections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="75"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/075.jpg" alt=""><figcaption>p. 75</figcaption></figure>
+    <figure class="slide" data-page="76"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/076.jpg" alt=""><figcaption>p. 76</figcaption></figure>
+    <figure class="slide" data-page="77"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/077.jpg" alt=""><figcaption>p. 77</figcaption></figure>
+    <figure class="slide" data-page="78"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/078.jpg" alt=""><figcaption>p. 78</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pons <small>p75–76</small></h2>
+      <ul>
+        <li>Caudal pons: the pontomedullary junction (CN VIII) and the facial colliculus (CN VI, CN VII).</li>
+        <li>Mid pons: brachium conjunctivum, <span class="k">principal trigeminal nucleus</span> and CN V.</li>
+        <li>Rostral pons: shown as a section with no further labels.</li>
+      </ul>
+      <h2>Midbrain <small>p77–78</small></h2>
+      <ul>
+        <li>Inferior colliculus and superior colliculus levels.</li>
+        <li>Pretectal area with the Edinger-Westphal nucleus.</li>
+        <li>Midbrain–diencephalon junction, marked by the posterior commissure.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structures does the mid-pons section label? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac79-s04.jpg" alt="Spot"><b>Spot</b></span>4.1 Which of the following choice conveys conscious proprioception? <span class="src">AC79 · Spot 4</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+      <li class="spotq">4.2 Which of the following choice is a nucleus of 2 order neuron of Cranial Touch pathways? <span class="src">AC79 · Spot 4</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Brachium conjunctivum, principal trigeminal nucleus and CN V.</p>
+      <p><b>2. D</b> Letter only in the key; the question implies the medial lemniscus.</p>
+      <p><b>3. C</b> Letter only in the key; the question implies the principal (chief) trigeminal nucleus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Topic 27 of 27</span><span><b>Pages 79–80</b> · p. 30</span></div>
+  <h1>Diencephalon sections and cortical map</h1>
+  <div class="slides">
+    <figure class="slide" data-page="79"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/079.jpg" alt=""><figcaption>p. 79</figcaption></figure>
+    <figure class="slide" data-page="80"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/080.jpg" alt=""><figcaption>p. 80</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diencephalon <small>p79</small></h2>
+      <ul>
+        <li>One section shows VPL, VPM, the subthalamic nucleus and the mamillary body.</li>
+        <li>Another section, at the optic chiasm, shows the posterior limb of the internal capsule.</li>
+      </ul>
+      <h2>Somatosensory cortex <small>p80</small></h2>
+      <ul>
+        <li>Primary somatosensory cortex (SI) lies on the postcentral gyrus; its areas are 3a, 3b, 1 and 2.</li>
+        <li>The posterior parietal cortex (PPC) lies behind it, and the secondary somatosensory cortex (SII) lies lateral.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What are the areas of the primary somatosensory cortex? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac76-s22.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 22</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 22</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac79-s01.jpg" alt="Spot"><b>Spot</b></span>1.1 Which structure conveys somatosensory fiber to cerebral cortex? <span class="src">AC79 · Spot 1</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+      <li class="spotq">1.2 Which structure has nucleus of 3 order neuron of conscious proprioception pathways? <span class="src">AC79 · Spot 1</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Areas 3a, 3b, 1 and 2 of the postcentral gyrus.</p>
+      <p><b>2.</b> Ventral posterolateral nucleus (VPL).</p>
+      <p><b>3.</b> Ventral posteromedial nucleus (VPM).</p>
+      <p><b>4. C</b> Letter only in the key; the question implies the posterior limb of the internal capsule.</p>
+      <p><b>5. B</b> Letter only in the key; the question implies the thalamus (VPL).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of the somatic sensations · Summary</span><span><b>Pages 3–80</b> · p. 31</span></div>
+  <h1>Summary</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Senses, receptors and the dorsal column system <small>p3–50</small></h2>
+      <ul>
+        <li>Somatic senses: touch, vibration, proprioception, pain, itch and temperature; light touch includes <span class="k">two-point sense</span>, stereognosis and graphesthesia.</li>
+        <li>Conscious proprioception: dorsal column → gracile and cuneate nuclei → internal arcuate fibres → <span class="k">medial lemniscus</span> → VPL → postcentral gyrus.</li>
+        <li>Unconscious proprioception reaches the cerebellum by the dorsal spinocerebellar, ventral spinocerebellar and cuneocerebellar tracts.</li>
+        <li>Dorsal column loss: falling with eyes closed, a positive <span class="k">Romberg</span> test, sensory ataxia.</li>
+      </ul>
+      <h2>Pain, temperature and lesions <small>p51–80</small></h2>
+      <ul>
+        <li>Body fast pain: DRG → laminae I, II, V → cross in the <span class="k">ventral white commissure</span> → lateral spinothalamic tract → VPL.</li>
+        <li>Face pain and temperature: trigeminal ganglion → spinal trigeminal nucleus → crossed trigeminothalamic tract → VPM.</li>
+        <li>Hemicord lesion: same-side touch, vibration and position loss; <span class="k">contralateral</span> pain and temperature loss.</li>
+        <li>Lateral medullary lesion: face pain loss on the lesion side, limb pain loss on the opposite side.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which nucleus is the second-order neuron of the dorsal spinocerebellar tract, and through which peduncle does it reach the cerebellum? <span class="src">Check</span></li>
+      <li>Think: A patient is steady with eyes open but falls when they close. Which sensory input is lost, and why does he fall? <span class="src">Check</span></li>
+      <li>Think: Why does a lateral medullary lesion cause facial pain loss on the lesion side but limb pain loss on the opposite side? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Nucleus of Clark (nucleus dorsalis), through the restiform body (inferior cerebellar peduncle).</p>
+      <p><b>2.</b> Joint position sense is lost; with eyes closed only the vestibular input is left, below the two needed.</p>
+      <p><b>3.</b> Face pain fibres descend uncrossed in the spinal trigeminal tract; body pain fibres have already crossed in the cord.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Anatomy of the somatic sensations · Spot review 1 of 2</span><span><b>Pages 32–80</b> · p. 32</span></div>
+  <h1>Spot review 1 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Asked in more than one year <small>p32–80</small></h2>
+      <ul>
+        <li>Medial lemniscus and VPL: AC69, AC75, AC76, AC77; revise pp. 32–34.</li>
+        <li>Medial lemniscus and its origin: AC69, AC70, AC78; revise p. 32.</li>
+        <li>Spinal trigeminal nucleus: AC70, AC77, AC79, AC80, AC81; revise pp. 61, 66–67, 73.</li>
+        <li>VPL and VPM: AC76, AC77, AC78, AC79; revise pp. 34, 68, 79.</li>
+        <li>Restiform body and its tracts: AC69, AC76, AC79; revise pp. 40, 45, 74.</li>
+        <li>Lateral cuneate nucleus: AC70, AC76, AC79; revise pp. 44–45, 74.</li>
+        <li>Chief (principal) sensory nucleus: AC76, AC78, AC79; revise pp. 61, 64, 75.</li>
+        <li>Spinal trigeminal tract: AC75, AC76, AC78; revise pp. 66, 74.</li>
+      </ul>
+      <h2>Stations that did not fit on their topic page <small>p32–80</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac79-s03.jpg" alt="Spot"><b>Spot</b></span>3.1 Which of the following choice is a nucleus of 2 order neuron of Cranial pain pathways? <span class="src">AC79 · Spot 3</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+      <li class="spotq">3.2 Which of the following choice conveys temperature fiber from the body? <span class="src">AC79 · Spot 3</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac80-s02.jpg" alt="Spot"><b>Spot</b></span>3. Which nucleus have secondary order neurons in pain and temperature sensation of the face? <span class="src">AC80 · Spot 2</span>
+        <div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+      <li class="spotq">4. Which nucleus conveys concious proprioception of lower limb? <span class="src">AC80 · Spot 2</span>
+        <div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac81-s04.jpg" alt="Spot"><b>Spot</b></span>7. Which structure conveys spinocerebellar tract to cerebellum? <span class="src">AC81 · Spot 4</span>
+        <div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+      <li class="spotq">8. What is the second order neuron of dorsal spinocerebellar tract? <span class="src">AC81 · Spot 4</span>
+        <div class="opts"><span>a. Dorsal spinal tract</span><span>b. Nucleus dorsalis</span><span>c. Spinal border cell</span><span>d. Substantia gelatinosa</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac78-s03.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure. <span class="src">AC78 · Spot 3</span></li>
+      <li class="spotq">B. Tell its function. <span class="src">AC78 · Spot 3</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac76-s34.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 34 · also AC69</span></li>
+      <li class="spotq">B. Name the tract that enter cerebellum via structure A <span class="src">AC76 · Spot 34 · also AC69</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1. E</b> Letter only in the key; the question implies the spinal trigeminal nucleus. Revise: pp. 53, 67, 73.</p>
+      <p><b>2. A</b> Letter only in the key; the question implies the lateral spinothalamic tract. Revise: pp. 53, 67, 73.</p>
+      <p><b>3. d</b> The spinal trigeminal nucleus holds the second-order neurons for facial pain and temperature. Revise: pp. 32, 67, 73.</p>
+      <p><b>4. a</b> Nucleus gracilis, the second-order nucleus for the lower limb. Revise: pp. 32, 67, 73.</p>
+      <p><b>5. c</b> Pin C marks the cerebellar peduncle that carries the spinocerebellar fibres to the cerebellum. Revise: pp. 37–40.</p>
+      <p><b>6. b</b> Nucleus dorsalis (nucleus of Clark) is the second-order neuron; spinal border cells belong to the ventral tract. Revise: pp. 37–40.</p>
+      <p><b>7.</b> Ventral posterolateral (VPL) nucleus of the thalamus. Revise: pp. 34, 54.</p>
+      <p><b>8.</b> It receives somatic sensation from the contralateral body and projects to the postcentral gyrus. Revise: pp. 34, 54.</p>
+      <p><b>9.</b> Inferior cerebellar peduncle (restiform body). Revise: pp. 40, 45.</p>
+      <p><b>10.</b> Dorsal spinocerebellar and cuneocerebellar tracts (the key writes cuneospinocerebellar). AC69 asked only the dorsal tract. Revise: pp. 40, 45.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Anatomy of the somatic sensations · Spot review 2 of 2</span><span><b>Pages 32–80</b> · p. 33</span></div>
+  <h1>Spot review 2 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Stations that did not fit on their topic page <small>p32–80</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac77-s02.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 2 · also AC70, AC81</span></li>
+      <li class="spotq">B. Tell its function <span class="src">AC77 · Spot 2 · also AC70, AC81</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac78-s04.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure. <span class="src">AC78 · Spot 4</span></li>
+      <li class="spotq">B. Tell its function. <span class="src">AC78 · Spot 4</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac78-s01.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure <span class="src">AC78 · Spot 1 · also AC75</span></li>
+      <li class="spotq">B. Where is its origin? <span class="src">AC78 · Spot 1 · also AC75</span></li>
+      <li class="spotq first"><span class="spot"><img src="14-anatomy-of-somatic-sensation-handoutPM-slides/spot-ac76-s05.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 5</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 5</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+      <p><b>1.</b> Spinal trigeminal nucleus. AC81 asked only to identify it. Revise: pp. 61, 66–67.</p>
+      <p><b>2.</b> Pain and temperature from the face, ipsilaterally. Revise: pp. 61, 66–67.</p>
+      <p><b>3.</b> Chief sensory nucleus of CN V. Revise: pp. 61, 64.</p>
+      <p><b>4.</b> The trigeminothalamic tract to VPM. Recall note: the question says function, the key says efferent fibres. Revise: pp. 61, 64.</p>
+      <p><b>5.</b> Spinal trigeminal tract (spinal tract of CN V). Revise: pp. 66, 74.</p>
+      <p><b>6.</b> Trigeminal ganglion. Recall note: some versions asked its termination instead. AC75 asked only part A. Revise: pp. 66, 74.</p>
+      <p><b>7.</b> Nucleus cuneatus. Revise: p. 73.</p>
+      <p><b>8.</b> Spinal tract of CN V (spinal trigeminal tract). Revise: p. 73.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

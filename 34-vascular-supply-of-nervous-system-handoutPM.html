@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vascular supply of nervous system · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Vascular supply of nervous system</h1>
+  <p class="meta">Asst. Prof. Thanasil Huanmanop MD, M Sc</p>
+  <p class="meta">Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026APR16 Vascular supply of nervous system.pdf (54 pages, PDF page numbering used)</p>
+  <p class="meta">23 topics · 21 past-paper items and 19 spot stations from AC67–AC81 · 26 Check items · 2 summary pages · 2 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/34-vascular-supply-of-nervous-system-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m2 0h1m1 0h2m4 0h2m1 0h2m1 0h1m2 0h1m1 0h2m2 0h7m-41 1h1m5 0h1m1 0h7m2 0h1m3 0h4m4 0h1m4 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h1m2 0h2m1 0h4m3 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m2 0h2m4 0h2m5 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m3 0h3m1 0h1m4 0h2m3 0h1m1 0h1m2 0h1m1 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h5m1 0h2m1 0h2m5 0h5m-31 1h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m1 0h2m1 0h1m1 0h5m3 0h1m2 0h1m1 0h2m-39 1h1m4 0h2m1 0h2m1 0h3m3 0h3m1 0h1m4 0h5m1 0h3m1 0h3m-41 1h7m1 0h1m3 0h2m2 0h1m3 0h1m1 0h3m3 0h2m3 0h1m4 0h2m-40 1h1m2 0h1m5 0h3m1 0h1m4 0h3m1 0h1m2 0h2m5 0h1m1 0h2m3 0h2m-41 1h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m3 0h1m5 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-39 1h2m4 0h1m1 0h1m3 0h1m1 0h3m4 0h1m3 0h2m5 0h1m4 0h2m-39 1h3m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m-40 1h5m1 0h2m1 0h1m3 0h1m1 0h1m1 0h5m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m-38 1h1m3 0h4m3 0h6m1 0h2m1 0h1m1 0h3m4 0h1m5 0h1m-36 1h1m1 0h3m2 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h3m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m-37 1h3m2 0h4m2 0h2m3 0h1m2 0h2m4 0h3m4 0h1m2 0h1m1 0h1m-39 1h1m1 0h2m3 0h2m1 0h1m3 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h3m2 0h1m1 0h1m-41 1h4m1 0h6m1 0h1m2 0h1m2 0h1m1 0h1m1 0h4m1 0h3m4 0h1m1 0h4m-38 1h3m4 0h2m1 0h1m1 0h3m1 0h3m1 0h4m2 0h1m1 0h2m1 0h4m1 0h3m-39 1h1m1 0h1m1 0h1m1 0h2m1 0h8m2 0h5m3 0h1m2 0h1m2 0h2m1 0h2m-38 1h3m4 0h6m3 0h2m2 0h4m4 0h1m3 0h3m2 0h1m-38 1h3m1 0h2m2 0h3m1 0h1m1 0h2m2 0h1m1 0h8m5 0h1m2 0h1m1 0h1m-41 1h2m1 0h3m1 0h1m2 0h1m1 0h6m1 0h1m1 0h1m2 0h1m1 0h4m1 0h4m2 0h2m1 0h1m-41 1h4m2 0h3m2 0h1m1 0h4m1 0h3m3 0h3m1 0h1m2 0h3m1 0h3m2 0h1m-40 1h2m6 0h1m3 0h3m5 0h3m3 0h1m3 0h2m1 0h1m1 0h2m-37 1h1m1 0h5m2 0h1m3 0h2m2 0h2m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h2m-39 1h4m2 0h3m1 0h2m1 0h1m3 0h1m1 0h1m2 0h4m1 0h1m2 0h2m1 0h1m2 0h1m-39 1h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h1m3 0h6m1 0h1m1 0h1m2 0h4m1 0h2m-36 1h3m1 0h1m3 0h1m5 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m-38 1h3m2 0h3m3 0h4m1 0h5m1 0h1m2 0h14m-32 1h3m5 0h1m1 0h3m1 0h2m2 0h1m2 0h2m1 0h1m3 0h5m-41 1h7m1 0h1m1 0h2m3 0h3m3 0h3m2 0h1m3 0h3m1 0h1m1 0h3m-39 1h1m5 0h1m1 0h2m1 0h3m2 0h1m1 0h1m2 0h5m1 0h1m4 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m6 0h1m4 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h8m-40 1h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h5m6 0h3m3 0h1m3 0h1m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m2 0h4m3 0h1m3 0h2m-41 1h1m5 0h1m2 0h3m1 0h1m3 0h8m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h3m1 0h4m2 0h1m1 0h6m1 0h2m1 0h1m1 0h2m5 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Stroke: definition and ischemic stroke</td><td>2–3</td><td>2</td></tr>
+    <tr><td>2</td><td>Hemorrhagic stroke and investigations</td><td>4–5</td><td>3</td></tr>
+    <tr><td>3</td><td>Arterial supply of the spinal cord</td><td>7–9</td><td>4</td></tr>
+    <tr><td>4</td><td>Venous drainage of the spinal cord and Batson's plexus</td><td>10–12</td><td>5</td></tr>
+    <tr><td>5</td><td>Brain blood supply: overview and collateral circulation</td><td>13–15</td><td>6</td></tr>
+    <tr><td>6</td><td>Cortical and central branches; watershed areas</td><td>16–18</td><td>7</td></tr>
+    <tr><td>7</td><td>Internal carotid artery: segments and branches</td><td>19–20</td><td>8</td></tr>
+    <tr><td>8</td><td>Ophthalmic and posterior communicating arteries</td><td>21–22</td><td>9</td></tr>
+    <tr><td>9</td><td>Anterior choroidal artery</td><td>23</td><td>10</td></tr>
+    <tr><td>10</td><td>Anterior cerebral artery</td><td>24–25</td><td>11</td></tr>
+    <tr><td>11</td><td>Middle cerebral artery</td><td>26–28</td><td>12</td></tr>
+    <tr><td>12</td><td>Vertebral artery: course and branches to the cord and medulla</td><td>29–30</td><td>13</td></tr>
+    <tr><td>13</td><td>PICA and lateral medullary (Wallenberg) syndrome</td><td>31–32</td><td>14</td></tr>
+    <tr><td>14</td><td>Basilar artery and its branches to the pons and cerebellum</td><td>33–35</td><td>15</td></tr>
+    <tr><td>15</td><td>Posterior cerebral artery: thalamus, subthalamus and midbrain</td><td>36–37</td><td>16</td></tr>
+    <tr><td>16</td><td>Posterior cerebral artery cortical branches and the circle of Willis</td><td>38–39</td><td>17</td></tr>
+    <tr><td>17</td><td>Arterial territories of the cerebrum and the brain base</td><td>40–41</td><td>18</td></tr>
+    <tr><td>18</td><td>Arteries of the meninges and arterial review questions</td><td>42–44</td><td>19</td></tr>
+    <tr><td>19</td><td>Dural venous sinuses</td><td>45–46</td><td>20</td></tr>
+    <tr><td>20</td><td>Cavernous sinus</td><td>47–48</td><td>21</td></tr>
+    <tr><td>21</td><td>Superficial cerebral veins</td><td>49–50</td><td>22</td></tr>
+    <tr><td>22</td><td>Subdural and epidural hematoma</td><td>51</td><td>23</td></tr>
+    <tr><td>23</td><td>Deep cerebral veins</td><td>52–54</td><td>24</td></tr>
+    <tr><td></td><td>Summary 1: stroke and arterial supply</td><td>2–44</td><td>25</td></tr>
+    <tr><td></td><td>Summary 2: veins and hematomas</td><td>10–54</td><td>26</td></tr>
+    <tr><td></td><td>Spot review</td><td>10–54</td><td>27–28</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 1 of 23</span><span><b>Pages 2–3</b> · p. 2</span></div>
+  <h1>Stroke: definition and ischemic stroke</h1>
+  <div class="slides"><figure class="slide" data-page="2"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure><figure class="slide" data-page="3"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition <small>p2</small></h2>
+      <ul>
+        <li>Stroke (cerebrovascular accident, CVA) is the <span class="k">rapid loss of brain function</span> from a disturbance in the blood supply to the brain</li>
+        <li>Warning signs: <span class="k">FAST</span> = Face, Arm, Speech, Time</li>
+      </ul>
+      <h2>Ischemic stroke <small>p3</small></h2>
+      <ul>
+        <li>Caused by <span class="k">thrombosis</span> (arterial or venous blood clot) or <span class="k">embolism</span></li>
+        <li>Atherosclerosis (calcium and fatty plaques) narrows the artery</li>
+        <li>A clot blocks blood flow to an area of the brain</li>
+        <li>Each vascular territory gives its own <span class="k">neurovascular syndrome</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: What is stroke, and which two mechanisms cause the ischemic type? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S6E14 “Hard Heart” (stroke): When a 3-year-old arrives at the ER, the team immediately recognizes that he is having a stroke.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Rapid loss of brain function from disturbed blood supply; thrombosis or embolism, with atherosclerosis narrowing the artery (p2–3).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 2 of 23</span><span><b>Pages 4–5</b> · p. 3</span></div>
+  <h1>Hemorrhagic stroke and investigations</h1>
+  <div class="slides"><figure class="slide" data-page="4"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure><figure class="slide" data-page="5"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hemorrhagic stroke <small>p4</small></h2>
+      <ul>
+        <li>Bleeding inside or around brain tissue: intracerebral or subarachnoid hemorrhage</li>
+        <li>Causes:<ul><li>Hypertension</li><li>Aneurysm</li><li><span class="k">Arteriovenous malformation</span> (AVM)</li></ul></li>
+      </ul>
+      <h2>Investigations <small>p5</small></h2>
+      <ul>
+        <li>Listed in the lecture:<ul><li>CT with contrast</li><li><span class="k">Carotid ultrasound</span></li><li>MRA</li><li>CT angiography with 3D reconstruction</li><li><span class="k">Cerebral angiogram</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Name three causes of hemorrhagic stroke. <span class="src">Check</span></li>
+      <li>Quiz: Which investigations does the lecture list for stroke? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S2E13 “Xin” (arteriovenous malformation): Dr. Lim introduces Shaun and Morgan to their patient, 34-year-old Lana Moore, who has a grade 2 arteriovenous malformation and autism.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Hypertension, aneurysm and arteriovenous malformation (p4).</p>
+    <p><b>2.</b> CT with contrast, carotid ultrasound, MRA, CT angiography and cerebral angiogram (p5).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 3 of 23</span><span><b>Pages 7–9</b> · p. 4</span></div>
+  <h1>Arterial supply of the spinal cord</h1>
+  <div class="slides"><figure class="slide" data-page="7"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure><figure class="slide" data-page="8"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure><figure class="slide" data-page="9"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sources of the cord arteries <small>p7–8</small></h2>
+      <ul>
+        <li>The anterior spinal artery (ASA) and posterior spinal arteries (PSA) arise from two sources:<ul><li>The <span class="k">vertebral artery</span></li><li><span class="k">Segmental arteries</span>, through radiculomedullary arteries</li></ul></li>
+        <li>The anterior radiculomedullary artery of a segmental artery is the <span class="k">artery of Adamkiewicz</span></li>
+      </ul>
+      <h2>Territories and cord syndromes <small>p9</small></h2>
+      <ul>
+        <li>The PSA supplies the posterior <span class="k">1/3</span> of the cord, the ASA the anterior <span class="k">2/3</span></li>
+        <li>Anterior cord syndrome (ASA ischemia): weakness on both sides with loss of <span class="k">pain and temperature</span> sensation</li>
+        <li>Posterior cord syndrome (PSA ischemia): loss of <span class="k">position sense</span> with some weakness</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which artery supplies the anterior two-thirds of the cord, and what follows its ischemia? <span class="src">Check</span></li>
+      <li>Think: Why does posterior cord syndrome spare pain and temperature but lose position sense? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The anterior spinal artery; bilateral weakness with loss of pain and temperature sensation (anterior cord syndrome) (p9).</p>
+    <p><b>2.</b> The PSA supplies the posterior columns (position sense); the spinothalamic tracts lie in the ASA zone (p9).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 4 of 23</span><span><b>Pages 10–12</b> · p. 5</span></div>
+  <h1>Venous drainage of the spinal cord and Batson's plexus</h1>
+  <div class="slides"><figure class="slide" data-page="10"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure><figure class="slide" data-page="11"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure><figure class="slide" data-page="12"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Spinal veins and plexuses <small>p10</small></h2>
+      <ul>
+        <li>Internal vertebral (epidural) venous plexuses connect with the <span class="k">dural venous sinuses</span></li>
+        <li>External vertebral venous plexuses connect with <span class="k">systemic veins</span></li>
+      </ul>
+      <h2>Batson's plexus <small>p11</small></h2>
+      <ul>
+        <li>A network of veins joining the internal vertebral venous plexuses with the <span class="k">deep pelvic veins</span> and thoracic veins</li>
+        <li>A <span class="k">valveless</span> network in the cerebrospinal venous system (CSVS)</li>
+        <li>Clinical links: <span class="k">spinal metastases</span> (breast, lung, prostate cancers) and spread of infection</li>
+        <li>Cadaver dye from a penile vein fills the sacrum; from a breast venule it fills vertebral veins and dural sinuses</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Think: Why can breast, lung and prostate cancers seed the spine? <span class="src">Check</span></li>
+      <li>Quiz: Which two vein groups does Batson's plexus connect to the internal vertebral venous plexuses? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Batson's valveless plexus joins thoracic and pelvic veins to the internal vertebral plexuses, so tumor cells can reach the spine (p11).</p>
+    <p><b>2.</b> Deep pelvic veins and thoracic veins (p11).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 5 of 23</span><span><b>Pages 13–15</b> · p. 6</span></div>
+  <h1>Brain blood supply: overview and collateral circulation</h1>
+  <div class="slides"><figure class="slide" data-page="13"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure><figure class="slide" data-page="14"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure><figure class="slide" data-page="15"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>What the brain exchanges <small>p13</small></h2>
+      <ul>
+        <li>The brain takes a far larger share of total blood than its share of body weight</li>
+        <li>Into the brain: <span class="k">oxygen</span>, carbohydrates, amino acids, fats, hormones, vitamins</li>
+        <li>Out of the brain: <span class="k">carbon dioxide</span>, ammonia, lactate, hormones</li>
+      </ul>
+      <h2>Two circulations <small>p14</small></h2>
+      <ul>
+        <li><span class="k">Anterior circulation</span> = carotid system</li>
+        <li><span class="k">Posterior circulation</span> = vertebrobasilar system</li>
+      </ul>
+      <h2>Collateral circulation <small>p15</small></h2>
+      <ul>
+        <li>Collateral routes are drawn for atherosclerosis of the internal carotid artery (ICA)</li>
+        <li>The <span class="k">circle of Willis</span> joins the ICA and middle cerebral artery side with the basilar artery</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Name the two arterial circulations of the brain. <span class="src">Check</span></li>
+      <li>Quiz: Which condition is used to show collateral circulation? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Anterior (carotid system) and posterior (vertebrobasilar system) (p14).</p>
+    <p><b>2.</b> Atherosclerosis of the ICA (p15).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 6 of 23</span><span><b>Pages 16–18</b> · p. 7</span></div>
+  <h1>Cortical and central branches; watershed areas</h1>
+  <div class="slides"><figure class="slide" data-page="16"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure><figure class="slide" data-page="17"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure><figure class="slide" data-page="18"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cortical (circumferential) branches <small>p16</small></h2>
+      <ul>
+        <li>Ruptured aneurysm → <span class="k">subarachnoid hemorrhage</span></li>
+      </ul>
+      <h2>Watershed (border zone) areas <small>p17</small></h2>
+      <ul>
+        <li>Border zones lie between the arterial territories:<ul><li><span class="k">ACA–MCA</span> watershed</li><li><span class="k">MCA–PCA</span> watershed</li></ul></li>
+        <li><span class="k">Hypoperfusion</span> (decreased cerebral blood flow) → infarction</li>
+      </ul>
+      <h2>Central (perforating) branches <small>p18</small></h2>
+      <ul>
+        <li>Central (ganglionic or perforating) branches are <span class="k">end arteries</span></li>
+        <li>Blockage → <span class="k">lacunar infarction</span> (lacunes, Latin = empty space)</li>
+        <li>Rupture → intracerebral hemorrhage</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which two watershed zones does the lecture show? <span class="src">Check</span></li>
+      <li>Think: Why do central branches cause lacunar infarction or hemorrhage when they fail? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S6E6 “Brave Heart” (intracranial berry aneurysm of the brain stem): Cameron pushes the team to treat Donny Compson, whose male relatives died of sudden heart attacks before 40, but House is reluctant without distinctive symptoms.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ACA–MCA and MCA–PCA; hypoperfusion infarcts them (p17).</p>
+    <p><b>2.</b> They are end arteries with no alternative supply, so blockage infarcts and rupture bleeds into the deep brain (p18).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 7 of 23</span><span><b>Pages 19–20</b> · p. 8</span></div>
+  <h1>Internal carotid artery: segments and branches</h1>
+  <div class="slides"><figure class="slide" data-page="19"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure><figure class="slide" data-page="20"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure></div>
+  <figure class="diagram">
+    <figcaption><b>ICA segments and branches</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart LR
+  C["1 Cervical"] --> P["2 Petrous<br/>middle ear"] --> CAV["3 Cavernous<br/>meningohypophyseal trunk"] --> SA["4 Subarachnoid"]
+  SA --> O1["Ophthalmic"]
+  SA --> O2["Posterior communicating"]
+  SA --> O3["Anterior choroidal"]
+  SA --> O4["Anterior cerebral"]
+  SA --> O5["Middle cerebral"]
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>Segments <small>p19–20</small></h2>
+      <ul>
+        <li>Four segments in order:<ul><li>Cervical segment</li><li>Petrous segment → middle ear</li><li>Cavernous segment: <span class="k">meningohypophyseal trunk</span></li><li><span class="k">Subarachnoid segment</span></li></ul></li>
+      </ul>
+      <h2>Branches of the last segment <small>p20</small></h2>
+      <ul>
+        <li>Five branches, in order:<ul><li><span class="k">Ophthalmic</span></li><li><span class="k">Posterior communicating</span></li><li><span class="k">Anterior choroidal</span></li><li>Anterior cerebral</li><li>Middle cerebral</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which segment of internal carotid artery is intradural? <span class="src">AC69 · also AC67–71</span>
+        <div class="opts"><span>A. Petrous</span><span>B. Carvernous</span><span>C. Paraclivus</span><span>D. Carotid bulb</span><span>E. Supraclinoid</span></div></li>
+      <li>Quiz: Name the five branches of the subarachnoid segment of the ICA in order. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Supraclinoid lies in the subarachnoid segment (p20), inside the dura; petrous and cavernous segments do not (not in the handout).</p>
+    <p><b>2.</b> Ophthalmic, posterior communicating, anterior choroidal, anterior cerebral, middle cerebral (p20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 8 of 23</span><span><b>Pages 21–22</b> · p. 9</span></div>
+  <h1>Ophthalmic and posterior communicating arteries</h1>
+  <div class="slides"><figure class="slide" data-page="21"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure><figure class="slide" data-page="22"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ophthalmic artery <small>p21</small></h2>
+      <ul>
+        <li><span class="k">Amaurosis fugax</span> = painless transient monocular visual loss</li>
+        <li>Mechanism: transient ischemic attack (TIA) from <span class="k">emboli</span></li>
+      </ul>
+      <h2>Posterior communicating artery (PComA) <small>p22</small></h2>
+      <ul>
+        <li>Links the ICA with the posterior cerebral artery</li>
+        <li>Central branches go to the thalamus and hypothalamus</li>
+        <li>Aneurysm of the PComA → <span class="k">ipsilateral CN III palsy</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which sign can be found in anterior circulation occlusion? <span class="src">AC77 · AC79 · AC81 · also AC70, AC67–71</span>
+        <div class="opts"><span>A. Facial palsy</span><span>B. Amaurosis fugax</span><span>C. Thalamic pain</span><span>D. Hoarseness</span><span>E. Alternative hemianesthesia</span></div></li>
+      <li>A 50-year-old man suffers from headache all the time. MRA shows aneurysm in the interpeduncular fossa. Which nerve is most likely to be compressed? <span class="src">AC69–74</span>
+        <div class="opts"><span>A. Optic tract</span><span>B. Optic nerve</span><span>C. Trochlear nerve</span><span>D. Abducens nerve</span><span>E. Oculomotor nerve</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Ophthalmic-artery emboli cause amaurosis fugax (p21). Rotating distractors: Horner syndrome, vertigo, ataxia. Recall note: facial palsy (MCA, p27) also fits; the key is B.</p>
+    <p><b>2. E</b> A PComA aneurysm gives ipsilateral CN III palsy (p22); the fossa is next to the oculomotor nerve (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 9 of 23</span><span><b>Pages 23</b> · p. 10</span></div>
+  <h1>Anterior choroidal artery</h1>
+  <div class="slides"><figure class="slide" data-page="23"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Territory <small>p23</small></h2>
+      <ul>
+        <li>Arises distal to the PComA</li>
+        <li>Supplies:<ul><li>Optic tract</li><li>Internal capsule (<span class="k">posterior limb</span>)</li><li>Hippocampus (some)</li><li>Choroid plexuses of the inferior horn of the lateral ventricle</li></ul></li>
+      </ul>
+      <h2>Stroke <small>p23</small></h2>
+      <ul>
+        <li>Contralateral hemiparesis, hemianesthesia and <span class="k">homonymous hemianopia</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which three deficits follow a stroke in the anterior choroidal artery territory? <span class="src">Check</span></li>
+      <li>Quiz: Which part of the internal capsule does the anterior choroidal artery supply? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Contralateral hemiparesis, hemianesthesia and homonymous hemianopia (p23).</p>
+    <p><b>2.</b> The posterior limb (p23).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 10 of 23</span><span><b>Pages 24–25</b> · p. 11</span></div>
+  <h1>Anterior cerebral artery</h1>
+  <div class="slides"><figure class="slide" data-page="24"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure><figure class="slide" data-page="25"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Segments and central branches <small>p24</small></h2>
+      <ul>
+        <li>Order: A<sub>1</sub> segment, <span class="k">anterior communicating artery</span> (AComA), A<sub>2</sub> segment</li>
+        <li>Central branch: <span class="k">medial striate artery</span> (recurrent artery of Heubner) supplies:<ul><li>Head of caudate nucleus</li><li>Putamen</li><li>Internal capsule (<span class="k">anterior limb</span>)</li></ul></li>
+      </ul>
+      <h2>Cortical branches <small>p25</small></h2>
+      <ul>
+        <li>Branches of A<sub>2</sub>: orbital, frontopolar, callosomarginal, pericallosal</li>
+        <li>Supply the frontal pole and the medial surface of the hemispheres, plus the <span class="k">paracentral lobules</span> (sensory-motor area of the leg)</li>
+        <li>Stroke: paralysis and anesthesia of the <span class="k">contralateral leg</span></li>
+      </ul>
+      <div class="aid">
+        <p>x.) not MCA stroke, which paralyzes the contralateral face and arm; ACA stroke hits the leg.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has sudden weakness and anesthesia in left leg. Cortical branch of which vessel is occluded? <span class="src">AC69 · AC74 · AC75 · AC80 · also AC67–71</span>
+        <div class="opts"><span>A. Left middle cerebral artery</span><span>B. Left anterior cerebral artery</span><span>C. Right middle cerebral artery</span><span>D. Right anterior cerebral artery</span><span>E. Right posterior cerebral artery</span></div></li>
+      <li>A female patient has an intracerebral hemorrhage at the putamen following an injury. Which of the following vessels is most likely affected? <span class="src">AC76</span>
+        <div class="opts"><span>A. Anterior cerebral artery</span><span>B. Middle cerebral artery</span><span>C. Posterior communicating artery</span><span>D. Posterior cerebral artery</span><span>E. Anterior choroidal artery</span></div></li>
+      <li>A patient presented with sudden headache, subarachnoid space. Examinations revealed aneurysm of vessel in anterior interhemispheric space. What should be the vessel involved? <span class="src">AC78</span>
+        <div class="opts"><span>A. Great cerebral vein</span><span>B. Basal vein</span><span>C. Internal vein</span><span>D. Middle cerebral artery</span><span>E. Anterior cerebral artery</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> ACA supplies the contralateral leg area (p25), so a left-leg deficit means the right ACA. Other years flipped the side or limb.</p>
+    <p><b>2. A</b> The medial striate artery of the ACA supplies the putamen (p24). Recall note: MCA lateral striate arteries also reach the lentiform nucleus (p26–27).</p>
+    <p><b>3. E</b> The ACA and AComA lie in the interhemispheric region (p24); veins are not aneurysm sites here (interhemispheric position not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 11 of 23</span><span><b>Pages 26–28</b> · p. 12</span></div>
+  <h1>Middle cerebral artery</h1>
+  <div class="slides"><figure class="slide" data-page="26"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure><figure class="slide" data-page="27"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure><figure class="slide" data-page="28"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Course and central branches <small>p26–27</small></h2>
+      <ul>
+        <li>Runs lateral to the optic chiasm into the <span class="k">Sylvian fissure</span> (2 divisions)</li>
+        <li>Central branches: <span class="k">lateral striate</span> (lenticulostriate) arteries</li>
+        <li>Their stroke: contralateral hemiparesis, hemianesthesia and <span class="k">UMN facial palsy</span></li>
+      </ul>
+      <h2>Cortical branches <small>p28</small></h2>
+      <ul>
+        <li>Cortical branches of the M<sub>4</sub> segment: Rolandic, parietal, temporal</li>
+        <li>Supply the <span class="k">temporal pole</span> and the lateral 2/3 of the cerebral hemisphere</li>
+        <li>Stroke: paralysis and anesthesia of the contralateral <span class="k">face and arm</span></li>
+        <li>Added deficits:<ul><li>Dominant side: global aphasia</li><li>Non-dominant side: <span class="k">hemispatial neglect</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has lacunar infarction of lenticular nucleus. Which of the following vessels is occluded? <span class="src">AC71 · AC74 · AC78 · AC79</span>
+        <div class="opts"><span>A. Anterior cerebral artery</span><span>B. Middle cerebral artery</span><span>C. Posterior communicating artery</span><span>D. Anterior choroidal artery</span><span>E. Posterior cerebral artery</span></div></li>
+      <li>Sylvian fissure infarction can affect which artery? <span class="src">AC77</span>
+        <div class="opts"><span>A. Anterior cerebral artery</span><span>B. Middle cerebral artery</span><span>C. Anterior choroidal artery</span><span>D. Basilar artery</span><span>E. AICA</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Lateral striate (lenticulostriate) arteries are MCA central branches (p26–27). Recall note: the AC78 key gave A; the lecture supports B.</p>
+    <p><b>2. B</b> The MCA runs into the Sylvian fissure (p26).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 12 of 23</span><span><b>Pages 29–30</b> · p. 13</span></div>
+  <h1>Vertebral artery: course and branches to the cord and medulla</h1>
+  <div class="slides"><figure class="slide" data-page="29"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure><figure class="slide" data-page="30"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Course <small>p29</small></h2>
+      <ul>
+        <li>From the subclavian artery, then through:<ul><li><span class="k">Foramen transversarium</span></li><li>Foramen magnum</li><li>Posterior cranial fossa</li><li><span class="k">Pontomedullary junction</span>, where the basilar artery begins</li></ul></li>
+      </ul>
+      <h2>Branches in the medulla <small>p30</small></h2>
+      <ul>
+        <li><span class="k">Posterior spinal artery</span> (PSA, or from PICA): clava and cuneate tubercle</li>
+        <li><span class="k">Anterior spinal artery</span> (ASA): pyramid, medial lemniscus and <span class="k">CN XII</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which medullary structures does the anterior spinal artery supply? <span class="src">Check</span></li>
+      <li>Quiz: Name the route of the vertebral artery from the subclavian artery to the pontomedullary junction. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The pyramid, the medial lemniscus and CN XII (p30).</p>
+    <p><b>2.</b> Foramen transversarium, foramen magnum, posterior cranial fossa (p29).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 13 of 23</span><span><b>Pages 31–32</b> · p. 14</span></div>
+  <h1>PICA and lateral medullary (Wallenberg) syndrome</h1>
+  <div class="slides"><figure class="slide" data-page="31"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure><figure class="slide" data-page="32"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Territory of the PICA <small>p31</small></h2>
+      <ul>
+        <li>The posterior inferior cerebellar artery supplies:<ul><li>The <span class="k">dorsolateral part of the medulla</span></li><li>The choroid plexus of the 4th ventricle</li><li>The posteroinferior part of the cerebellum</li></ul></li>
+      </ul>
+      <h2>PICA stroke <small>p32</small></h2>
+      <ul>
+        <li>Causes <span class="k">lateral medullary syndrome</span> (Adolf Wallenberg)</li>
+        <li>Features:<ul><li><span class="k">Alternating hemianesthesia</span></li><li>Horner's syndrome</li><li>Vertigo, nystagmus, ataxia</li><li>Dysphagia and <span class="k">hoarseness</span> of voice</li></ul></li>
+        <li>The section marks the spinothalamic tract and the descending sympathetic tract as involved</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not a medial medullary (ASA) lesion: tongue atrophy and hemiparesis do not come from PICA stroke, since CN XII and the pyramid lie in the ASA territory (p30).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Arterial occlusion of posterior circulation, which sign may be found? <span class="src">AC71 · AC74 · AC78 · AC80</span>
+        <div class="opts"><span>A. Apraxia</span><span>B. Motor aphasia</span><span>C. Global aphasia</span><span>D. Amaurosis fugax</span><span>E. Alternating hemianesthesia</span></div></li>
+      <li>A patient comes with right arm and leg dystaxia, nystagmus, hoarseness along with ptosis and miosis on the right eye. Where is the possible lesion? <span class="src">AC73 · AC77</span>
+        <div class="opts"><span>A. Pons</span><span>B. Midbrain</span><span>C. Medulla</span><span>D. Cerebellum</span><span>E. Superior cervical ganglion</span></div></li>
+      <li>Which abnormality is not found in the occlusion of posterior inferior cerebellar artery? <span class="src">AC77 · AC78 · AC79 · AC80 · also AC67–71</span>
+        <div class="opts"><span>A. Dysmetria</span><span>B. Tongue atrophy</span><span>C. Horner syndrome</span><span>D. Absent gag reflex</span><span>E. Alternating hemianesthesia</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac81-s45.jpg" alt="Spot"><b>Spot</b></span>89. Occlusion of which structure causes Wallenberg syndrome? <span class="src">AC81 · Spot 45</span></li>
+      <li class="spotq">90. Occlusion of which structure causes Weber syndrome? <span class="src">AC81 · Spot 45</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> PICA stroke gives alternating hemianesthesia (p32); aphasias and amaurosis fugax are anterior-circulation signs (p21, p28). Recall note: AC80 also listed hoarseness and thalamic pain, which fit too.</p>
+    <p><b>2. C</b> Ataxia, nystagmus, hoarseness and Horner signs form the dorsolateral medullary (Wallenberg) picture of PICA stroke (p32).</p>
+    <p><b>3. B</b> CN XII lies in the ASA territory (p30), not the PICA's. AC77 and AC79 asked hemiplegia or hemiparesis, also absent in PICA stroke.</p>
+    <p><b>4. e</b> The PICA (p32).</p>
+    <p><b>5. c</b> The PCA, central branches to the midbrain (p37).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 14 of 23</span><span><b>Pages 33–35</b> · p. 15</span></div>
+  <h1>Basilar artery and its branches to the pons and cerebellum</h1>
+  <div class="slides"><figure class="slide" data-page="33"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure><figure class="slide" data-page="34"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure><figure class="slide" data-page="35"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Basilar artery and pontine branches <small>p33</small></h2>
+      <ul>
+        <li>Formed from the vertebral arteries; runs ventral to the pons and ends in the interpeduncular fossa</li>
+        <li>Branches: pontine (paramedian or central), short circumferential and long circumferential</li>
+        <li>Pontine branch stroke: <span class="k">lacunar infarction</span> or <span class="k">pontine hemorrhage</span></li>
+      </ul>
+      <h2>Long circumferential branches <small>p34–35</small></h2>
+      <ul>
+        <li><span class="k">Internal auditory (labyrinthine) artery</span> (85% from AICA): inner ear</li>
+        <li>Anterior inferior cerebellar artery (AICA): dorsolateral <span class="k">caudal pons</span> and anteroinferior cerebellum</li>
+        <li>Superior cerebellar artery (SCA): dorsolateral <span class="k">rostral pons</span> and superior cerebellum</li>
+        <li>Posterior cerebral artery (PCA) is the last branch</li>
+        <li>Branches to the cerebellum: PICA, AICA and SCA</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which two vessels does the basilar artery give for the inner ear and the caudal pons? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S5E18 “Sons” (brain stem stroke): Morgan and Alex work on Steph Lewis, a 35-year-old woman who had a brain stem stroke 9 years ago that left her paralyzed from the face down.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The internal auditory (labyrinthine) artery, 85% from AICA, and the AICA (p34).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 15 of 23</span><span><b>Pages 36–37</b> · p. 16</span></div>
+  <h1>Posterior cerebral artery: thalamus, subthalamus and midbrain</h1>
+  <div class="slides"><figure class="slide" data-page="36"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure><figure class="slide" data-page="37"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Thalamus and subthalamus <small>p36</small></h2>
+      <ul>
+        <li>Central branches go to the thalamus and subthalamus</li>
+        <li><span class="k">Posterior choroidal artery</span> (PChorA): choroid plexuses of the body of the lateral ventricle and the 3rd ventricle</li>
+        <li>Thalamic stroke: contralateral hemianesthesia and <span class="k">thalamic pain</span></li>
+        <li>Subthalamic stroke: contralateral <span class="k">hemiballismus</span></li>
+      </ul>
+      <h2>Midbrain <small>p37</small></h2>
+      <ul>
+        <li>Central branches go to the midbrain</li>
+        <li>Stroke: contralateral hemiparesis + <span class="k">ipsilateral CN III palsy</span> = Weber's syndrome (Sir Hermann David Weber)</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not a PComA aneurysm, which gives only a CN III palsy on the same side (p22); Weber's adds contralateral hemiparesis.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Lacunar infarction of dorsal thalamus is most likely caused by occlusion of which artery? <span class="src">AC70 · AC72 · AC77 · also AC67–71</span>
+        <div class="opts"><span>A. Anterior choroidal artery</span><span>B. Anterior communicating artery</span><span>C. Middle cerebral artery</span><span>D. Posterior cerebral artery</span><span>E. Posterior communicating artery</span></div></li>
+      <li>ผู้ป่วยมีอาการชา เจ็บแบบซู่ซ่า ที่ซึกซ้ายของหน้าและลำตัว, no motor deficit, เมื่อทำ imaging พบว่ามี hemorrhage แถวๆ thalamus ถามว่าความผิดปกติอยู่ที่ไหน <span class="gloss">(A patient has tingling pain and numbness of the left face and trunk with no motor deficit; imaging shows hemorrhage near the thalamus. Where is the abnormality?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Right dorsal thalamus</span><span>B. Left dorsal thalamus</span><span>C. Right internal capsule</span><span>D. Left internal capsule</span></div></li>
+      <li>A 60-year-old female presented with contralateral hemiplegia and ipsilateral ptosis, mydriasis and lateral squint of ipsilateral eye. Which condition describes this syndrome? <span class="src">AC71</span>
+        <div class="opts"><span>A. Horner's syndrome</span><span>B. Wallenberg syndrome</span><span>C. Abducens hemiplegia alternans</span><span>D. Oculomotor hemiplegia alternans</span><span>E. Hypoglossal hemiplegia alternans</span></div></li>
+      <li>หญิงอายุ 60 ปี มาพบแพทย์ด้วยอาการอ่อนแรงของแขนและขาด้านซ้าย ตรวจร่างกายพบ left hemiparesis และ right oculomotor nerve palsy ผู้ป่วยรายนี้มีหลอดเลือดใดอุดตัน <span class="gloss">(A 60-year-old woman has weakness of the left arm and leg, left hemiparesis and right oculomotor nerve palsy. Which vessel is occluded?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Right posterior cerebral artery</span><span>B. Left posterior cerebral artery</span><span>C. Right middle cerebral artery</span><span>D. Left middle carotid artery</span><span>E. Right posterior inferior cerebellar artery</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> PCA central branches supply the thalamus (p36). The PComA also gives thalamic branches (p22) but is not the keyed answer.</p>
+    <p><b>2. A</b> Thalamic stroke gives contralateral hemianesthesia and thalamic pain (p36); left-sided symptoms mean the right thalamus.</p>
+    <p><b>3. D</b> Contralateral hemiparesis with ipsilateral CN III palsy is Weber's syndrome (p37), an oculomotor hemiplegia alternans.</p>
+    <p><b>4. A</b> Weber's syndrome: ipsilateral CN III palsy with contralateral hemiparesis from the right PCA midbrain branches (p37).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 16 of 23</span><span><b>Pages 38–39</b> · p. 17</span></div>
+  <h1>Posterior cerebral artery cortical branches and the circle of Willis</h1>
+  <div class="slides"><figure class="slide" data-page="38"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure><figure class="slide" data-page="39"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cortical branches <small>p38</small></h2>
+      <ul>
+        <li>Branches: temporal, parieto-occipital, calcarine</li>
+        <li>Supply the occipital pole, the visual cortex and the medial surface of the temporal lobe (+ hippocampus)</li>
+        <li>Stroke: contralateral <span class="k">homonymous hemianopia</span> with <span class="k">macular sparing</span></li>
+      </ul>
+      <h2>Circle of Willis (circulus arteriosus) <small>p39</small></h2>
+      <ul>
+        <li>Formed by:<ul><li>ICA</li><li>ACA</li><li><span class="k">AComA</span></li><li><span class="k">PComA</span></li><li>PCA</li></ul></li>
+        <li>Named for Sir Thomas Willis</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has left homonymous hemianopia. Which vessel is occluded? <span class="src">AC70 · also AC67–71</span>
+        <div class="opts"><span>A. Right middle cerebral artery</span><span>B. Right anterior cerebral artery</span><span>C. Right posterior cerebral artery</span><span>D. Left anterior cerebral artery</span><span>E. Left posterior cerebral artery</span></div></li>
+      <li>Where is the occlusion of the artery, if the patient has left hemianopia with macula sparing? <span class="src">AC81</span>
+        <div class="opts"><span>A. Left PCA</span><span>B. Right PCA</span><span>C. Left MCA</span><span>D. Right MCA</span><span>E. SCA</span></div></li>
+      <li>Quiz: Which five arteries does the lecture list for the circle of Willis? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac80-s41.jpg" alt="Spot"><b>Spot</b></span>81. Lesion affecting which structure cause this symptom? <span class="src">AC80 · Spot 41</span><div class="opts"><span>a. Frontal lobe</span><span>b. Occipital lobe</span><span>c. Parietal lobe</span><span>d. Temporal lobe</span><span>e. Insular lobe</span></div></li>
+      <li class="spotq">82. Occlusion of what artery causes this symptom? <span class="src">AC80 · Spot 41</span><div class="opts"><span>a. Right middle cerebral artery</span><span>b. Left middle cerebral artery</span><span>c. Left posterior cerebral artery</span><span>d. Right posterior cerebral artery</span><span>e. Left posterior cerebellar artery</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> PCA cortical branches supply the visual cortex (p38). Recall note: the student keys say A; the MDCU70 key and the lecture support C.</p>
+    <p><b>2. B</b> Contralateral homonymous hemianopia with macular sparing is PCA stroke (p38); left field loss means the right side.</p>
+    <p><b>3.</b> ICA, ACA, AComA, PComA and PCA (p39).</p>
+    <p><b>4. b</b> Occipital lobe, the visual cortex (p38).</p>
+    <p><b>5. c</b> Left posterior cerebral artery (p38). Recall note: AC81 asked the same diagram with a different-looking key.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 17 of 23</span><span><b>Pages 40–41</b> · p. 18</span></div>
+  <h1>Arterial territories of the cerebrum and the brain base</h1>
+  <div class="slides"><figure class="slide" data-page="40"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure><figure class="slide" data-page="41"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Territories on coronal sections <small>p40</small></h2>
+      <ul>
+        <li>Cortex is colored by ACA, MCA and PCA territories</li>
+        <li>Deep structures have four sources: <span class="k">ACA deep branches</span>, <span class="k">MCA deep branches</span>, <span class="k">anterior choroidal artery</span> and PCA deep branches</li>
+        <li>The MCA cortical territory splits into a superior and an inferior division</li>
+      </ul>
+      <h2>Arteries on the base of the brain <small>p41</small></h2>
+      <ul>
+        <li>Labelled: anterior communicating, anterior cerebral, internal carotid, posterior cerebral, middle cerebral, basilar, superior cerebellar, AICA, PICA and vertebral arteries</li>
+        <li>The middle cerebral artery is shown in the <span class="k">Sylvian fissure</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which four arterial sources supply the deep structures of the cerebrum? <span class="src">Check</span></li>
+      <li>Quiz: In which fissure is the MCA seen? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ACA deep branches, MCA deep branches, anterior choroidal artery and PCA deep branches (p40).</p>
+    <p><b>2.</b> The Sylvian fissure (p41).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 18 of 23</span><span><b>Pages 42–44</b> · p. 19</span></div>
+  <h1>Arteries of the meninges and arterial review questions</h1>
+  <div class="slides"><figure class="slide" data-page="42"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure><figure class="slide" data-page="43"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure><figure class="slide" data-page="44"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Middle meningeal artery <small>p42</small></h2>
+      <ul>
+        <li>Branches: frontal (anterior) and parietal (posterior), from the maxillary artery</li>
+        <li>Fracture at the pterion → <span class="k">epidural (extradural) hematoma</span></li>
+        <li>Signs: <span class="k">lucid interval</span> and uncal herniation</li>
+      </ul>
+      <h2>Review question <small>p43</small></h2>
+      <ul>
+        <li>Sudden weakness and anesthesia of the left leg → occlusion of the right <span class="k">anterior cerebral artery</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: What follows a fracture at the pterion? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac80-s45.jpg" alt="Spot"><b>Spot</b></span>89. Identify structure A? <span class="src">AC80 · Spot 45 · also AC70, AC79</span><div class="opts"><span>a. Emissary vein</span><span>b. Middle meningeal artery</span><span>c. Middle cerebral artery</span><span>d. Superior cerebral artery</span><span>e. Bridging vein</span></div></li>
+      <li class="spotq">90. If structure A is ruptured, which is the most likely CT scan image? (A to E) <span class="src">AC80 · Spot 45 · also AC70, AC79</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Tearing of the middle meningeal artery: epidural hematoma with a lucid interval and uncal herniation (p42).</p>
+    <p><b>2. b</b> Middle meningeal artery (p42).</p>
+    <p><b>3. A</b> Epidural hematoma, lens-shaped (p42, p51).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 19 of 23</span><span><b>Pages 45–46</b> · p. 20</span></div>
+  <h1>Dural venous sinuses</h1>
+  <div class="slides"><figure class="slide" data-page="45"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure><figure class="slide" data-page="46"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Venous drainage of the brain <small>p45</small></h2>
+      <ul>
+        <li>Five channels:<ul><li>Cerebral veins</li><li>Dural meningeal veins</li><li>Dural venous sinuses</li><li><span class="k">Diploic veins</span></li><li><span class="k">Emissary veins</span></li></ul></li>
+      </ul>
+      <h2>Sinuses <small>p46</small></h2>
+      <ul>
+        <li>Named sinuses: superior and inferior sagittal, straight, transverse, sigmoid, superior and inferior petrosal, basilar, sphenoparietal, intercavernous and cavernous</li>
+        <li>Arachnoid granulations project into the superior sagittal sinus</li>
+        <li>Cerebral venous sinus thrombosis: slow progress, <span class="k">headache</span>, vomiting, seizure, <span class="k">coma</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Name the five channels of venous drainage of the brain. <span class="src">Check</span></li>
+      <li>Quiz: Which features mark cerebral venous sinus thrombosis? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac77-s34.jpg" alt="Spot"><b>Spot</b></span>A: Identify structure A (white pin). <span class="src">AC77 · Spot 34</span></li>
+      <li class="spotq">B: Identify structure B (yellow pin). <span class="src">AC77 · Spot 34</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Cerebral veins, dural meningeal veins, dural venous sinuses, diploic veins and emissary veins (p45).</p>
+    <p><b>2.</b> Slow progress, headache, vomiting, seizure and coma (p46).</p>
+    <p><b>3.</b> Superior sagittal sinus (p46).</p>
+    <p><b>4.</b> Straight sinus (p46, p52).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 20 of 23</span><span><b>Pages 47–48</b> · p. 21</span></div>
+  <h1>Cavernous sinus</h1>
+  <div class="slides"><figure class="slide" data-page="47"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure><figure class="slide" data-page="48"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Contents and connections <small>p47</small></h2>
+      <ul>
+        <li>Contents: <span class="k">ICA</span> and <span class="k">CN VI</span></li>
+        <li>Lateral wall: CN III, CN IV, V<sub>1</sub> and V<sub>2</sub></li>
+        <li>Connections include the ophthalmic veins, the pterygoid plexus, the facial vein, the petrosal sinuses and the internal vertebral venous plexus</li>
+      </ul>
+      <h2>Thrombophlebitis <small>p48</small></h2>
+      <ul>
+        <li>Signs: fever, chemosis, <span class="k">proptosis</span>, ptosis, diplopia</li>
+        <li>Also <span class="k">total ophthalmoplegia</span> and carotid-cavernous fistula</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has left cavernous sinus thrombophlebitis after tooth extraction. Which nerve is not involved in this case? <span class="src">AC71 · AC77 · also AC67–71</span>
+        <div class="opts"><span>A. left maxillary nerve</span><span>B. left abducens nerve</span><span>C. left ophthalmic nerve</span><span>D. left mandibular nerve</span><span>E. left oculomotor nerve</span></div></li>
+      <li>A patient is suffering from cavernous sinus thrombophlebitis following tooth extraction. Which of the following nerves would be affected? <span class="src">AC74 · AC75 · AC76 · AC80</span>
+        <div class="opts"><span>A. Optic nerve</span><span>B. Facial nerve</span><span>C. Ophthalmic nerve</span><span>D. Mandibular nerve</span><span>E. Hypoglossal nerve</span></div></li>
+      <li>Cavernous sinus thrombophlebitis would not directly result in which of the following symptoms? <span class="src">AC80</span>
+        <div class="opts"><span>A. Ptosis</span><span>B. Ophthalmoplegia</span><span>C. Diplopia</span><span>D. Facial pain</span><span>E. Weakness of chewing</span></div></li>
+      <li>Quiz: What does the cavernous sinus contain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The sinus holds CN III, IV, V<sub>1</sub>, V<sub>2</sub> and VI (p47); the mandibular nerve (V<sub>3</sub>) is not among them.</p>
+    <p><b>2. C</b> V<sub>1</sub> lies in the lateral wall (p47). The keyed nerve rotates: AC74 trochlear, AC80 abducens.</p>
+    <p><b>3. E</b> Ptosis, diplopia and ophthalmoplegia are listed (p48); chewing is mandibular (V<sub>3</sub>), outside the sinus (p47).</p>
+    <p><b>4.</b> The ICA and CN VI (p47).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 21 of 23</span><span><b>Pages 49–50</b> · p. 22</span></div>
+  <h1>Superficial cerebral veins</h1>
+  <div class="slides"><figure class="slide" data-page="49"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure><figure class="slide" data-page="50"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Named superficial veins <small>p49–50</small></h2>
+      <ul>
+        <li>Named veins:<ul><li><span class="k">Superior anastomotic vein</span> (Trolard)</li><li><span class="k">Inferior anastomotic vein</span> (Labbé)</li><li>Superficial middle cerebral vein (vein of Sylvian)</li></ul></li>
+        <li>Also labelled: superior, inferior and temporal cerebral veins</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Name the two anastomotic veins and their eponyms. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Superior anastomotic vein (Trolard) and inferior anastomotic vein (Labbé) (p49).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 22 of 23</span><span><b>Pages 51</b> · p. 23</span></div>
+  <h1>Subdural and epidural hematoma</h1>
+  <div class="slides"><figure class="slide" data-page="51"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Source of subdural hematoma <small>p51</small></h2>
+      <ul>
+        <li>Superior cerebral veins are the <span class="k">bridging veins</span>; their rupture → subdural hematoma</li>
+      </ul>
+      <h2>Subdural versus epidural hematoma <small>p51</small></h2>
+      <ul>
+        <li>Subdural hematoma: <span class="k">crescent-shaped</span> on CT (suB = banana), in elderly and alcoholics</li>
+        <li>Epidural hematoma: <span class="k">lens-shaped</span> on CT (Epi = Pie = Lemon), middle meningeal artery, lucid interval</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not epidural hematoma, which comes from the middle meningeal artery with a lucid interval.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has subdural hematoma at the frontal lobe. Which vessel is ruptured? <span class="src">AC78</span>
+        <div class="opts"><span>A. Superior cerebral vein</span><span>B. Middle meningeal artery</span><span>C. Basal vein</span><span>D. Great cerebral vein</span><span>E. Internal carotid artery</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac76-s35.jpg" alt="Spot"><b>Spot</b></span>A: Identify structure 1. <span class="src">AC76 · Spot 35 · also AC69, AC71, AC73</span></li>
+      <li class="spotq">B: If structure 1 ruptures, blood will collect in what space? <span class="src">AC76 · Spot 35 · also AC69, AC71, AC73</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S1E6 “Not Fake” (subdural hematoma): Claire sees Jenna's blown pupil, shows she has a subdural hematoma, and asks for a drill to relieve it now.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Superior cerebral (bridging) veins bleed into the subdural space (p51); the middle meningeal artery causes epidural hematoma.</p>
+    <p><b>2.</b> Superior cerebral veins, the bridging veins (p51).</p>
+    <p><b>3.</b> The subdural space: subdural hematoma (p51).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Topic 23 of 23</span><span><b>Pages 52–54</b> · p. 24</span></div>
+  <h1>Deep cerebral veins</h1>
+  <div class="slides"><figure class="slide" data-page="52"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure><figure class="slide" data-page="53"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure><figure class="slide" data-page="54"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Deep cerebral veins <small>p52–53</small></h2>
+      <ul>
+        <li>Two <span class="k">internal cerebral veins</span> at the roof of the 3rd ventricle</li>
+        <li>Two <span class="k">basal veins</span> (of Rosenthal) at the midbrain</li>
+        <li>One great cerebral vein (of Galen) → straight sinus</li>
+        <li>Eponyms: Friedrich C. Rosenthal, German anatomist; Claudius Galen, Greek physician</li>
+      </ul>
+      <h2>Labels to know <small>p54</small></h2>
+      <ul>
+        <li>Sagittal brain: superior and inferior sagittal sinus, internal cerebral vein, great cerebral vein, basal vein of Rosenthal, straight sinus</li>
+        <li>Lateral brain: confluence of sinuses, superior cerebral vein, superior anastomotic vein (of Trolard), superficial middle cerebral vein</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which deep veins drain at the roof of the 3rd ventricle and at the midbrain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Internal cerebral veins at the roof of the 3rd ventricle; basal veins (of Rosenthal) at the midbrain (p52).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Summary 1 of 2</span><span><b>Pages 2–44</b> · p. 25</span></div>
+  <h1>Summary: stroke and arterial supply</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Stroke <small>p2–5</small></h2>
+      <ul>
+        <li>Ischemic from <span class="k">thrombosis</span> or embolism; hemorrhagic from hypertension, aneurysm or AVM</li>
+      </ul>
+      <h2>Spinal cord <small>p7–9</small></h2>
+      <ul>
+        <li>The anterior spinal artery supplies the anterior 2/3; its ischemia → <span class="k">anterior cord syndrome</span></li>
+      </ul>
+      <h2>Carotid system <small>p19–28</small></h2>
+      <ul>
+        <li>Ophthalmic emboli → amaurosis fugax; PComA aneurysm → ipsilateral CN III palsy</li>
+        <li>ACA stroke → contralateral <span class="k">leg</span>; MCA stroke → contralateral face and arm</li>
+      </ul>
+      <h2>Vertebrobasilar system <small>p29–38</small></h2>
+      <ul>
+        <li>PICA stroke → lateral medullary (Wallenberg) syndrome</li>
+        <li>PCA midbrain branches → <span class="k">Weber's syndrome</span>; PCA cortical branches → homonymous hemianopia with macular sparing</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which artery's stroke causes contralateral leg weakness and anesthesia? <span class="src">Check</span></li>
+      <li>Quiz: Which syndrome combines contralateral hemiparesis with ipsilateral CN III palsy? <span class="src">Check</span></li>
+      <li>Think: Why does an ICA atherosclerosis picture stress collateral circulation? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The anterior cerebral artery (p25).</p>
+    <p><b>2.</b> Weber's syndrome, from PCA central branches to the midbrain (p37).</p>
+    <p><b>3.</b> Other routes, including the circle of Willis, can supply the brain when the ICA narrows (p15).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Vascular supply of nervous system · Summary 2 of 2</span><span><b>Pages 10–54</b> · p. 26</span></div>
+  <h1>Summary: veins and hematomas</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Spinal veins <small>p10–11</small></h2>
+      <ul>
+        <li>Batson's plexus is a valveless network linking pelvic and thoracic veins to the vertebral plexuses, so <span class="k">metastases</span> spread</li>
+      </ul>
+      <h2>Cavernous sinus <small>p47–48</small></h2>
+      <ul>
+        <li>Contents: ICA and CN VI; lateral wall CN III, IV, V<sub>1</sub>, V<sub>2</sub></li>
+        <li>Thrombophlebitis: proptosis, chemosis, total ophthalmoplegia</li>
+      </ul>
+      <h2>Hematomas <small>p42, p51</small></h2>
+      <ul>
+        <li>Bridging-vein tear → subdural hematoma, crescent-shaped</li>
+        <li>Middle meningeal artery tear at the pterion → epidural hematoma with a <span class="k">lucid interval</span></li>
+      </ul>
+      <h2>Deep veins <small>p52–53</small></h2>
+      <ul>
+        <li>Internal cerebral and basal veins → great cerebral vein (of Galen) → straight sinus</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which nerve of the trigeminal family is not in the cavernous sinus? <span class="src">Check</span></li>
+      <li>Quiz: Which vein ruptures in subdural hematoma? <span class="src">Check</span></li>
+      <li>Quiz: Which artery tears with a fracture at the pterion, and what follows? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The mandibular nerve (V<sub>3</sub>); only V<sub>1</sub> and V<sub>2</sub> lie in the lateral wall (p47).</p>
+    <p><b>2.</b> A bridging (superior cerebral) vein (p51).</p>
+    <p><b>3.</b> The middle meningeal artery; epidural hematoma with a lucid interval, then uncal herniation (p42).</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Vascular supply of nervous system · Spot review 1 of 2</span><span><b>Pages 10–54</b> · p. 27</span></div>
+  <h1>Spot review 1 of 2</h1>
+  <h2>Asked in more than one year <small>2 stations</small></h2><ul><li>Anterior cerebral artery and contralateral leg deficit: AC69 · AC70 · AC75 · AC77 · AC78; revise p24–25</li><li>Superior sagittal sinus and internal cerebral vein: AC75 · AC80; revise p46, p52–53</li></ul><h2>Stations that did not fit on their topic page <small>14 stations</small></h2>  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac78-s41.jpg" alt="Spot"><b>Spot</b></span>A: Identify this vessel. <span class="src">AC78 · Spot 41 · also AC69, AC70, AC75, AC77</span></li>
+      <li class="spotq">B: Occlusion of this vessel causes what deficit? <span class="src">AC78 · Spot 41 · also AC69, AC70, AC75, AC77</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac76-s03.jpg" alt="Spot"><b>Spot</b></span>A: Identify structure A. <span class="src">AC76 · Spot 3</span></li>
+      <li class="spotq">B: Identify structure B. <span class="src">AC76 · Spot 3</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac77-s32.jpg" alt="Spot"><b>Spot</b></span>A: Identify vessel A (red pin). <span class="src">AC77 · Spot 32</span></li>
+      <li class="spotq">B: Identify vessel B (pink pin). <span class="src">AC77 · Spot 32</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac79-s45.jpg" alt="Spot"><b>Spot</b></span>45.1 Which of the following is a branch of B? <span class="src">AC79 · Spot 45</span><div class="opts"><span>A. Lateral striate arteries</span><span>B. Internal auditory artery</span><span>C. Ophthalmic artery</span><span>D. Superior cerebellar artery</span></div></li>
+      <li class="spotq">45.2 Which of the following is PICA? <span class="src">AC79 · Spot 45</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac75-s50.jpg" alt="Spot"><b>Spot</b></span>A: Identify this vessel. <span class="src">AC75 · Spot 50</span></li>
+      <li class="spotq">B: Identify this vessel. <span class="src">AC75 · Spot 50</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac80-s44.jpg" alt="Spot"><b>Spot</b></span>87. Identify structure A? <span class="src">AC80 · Spot 44</span><div class="opts"><span>a. PICA</span><span>b. AICA</span><span>c. PCA</span><span>d. ACA</span><span>e. SCA</span></div></li>
+      <li class="spotq">88. What is the central branch of structure B? <span class="src">AC80 · Spot 44</span><div class="opts"><span>a. Medial striate artery</span><span>b. Lateral striate artery</span><span>c. MCA</span><span>d. Anterior choroidal artery</span><span>e. SCA</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac78-s42.jpg" alt="Spot"><b>Spot</b></span>A: Identify this vessel. <span class="src">AC78 · Spot 42</span></li>
+      <li class="spotq">B: Identify this vessel. <span class="src">AC78 · Spot 42</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Anterior cerebral artery (ACA) (p24). Revise: p24–25</p>
+    <p><b>2.</b> Paralysis and anesthesia of the contralateral leg (p25). Revise: p24–25</p>
+    <p><b>3.</b> Anterior cerebral artery (p24). Revise: p24–26</p>
+    <p><b>4.</b> Middle cerebral artery (p26). Revise: p24–26</p>
+    <p><b>5.</b> Anterior inferior cerebellar artery (AICA) (p34). Revise: p26, p34–35</p>
+    <p><b>6.</b> Middle cerebral artery (p26). Revise: p26, p34–35</p>
+    <p><b>7. A</b> Lateral striate arteries, the central branches of the MCA (p26). Revise: p26–27, p31</p>
+    <p><b>8. C</b> Posterior inferior cerebellar artery (p31). Revise: p26–27, p31</p>
+    <p><b>9.</b> Superior cerebellar artery (SCA) (p34). Revise: p34–35</p>
+    <p><b>10.</b> Posterior inferior cerebellar artery (PICA) (p31, p35). Revise: p34–35</p>
+    <p><b>11. c</b> Posterior cerebral artery: pin A sits on the vessel just above CN III; the SCA arches below it (p34). Recall note: the recalled key says e (SCA), but pin A marks the PCA. Revise: p24, p34</p>
+    <p><b>12. a</b> Medial striate artery, the central branch of the ACA (p24). Revise: p24, p34</p>
+    <p><b>13.</b> Posterior cerebral artery (PCA) (p36). Revise: p31, p36–38</p>
+    <p><b>14.</b> Posterior inferior cerebellar artery (PICA) (p31). Revise: p31, p36–38</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Vascular supply of nervous system · Spot review 2 of 2</span><span><b>Pages 10–54</b> · p. 28</span></div>
+  <h1>Spot review 2 of 2</h1>
+    <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac81-s43.jpg" alt="Spot"><b>Spot</b></span>85. Which of the following gives supply to dorsal thalamus? (pins A to D) <span class="src">AC81 · Spot 43</span></li>
+      <li class="spotq">86. Which of the following gives supply to motor area of leg? (pins A to D) <span class="src">AC81 · Spot 43</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac69-s05.jpg" alt="Spot"><b>Spot</b></span>A: If there is infarction in this area, which structures will be affected? (2 answers) <span class="src">AC69 · Spot 5</span></li>
+      <li class="spotq">B: If there is infarction in this area, which structures will be affected? (2 answers) <span class="src">AC69 · Spot 5</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac80-s43.jpg" alt="Spot"><b>Spot</b></span>85. Identify structure A? <span class="src">AC80 · Spot 43 · also AC75</span><div class="opts"><span>a. Transverse sinus</span><span>b. Straight sinus</span><span>c. Inferior sagittal sinus</span><span>d. Superior sagittal sinus</span><span>e. Confluence of sinus</span></div></li>
+      <li class="spotq">86. Identify structure B? <span class="src">AC80 · Spot 43 · also AC75</span><div class="opts"><span>a. Great cerebral vein (of Galen)</span><span>b. Basal vein (of Rosenthal)</span><span>c. Internal cerebral vein</span><span>d. Middle cerebral vein</span><span>e. Straight sinus</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac76-s08.jpg" alt="Spot"><b>Spot</b></span>A: Identify structure A. <span class="src">AC76 · Spot 8</span></li>
+      <li class="spotq">B: Identify vessel B. <span class="src">AC76 · Spot 8</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac79-s43.jpg" alt="Spot"><b>Spot</b></span>43.1 Which of the following is internal cerebral vein? <span class="src">AC79 · Spot 43</span></li>
+      <li class="spotq">43.2 Which of the following is straight sinus? <span class="src">AC79 · Spot 43</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac78-s43.jpg" alt="Spot"><b>Spot</b></span>A: Identify this vessel. <span class="src">AC78 · Spot 43</span></li>
+      <li class="spotq">B: Identify this vessel. <span class="src">AC78 · Spot 43</span></li>
+      <li class="spotq first"><span class="spot"><img src="34-vascular-supply-of-nervous-system-handoutPM-slides/spot-ac81-s44.jpg" alt="Spot"><b>Spot</b></span>87. Identify structure A? <span class="src">AC81 · Spot 44</span><div class="opts"><span>a. Bridging vein</span><span>b. Basal vein (of Rosenthal)</span><span>c. Internal cerebral vein</span><span>d. Superior cerebral vein</span></div></li>
+      <li class="spotq">88. Which CT-imaging best shows the consequence of structure A rupture? (A to D) <span class="src">AC81 · Spot 44</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. c</b> The PCA at pin C, lateral to CN III: its central branches supply the thalamus (p36). Revise: p22, p25, p36</p>
+    <p><b>2. a</b> The ACA, whose paracentral lobule branches supply the leg area (p25). Revise: p22, p25, p36</p>
+    <p><b>3.</b> Oculomotor nerve (CN III) (p37). Revise: p37</p>
+    <p><b>4.</b> Corticospinal tract: contralateral hemiparesis (p37). Revise: p37</p>
+    <p><b>5. d</b> Superior sagittal sinus (p46). Revise: p46, p52–53</p>
+    <p><b>6. c</b> Internal cerebral vein (p52). Revise: p46, p52–53</p>
+    <p><b>7.</b> Superior sagittal sinus (p46). Revise: p46, p52</p>
+    <p><b>8.</b> Great cerebral vein (of Galen) (p52). Revise: p46, p52</p>
+    <p><b>9. A</b> Internal cerebral vein (p52–53). Revise: p52–53</p>
+    <p><b>10. C</b> Straight sinus (p52–53). Revise: p52–53</p>
+    <p><b>11.</b> Internal cerebral vein (p52). Revise: p51–53</p>
+    <p><b>12.</b> Superior cerebral (bridging) veins (p51). Revise: p51–53</p>
+    <p><b>13. a</b> Bridging vein (p51). Revise: p51</p>
+    <p><b>14. C</b> Subdural hematoma, crescent-shaped (p51). Revise: p51</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

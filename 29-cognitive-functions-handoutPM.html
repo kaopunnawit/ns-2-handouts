@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cognitive functions · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Cognitive functions</h1>
+  <p class="meta">Thachamai Smitasiri, M.D., M.Sc. · Department of Physiology, Faculty of Medicine, Chulalongkorn University · Apr 10, 2026</p>
+  <p class="meta">Source: 2026APR10 cognition.pdf (53 pages, PDF page numbering used)</p>
+  <p class="meta">16 topics · 27 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/29-cognitive-functions-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m3 0h1m3 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h7m-37 1h1m5 0h1m3 0h3m2 0h4m1 0h3m4 0h1m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h7m3 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h6m1 0h2m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m6 0h5m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m1 0h1m2 0h3m2 0h2m2 0h1m1 0h2m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m3 0h3m3 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-29 1h1m1 0h5m2 0h2m1 0h3m1 0h2m1 0h1m2 0h5m3 0h5m-34 1h2m6 0h7m1 0h2m1 0h2m1 0h2m3 0h1m2 0h1m1 0h1m1 0h1m-34 1h1m2 0h2m2 0h2m4 0h2m8 0h4m3 0h5m-35 1h3m2 0h4m1 0h1m1 0h2m5 0h1m1 0h2m1 0h4m1 0h3m2 0h1m-37 1h1m2 0h1m2 0h1m3 0h8m6 0h3m2 0h2m1 0h1m1 0h3m-37 1h5m3 0h1m1 0h2m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m-35 1h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h2m1 0h1m1 0h2m2 0h4m3 0h3m2 0h1m-37 1h1m2 0h1m3 0h5m2 0h3m1 0h2m1 0h2m5 0h5m2 0h1m-36 1h2m3 0h2m3 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h2m-36 1h2m1 0h1m3 0h3m2 0h1m2 0h3m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h3m-34 1h2m1 0h4m1 0h2m1 0h2m3 0h1m3 0h1m1 0h1m2 0h2m1 0h3m2 0h2m-36 1h1m1 0h2m4 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m2 0h6m1 0h1m2 0h1m-36 1h1m1 0h2m1 0h1m1 0h1m2 0h4m1 0h2m2 0h1m1 0h2m1 0h3m1 0h2m1 0h3m-34 1h4m2 0h1m1 0h2m2 0h1m2 0h1m1 0h3m2 0h1m2 0h1m1 0h1m4 0h1m-34 1h1m4 0h3m2 0h2m1 0h4m5 0h1m2 0h1m1 0h7m2 0h1m-36 1h2m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h4m2 0h1m1 0h3m1 0h3m2 0h1m-35 1h1m1 0h2m1 0h4m2 0h3m2 0h1m1 0h2m1 0h6m1 0h2m1 0h1m1 0h1m1 0h1m-37 1h1m4 0h1m1 0h1m2 0h4m1 0h1m2 0h3m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m-35 1h1m3 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h2m4 0h2m1 0h1m1 0h2m2 0h2m-37 1h1m4 0h1m4 0h6m4 0h4m4 0h2m1 0h2m2 0h2m-37 1h1m2 0h1m2 0h2m2 0h2m3 0h1m1 0h1m4 0h4m1 0h8m1 0h1m-29 1h3m2 0h1m2 0h6m1 0h1m4 0h1m3 0h2m1 0h1m-36 1h7m2 0h1m5 0h1m4 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h3m2 0h1m1 0h2m2 0h3m1 0h1m4 0h1m3 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h2m1 0h1m1 0h9m1 0h3m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h4m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m2 0h3m1 0h1m4 0h3m-37 1h1m5 0h1m2 0h1m3 0h1m1 0h2m1 0h5m1 0h1m3 0h1m3 0h1m3 0h1m-37 1h7m1 0h1m4 0h1m3 0h1m1 0h1m3 0h4m2 0h2m1 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Cognition and the hierarchy of behavior</td><td>2–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Brain versus mind: from Descartes to Gall</td><td>7–10</td><td>3</td></tr>
+    <tr><td>3</td><td>Localization, connection and the current concept</td><td>11–14</td><td>4</td></tr>
+    <tr><td>4</td><td>Brodmann, Flechsig and the organization of the cortex</td><td>15–17</td><td>5</td></tr>
+    <tr><td>5</td><td>Penfield's homunculus and cortical magnification</td><td>18–20</td><td>6</td></tr>
+    <tr><td>6</td><td>Cognitive domains and the functional map of the cortex</td><td>21–23</td><td>7</td></tr>
+    <tr><td>7</td><td>Sensory processing, the two streams and agnosia</td><td>24–27</td><td>8</td></tr>
+    <tr><td>8</td><td>Visual, face, finger and tactile agnosias</td><td>28–31</td><td>9</td></tr>
+    <tr><td>9</td><td>Information processing and association cortices</td><td>32–34</td><td>10</td></tr>
+    <tr><td>10</td><td>Apraxia, dominant-hemisphere motor skill and alien hand</td><td>35–37</td><td>11</td></tr>
+    <tr><td>11</td><td>Classical language pathway and aphasia types</td><td>38–39</td><td>12</td></tr>
+    <tr><td>12</td><td>Prosody, the reading pathway and alexia without agraphia</td><td>40–42</td><td>14</td></tr>
+    <tr><td>13</td><td>Language components and hemispheric specialization</td><td>43–46</td><td>15</td></tr>
+    <tr><td>14</td><td>Right parietal lesion and hemineglect</td><td>47–48</td><td>16</td></tr>
+    <tr><td>15</td><td>Types of attention and the attention network</td><td>49–50</td><td>17</td></tr>
+    <tr><td>16</td><td>Prefrontal cortex and the case of Phineas Gage</td><td>51–53</td><td>18</td></tr>
+    <tr><td></td><td>Summary 1</td><td>2–34</td><td>20</td></tr>
+    <tr><td></td><td>Summary 2</td><td>35–53</td><td>21</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 1 of 16</span><span><b>Pages 2–6</b> · p. 2</span></div>
+  <h1>Cognition and the hierarchy of behavior</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="29-cognitive-functions-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="29-cognitive-functions-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="29-cognitive-functions-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="29-cognitive-functions-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>What cognition means <small>p2–3</small></h2>
+      <ul>
+        <li>Cognition (cognitive function) is the <span class="k">process of knowing</span>.</li>
+        <li>It is the mental action of acquiring <span class="k">knowledge and understanding</span> through thought, experience and the senses.</li>
+        <li>Neuroscience is the study of how the nervous system is organized and functions.</li>
+      </ul>
+      <h2>Three levels of behavior <small>p5</small></h2>
+      <ul>
+        <li>Cerebral cortex:<ul><li><span class="k">Cognition and intellectual behaviors</span></li></ul></li>
+        <li>Limbic system and hypothalamus:<ul><li><span class="k">Basic drive and survival instinct</span></li><li>Emotion</li><li>Memorization and learning</li></ul></li>
+        <li>Reticular formation:<ul><li><span class="k">Consciousness level and basic arousal</span></li></ul></li>
+        <li>Labelled layers: neomammalian, paleomammalian (limbic system), reptilian.</li>
+      </ul>
+      <h2>Brain evolution <small>p6</small></h2>
+      <ul>
+        <li>Illustrated by the brains of human, monkey, cat, goose, alligator, frog and codfish.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which level of the hierarchy of behavior sets the level of consciousness and basic arousal? <span class="src">Check</span></li>
+      <li>Which level supplies basic drive, emotion, and memorization and learning? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Reticular formation. It supplies consciousness level and basic arousal (p5).</p>
+    <p><b>2.</b> Limbic system and hypothalamus. They supply basic drive, emotion, and memorization and learning (p5).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 2 of 16</span><span><b>Pages 7–10</b> · p. 3</span></div>
+  <h1>Brain versus mind: from Descartes to Gall</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="29-cognitive-functions-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="29-cognitive-functions-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="29-cognitive-functions-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="29-cognitive-functions-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Descartes <small>p7</small></h2>
+      <ul>
+        <li>Rene Descartes (1596–1650).</li>
+        <li>The body, including the brain, had material properties and <span class="k">worked like a machine</span>.</li>
+        <li>The mind was <span class="k">nonmaterial</span> and did not follow the laws of nature or physics.</li>
+        <li>The mind could influence the body (through passions), and the body could influence the mind.</li>
+      </ul>
+      <h2>Willis <small>p8</small></h2>
+      <ul>
+        <li>Thomas Willis (1621–1675), <span class="k">founder of clinical neuroscience</span>.</li>
+        <li>Isolated brain damage (biology) could affect behavior (psychology).</li>
+      </ul>
+      <h2>Aggregate field theory and phrenology <small>p9–10</small></h2>
+      <ul>
+        <li>The brain acts <span class="k">as a whole</span> for each function.</li>
+        <li>Any part of the cerebral cortex is capable of performing <span class="k">all functions</span>.</li>
+        <li>Phrenology: Franz-Joseph Gall (1758–1828).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Who is called the founder of clinical neuroscience, and what did he link? <span class="src">Check</span></li>
+      <li>Which theory holds that any part of the cerebral cortex can perform all functions? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Thomas Willis. Isolated brain damage (biology) could affect behavior (psychology) (p8).</p>
+    <p><b>2.</b> Aggregate field theory: the brain acts as a whole for each function (p9).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 3 of 16</span><span><b>Pages 11–14</b> · p. 4</span></div>
+  <h1>Localization, connection and the current concept</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="29-cognitive-functions-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="29-cognitive-functions-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="29-cognitive-functions-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="29-cognitive-functions-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Functional localization <small>p11</small></h2>
+      <ul>
+        <li>Different areas of the brain control <span class="k">different aspects of behavior</span>.</li>
+      </ul>
+      <h2>Jackson (1835–1911), epilepsy <small>p12</small></h2>
+      <ul>
+        <li>In some patients seizure activity progressed in the <span class="k">same orderly pattern</span> from one body part to another.</li>
+      </ul>
+      <h2>Theory of connection <small>p13</small></h2>
+      <ul>
+        <li>Paul Broca (1824–1880) and Carl Wernicke (1848–1905) are linked by the <span class="k">arcuate fasciculus</span>.</li>
+      </ul>
+      <h2>Current concept <small>p14</small></h2>
+      <ul>
+        <li>Cognitive function arises from <span class="k">circuit and connection</span> linking several brain areas between stimulus and response.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following best explains the present day understanding of cognition? <span class="src">AC80</span>
+        <div class="opts"><span>A. Different areas of the brain control different aspects of behaviour</span><span>B. Cognition exists in all animals due to hierarchical organisation</span><span>C. Many areas of brain are used by a single behavior</span><span>D. Every part of the cerebral cortex is used in performing each different cognitive function</span><span>E. Only the cerebral cortex is involved in cognition; subcortical structures have no role.</span></div></li>
+      <li>A patient experiences rhythmic twitching that starts in the right thumb and progressively spreads to the right arm and face. This sequential spread best demonstrates which neuroanatomical principle? <span class="src">AC81</span>
+        <div class="opts"><span>A. Brain has areas like motor homunculus</span><span>B. One area of the brain is used for multiple actions.</span><span>C. Brain act as whole for each function</span><span>D. Hemispheric lateralization</span><span>E. Corticospinal decussation</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The current concept is circuit and connection: many areas serve one behavior (p14). A is localization and D aggregate field theory.</p>
+    <p><b>2. A</b> Jackson saw seizures spread in a fixed body-part order, as a body map like the motor homunculus predicts (p12, p19). C would not.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 4 of 16</span><span><b>Pages 15–17</b> · p. 5</span></div>
+  <h1>Brodmann, Flechsig and the organization of the cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="29-cognitive-functions-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="29-cognitive-functions-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="29-cognitive-functions-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Brodmann's map: motor and sensory <small>p15</small></h2>
+      <ul>
+        <li>Area 4: <span class="k">primary motor cortex</span>.</li>
+        <li>Areas 1, 2, 3: primary somatosensory cortex.</li>
+        <li>Area 17: <span class="k">primary visual cortex</span>.</li>
+      </ul>
+      <h2>Brodmann's map: language areas <small>p15</small></h2>
+      <ul>
+        <li>Areas 44, 45: <span class="k">Broca's area</span>.</li>
+        <li>Areas 39, 40: <span class="k">Wernicke's area</span>.</li>
+      </ul>
+      <h2>Flechsig's map <small>p16</small></h2>
+      <ul>
+        <li>Flechsig's cortical map charts <span class="k">{myelinogenesis}</span>.</li>
+      </ul>
+      <h2>Levels of cortical organization <small>p17</small></h2>
+      <ul>
+        <li>Primary areas: motor, somatic, auditory and visual.</li>
+        <li>Secondary areas: supplemental and premotor, somatic, auditory and visual.</li>
+        <li>Association areas: <span class="k">prefrontal, parieto-occipito-temporal and limbic</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which Brodmann areas are labelled Broca's area, and which Wernicke's area? <span class="src">Check</span></li>
+      <li>What does Flechsig's cortical map chart? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Areas 44, 45 for Broca's area and areas 39, 40 for Wernicke's area (p15).</p>
+    <p><b>2.</b> Myelinogenesis: it is the cortical map of myelinogenesis (p16).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 5 of 16</span><span><b>Pages 18–20</b> · p. 6</span></div>
+  <h1>Penfield's homunculus and cortical magnification</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="29-cognitive-functions-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="29-cognitive-functions-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="29-cognitive-functions-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Wilder Penfield <small>p18</small></h2>
+      <ul>
+        <li>Wilder Penfield (1891–1976).</li>
+      </ul>
+      <h2>Homunculus <small>p19</small></h2>
+      <ul>
+        <li>Motor map: <span class="k">precentral gyrus</span> (primary motor cortex).</li>
+        <li>Sensory map: <span class="k">postcentral gyrus</span> (primary somatosensory cortex).</li>
+        <li>Each body part has its own cortical zone, from toes and foot to face and tongue.</li>
+      </ul>
+      <h2>Cortical magnification of vision <small>p20</small></h2>
+      <ul>
+        <li>The visual field is mapped onto V1 by eccentricity and polar angle.</li>
+        <li>The <span class="k">central visual field</span> is represented over a disproportionately large area of V1.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which gyrus carries the motor map and which carries the sensory map? <span class="src">Check</span></li>
+      <li>Which part of the visual field is magnified in V1? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Precentral gyrus for the motor map; postcentral gyrus for the sensory map (p19).</p>
+    <p><b>2.</b> The central visual field, which takes a disproportionately large area of V1 (p20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 6 of 16</span><span><b>Pages 21–23</b> · p. 7</span></div>
+  <h1>Cognitive domains and the functional map of the cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="29-cognitive-functions-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="29-cognitive-functions-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="29-cognitive-functions-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cognitive neuroscience <small>p21</small></h2>
+      <ul>
+        <li>The branch of neuroscience that deals with how neurological mechanisms are involved in <span class="k">thinking and behavior</span>.</li>
+      </ul>
+      <h2>Seven cognitive domains <small>p22</small></h2>
+      <ul>
+        <li>Perception and recognition; action (<span class="k">motor control</span>); language; attention; executive functions; emotion (<span class="k">social cognition</span>); memory.</li>
+      </ul>
+      <h2>Where functions sit <small>p23</small></h2>
+      <ul>
+        <li>Prefrontal association area: <span class="k">executive function</span>, working memory and attention.</li>
+        <li>Broca's area: <span class="k">expressive language</span>.</li>
+        <li>Wernicke's area: <span class="k">receptive language</span>.</li>
+        <li>Limbic association area: motivation, emotion, memory and learning.</li>
+        <li>Supplemental and premotor area and the parieto-occipito-temporal association area: {motor planning} (praxis).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cortical area is labelled for motivation, emotion, memory and learning? <span class="src">Check</span></li>
+      <li>Which two regions are labelled for motor planning (praxis)? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The limbic association area (p23).</p>
+    <p><b>2.</b> The supplemental and premotor area, and the parieto-occipito-temporal association area (p23).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 7 of 16</span><span><b>Pages 24–27</b> · p. 8</span></div>
+  <h1>Sensory processing, the two streams and agnosia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="29-cognitive-functions-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="29-cognitive-functions-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="29-cognitive-functions-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="29-cognitive-functions-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sensory processing <small>p24–25</small></h2>
+      <ul>
+        <li>Sensory processing has three steps: {sensation}, <span class="k">{perception}</span> and {recognition}.</li>
+      </ul>
+      <h2>Dorsal stream <small>p26</small></h2>
+      <ul>
+        <li><span class="k">{WHERE? pathway}</span>:<ul><li><span class="k">Posterior parietal cortex</span></li><li>Spatial relation, motion</li></ul></li>
+      </ul>
+      <h2>Ventral stream <small>p26</small></h2>
+      <ul>
+        <li><span class="k">{WHAT? pathway}</span>:<ul><li><span class="k">Inferior temporal cortex</span></li><li>Object recognition</li></ul></li>
+      </ul>
+      <h2>Agnosia <small>p27</small></h2>
+      <ul>
+        <li>Agnosia is <span class="k">recognition failure</span>.</li>
+        <li>There is <span class="k">no low-level sensory deficit</span>.</li>
+        <li>Forms: visual, tactile and auditory.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Functional MRI of the brain was done on a patient. The patient was asked to compare 3D structure shown whether they are similar to each other or not. When doing this task, which part of the patient's brain would show most prominent activity? (รูปอยู่ อีกหน้า) <span class="gloss">(the figure is on another page)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Left Inferior Frontal lobe</span><span>B. Left Middle Temporal lobe</span><span>C. Right Inferior Temporal lobe</span><span>D. Right Posterior Parietal lobe</span><span>E. Right Superior Temporal lobe</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Comparing 3D structure is a spatial task for the posterior parietal cortex (WHERE stream); inferior temporal cortex (C) serves object recognition (p26). Recall note: the figure was not recalled; the key says D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 8 of 16</span><span><b>Pages 28–31</b> · p. 9</span></div>
+  <h1>Visual, face, finger and tactile agnosias</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="29-cognitive-functions-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="29-cognitive-functions-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="29-cognitive-functions-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="29-cognitive-functions-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Visual agnosia <small>p28</small></h2>
+      <ul>
+        <li>Inability to identify or recognize objects by seeing.</li>
+        <li>Associative form:<ul><li>Lesion: occipitotemporal cortex ({What pathway})</li></ul></li>
+        <li>Apperceptive form:<ul><li>Lesion: <span class="k">occipitoparietal cortex</span> ({Where pathway})</li></ul></li>
+      </ul>
+      <h2>Prosopagnosia <small>p29</small></h2>
+      <ul>
+        <li>Inability to recognize a <span class="k">familiar face</span>.</li>
+        <li>Lesion: <span class="k">fusiform gyrus</span> (inferior occipitotemporal cortex).</li>
+      </ul>
+      <h2>Finger agnosia and Gerstmann syndrome <small>p30</small></h2>
+      <ul>
+        <li>Difficulty in naming, touching or moving a specific finger.</li>
+        <li>Lesion: <span class="k">angular gyrus</span> at left parietal lobe.</li>
+        <li>Gerstmann syndrome adds <span class="k">acalculia, agraphia, left-right disorientation</span>.</li>
+      </ul>
+      <h2>Astereognosis <small>p31</small></h2>
+      <ul>
+        <li>Inability to recognize objects by touching.</li>
+        <li>Lesion: <span class="k">contralateral parietal area</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) associative versus apperceptive visual agnosia: associative is the occipitotemporal (What pathway) lesion, apperceptive the occipitoparietal (Where pathway) lesion.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has difficulty in naming, touching or moving specific finger. Which area has a lesion? (modified question and choices but same concept) <span class="src">AC79</span>
+        <div class="opts"><span>A. Angular gyrus at right parietal lobe</span><span>B. Angular gyrus at left parietal lobe</span><span>C. Fusiform gyrus</span><span>D. Occipitotemporal cortex</span><span>E. Occipitoparietal cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Finger agnosia and Gerstmann syndrome come from the angular gyrus at the left parietal lobe (p30). The fusiform gyrus (C) is for faces (p29).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 9 of 16</span><span><b>Pages 32–34</b> · p. 10</span></div>
+  <h1>Information processing and association cortices</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="29-cognitive-functions-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="29-cognitive-functions-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="29-cognitive-functions-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three levels <small>p32</small></h2>
+      <ul>
+        <li>Primary level: primary sensory cortex and primary motor cortex.</li>
+        <li>Secondary level: secondary sensory cortex and higher order motor cortex.</li>
+        <li>Associative level: <span class="k">parieto-temporo-occipital, prefrontal and limbic</span>.</li>
+      </ul>
+      <h2>Motor planning <small>p33</small></h2>
+      <ul>
+        <li>Higher-order motor cortex is the <span class="k">premotor area</span> and the <span class="k">supplementary motor area</span>.</li>
+        <li>The temporo-parieto-occipital junction takes part in motor planning.</li>
+      </ul>
+      <h2>Association cortices <small>p34</small></h2>
+      <ul>
+        <li>Parietal: sensory guidance of motor behavior; <span class="k">spatial awareness</span>.</li>
+        <li>Temporal: recognition of sensory stimuli; storage of <span class="k">semantic knowledge</span>.</li>
+        <li>Frontal: organizing behavior; <span class="k">working memory</span>.</li>
+        <li>Limbic: emotion; <span class="k">episodic memory</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which association cortex recognizes sensory stimuli and stores semantic knowledge? <span class="src">Check</span></li>
+      <li>Which two areas make up the higher-order motor cortex? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Temporal association cortex. It recognizes sensory stimuli and stores semantic knowledge (p34).</p>
+    <p><b>2.</b> The premotor area and the supplementary motor area (p33).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 10 of 16</span><span><b>Pages 35–37</b> · p. 11</span></div>
+  <h1>Apraxia, dominant-hemisphere motor skill and alien hand</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="29-cognitive-functions-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="29-cognitive-functions-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="29-cognitive-functions-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Apraxia <small>p35</small></h2>
+      <ul>
+        <li>Failure of motor planning, with no motor deficit.</li>
+        <li>Ideomotor:<ul><li>Impaired <span class="k">skilled motor acts</span></li><li>Lesion: fronto-temporo-parietal network (predominantly dominant side)</li></ul></li>
+        <li>Ideational:<ul><li>Inability to conceptualize <span class="k">complex or multistep tasks</span></li><li>Lesion: dominant parietotemporal cortex</li></ul></li>
+      </ul>
+      <h2>Complex motor skill <small>p36</small></h2>
+      <ul>
+        <li>Complex motor skill is a <span class="k">dominant hemispheric function</span>.</li>
+        <li>The <span class="k">corpus callosum</span> links the two premotor cortices; each drives its own primary motor cortex.</li>
+      </ul>
+      <h2>Alien hand syndrome <small>p37</small></h2>
+      <ul>
+        <li>Abnormal hand movement without having control over the action.</li>
+        <li>Three variants:<ul><li>Callosal: left hand apraxia, <span class="k">intermanual conflict</span></li><li>Frontal: <span class="k">disinhibition</span></li><li>Posterior: <span class="k">arm levitation</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 72-year-old man is able to move his limbs with normal strength and coordination but is unable to perform learned purposeful tasks, such as toothbrushing, despite knowing the tasks. He can still perform the action spontaneously in a natural setting. Where is the lesion? <span class="src">AC81</span>
+        <div class="opts"><span>A. Non-basal ganglia, maintain posture</span><span>B. Primary motor, movement execution</span><span>C. Cerebellum, muscle coordination</span><span>D. Basal ganglia, movement initiation</span><span>E. Premotor/parietal, motor planning</span></div></li>
+      <li>ผู้ป่วยรู้สึกว่ามือซ้ายไม่ได้ขยับเอง มีคนขยับ ถามว่าเกิด lesion ที่ไหน <span class="gloss">(The patient feels the left hand does not move by itself, as if someone else moves it. Where is the lesion?)</span> <span class="src">AC69</span>
+        <div class="opts"><span>A. Corpus callosum</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Apraxia is failure of motor planning with no motor deficit; premotor and parietal areas plan skilled acts (p33, p35). Primary motor (B) would cause weakness.</p>
+    <p><b>2. A</b> The callosal variant of alien hand syndrome gives left hand apraxia and intermanual conflict (p37). Recall note: only option A was recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 11 of 16</span><span><b>Pages 38–39</b> · p. 12</span></div>
+  <h1>Classical language pathway and aphasia types</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="29-cognitive-functions-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="29-cognitive-functions-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Classical model <small>p38</small></h2>
+      <ul>
+        <li>Broca's area: <span class="k">inferior frontal gyrus</span>.</li>
+        <li>Wernicke's area: posterior part of the <span class="k">superior temporal gyrus</span>.</li>
+        <li>The <span class="k">arcuate fasciculus</span> connects the two areas.</li>
+        <li>The language areas lie in the dominant (left) cerebral hemisphere.</li>
+      </ul>
+      <h2>Aphasia: motor, sensory and global <small>p39</small></h2>
+      <ul>
+        <li>Motor aphasia (Broca's area):<ul><li>Fluency, repetition and naming lost</li><li><span class="k">Comprehension spared</span></li></ul></li>
+        <li>Sensory aphasia (Wernicke's area):<ul><li><span class="k">Fluency spared</span></li><li>Comprehension, repetition and naming lost</li></ul></li>
+        <li>Global aphasia (Broca's and Wernicke's areas):<ul><li><span class="k">All four functions lost</span></li></ul></li>
+      </ul>
+      <h2>Aphasia: conductive and anomic <small>p39</small></h2>
+      <ul>
+        <li>Conductive aphasia (<span class="k">arcuate fasciculus</span>):<ul><li><span class="k">Fluency and comprehension spared</span></li><li>Repetition and naming lost</li></ul></li>
+        <li>Anomic aphasia (lesion varies):<ul><li>Fluency and repetition spared</li><li>Naming lost</li><li><span class="k">Comprehension spared or lost</span></li></ul></li>
+      </ul>
+      <div class="aid">
+        <p>x.) not sensory aphasia, which is fluent but fails to understand; motor aphasia is non-fluent.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient can only speak “Tan tan” but can understand what his doctor saying. This patient has which type of aphasia? (modified question but same concept) <span class="src">AC79</span>
+        <div class="opts"><span>A. Motor aphasia</span><span>B. Sensory aphasia</span><span>C. Global aphasia</span><span>D. Conductive aphasia</span><span>E. Anomic aphasia</span></div></li>
+      <li>A patient recently experienced a stroke. When he was asked a question, he replied with normal fluency, but what was said was irrelevant to the question. Moreover, he could not repeat simple sentences and could not name objects around him. What is the most likely diagnosis? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Motor aphasia</span><span>B. Sensory aphasia</span><span>C. Conduction aphasia</span><span>D. Anomic aphasia</span><span>E. Global aphasia</span></div></li>
+      <li>ผู้ป่วยมีอาการทวนคำศัพท์ (พูดตาม) ไม่ได้ มีความผิดปกติใด <span class="gloss">(The patient cannot repeat words. What is abnormal?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Broca’s area</span><span>B. Wernicke’s area</span><span>C. Arcuate fasciculus</span><span>D. Vocalization area</span><span>E. Primary auditory cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Motor aphasia (Broca's area): speech is non-fluent but comprehension is spared (p39). Sensory aphasia would not understand.</p>
+    <p><b>2. B</b> Sensory aphasia (Wernicke's area): fluent, irrelevant speech with lost repetition and naming (p39). Conductive aphasia (C) keeps comprehension.</p>
+    <p><b>3. C</b> Repetition is lost in conductive aphasia, an arcuate fasciculus lesion; Broca's and Wernicke's areas stay intact (p38–39).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 11 of 16 (continued)</span><span><b>Pages 38–39</b> · p. 13</span></div>
+  <h1>Classical language pathway and aphasia types (continued)</h1>
+  <div class="body">
+    <div class="concept">
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 72-year-old right-handed woman was admitted to the hospital with a history of acute onset of speech disturbance and headache. On initial assessment, her spontaneous speech was fluent. She had no difficulty initiating speech, articulated normally, and did not exhibit logorrhea. Her ability to repeat phonemes and short sentences was fully preserved, however she had severe difficulty with visual recognition of words, and with aural comprehension at the word level, although she was able to read words aloud. What is the diagnosis? <span class="src">AC77</span>
+        <div class="opts"><span>A. Dysarthria</span><span>B. Global aphasia</span><span>C. Broca’s aphasia</span><span>D. Wernicke’s aphasia</span><span>E. Anomic aphasia</span></div></li>
+      <li>The patient has unrelated conversation, cannot raise hand when told to but can do it after physically telling. What is this condition? <span class="src">AC75</span>
+        <div class="opts"><span>A. Aphasia</span><span>B. Agnosia</span><span>C. Apathy</span></div></li>
+      <li>While performing MRI, a right-handed man is asked to pronounce sentences. Which following cortical area has the LOWEST activity? <span class="src">AC72</span>
+        <div class="opts"><span>A. Broca’s area</span><span>B. Wernicke’s area</span><span>C. Left lateral occipital</span><span>D. Left superior parietal</span><span>E. Right medial occipital</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Fluent speech with preserved repetition fits anomic aphasia; naming is lost (p39). Wernicke's aphasia (D) loses repetition.</p>
+    <p><b>2. A</b> Fluent but unrelated talk and failure to follow commands mean impaired comprehension: aphasia (p39). Agnosia is recognition failure (p27).</p>
+    <p><b>3. E</b> Speaking sentences uses the dominant-side language areas (p38); the key picks the right-hemisphere area. Recall note: the MDCU72 answer file marks D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 12 of 16</span><span><b>Pages 40–42</b> · p. 14</span></div>
+  <h1>Prosody, the reading pathway and alexia without agraphia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="29-cognitive-functions-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="29-cognitive-functions-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="29-cognitive-functions-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Prosody <small>p40</small></h2>
+      <ul>
+        <li>Prosody lies in the <span class="k">non-dominant (right)</span> cerebral hemisphere.</li>
+      </ul>
+      <h2>Reading pathway <small>p41</small></h2>
+      <ul>
+        <li>Reading runs through the left hemisphere:<ul><li>Primary visual cortex</li><li>Higher-order visual cortex</li><li><span class="k">Parieto-occipito-temporal association cortex</span></li><li>Wernicke's area (temporal neocortex)</li><li><span class="k">Broca's area and premotor cortex</span></li></ul></li>
+        <li>Right visual cortex input <span class="k">crosses over</span> to the left hemisphere.</li>
+      </ul>
+      <h2>Disconnection in alexia <small>p42</small></h2>
+      <ul>
+        <li>Alexia without agraphia: <span class="k">reading lost</span>, writing spared.</li>
+        <li>Lesion: left primary visual cortex and the crossing route from the right side.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient isn't able to read text but can still write down what he thinks. Where is the most possible lesion of this patient? <span class="src">AC81</span>
+        <div class="opts"><span>A. Right occipital lobe</span><span>B. Right parietal lobe</span><span>C. Right frontal lobe</span><span>D. Left parietal lobe</span><span>E. Splenium corpus callosum</span></div></li>
+      <li>A 20-year-old man has suffered an accident involving damage to the left side of primary visual cortex and also affecting the posterior part of the falx cerebri. Which of the following symptoms is most likely to present in the patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Left visual perception is normal but cannot name object in the left visual field</span><span>B. Right visual perception is normal but cannot name object in the left visual field</span><span>C. Complete blindness in left visual field</span><span>D. Unable to read and write text</span><span>E. Still can perform action on non-dominant limb</span></div></li>
+      <li>In cognitive test, subject has to speak aloud the verb that correspond to the noun that display on the screen (e.g. hammer - pound). Which of the following cortical area is least involved in this task? <span class="src">AC70 · AC67–71</span>
+        <div class="opts"><span>A. Broca's area</span><span>B. Wernicke's area</span><span>C. Insular cortex</span><span>D. Primary visual cortex</span><span>E. Vocalization motor area</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Reading is lost, writing spared: visual input cannot cross to the left language areas (p42). The splenium carries those fibres (not in the handout).</p>
+    <p><b>2. A</b> The left visual field reaches the intact right visual cortex but cannot cross to language areas to be named (p41–42). Recall note: the long key marks A and E; the short key A.</p>
+    <p><b>3. C</b> Reading a noun and speaking a verb use visual cortex, Wernicke's and Broca's areas; the insula is not in the pathway (p41). Recall note: AC67–71 recalls reorder the options.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 13 of 16</span><span><b>Pages 43–46</b> · p. 15</span></div>
+  <h1>Language components and hemispheric specialization</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="29-cognitive-functions-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="29-cognitive-functions-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="29-cognitive-functions-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="29-cognitive-functions-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Modern language pathway <small>p43–44</small></h2>
+      <ul>
+        <li>Language involves more than Broca's area, surpasses Wernicke's area and goes beyond the arcuate fasciculus.</li>
+        <li>Dual stream model:<ul><li>{Dorsal stream}: <span class="k">auditory-motor integration</span></li><li>{Ventral stream}: <span class="k">speech recognition</span></li></ul></li>
+      </ul>
+      <h2>Linguistic components <small>p45</small></h2>
+      <ul>
+        <li>Phonemes (speech sound): <span class="k">left superior temporal gyrus</span>.</li>
+        <li>Syntax (assembly of strings of words): left fronto-parieto-temporal area (not well localized).</li>
+        <li>Semantic (meaning of words): <span class="k">left anterior temporal lobe</span>.</li>
+        <li>Prosody (intonation): <span class="k">right fronto-parietal area</span> (non-dominant).</li>
+      </ul>
+      <h2>Hemispheric specialization <small>p46</small></h2>
+      <ul>
+        <li>Dominant hemisphere:<ul><li><span class="k">Complex motor skill</span></li><li>Language function</li></ul></li>
+        <li>Non-dominant hemisphere:<ul><li>Prosody and music</li><li><span class="k">Visuospatial ability</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Concerning the language ability, which of the following tasks is controlled primarily by the non-dominant hemisphere? <span class="src">AC70 · AC67–71</span>
+        <div class="opts"><span>A. Repeating words</span><span>B. Generating words</span><span>C. Reading the written words</span><span>D. Appreciating the intonation of words</span><span>E. Understanding the spoken words</span></div></li>
+      <li>Which is typically controlled by the non-dominant hemisphere? <span class="src">AC72 · AC77 · AC78 · AC79</span>
+        <div class="opts"><span>A. Language</span><span>B. Behaviour</span><span>C. Executive function</span><span>D. Visuospatial</span><span>E. Complex motor skill</span></div></li>
+      <li>Damage to which cortical area results in visuospatial deficits? <span class="src">AC77</span>
+        <div class="opts"><span>A. Right parietal cortex</span><span>B. Left orbitofrontal cortex</span><span>C. Right premotor cortex</span><span>D. Left primary visual cortex</span><span>E. Left parieto-occipito-temporal association cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Prosody (intonation) is a non-dominant function (p45). Repeating, generating and reading words are dominant-side language tasks (p46).</p>
+    <p><b>2. D</b> The non-dominant hemisphere handles prosody, music and visuospatial ability; language and complex motor skill are dominant (p46). AC72 asked this in Thai.</p>
+    <p><b>3. A</b> Visuospatial ability is non-dominant, and the right parietal lesion causes left hemineglect (p46–47).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 14 of 16</span><span><b>Pages 47–48</b> · p. 16</span></div>
+  <h1>Right parietal lesion and hemineglect</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="29-cognitive-functions-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="29-cognitive-functions-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neglect after a parietal lesion <small>p47</small></h2>
+      <ul>
+        <li>A right parietal lesion causes <span class="k">left hemineglect</span>.</li>
+        <li>Copies of a tree, house and clock are distorted, with clock numbers <span class="k">crowded to the right</span>.</li>
+      </ul>
+      <h2>Testing for neglect <small>p48</small></h2>
+      <ul>
+        <li>Hemineglect is tested by a <span class="k">double stimulation test</span>.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Classic vignette: after a right middle cerebral artery stroke the patient ignores the left side of the body and space, for example drawing only half of a clock.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 45-year-old right-handed dominant male came to the hospital because of a headache. On the examination, he was asked to dash all of the lines he could see on the page. Where is the lesion? <span class="src">AC77 · AC67–71</span>
+        <div class="opts"><span>A. Left Inferior parietal</span><span>B. Right inferior frontal</span><span>C. Right inferior parietal</span><span>D. Left superior temporal</span><span>E. Right superior temporal</span></div></li>
+      <li>A patient undergoes a CT scan, which shows no abnormalities except for a hyperintense signal in the right middle cerebral artery. Which of the following should be assessed in this patient? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Right neglect</span><span>B. Left neglect</span><span>C. Global aphasia</span><span>D. Prosopagnosia</span><span>E. Apathy</span></div></li>
+      <li>An MRI was obtained from right-handed 55 years old male. It shows a large lesion in right parietal lobe. Which of the cognitive function tests would be impaired in this patient? <span class="src">AC70 · AC67–71</span>
+        <div class="opts"><span>A. Digit span test</span><span>B. Verbal fluency test</span><span>C. Mental arithmetic test</span><span>D. Visuospatial test</span><span>E. Reading comprehension test</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Missing lines on one side is hemineglect from a right parietal lesion (p47). Left parietal (A) would not cause neglect of the left side.</p>
+    <p><b>2. B</b> A right MCA lesion involves the right parietal lobe (not in the handout), so left hemineglect should be assessed (p47).</p>
+    <p><b>3. D</b> A right parietal lesion impairs visuospatial ability (p46–47); digit span, fluency, arithmetic and reading rely on dominant-side areas. AC67–71 recalls reword the options.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 15 of 16</span><span><b>Pages 49–50</b> · p. 17</span></div>
+  <h1>Types of attention and the attention network</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="29-cognitive-functions-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="29-cognitive-functions-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Types of attention <small>p49</small></h2>
+      <ul>
+        <li>Selective (focused) attention.</li>
+        <li>Sustained attention = <span class="k">concentration</span>.</li>
+        <li>Divided attention = <span class="k">multitasking</span>.</li>
+        <li>Shifting attention.</li>
+        <li>The cocktail party effect is the example illustrated.</li>
+      </ul>
+      <h2>Attention network <small>p50</small></h2>
+      <ul>
+        <li>Multiple regions: posterior parietal cortex, superior frontal cortex, <span class="k">temporoparietal junction</span> and ventral prefrontal cortex.</li>
+        <li>Also the <span class="k">pulvinar of thalamus</span> and the <span class="k">superior colliculus</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which type of attention is called concentration, and which is called multitasking? <span class="src">Check</span></li>
+      <li>Besides cortical areas, which two structures are labelled in the attention network? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Sustained attention is concentration; divided attention is multitasking (p49).</p>
+    <p><b>2.</b> The pulvinar of the thalamus and the superior colliculus (p50).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 16 of 16</span><span><b>Pages 51–53</b> · p. 18</span></div>
+  <h1>Prefrontal cortex and the case of Phineas Gage</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="29-cognitive-functions-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="29-cognitive-functions-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="29-cognitive-functions-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Dorsolateral (dlPFC) <small>p51</small></h2>
+      <ul>
+        <li><span class="k">Executive functions</span></li>
+        <li>Planning, decision making</li>
+        <li><span class="k">Working memory</span></li>
+      </ul>
+      <h2>Orbitofrontal (OFC) <small>p51</small></h2>
+      <ul>
+        <li>Emotion</li>
+        <li>Suppression of distracting signals (<span class="k">inhibition</span>).</li>
+      </ul>
+      <h2>Medial (mPFC) <small>p51</small></h2>
+      <ul>
+        <li><span class="k">Motivation</span></li>
+        <li><span class="k">Initiation</span></li>
+      </ul>
+      <h2>Phineas Gage and AI <small>p52–53</small></h2>
+      <ul>
+        <li>Phineas Gage (1848): skull images show a rod through the front of the skull.</li>
+        <li>AI examples: ChatGPT, AlphaGo and an AI heat map on a chest X-ray.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 65-year-old right-handed male was brought to the hospital due to change to behavior. 3 months ago he had car accident causing unconsciousness one week. On examination showed apathy, psychomotor retardation, abulia, lack of ability to planning and sequence. Which area is impaired? <span class="src">AC69 · AC70</span>
+        <div class="opts"><span>A. Parietal operculum</span><span>B. Superior medial of frontal lobe</span><span>C. Inferior medial of frontal lobe</span><span>D. Dorsolateral of frontal lobe</span><span>E. Orbitofrontal</span></div></li>
+      <li>A 65-year-old right-handed male underwent a craniotomy operation after having head injury. Three months after operation, he became impolite, could not control emotion and often exhibited inappropriate behaviors. Lesion in which of the following cortical area is most to explain his abnormal behaviors? <span class="src">AC70 · AC67–71</span>
+        <div class="opts"><span>A. Insular cortex</span><span>B. Prefrontal cortex</span><span>C. Orbitofrontal cortex</span><span>D. Medial temporal cortex</span><span>E. Posterior parietal cortex</span></div></li>
+      <li>A lesion at the dorsomedial prefrontal cortex can lead to the loss of which of the following cognitive functions? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Emotional inhibition</span><span>B. Language comprehension</span><span>C. Initiative behavior</span><span>D. Working memory</span><span>E. Visuospatial Perception</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Inability to plan and sequence is a dlPFC executive function (p51). Medial PFC gives motivation and initiation; orbitofrontal gives emotion and inhibition.</p>
+    <p><b>2. C</b> The orbitofrontal cortex handles emotion and inhibition (p51); prefrontal (B) is too broad. Recall note: the AC67–71 copy keys B.</p>
+    <p><b>3. C</b> The medial PFC gives motivation and initiation (p51). Recall note: the AC78 key gives A, but the lecture supports C; AC78 reworded it as loss of initiative behavior.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Topic 16 of 16 (continued)</span><span><b>Pages 51–53</b> · p. 19</span></div>
+  <h1>Prefrontal cortex and the case of Phineas Gage (continued)</h1>
+  <div class="body">
+    <div class="concept">
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Digit repetition test requires subject to memorize a sequence of random number read out in the rate one per second. The test begins with two to three numbers, increasing until the patient commits errors. Which part of cerebral cortex is responsible for this type of memory task? <span class="src">AC70 · AC67–71</span>
+        <div class="opts"><span>A. Angular cortex</span><span>B. dorsolateral prefrontal cortex</span><span>C. Orbitofrontal cortex</span><span>D. Medial temporal cortex</span><span>E. Posterior parietal cortex</span></div></li>
+      <li>A 53-year-old male with abnormal behavior lasting for one year. He shouts at people despite being known as a calm person. He also tries to touch the body of any woman passing by. A brain MRI shows meningioma at the cribriform plate. Which structure of the brain is most likely causing his symptoms? <span class="src">AC79</span>
+        <div class="opts"><span>A. Anterior corpus callosum</span><span>B. Supplementary motor cortex</span><span>C. Dorsolateral prefrontal cortex</span><span>D. Orbitofrontal prefrontal cortex</span><span>E. Dorsomedial prefrontal cortex</span></div></li>
+      <li>Which neurological symptom is present in prefrontal cortex lesion? <span class="src">AC72</span>
+        <div class="opts"><span>A. agnosia</span><span>B. aphasia</span><span>C. perserveration</span><span>D. neglect syndrome</span><span>E. alexia without agraphia</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Digit repetition is working memory, a dorsolateral prefrontal function (p51). Orbitofrontal (C) handles emotion and inhibition.</p>
+    <p><b>2. D</b> Disinhibited, emotional behavior points to the orbitofrontal cortex (p51); it lies above the cribriform plate (not in the handout).</p>
+    <p><b>3. C</b> Prefrontal lesions impair executive function; perseveration is the classic sign (not in the handout). Agnosia, aphasia, neglect and alexia belong to other cortices.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Summary 1</span><span><b>Pages 2–34</b> · p. 20</span></div>
+  <h1>Summary 1</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Foundations <small>p2–14</small></h2>
+      <ul>
+        <li>Cognition is the <span class="k">process of knowing</span>.</li>
+        <li>Localization says different areas control different aspects of behavior; the current concept is <span class="k">circuit and connection</span>.</li>
+      </ul>
+      <h2>Cortical organization <small>p15–23</small></h2>
+      <ul>
+        <li>The cortex has primary, secondary and association areas.</li>
+        <li>The motor map lies in the <span class="k">precentral gyrus</span> and the sensory map in the <span class="k">postcentral gyrus</span>.</li>
+      </ul>
+      <h2>Perception and recognition <small>p24–34</small></h2>
+      <ul>
+        <li>The dorsal stream (WHERE) runs through posterior parietal cortex; the ventral stream (WHAT) through <span class="k">inferior temporal cortex</span>.</li>
+        <li>Agnosia is recognition failure without a low-level sensory deficit.</li>
+        <li>A <span class="k">fusiform gyrus</span> lesion gives prosopagnosia; the angular gyrus at left parietal lobe gives finger agnosia.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which stream carries object recognition, and in which cortex? <span class="src">Check</span></li>
+      <li>Think: A patient sees normally but cannot recognize familiar faces. Which lesion explains it? <span class="src">Check</span></li>
+      <li>Think: Why can a seizure spread from the thumb to the arm and face in a fixed order? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The ventral (WHAT) stream, in the inferior temporal cortex (p26).</p>
+    <p><b>2.</b> A fusiform gyrus lesion: prosopagnosia, with no low-level sensory deficit (p27, p29).</p>
+    <p><b>3.</b> Body parts have their own ordered cortical zones, as in the motor map of the precentral gyrus (p12, p19).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cognitive functions · Summary 2</span><span><b>Pages 35–53</b> · p. 21</span></div>
+  <h1>Summary 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Motor planning <small>p35–37</small></h2>
+      <ul>
+        <li>Apraxia is failure of motor planning with no motor deficit.</li>
+        <li>Alien hand syndrome has <span class="k">callosal</span>, frontal and posterior variants.</li>
+      </ul>
+      <h2>Language and hemispheres <small>p38–48</small></h2>
+      <ul>
+        <li>Broca's area lies in the inferior frontal gyrus and Wernicke's area in the posterior superior temporal gyrus.</li>
+        <li>Motor aphasia is non-fluent with <span class="k">comprehension spared</span>; sensory aphasia is fluent with comprehension lost.</li>
+        <li>The non-dominant hemisphere handles prosody, music and visuospatial ability.</li>
+        <li>A right parietal lesion causes <span class="k">left hemineglect</span>.</li>
+      </ul>
+      <h2>Attention and prefrontal cortex <small>p49–52</small></h2>
+      <ul>
+        <li>Sustained attention is concentration; divided attention is multitasking.</li>
+        <li>The dlPFC gives executive functions and working memory; the OFC gives emotion and inhibition; the mPFC gives <span class="k">motivation</span> and initiation.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which prefrontal division gives motivation and initiation? <span class="src">Check</span></li>
+      <li>Think: A stroke patient speaks fluently but makes little sense and cannot repeat or name. Which aphasia, and where? <span class="src">Check</span></li>
+      <li>Think: Which side does a patient with a right parietal lesion neglect? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The medial prefrontal cortex (mPFC) (p51).</p>
+    <p><b>2.</b> Sensory aphasia, from a lesion of Wernicke's area (p39).</p>
+    <p><b>3.</b> The left side: left hemineglect (p47).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

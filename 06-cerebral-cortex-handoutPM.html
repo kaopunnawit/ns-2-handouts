@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cerebral cortex · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Cerebral cortex</h1>
+  <p class="meta">Source: 2026MAR24 Cerebral cortex.pdf (63 pages, PDF page numbering used)</p>
+  <p class="meta">21 topics · 54 past-paper items from AC67–AC81 · 2 summary pages · 3 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/06-cerebral-cortex-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h5m1 0h2m1 0h2m2 0h2m3 0h1m2 0h7m-37 1h1m5 0h1m2 0h2m1 0h1m1 0h1m5 0h2m1 0h1m3 0h1m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h3m5 0h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m2 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h4m3 0h1m2 0h2m2 0h1m3 0h2m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m2 0h1m1 0h3m2 0h2m1 0h1m-24 1h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m2 0h3m1 0h1m2 0h6m1 0h1m-32 1h1m1 0h1m5 0h1m2 0h1m2 0h2m4 0h3m1 0h3m1 0h3m2 0h1m2 0h1m-36 1h1m2 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h3m2 0h1m3 0h1m3 0h1m2 0h2m-37 1h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m3 0h2m1 0h2m-33 1h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h1m2 0h6m2 0h3m2 0h1m1 0h2m-37 1h1m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m4 0h3m2 0h1m1 0h1m-35 1h1m1 0h5m1 0h2m5 0h2m1 0h1m2 0h2m1 0h1m1 0h5m1 0h3m-37 1h2m5 0h7m1 0h3m3 0h5m2 0h3m1 0h1m3 0h1m-37 1h2m1 0h1m2 0h3m1 0h5m3 0h2m1 0h2m1 0h1m2 0h1m1 0h3m1 0h3m-35 1h3m1 0h1m1 0h7m1 0h3m4 0h3m1 0h1m1 0h3m1 0h1m2 0h2m-37 1h2m1 0h4m2 0h1m2 0h5m1 0h1m1 0h2m4 0h1m3 0h1m4 0h2m-30 1h1m2 0h5m2 0h1m3 0h3m2 0h2m5 0h3m-36 1h2m2 0h3m1 0h1m6 0h1m3 0h3m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1m-36 1h2m7 0h3m1 0h1m2 0h1m3 0h2m2 0h3m1 0h4m1 0h1m1 0h2m-34 1h2m1 0h1m2 0h1m1 0h3m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-36 1h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h1m3 0h1m1 0h2m1 0h1m4 0h2m-37 1h2m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h2m2 0h3m2 0h4m1 0h1m2 0h1m-35 1h4m2 0h2m1 0h1m1 0h5m1 0h2m3 0h1m1 0h1m1 0h4m3 0h2m-37 1h1m1 0h1m2 0h3m2 0h5m2 0h2m3 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m-36 1h1m3 0h1m5 0h1m1 0h3m1 0h2m1 0h4m1 0h1m1 0h2m1 0h1m-31 1h4m2 0h2m2 0h1m1 0h3m2 0h1m2 0h5m1 0h7m1 0h2m-28 1h3m1 0h1m3 0h1m4 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h2m-37 1h7m2 0h1m1 0h4m1 0h1m1 0h1m3 0h1m3 0h3m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h6m1 0h1m3 0h1m3 0h4m-36 1h1m1 0h3m1 0h1m3 0h4m2 0h4m3 0h3m2 0h6m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h6m1 0h1m5 0h1m2 0h1m3 0h3m1 0h1m-36 1h1m1 0h3m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h2m6 0h1m1 0h6m-37 1h1m5 0h1m2 0h1m6 0h1m2 0h1m1 0h2m1 0h5m2 0h1m-32 1h7m1 0h1m1 0h1m2 0h5m1 0h7m1 0h4m4 0h2"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Hemispheres, fissures, insula and lobes</td><td>2–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Cerebral sulci and the gyri of the lateral surface</td><td>6–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Orbital, inferior and medial surface gyri and sulci</td><td>9–12</td><td>4</td></tr>
+    <tr><td>4</td><td>Limbic lobe and the HOME functions</td><td>13–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Functional classification of cortex and Brodmann areas</td><td>16–18</td><td>6</td></tr>
+    <tr><td>6</td><td>Commissural fibres: callosal parts and the two commissures</td><td>19–22</td><td>7</td></tr>
+    <tr><td>7</td><td>Association and projection fibres</td><td>23–25</td><td>8</td></tr>
+    <tr><td>8</td><td>Primary visual cortex and the field map</td><td>26–28</td><td>9</td></tr>
+    <tr><td>9</td><td>The two visual streams and face recognition</td><td>29–30</td><td>10</td></tr>
+    <tr><td>10</td><td>Parieto-occipital eye fields and temporal lobe landmarks</td><td>31–32</td><td>11</td></tr>
+    <tr><td>11</td><td>Primary auditory cortex and the tonotopic map</td><td>33–34</td><td>12</td></tr>
+    <tr><td>12</td><td>Wernicke and Broca speech areas</td><td>35–38</td><td>13</td></tr>
+    <tr><td>13</td><td>Motor and sensory aphasia</td><td>39</td><td>14</td></tr>
+    <tr><td>14</td><td>Arcuate fasciculus damage and MCA infarct aphasias</td><td>40–41</td><td>15</td></tr>
+    <tr><td>15</td><td>Primary motor, premotor and somatosensory cortex</td><td>42–45</td><td>16</td></tr>
+    <tr><td>16</td><td>Frontal eye field and parietal association cortex</td><td>46–48</td><td>17</td></tr>
+    <tr><td>17</td><td>Functional map of the cortex and the prefrontal cortex</td><td>49–52</td><td>18</td></tr>
+    <tr><td>18</td><td>Frontotemporal dementia and prefrontal divisions</td><td>53–54</td><td>19</td></tr>
+    <tr><td>19</td><td>Inferior parietal language area, Gerstmann syndrome and insula</td><td>55–56</td><td>20</td></tr>
+    <tr><td>20</td><td>Cortical transmitters: amino acids, serotonin and SSRIs</td><td>57–59</td><td>21</td></tr>
+    <tr><td>21</td><td>Acetylcholine and dopamine systems</td><td>60–63</td><td>22</td></tr>
+    <tr><td></td><td>Summary 1</td><td>2–25</td><td>23</td></tr>
+    <tr><td></td><td>Summary 2</td><td>26–63</td><td>24</td></tr>
+    <tr><td></td><td>Spot review</td><td>2–56</td><td>25–27</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 1 of 21</span><span><b>Pages 2–5</b> · p. 2</span></div>
+  <h1>Hemispheres, fissures, insula and lobes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="06-cerebral-cortex-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="06-cerebral-cortex-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="06-cerebral-cortex-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="06-cerebral-cortex-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Surface landmarks <small>p2</small></h2>
+      <ul>
+        <li>A gyrus is a <span class="k">ridge</span> of cortex and a sulcus is the <span class="k">groove</span> between ridges.</li>
+        <li>Basal nuclei in section: head of the <span class="k">caudate nucleus</span>, <span class="k">lentiform nucleus</span> (putamen with globus pallidus), amygdaloid body.</li>
+      </ul>
+      <h2>Hemispheres and fissures <small>p3</small></h2>
+      <ul>
+        <li>Two hemispheres are split by the <span class="k">longitudinal (interhemispheric) fissure</span>.</li>
+        <li>The <span class="k">lateral (Sylvian) fissure</span> runs along the side of each hemisphere.</li>
+      </ul>
+      <h2>Insula and lobes <small>p4–5</small></h2>
+      <ul>
+        <li>The insula (insular cortex) is bordered by the <span class="k">opercular part</span> of the frontal lobe and the superior temporal gyrus.</li>
+        <li>Four lobes: frontal, parietal, <span class="k">occipital</span> and temporal.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac75-s40.jpg" alt="Spot 40"><b>Spot</b></span>Identify this structure? <span class="src">AC75 · Spot 40</span></li>
+      <li class="spotq">Identify this structure? <span class="src">AC75 · Spot 40</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Insular lobe. The insula lies in the lateral fissure (p4). Revise: page 4.</p>
+    <p><b>2.</b> Opercular part of the frontal lobe, the inferior frontal region. It overlies the insula (p4). Revise: page 4.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 2 of 21</span><span><b>Pages 6–8</b> · p. 3</span></div>
+  <h1>Cerebral sulci and the gyri of the lateral surface</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="06-cerebral-cortex-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="06-cerebral-cortex-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="06-cerebral-cortex-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sulci <small>p6–7</small></h2>
+      <ul>
+        <li>The <span class="k">central sulcus</span> lies between the precentral sulcus and the postcentral sulcus.</li>
+        <li>Frontal sulci: superior and inferior; temporal sulci: superior and inferior.</li>
+        <li>The <span class="k">intraparietal sulcus</span> runs within the parietal lobe.</li>
+      </ul>
+      <h2>Frontal, temporal and central gyri <small>p8</small></h2>
+      <ul>
+        <li>Frontal gyri: superior, middle and <span class="k">inferior frontal gyrus</span>.</li>
+        <li>Temporal gyri: superior, middle and inferior.</li>
+        <li>The precentral gyrus and postcentral gyrus lie either side of the sulcus between them.</li>
+      </ul>
+      <h2>Parietal and occipital gyri <small>p8</small></h2>
+      <ul>
+        <li>Superior parietal lobule above; the inferior parietal lobule holds the <span class="k">supramarginal gyrus</span> and the <span class="k">angular gyrus</span>.</li>
+        <li>Lateral occipital gyri lie at the back.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the two gyri that together form the inferior parietal lobule. <span class="src">Check</span></li>
+      <li>Which sulcus lies between the precentral and postcentral sulci? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Supramarginal gyrus and angular gyrus. Both sit in the inferior parietal lobule (p8).</p>
+    <p><b>2.</b> Central sulcus. It is listed between the precentral and postcentral sulci (p6).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 3 of 21</span><span><b>Pages 9–12</b> · p. 4</span></div>
+  <h1>Orbital, inferior and medial surface gyri and sulci</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="06-cerebral-cortex-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="06-cerebral-cortex-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="06-cerebral-cortex-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="06-cerebral-cortex-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Orbital surface <small>p9</small></h2>
+      <ul>
+        <li>Olfactory bulb, tract and striae lie on the orbital surface.</li>
+        <li>The <span class="k">gyrus rectus</span> sits beside the olfactory sulcus, next to the orbital frontal gyri.</li>
+      </ul>
+      <h2>Underside of the temporal lobe <small>p10</small></h2>
+      <ul>
+        <li>Medial to lateral: parahippocampal gyrus (ending at the uncus), occipitotemporal gyrus, inferior temporal gyrus.</li>
+      </ul>
+      <h2>Medial surface <small>p11–12</small></h2>
+      <ul>
+        <li>Sulci: <span class="k">calcarine fissure</span>, parieto-occipital, cingulate, callosal.</li>
+        <li>Gyri: precuneus, paracentral lobule, cingulate, <span class="k">cuneus</span>, <span class="k">lingual gyrus</span>, superior frontal, subcallosal.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which strip of the orbital surface lies beside the olfactory sulcus? <span class="src">Check</span></li>
+      <li>Which two gyri lie at the occipital end of the mid-sagittal surface? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Gyrus rectus. It borders the olfactory sulcus (p9).</p>
+    <p><b>2.</b> Cuneus gyrus and lingual gyrus. Both are labelled at the occipital end (p12).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 4 of 21</span><span><b>Pages 13–15</b> · p. 5</span></div>
+  <h1>Limbic lobe and the HOME functions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="06-cerebral-cortex-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="06-cerebral-cortex-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="06-cerebral-cortex-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Inferomedial landmarks <small>p13</small></h2>
+      <ul>
+        <li>The occipitotemporal gyrus is also called the <span class="k">fusiform gyrus</span>.</li>
+        <li>The <span class="k">uncus</span> belongs to the parahippocampal gyrus.</li>
+        <li>The splenium marks the posterior end of the corpus callosum.</li>
+      </ul>
+      <h2>Limbic parts <small>p14–15</small></h2>
+      <ul>
+        <li>Gyri: orbital frontal, subcallosal, cingulate, parahippocampal and the <span class="k">uncus</span>.</li>
+        <li>Other parts: amygdala, hippocampal formation, hypothalamus, anterior temporal lobe, insular cortex.</li>
+      </ul>
+      <h2>Limbic functions <small>p15</small></h2>
+      <ul>
+        <li><span class="k">Homeostasis</span>, <span class="k">olfaction</span>, memory and emotion (HOME).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which four functions does the limbic HOME device stand for? <span class="src">Check</span></li>
+      <li>Which gyrus ends at the uncus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Homeostasis, Olfaction, Memory, Emotion. The slide spells HOME down the limbic function list (p15).</p>
+    <p><b>2.</b> Parahippocampal gyrus. The uncus is labelled on it (p10, p13).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 5 of 21</span><span><b>Pages 16–18</b> · p. 6</span></div>
+  <h1>Functional classification of cortex and Brodmann areas</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="06-cerebral-cortex-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="06-cerebral-cortex-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="06-cerebral-cortex-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cortical classes <small>p16</small></h2>
+      <ul>
+        <li>Primary cortex: sensory (somatosensory, visual, auditory) and motor.</li>
+        <li><span class="k">Unimodal association</span> (modality specific): somatosensory, visual, auditory, premotor, supplementary motor area.</li>
+        <li><span class="k">Heteromodal association</span> (higher order): prefrontal, and parietal with temporal.</li>
+      </ul>
+      <h2>Cortical arrangement <small>p17</small></h2>
+      <ul>
+        <li>Primary sensory cortex: primary regions of vision, taste, olfaction, hearing and touch.</li>
+        <li>Unimodal motor association cortex formulates the motor program for complex multi-joint movements.</li>
+        <li>Heteromodal cortex integrates sensory, motor, emotion and motivation inputs, and links with the limbic system.</li>
+      </ul>
+      <h2>Brodmann areas <small>p18</small></h2>
+      <ul>
+        <li>Korbinian Brodmann mapped areas by <span class="k">cytoarchitecture</span> (light microscopy).</li>
+        <li>There are <span class="k">52</span> Brodmann areas (BA).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>On what basis did Brodmann divide the cortex, and into how many areas? <span class="src">Check</span></li>
+      <li>Which association cortex formulates the motor program for complex multi-joint movements? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Cytoarchitecture under the light microscope; 52 areas. That is the slide's definition of the Brodmann map (p18).</p>
+    <p><b>2.</b> Unimodal motor association cortex. It formulates the program for complex multi-joint movements (p17).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 6 of 21</span><span><b>Pages 19–22</b> · p. 7</span></div>
+  <h1>Commissural fibres: callosal parts and the two commissures</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="06-cerebral-cortex-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="06-cerebral-cortex-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="06-cerebral-cortex-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="06-cerebral-cortex-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Fibre classes <small>p19</small></h2>
+      <ul>
+        <li>By course and connection: commissural, association and projection fibres.</li>
+      </ul>
+      <h2>Callosal parts <small>p20–21</small></h2>
+      <ul>
+        <li>Commissural fibres connect the two hemispheres to share information.</li>
+        <li>Three commissures: <span class="k">corpus callosum</span>, anterior commissure, posterior commissure.</li>
+        <li>Callosal parts: rostrum, genu, body, splenium.</li>
+        <li><span class="k">Forceps minor</span> (anterior) lies at the genu, toward the frontal lobe.</li>
+        <li><span class="k">Forceps major</span> (posterior) lies at the splenium, toward the occipital lobe.</li>
+      </ul>
+      <h2>Anterior and posterior commissures <small>p22</small></h2>
+      <ul>
+        <li>Anterior commissure: in front of the fornix columns; interconnects the temporal lobes (memory, emotion, pain, smell).</li>
+        <li>Posterior commissure: at the midbrain and diencephalon border; interconnects the pretectal nuclei; serves the <span class="k">consensual pupillary light reflex</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which commissure interconnects the pretectal nuclei and serves the consensual pupillary light reflex? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Posterior commissure. It sits at the midbrain and diencephalon border and carries the pupillary light reflex link (p22).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 7 of 21</span><span><b>Pages 23–25</b> · p. 8</span></div>
+  <h1>Association and projection fibres</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="06-cerebral-cortex-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="06-cerebral-cortex-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="06-cerebral-cortex-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Association fibres <small>p23–24</small></h2>
+      <ul>
+        <li>Association fibres are intrahemispheric (ipsilateral) connections.</li>
+        <li>Short (U) fibres run <span class="k">between gyri</span>.</li>
+        <li>The <span class="k">arcuate fasciculus</span> links Broca's and Wernicke's areas.</li>
+        <li>The uncinate fasciculus links the anterior temporal lobe with the basal frontal lobe.</li>
+        <li>The <span class="k">cingulum</span> links the subcallosal area with the hippocampal formation.</li>
+      </ul>
+      <h2>Projection fibres <small>p25</small></h2>
+      <ul>
+        <li>Projection fibres exit the cortex to the thalamus, basal ganglia, brainstem and spinal cord.</li>
+        <li>The cross-section labels the <span class="k">corona radiata</span>, internal capsule and decussation of pyramids.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which fiber is the connection between temporal lobe and orbitofrontal lobe? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. short u fiber</span><span>B. uncinate fasciculus</span><span>C. interhemispheric fiber</span><span>D. inferior longitudinal fasciculus</span><span>E. superior longitudinal fasciculus</span></div></li>
+      <li>Which association fibres run between neighbouring gyri? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Uncinate fasciculus. It joins the anterior temporal lobe to the basal frontal lobe (p24); U fibres link neighbouring gyri only (p23).</p>
+    <p><b>2.</b> Short (U) fibres. The slide places them between gyri (p23).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 8 of 21</span><span><b>Pages 26–28</b> · p. 9</span></div>
+  <h1>Primary visual cortex and the field map</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="06-cerebral-cortex-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="06-cerebral-cortex-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="06-cerebral-cortex-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Location <small>p26</small></h2>
+      <ul>
+        <li><span class="k">BA17</span> is the primary visual cortex, in the occipital lobe along the calcarine sulcus.</li>
+        <li>BA18,19 form the visual association area.</li>
+        <li>Landmarks: preoccipital notch, parieto-occipital sulcus, calcarine sulcus.</li>
+      </ul>
+      <h2>Visual pathway <small>p27</small></h2>
+      <ul>
+        <li>Eye → optic nerve → optic chiasm → optic tract → <span class="k">lateral geniculate nucleus</span> → <span class="k">optic radiation</span> → primary visual cortex.</li>
+      </ul>
+      <h2>Field map <small>p28</small></h2>
+      <ul>
+        <li>The visual field is drawn in 12 zones, with the fovea at the centre.</li>
+        <li>Each hemisphere holds the zones of one half of the field, along its calcarine fissure.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following will happen if there is a lesion around inferior part of cuneus and adjacent lingual? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Visual deficit</span><span>B. Auditory deficit</span><span>C. Sensory aphasia</span><span>D. Apraxia</span></div></li>
+      <li>Name the two stations between the optic tract and the primary visual cortex. <span class="src">Check</span></li>
+      <li>Which Brodmann areas form the visual association area? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Visual deficit. BA17 lies along the calcarine fissure (p26), flanked by cuneus and lingual gyri (not in the handout).</p>
+    <p><b>2.</b> Lateral geniculate nucleus, then optic radiation. That is the slide's order before the cortex (p27).</p>
+    <p><b>3.</b> BA18,19. The slide labels them as the visual association area (p26).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 9 of 21</span><span><b>Pages 29–30</b> · p. 10</span></div>
+  <h1>The two visual streams and face recognition</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="06-cerebral-cortex-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="06-cerebral-cortex-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two streams <small>p29</small></h2>
+      <ul>
+        <li><span class="k">{dorsal stream}</span> (magnocellular pathway): movement of objects and object position in space.</li>
+        <li>Dorsal route: BA17 → BA18,19 → parietal lobe.</li>
+        <li><span class="k">{ventral stream}</span> (parvocellular pathway): object identification and recognition.</li>
+        <li>Ventral route: BA17 → BA18,19 → temporal lobe.</li>
+      </ul>
+      <h2>The What pathway <small>p30</small></h2>
+      <ul>
+        <li>It runs through the occipito-temporal gyrus and is right-hemisphere dominant.</li>
+        <li>BA19/37: visual identification of colours, faces and forms.</li>
+        <li>BA20/38: <span class="k">facial recognition</span>, degenerating in Alzheimer disease (AD).</li>
+        <li>Loss of face recognition is <span class="k">prosopagnosia</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of the brain contains the neurons that have the ability to perceive the object’s properties? <span class="src">AC73 · AC75 · AC77 · AC78</span>
+        <div class="opts"><span>A. Caudal part of fusiform gyrus</span><span>B. Superior temporal gyrus</span><span>C. Inferior parietal lobe</span><span>D. Subcallosal area</span><span>E. Primary visual cortex</span></div></li>
+      <li>A 45-year-old right-handed woman presented with complaints of facial recognition problems since childhood. She was diagnosed with prosopagnosia or an inability to recognize faces. Which area of the brain was most likely damaged in this case? <span class="src">AC77</span>
+        <div class="opts"><span>A. Left fusiform gyrus</span><span>B. Right fusiform gyrus</span><span>C. Left supramarginal gyrus</span><span>D. Right supramarginal gyrus</span><span>E. Left postcentral gyrus</span></div></li>
+      <li>Abnormality of which structure causes defect in face recognition? <span class="src">AC79</span>
+        <div class="opts"><span>A. Striate cortex</span><span>B. Extrastriate cortex</span><span>C. Superior temporal lobe</span><span>D. Anterior medial temporal lobe</span><span>E. Precuneus</span></div></li>
+      <li>A 67-year-old woman presented with complaints of facial recognition problems. Which area of the brain was most likely damaged in this case? <span class="src">AC81</span>
+        <div class="opts"><span>A. Right Supramarginal gyrus</span><span>B. Right Anterior temporal lobe</span><span>C. Right Angular gyrus</span><span>D. Both fusiform gyrus</span><span>E. Prefrontal cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Caudal part of fusiform gyrus. The occipito-temporal (fusiform) route identifies colours, faces and forms (p30). AC73 offered the same answer as D.</p>
+    <p><b>2. B</b> Right fusiform gyrus. The occipito-temporal route is right-hemisphere dominant and its loss gives prosopagnosia (p30).</p>
+    <p><b>3. D</b> Anterior medial temporal lobe. BA20/38 carry facial recognition (p30). Recall note: AC77 and AC81 key fusiform gyri, so keys differ by year.</p>
+    <p><b>4. D</b> Both fusiform gyrus. Per the key. Recall note: the slide calls the route right-hemisphere dominant, and AC77 keyed the right fusiform gyrus alone.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 10 of 21</span><span><b>Pages 31–32</b> · p. 11</span></div>
+  <h1>Parieto-occipital eye fields and temporal lobe landmarks</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="06-cerebral-cortex-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="06-cerebral-cortex-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Parieto-occipital eye fields <small>p31</small></h2>
+      <ul>
+        <li>Not a well-defined area.</li>
+        <li>Reflex (involuntary) control of eye movement when following an object ({pursuit eye movement}).</li>
+      </ul>
+      <h2>Temporal lobe landmarks <small>p32</small></h2>
+      <ul>
+        <li>Labelled at the back of the temporal lobe: the <span class="k">parieto-occipital sulcus</span> and the <span class="k">preoccipital notch</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What do the parieto-occipital eye fields control? <span class="src">Check</span></li>
+      <li>Which two landmarks are labelled at the back of the temporal lobe? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Reflex eye movement when following an object (pursuit). They are not a well-defined area (p31).</p>
+    <p><b>2.</b> Parieto-occipital sulcus and preoccipital notch. Both are labelled on the temporal lobe picture (p32).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 11 of 21</span><span><b>Pages 33–34</b> · p. 12</span></div>
+  <h1>Primary auditory cortex and the tonotopic map</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="06-cerebral-cortex-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="06-cerebral-cortex-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Primary auditory cortex <small>p33</small></h2>
+      <ul>
+        <li>On the superior temporal gyrus, in the transverse temporal gyri (TTG) of <span class="k">Heschl</span>.</li>
+        <li>It is <span class="k">BA41,42</span>, within the lateral fissure on the superior temporal plane.</li>
+      </ul>
+      <h2>Tonotopic map and pathway <small>p34</small></h2>
+      <ul>
+        <li>The cochlea is mapped by frequency: low-frequency sounds at the centre of the coil, high-frequency sounds at its outer turn.</li>
+        <li>Route: auditory nerve → cochlear nucleus → inferior colliculus → <span class="k">MGN</span> of the thalamus → auditory cortex.</li>
+        <li>The cortical map runs in frequency order from 500 Hz to 16000 Hz.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which thalamic nucleus relays hearing to the auditory cortex? <span class="src">Check</span></li>
+      <li>Which Brodmann areas form the primary auditory cortex? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Medial geniculate nucleus (MGN). It is labelled on the pathway between inferior colliculus and cortex (p34).</p>
+    <p><b>2.</b> BA41,42. They sit in the transverse temporal gyri of Heschl (p33).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 12 of 21</span><span><b>Pages 35–38</b> · p. 13</span></div>
+  <h1>Wernicke and Broca speech areas</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="06-cerebral-cortex-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="06-cerebral-cortex-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="06-cerebral-cortex-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="06-cerebral-cortex-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sensory speech area <small>p35</small></h2>
+      <ul>
+        <li>Auditory association area is BA22.</li>
+        <li><span class="k">Wernicke area</span> is the posterior portion of the superior temporal gyrus.</li>
+      </ul>
+      <h2>Motor speech area <small>p36–37</small></h2>
+      <ul>
+        <li>BA45,44 form <span class="k">Broca's motor speech area</span>.</li>
+        <li>It is the inferior frontal gyrus (pars opercularis and pars triangularis) of the dominant hemisphere (majority left).</li>
+        <li>It connects to the face and tongue areas of the motor cortex.</li>
+      </ul>
+      <h2>Activation by tones and words <small>p38</small></h2>
+      <ul>
+        <li>Tones activate BA41,42 and 22, and a patch within area 9.</li>
+        <li>Words activate a wider set: 9, 44, 45, 46, 21, 22, 37, 39 and 41,42.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>The doctor asks the patient to raise his hand up but he stands up instead. Then the doctor asks what he has for breakfast and he answers “He went to the supermarket”. Where is the possible lesion of this patient <span class="src">AC67–71 · AC81</span>
+        <div class="opts"><span>A. Inferior parietal gyrus</span><span>B. Inferior frontal gyrus</span><span>C. Posterior superior temporal gyrus</span><span>D. Parahippocampal gyrus</span><span>E. Orbitofrontal gyrus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Posterior superior temporal gyrus. Fluent, irrelevant speech with failed comprehension is Wernicke area (p35, p39). AC67–71 asked a similar case, keyed superior temporal gyrus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 13 of 21</span><span><b>Pages 39</b> · p. 14</span></div>
+  <h1>Motor and sensory aphasia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="06-cerebral-cortex-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Aphasia after MCA occlusion <small>p39</small></h2>
+      <ul>
+        <li>Aphasia affects language production and language comprehension, after vascular occlusion of the MCA.</li>
+        <li><span class="k">Expressive</span> (motor, non-fluent): Broca's area; MCA superior division infarct; impaired fluency with normal comprehension.</li>
+        <li><span class="k">Receptive</span> (sensory, fluent): Wernicke's area; MCA inferior division infarct; normal fluency with impaired comprehension.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac79-s26.jpg" alt="Spot 26"><b>Spot</b></span>26.1 What happen if this area A impaired? <span class="opts"><span>A. Global aphasia</span><span>B. Anomic aphasia</span><span>C. Conductive aphasia</span><span>D. Comprehensive aphasia</span><span>E. Expressive aphasia</span></span> <span class="src">AC79 · Spot 26</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Comprehensive aphasia. The recalled option means receptive: area A is Wernicke's, giving fluent speech with impaired comprehension (p39). Revise: pages 35, 39.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 14 of 21</span><span><b>Pages 40–41</b> · p. 15</span></div>
+  <h1>Arcuate fasciculus damage and MCA infarct aphasias</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="06-cerebral-cortex-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="06-cerebral-cortex-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Long association bundles <small>p40</small></h2>
+      <ul>
+        <li>Numbered fasciculi: 1 superior longitudinal, 2 inferior longitudinal, 3 fronto-occipital, 4 uncinate.</li>
+      </ul>
+      <h2>Arcuate lesion and MCA infarct <small>p41</small></h2>
+      <ul>
+        <li><span class="k">Conduction aphasia</span>: arcuate fasciculus damage disconnects Broca's from Wernicke's area.</li>
+        <li>It gives fluency with some defects and failure to repeat dictated language, with normal comprehension.</li>
+        <li><span class="k">Global aphasia</span>: MCA infarct with impaired fluency and impaired comprehension.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 70-year-old woman with a long history of hypertension develops significant difficulty repeating phrases. She is fully capable of understanding what she is hearing and has fluent speech. Which of he following is the BEST explanation for her language disturbance? <span class="src">AC72 · AC74</span>
+        <div class="opts"><span>A. Dysarthria</span><span>B. Global aphasia</span><span>C. Expressive aphasia</span><span>D. Receptive aphasia</span><span>E. Conduction aphasia</span></div></li>
+      <li>A patient presents to the clinic with inability to repeat given sentences. She was diagnosed with conductive aphasia, Where is the site of lesion? <span class="src">AC75 · AC80</span>
+        <div class="opts"><span>A. Superior longitudinal fasciculus</span><span>B. Inferior longitudinal fasciculus</span><span>C. Dorsal longitudinal fasciculus</span><span>D. Ventral longitudinal fasciculus</span><span>E. Uncinate fiber</span></div></li>
+      <li>A 65-year-old man with long-standing history of hypertension develops headache and speaking difficulty. The obvious examination is inability to grasp the meaning of the spoken words. Which is the best explanation? <span class="src">AC73</span>
+        <div class="opts"><span>A. dysarthria</span><span>B. Global aphasia</span><span>C. Broca’s aphasia</span><span>D. Wernicke’s aphasia</span><span>E. conduction aphasia</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Conduction aphasia. Repetition fails with fluent speech and intact comprehension: arcuate damage disconnects Broca's and Wernicke's areas (p41). AC74 reworded the stem.</p>
+    <p><b>2. A</b> Superior longitudinal fasciculus. Conduction aphasia is arcuate damage (p41), shown as the superior longitudinal bundle (p40). AC75 printed it as superior fasciculus.</p>
+    <p><b>3. B</b> Global aphasia. Both speaking and comprehension fail (p41). Recall note: the key marks Broca over the speaking problem and Wernicke over comprehension, i.e. global.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 15 of 21</span><span><b>Pages 42–45</b> · p. 16</span></div>
+  <h1>Primary motor, premotor and somatosensory cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="06-cerebral-cortex-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="06-cerebral-cortex-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="06-cerebral-cortex-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="06-cerebral-cortex-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Motor areas <small>p43</small></h2>
+      <ul>
+        <li>Primary motor area <span class="k">BA4</span> is the precentral gyrus, for simple movement of the contralateral side.</li>
+        <li>Premotor area <span class="k">BA6</span> lies immediately rostral to BA4.</li>
+        <li>It stores the motor program and plans complex tasks that involve more joints.</li>
+      </ul>
+      <h2>Somatosensory areas <small>p44</small></h2>
+      <ul>
+        <li><span class="k">BA3,1,2</span> are the primary somatosensory areas.</li>
+        <li>They lie on the postcentral gyrus and the posterior paracentral lobule.</li>
+        <li>The motor side: precentral gyrus and anterior paracentral lobule.</li>
+      </ul>
+      <h2>Body maps <small>p45</small></h2>
+      <ul>
+        <li>Toes sit at the paracentral lobule; face, lips and tongue sit laterally.</li>
+        <li>Hand and face take large areas in the drawings.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the key concept of motor homunculus from the cortical map? <span class="src">AC79</span>
+        <div class="opts"><span>A. Follows brain hierarchy in mammals</span><span>B. Strong connection fibers exist within the homunculus</span><span>C. Fine motor control occupies a larger area in the motor homunculus</span><span>D. Myelogenesis in this area develops after the supplementary motor cortex</span><span>E. The histology of cortical layers is thicker than that of sensory homunculus</span></div></li>
+      <li>Which Brodmann area is the premotor area, and where does it lie? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Large hand and face areas in the drawing (p45) fit fine motor control getting more cortex (the link is not in the handout).</p>
+    <p><b>2.</b> BA6, immediately rostral to BA4. The slide also calls it the motor program store (p43). The slide types BA4 as A4, a typo.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 16 of 21</span><span><b>Pages 46–48</b> · p. 17</span></div>
+  <h1>Frontal eye field and parietal association cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="06-cerebral-cortex-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="06-cerebral-cortex-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="06-cerebral-cortex-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Frontal eye field <small>p46</small></h2>
+      <ul>
+        <li><span class="k">BA8</span> is the frontal eye field, in the posterior part of the middle frontal gyrus, in front of BA6.</li>
+        <li>It controls voluntary horizontal conjugate eye movement and projects to CN III, IV and VI nuclei.</li>
+      </ul>
+      <h2>Parietal areas <small>p47</small></h2>
+      <ul>
+        <li>Primary somatosensory area: postcentral gyrus.</li>
+        <li>Somatosensory association area: <span class="k">superior parietal lobule</span> (BA5,7).</li>
+        <li>Language area: inferior parietal lobule (supramarginal and angular gyri).</li>
+      </ul>
+      <h2>From touch to object knowledge <small>p48</small></h2>
+      <ul>
+        <li>BA3,1,2 carry size, shape, texture and proprioception.</li>
+        <li><span class="k">BA5</span> integrates sensory information and matches it with past experience.</li>
+        <li>BA7 adds visual input to BA5 output, then feeds motor areas BA6,4.</li>
+        <li>Failure of this recognition is <span class="k">astereognosis</span> (stereognosis means form plus knowing).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man cannot identify an object with his left hand when his eyes are closed. The test shows astereognosis and agraphesthesia. But when he looks at the object with his eyes open, he can name the object fluently and tell its function. Where is the cortex’s lesion? <span class="src">AC76 · AC77 · AC78</span>
+        <div class="opts"><span>A. Primary visual</span><span>B. Secondary visual</span><span>C. Inferior temporal</span><span>D. Primary somatosensory</span><span>E. Secondary somatosensory</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Secondary somatosensory. Unaided identification fails while vision works: the association step BA5,7 after BA3,1,2 is hit (p48).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 17 of 21</span><span><b>Pages 49–52</b> · p. 18</span></div>
+  <h1>Functional map of the cortex and the prefrontal cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="06-cerebral-cortex-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="06-cerebral-cortex-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="06-cerebral-cortex-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="06-cerebral-cortex-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Functional regions map <small>p49</small></h2>
+      <ul>
+        <li>Primary areas: motor 4; somatosensory 3,1,2 (touch, pain, temperature); visual 17; auditory 41,42.</li>
+        <li>Association areas: motor 6; somatosensory 5,7; visual 18,19; auditory 22.</li>
+        <li><span class="k">Wernicke area</span> is 22: recognition of spoken and written language.</li>
+      </ul>
+      <h2>Heteromodal cortex <small>p50</small></h2>
+      <ul>
+        <li>Higher order: prefrontal cortex, and parietal with temporal heteromodal cortex.</li>
+      </ul>
+      <h2>Prefrontal cortex <small>p51–52</small></h2>
+      <ul>
+        <li>It is BA 9,10,11,12 in the <span class="k">rostral frontal lobe</span>.</li>
+        <li>It receives large input from occipital, parietal, temporal lobes and thalamus.</li>
+        <li>It serves abstract thinking, mood, judgment, personality and social behaviour.</li>
+        <li>Phineas T Gage (1848) illustrates prefrontal injury.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac69-s41.jpg" alt="Spot 41"><b>Spot</b></span>A: Identify this area (cortex) <span class="src">AC69 · Spot 41</span></li>
+      <li class="spotq">B: Identify this area (cortex) <span class="src">AC69 · Spot 41</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Prefrontal cortex. BA 9,10,11,12 at the rostral frontal lobe (p51). Revise: pages 51–52.</p>
+    <p><b>2.</b> Premotor cortex. BA6, the motor association area (p43, p49). Revise: pages 43, 49.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 18 of 21</span><span><b>Pages 53–54</b> · p. 19</span></div>
+  <h1>Frontotemporal dementia and prefrontal divisions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="53"><img src="06-cerebral-cortex-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="06-cerebral-cortex-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Frontotemporal dementia (FTD) <small>p53</small></h2>
+      <ul>
+        <li><span class="k">Severe atrophy</span> of the frontal and temporal lobes, seen on MRI.</li>
+      </ul>
+      <h2>Prefrontal divisions <small>p54</small></h2>
+      <ul>
+        <li>Orbitobasal: inhibition and <span class="k">social control</span>; dysfunction gives impulsive (reckless) and antisocial behaviour.</li>
+        <li>Dorsolateral: attention; generating words, designs and ideas; dysfunction gives poor attention, poor organisation, planning and word or design generation.</li>
+        <li>Medial frontal: motivation; dysfunction gives <span class="k">apathy</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which neurological symptom is present in a prefrontal cortex lesion? <span class="src">AC77</span>
+        <div class="opts"><span>A. Agnosia</span><span>B. Aphasia</span><span>C. Apathy</span><span>D. Neglect syndrome</span><span>E. Alexia without agraphia</span></div></li>
+      <li>A 19-year-old man was admitted due to motorcycle accident. MRI investigations revealed brain lesions. After surviving, the man had impulsive behaviors and started to state sexual remarks publicly. Which brain area is most likely affected? <span class="src">AC78</span>
+        <div class="opts"><span>A. Frontal</span><span>B. Parietal</span><span>C. Temporal</span><span>D. Occipital</span><span>E. Insular</span></div></li>
+      <li>Which two lobes show severe atrophy in frontotemporal dementia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Apathy. Medial frontal dysfunction gives apathy (p54); agnosia, aphasia and neglect point to other lobes.</p>
+    <p><b>2. A</b> Frontal. Impulsive, antisocial behaviour is orbitobasal prefrontal dysfunction (p54).</p>
+    <p><b>3.</b> Frontal and temporal lobes. Both show severe atrophy (p53).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 19 of 21</span><span><b>Pages 55–56</b> · p. 20</span></div>
+  <h1>Inferior parietal language area, Gerstmann syndrome and insula</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="06-cerebral-cortex-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="06-cerebral-cortex-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Inferior parietal language area <small>p55</small></h2>
+      <ul>
+        <li>Inferior parietal lobule of the dominant hemisphere: A40 <span class="k">supramarginal gyrus</span> and A39 angular gyrus.</li>
+        <li>It associates visual, auditory and tactile information before passing it to Wernicke's and Broca's areas.</li>
+        <li>It supports language comprehension from visual input and from somatosensory input (Braille letters).</li>
+      </ul>
+      <h2>Damage <small>p55</small></h2>
+      <ul>
+        <li><span class="k">Gerstmann's syndrome</span>: alexia, agraphia, acalculia.</li>
+        <li>Also allocheiria (right-left disorientation) and <span class="k">finger agnosia</span>.</li>
+      </ul>
+      <h2>Insular cortex <small>p56</small></h2>
+      <ul>
+        <li>Anterior part: cortical center for pain.</li>
+        <li>Central region: language and limbic function.</li>
+        <li>Posterior part: emotional response of pain evaluation.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the name of cortical area that is involved language function and is larger in the left (dominant) hemisphere than the right one providing a clear example of hemisphere asymmetry? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Angular gyrus</span><span>B. Pars triangularis</span><span>C. Pars opercularis</span><span>D. Planum terminale</span><span>E. Primary auditory cortex</span></div></li>
+      <li>A male patient has developed Gerstmann syndrome and global aphasia. Which part of brain is most likely to be affected? <span class="src">AC75</span>
+        <div class="opts"><span>A. Orbitofrontal cortex</span><span>B. Superior Parietal gyrus</span><span>C. Inferior Parietal gyrus</span><span>D. Inferior Temporal gyrus</span><span>E. Parahippocampal gyrus</span></div></li>
+      <li>Which part of the insular cortex is the cortical center for pain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Angular gyrus. It is a dominant-hemisphere language area (p55). Recall note: the textbook asymmetry example is the planum temporale (D, not in the handout).</p>
+    <p><b>2. C</b> Inferior Parietal gyrus. Gerstmann syndrome follows damage to the dominant inferior parietal lobule (p55).</p>
+    <p><b>3.</b> Anterior part. The slide gives the anterior insula as the cortical center for pain (p56).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 20 of 21</span><span><b>Pages 57–59</b> · p. 21</span></div>
+  <h1>Cortical transmitters: amino acids, serotonin and SSRIs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="57"><img src="06-cerebral-cortex-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="06-cerebral-cortex-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="06-cerebral-cortex-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cortical amino acid transmitters <small>p57</small></h2>
+      <ul>
+        <li>Inhibitory: <span class="k">GABA</span> (γ-aminobutyric acid), from inhibitory granule cells.</li>
+        <li>Excitatory, most common: <span class="k">glutamate</span> and aspartate, from terminals of pyramidal and excitatory granule cells.</li>
+      </ul>
+      <h2>Serotonin <small>p58</small></h2>
+      <ul>
+        <li>It comes from the <span class="k">midbrain raphe nuclei</span>.</li>
+        <li>Terminals in layers III and IV (thalamic input) modulate sensory processing.</li>
+        <li>Regulates mood, appetite, sleep, learning and memory, motor activity.</li>
+      </ul>
+      <h2>SSRIs <small>p59</small></h2>
+      <ul>
+        <li>SSRIs (selective serotonin reuptake inhibitors) treat depression and anxiety disorders.</li>
+        <li>They inhibit {reuptake} of serotonin into the <span class="k">presynaptic terminal</span>.</li>
+        <li>Serotonin then rises in the <span class="k">synaptic cleft</span> and binds the postsynaptic receptor.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which are the most common excitatory neurotransmitters in the cortex? <span class="src">Check</span></li>
+      <li>How do SSRIs raise serotonin in the synaptic cleft? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S2E12 “Distractions” (Serotonin syndrome): the team struggles to diagnose a teen, Adam, suffering from spasms, as severe burns after an accident make most of their usual diagnostic tests impossible.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Glutamate and aspartate. The slide lists them as the most common excitatory transmitters (p57).</p>
+    <p><b>2.</b> They block reuptake into the presynaptic terminal. That leaves more serotonin in the cleft for postsynaptic receptors (p59).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Topic 21 of 21</span><span><b>Pages 60–63</b> · p. 22</span></div>
+  <h1>Acetylcholine and dopamine systems</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="06-cerebral-cortex-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="06-cerebral-cortex-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="06-cerebral-cortex-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="06-cerebral-cortex-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Acetylcholine <small>p60–61</small></h2>
+      <ul>
+        <li>It comes from the <span class="k">nucleus basalis of Meynert</span> of the basal forebrain.</li>
+        <li>It supports cortically mediated learning and memory.</li>
+        <li>Cholinesterase inhibitors treat learning and memory deficits in dementia by blocking <span class="k">⟨acetylcholinesterase⟩</span> (AChE), so ACh rises and acts longer.</li>
+      </ul>
+      <h2>Dopamine <small>p62–63</small></h2>
+      <ul>
+        <li>It comes from the substantia nigra and the ventral tegmental area (VTA).</li>
+        <li>It serves normal motor function, reward (motivation), euphoria and cognitive function.</li>
+        <li>Parkinson disease (PD) from low DA is treated three ways:<ul><li>Replenish DA with <span class="k">levodopa</span></li><li>Prevent breakdown with a <span class="k">⟨monoamine oxidase⟩</span> inhibitor</li><li>Mimic DA with a DA agonist</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the three drug strategies for Parkinson disease caused by low dopamine. <span class="src">Check</span></li>
+      <li>Which basal forebrain nucleus supplies cortical acetylcholine, and what does it support? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S7E13 “Don't Deceive Me (Please Don't Go)” (Alzheimer's disease): Derek starts his Alzheimer's clinical trial, with Meredith as his assistant.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Replenish DA with levodopa; block breakdown with an MAO inhibitor; mimic DA with a DA agonist. These are the slide's three strategies (p63).</p>
+    <p><b>2.</b> Nucleus basalis of Meynert; learning and memory. It is the basal forebrain source of cortical ACh (p60).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Summary 1 of 2</span><span><b>Pages 2–25</b> · p. 23</span></div>
+  <h1>Summary 1: surface anatomy, limbic lobe and fibres</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Landmarks <small>p2–12</small></h2>
+      <ul>
+        <li>The <span class="k">central sulcus</span> separates the precentral gyrus from the postcentral gyrus.</li>
+        <li>The <span class="k">insula</span> lies under the opercular part of the frontal lobe and the superior temporal gyrus.</li>
+        <li>Medial landmarks: calcarine fissure, parieto-occipital sulcus, cingulate sulcus, callosal sulcus.</li>
+      </ul>
+      <h2>Limbic lobe and classes <small>p13–18</small></h2>
+      <ul>
+        <li>Limbic functions spell HOME: <span class="k">homeostasis</span>, olfaction, memory, emotion.</li>
+        <li>Cortex is primary, unimodal association or <span class="k">heteromodal association</span>.</li>
+        <li>There are 52 Brodmann areas by cytoarchitecture.</li>
+      </ul>
+      <h2>Fibres <small>p19–25</small></h2>
+      <ul>
+        <li>Commissural fibres: corpus callosum, anterior commissure, posterior commissure.</li>
+        <li>Association fibres stay in one hemisphere; the <span class="k">arcuate fasciculus</span> links Broca's and Wernicke's areas.</li>
+        <li>Projection fibres run to the thalamus, basal ganglia, brainstem and spinal cord.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which two commissures link the temporal lobes and the pretectal nuclei? <span class="src">Check</span></li>
+      <li>Think: A lesion cuts the arcuate fasciculus. Which two cortical areas lose their link? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Anterior commissure; posterior commissure. The anterior links the temporal lobes (p22) and the posterior links the pretectal nuclei (p22).</p>
+    <p><b>2.</b> Broca's and Wernicke's areas. The arcuate fasciculus connects them (p23).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Cerebral cortex · Summary 2 of 2</span><span><b>Pages 26–63</b> · p. 24</span></div>
+  <h1>Summary 2: cortical areas and cortical transmitters</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Sensory, language and motor areas <small>p26–48</small></h2>
+      <ul>
+        <li><span class="k">BA17</span> is primary visual cortex and BA41,42 is primary auditory cortex.</li>
+        <li>Wernicke's area is posterior superior temporal gyrus; Broca's area is BA45,44.</li>
+        <li>BA4 is primary motor, BA6 premotor, BA3,1,2 primary somatosensory, and <span class="k">BA8</span> the frontal eye field.</li>
+        <li>Motor aphasia is Broca's area, sensory aphasia is Wernicke's area, and <span class="k">conduction aphasia</span> is the arcuate fasciculus.</li>
+      </ul>
+      <h2>Frontal and parietal syndromes <small>p49–56</small></h2>
+      <ul>
+        <li>Orbitobasal damage gives impulsivity, dorsolateral gives poor planning, medial frontal gives <span class="k">apathy</span>.</li>
+        <li>Inferior parietal damage in the dominant hemisphere gives Gerstmann's syndrome.</li>
+      </ul>
+      <h2>Transmitters <small>p57–63</small></h2>
+      <ul>
+        <li>GABA is inhibitory; glutamate and aspartate are the main excitatory ones.</li>
+        <li>Serotonin from the raphe nuclei; SSRIs block reuptake.</li>
+        <li>ACh from the nucleus basalis; dopamine from the substantia nigra and VTA.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which MCA division infarct causes motor aphasia, and what is spared? <span class="src">Check</span></li>
+      <li>Think: Why can a patient with conduction aphasia understand but not repeat? <span class="src">Check</span></li>
+      <li>Quiz: Which prefrontal division is linked to apathy, and what does it do normally? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The superior division; comprehension. Broca's area is hit with impaired fluency and normal comprehension (p39).</p>
+    <p><b>2.</b> Wernicke's area still works, but the arcuate fasciculus no longer carries it to Broca's area. Comprehension is normal and repetition fails (p41).</p>
+    <p><b>3.</b> Medial frontal; motivation. The table pairs medial frontal with motivation and apathy (p54).</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Cerebral cortex · Spot review</span><span><b>Pages 2–56</b> · p. 25</span></div>
+  <h1>Spot review (1 of 3)</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Asked in more than one year <small>p. 8–55</small></h2>
+      <ul>
+        <li>Broca's area: AC69, AC70, AC77, AC78, AC79 and AC80. Revise: page 36.</li>
+        <li>Wernicke's area: AC69, AC73, AC76, AC78 and AC79. Revise: page 35.</li>
+        <li>Angular gyrus: AC70, AC78 and AC80. Revise: pages 47, 55.</li>
+        <li>Supramarginal gyrus: AC69, AC73, AC77 and AC79. Revise: pages 8, 47.</li>
+        <li>Superior parietal lobule: AC70 and AC77. Revise: page 47.</li>
+        <li>Frontal eye field: AC80 and AC81. Revise: page 46.</li>
+        <li>Prefrontal cortex: AC69 and AC70. Revise: pages 51–52.</li>
+        <li>Anterior paracentral lobule: AC69 and AC70. Revise: pages 44–45.</li>
+        <li>Primary auditory cortex (transverse temporal gyrus): AC73 and AC80. Revise: page 33.</li>
+        <li>Corpus callosum parts: AC69, AC78 and AC81. Revise: pages 13, 20–21.</li>
+      </ul>
+      <h2>Stations that did not fit on their topic page <small>p. 2–56</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac76-s11.jpg" alt="Spot 11"><b>Spot</b></span>Identify structure A (area) <span class="src">AC76 · Spot 11</span></li>
+      <li class="spotq">Identify structure B <span class="src">AC76 · Spot 11</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac77-s39.jpg" alt="Spot 39"><b>Spot</b></span>Identify area A ( pink pin ) <span class="src">AC77 · Spot 39</span></li>
+      <li class="spotq">Identify area B ( yellow pin ) <span class="src">AC77 · Spot 39</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac77-s40.jpg" alt="Spot 40"><b>Spot</b></span>Identify area A ( blue pin ) <span class="src">AC77 · Spot 40</span></li>
+      <li class="spotq">Identify lobe B ( purple pin ) <span class="src">AC77 · Spot 40</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac78-s26.jpg" alt="Spot 26"><b>Spot</b></span>Identify gyrus A <span class="src">AC78 · Spot 26</span></li>
+      <li class="spotq">Identify area B <span class="src">AC78 · Spot 26</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac78-s27.jpg" alt="Spot 27"><b>Spot</b></span>Identify area A <span class="src">AC78 · Spot 27</span></li>
+      <li class="spotq">Identify gyrus B <span class="src">AC78 · Spot 27</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac78-s28.jpg" alt="Spot 28"><b>Spot</b></span>Identify structure A (be specific) <span class="src">AC78 · Spot 28</span></li>
+      <li class="spotq">Identify gyrus B <span class="src">AC78 · Spot 28</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac79-s25.jpg" alt="Spot 25"><b>Spot</b></span>25.1 Which of the following choice is supramarginal cortex? <span class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></span> <span class="src">AC79 · Spot 25</span></li>
+      <li class="spotq">25.2 Which of the following choice is Broca’s area? <span class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></span> <span class="src">AC79 · Spot 25</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac80-s25.jpg" alt="Spot 25"><b>Spot</b></span>49. If the patient has expressive aphasia, where is the lesion? (use red text as a choice) <span class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></span> <span class="src">AC80 · Spot 25</span></li>
+      <li class="spotq">50. Identify angular gyrus (use black text as a choice) <span class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></span> <span class="src">AC80 · Spot 25</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Wernicke's area (BA22). Posterior superior temporal gyrus. Revise: page 35.</p>
+    <p><b>2.</b> Arcuate fasciculus (superior longitudinal fasciculus). It links Broca's and Wernicke's areas. Revise: pages 23, 40–41.</p>
+    <p><b>3.</b> Broca's area. Inferior frontal gyrus, BA45,44. Revise: page 36.</p>
+    <p><b>4.</b> Parahippocampal gyrus. A limbic gyrus ending at the uncus. Revise: pages 13–15.</p>
+    <p><b>5.</b> Supramarginal gyrus. Part of the inferior parietal lobule. Revise: pages 8, 47.</p>
+    <p><b>6.</b> Superior parietal lobule. The somatosensory association area. Revise: page 47.</p>
+    <p><b>7.</b> Postcentral gyrus. It carries the primary somatosensory areas. Revise: pages 44, 47.</p>
+    <p><b>8.</b> Auditory association area (BA22). On the superior temporal gyrus. Revise: page 35.</p>
+    <p><b>9.</b> Wernicke's area. Posterior superior temporal gyrus. Revise: page 35.</p>
+    <p><b>10.</b> Angular gyrus. Part of the inferior parietal language area. Revise: pages 47, 55.</p>
+    <p><b>11.</b> Rostrum of the corpus callosum. The anterior end of the callosal diagram. Revise: pages 20–21.</p>
+    <p><b>12.</b> Parahippocampal gyrus, beside the midbrain (p10). Recall note: key says gyrus rectus. Revise: pages 9–10.</p>
+    <p><b>13. C</b> Supramarginal gyrus, in the inferior parietal lobule. Revise: pages 8, 47.</p>
+    <p><b>14. B</b> Broca's area is BA45,44 in the inferior frontal gyrus. Revise: page 36.</p>
+    <p><b>15. b</b> B. Expressive aphasia is Broca's area (p39). Revise: pages 36, 39.</p>
+    <p><b>16. e</b> E. The angular gyrus sits in the inferior parietal lobule. Revise: pages 47, 55.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Cerebral cortex · Spot review</span><span><b>Pages 2–56</b> · p. 26</span></div>
+  <h1>Spot review (2 of 3)</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Stations that did not fit on their topic page <small>p. 2–56</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac81-s38.jpg" alt="Spot 38"><b>Spot</b></span>Identify structure A. <span class="opts"><span>a. Forceps major</span><span>b. Forceps minor</span><span>c. Splenium of corpus callosum</span><span>d. Genu of corpus callosum</span></span> <span class="src">AC81 · Spot 38</span></li>
+      <li class="spotq">Identify structure B <span class="opts"><span>a. Forceps major</span><span>b. Forceps minor</span><span>c. Splenium of corpus callosum</span><span>d. Genu of corpus callosum</span></span> <span class="src">AC81 · Spot 38</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac81-s26.jpg" alt="Spot 26"><b>Spot</b></span>Lesion at structure A will cause which of the following? (modified choice) <span class="opts"><span>a. Inability to name the object on the right hand aloud</span><span>b. Left visual field defect</span><span>c. Inability to name the object on the left hand aloud</span><span>d. Astereognosis of the left hand</span><span>e. Astereognosis of both hands</span></span> <span class="src">AC81 · Spot 26</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac80-s06.jpg" alt="Spot 6"><b>Spot</b></span>11. Which of the following is primary auditory cortex? <span class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></span> <span class="src">AC80 · Spot 6</span></li>
+      <li class="spotq">12. Which of the following does primary auditory cortex project to? <span class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></span> <span class="src">AC80 · Spot 6</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac69-s40.jpg" alt="Spot 40"><b>Spot</b></span>A: Identify this area (cortex) <span class="src">AC69 · Spot 40</span></li>
+      <li class="spotq">B: Identify this area (cortex) <span class="src">AC69 · Spot 40</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac78-s25.jpg" alt="Spot 25"><b>Spot</b></span>A. What is gyrus A? <span class="src">AC78 · Spot 25</span></li>
+      <li class="spotq">B. What is area B? <span class="src">AC78 · Spot 25</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac80-s39.jpg" alt="Spot 39"><b>Spot</b></span>77. Identify structure A <span class="opts"><span>a. Left frontal eye field</span><span>b. Left occipital lobe</span><span>c. Right frontal eye field</span><span>d. Right occipital lobe</span><span>e. Left Broca’s area</span></span> <span class="src">AC80 · Spot 39 · also AC81</span></li>
+      <li class="spotq">78. Lesion at structure A will cause which of the following? <span class="opts"><span>a. Eye deviation to the left</span><span>b. Eye deviation to the right</span><span>c. Eye elevation both side</span><span>d. Eye depression both side</span><span>e. Normal eye both side</span></span> <span class="src">AC80 · Spot 39 · also AC81</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac80-s04.jpg" alt="Spot 4"><b>Spot</b></span>7. Which of the following is primary somatosensory area <span class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></span> <span class="src">AC80 · Spot 4</span></li>
+      <li class="spotq">8. Which of the following is somatosensory association area <span class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></span> <span class="src">AC80 · Spot 4</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. a</b> Forceps major. The posterior callosal fibres at the splenium go to the occipital lobe (p21). Revise: page 21.</p>
+    <p><b>2. d</b> Genu of corpus callosum. The genu is the anterior bend, with forceps minor toward the frontal lobe (p21). Revise: page 21.</p>
+    <p><b>3. c</b> The callosum shares information between hemispheres (p20); the left-hand naming effect is not in the handout. Revise: page 20.</p>
+    <p><b>4. c</b> C, the transverse temporal gyrus. Primary auditory cortex lies in Heschl's gyri within the lateral fissure (p33). Revise: page 33.</p>
+    <p><b>5. d</b> D, the auditory association cortex. Primary auditory cortex feeds BA22 association cortex (p35, p16). Revise: pages 33, 35.</p>
+    <p><b>6.</b> Broca's area. BA45,44 in the inferior frontal gyrus form the motor speech area (p36). Revise: pages 36–37.</p>
+    <p><b>7.</b> Wernicke's area. Posterior superior temporal gyrus, BA22 (p35). Revise: pages 35, 37.</p>
+    <p><b>8.</b> Inferior frontal gyrus. Pars opercularis and pars triangularis hold Broca's area (p36). Revise: page 36.</p>
+    <p><b>9.</b> Broca's area. BA45,44, the motor speech area (p36). Revise: pages 36–37.</p>
+    <p><b>10. a</b> Left frontal eye field. BA8 in the posterior middle frontal gyrus controls voluntary eye movement (p46). Revise: page 46.</p>
+    <p><b>11. a</b> Eye deviation to the left. A destroyed frontal eye field lets the eyes drift toward the lesion side (not in the handout). Revise: page 46.</p>
+    <p><b>12. b</b> B, the postcentral gyrus. The primary somatosensory area is the postcentral gyrus (p47). Revise: page 47.</p>
+    <p><b>13. c</b> C, the superior parietal lobule. It is the somatosensory association area (p47). Revise: page 47.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Cerebral cortex · Spot review</span><span><b>Pages 2–56</b> · p. 27</span></div>
+  <h1>Spot review (3 of 3)</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Stations that did not fit on their topic page <small>p. 2–56</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac75-x04.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot (number not printed)</span></li>
+      <li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot (number not printed)</span></li>
+      <li class="spotq first"><span class="spot"><img src="06-cerebral-cortex-handoutPM-slides/spot-ac81-s27.jpg" alt="Spot 27"><b>Spot</b></span>53. Which of the following is unimodal association cortex? <span class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></span> <span class="src">AC81 · Spot 27</span></li>
+      <li class="spotq">54. Which is a thalamic relay nucleus of structure A (modified question) <span class="opts"><span>a. Ventral anterior nucleus</span><span>b. Ventral posteromedial nucleus</span><span>c. Ventral posterolateral nucleus</span><span>d. Medial geniculate nucleus</span><span>e. Lateral geniculate nucleus</span></span> <span class="src">AC81 · Spot 27</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Inferior frontal gyrus. It is labelled on the lateral surface (p8) and holds Broca's area (p36). Revise: pages 8, 36.</p>
+    <p><b>2.</b> Inferior horn of the lateral ventricle. Its tip is labelled on the frontal section (p2); the ventricles are taught in lecture 07. Revise: page 2.</p>
+    <p><b>3. c</b> C sits on the superior temporal gyrus: auditory association area BA22, a unimodal association cortex (p16, p35). Revise: pages 16, 35.</p>
+    <p><b>4. a</b> Ventral anterior nucleus, per the key (not in the handout); thalamic relay nuclei are taught in lecture 23.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

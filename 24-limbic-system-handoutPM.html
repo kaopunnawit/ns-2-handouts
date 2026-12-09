@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Limbic system · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Limbic system</h1>
+  <p class="meta">Professor Vilai Chentanez · Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026APR08 Limbic system.pdf (64 pages, PDF page numbering used)</p>
+  <p class="meta">20 topics · 22 past-paper items and 24 spot stations from AC67–AC81 · 2 summary pages · 3 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/24-limbic-system-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h4m3 0h1m1 0h1m2 0h3m4 0h1m1 0h7m-37 1h1m5 0h1m2 0h3m1 0h1m1 0h1m1 0h2m2 0h2m4 0h1m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m2 0h2m3 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h4m1 0h1m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h1m2 0h4m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h2m2 0h3m1 0h1m1 0h2m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m1 0h1m3 0h2m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m-29 1h1m1 0h5m4 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h5m-35 1h2m3 0h1m1 0h2m1 0h1m1 0h4m1 0h2m2 0h3m4 0h1m2 0h1m1 0h1m1 0h1m-34 1h1m2 0h2m2 0h1m1 0h6m8 0h4m3 0h5m-35 1h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m4 0h2m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m-36 1h1m2 0h4m4 0h6m1 0h1m3 0h5m1 0h2m1 0h1m1 0h3m-37 1h2m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m-32 1h6m4 0h3m1 0h1m1 0h2m2 0h1m1 0h2m3 0h3m2 0h1m-37 1h5m4 0h1m1 0h2m2 0h2m2 0h1m1 0h1m4 0h1m1 0h5m2 0h1m-36 1h2m1 0h1m1 0h2m2 0h1m4 0h2m2 0h1m2 0h2m1 0h2m2 0h3m1 0h1m1 0h2m-35 1h1m1 0h2m2 0h1m1 0h9m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1m-36 1h3m1 0h3m4 0h3m4 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m-37 1h2m3 0h1m4 0h1m2 0h1m2 0h1m1 0h1m1 0h2m4 0h2m1 0h5m2 0h1m-31 1h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m2 0h2m2 0h2m1 0h3m-35 1h1m4 0h1m6 0h1m1 0h1m1 0h5m2 0h1m1 0h2m1 0h1m4 0h1m-34 1h1m3 0h3m2 0h1m2 0h1m2 0h3m3 0h2m3 0h3m1 0h4m2 0h1m-34 1h3m3 0h2m1 0h3m1 0h7m1 0h1m1 0h4m1 0h2m2 0h1m-35 1h1m1 0h4m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m3 0h6m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h4m3 0h3m1 0h1m2 0h2m2 0h3m2 0h1m4 0h1m2 0h1m2 0h1m-35 1h1m2 0h1m1 0h2m2 0h1m2 0h5m1 0h1m2 0h1m2 0h1m1 0h4m1 0h1m3 0h2m-37 1h1m2 0h1m1 0h1m3 0h1m3 0h3m4 0h4m5 0h1m2 0h1m2 0h1m-36 1h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m4 0h4m1 0h8m-27 1h1m1 0h2m4 0h1m1 0h3m2 0h1m1 0h1m2 0h1m3 0h2m1 0h1m-36 1h7m3 0h1m2 0h3m2 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m5 0h3m2 0h3m1 0h1m4 0h1m3 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m2 0h3m1 0h1m1 0h9m1 0h3m-37 1h1m1 0h3m1 0h1m1 0h5m2 0h3m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m2 0h1m2 0h1m4 0h1m2 0h3m1 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m4 0h2m3 0h1m1 0h1m2 0h2m1 0h1m3 0h2m2 0h1m3 0h1m-37 1h7m1 0h4m5 0h1m1 0h1m4 0h3m2 0h2m1 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Limbic lobe, its functions and its eight parts</td><td>2–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Parahippocampal gyrus and its neighbouring gyri</td><td>5–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Hippocampus and the three parts of the hippocampal formation</td><td>9–11</td><td>4</td></tr>
+    <tr><td>4</td><td>Mamillary body, thalamic tubercle and the four limbic pathways</td><td>12–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Hippocampal formation in dissected specimens</td><td>16–18</td><td>6</td></tr>
+    <tr><td>6</td><td>Layers of the hippocampus, CA fields and the dentate gyrus</td><td>19–22</td><td>7</td></tr>
+    <tr><td>7</td><td>Long-term potentiation as a memory mechanism</td><td>23–24</td><td>8</td></tr>
+    <tr><td>8</td><td>Afferent connections of the hippocampal formation</td><td>25–27</td><td>9</td></tr>
+    <tr><td>9</td><td>Hippocampal efferents through the fornix and hippocampal function</td><td>28–31</td><td>10</td></tr>
+    <tr><td>10</td><td>Amygdaloid body: position and its three nuclear groups</td><td>32–34</td><td>11</td></tr>
+    <tr><td>11</td><td>Amygdala efferents: the stria terminalis route</td><td>35–37</td><td>12</td></tr>
+    <tr><td>12</td><td>Other amygdala efferents and amygdala function</td><td>38–40</td><td>13</td></tr>
+    <tr><td>13</td><td>Septal area: position and connections</td><td>41–42</td><td>14</td></tr>
+    <tr><td>14</td><td>Septal area in reward and the nucleus accumbens</td><td>43–44</td><td>15</td></tr>
+    <tr><td>15</td><td>Habenula: connections and role in depression</td><td>45–46</td><td>16</td></tr>
+    <tr><td>16</td><td>Cingulate gyrus and mamillary body</td><td>47–48</td><td>17</td></tr>
+    <tr><td>17</td><td>Anterior thalamic nucleus and the circuit of Papez</td><td>49–52</td><td>18</td></tr>
+    <tr><td>18</td><td>Memory loss: anterograde amnesia and Alzheimer disease</td><td>53–56</td><td>19</td></tr>
+    <tr><td>19</td><td>Korsakoff syndrome, Klüver-Bucy syndrome and autism</td><td>57–59</td><td>20</td></tr>
+    <tr><td>20</td><td>Labelled sections: habenula, amygdala, accumbens and caudate</td><td>60–63</td><td>21</td></tr>
+    <tr><td></td><td>Summary 1 of 2</td><td>2–40</td><td>22</td></tr>
+    <tr><td></td><td>Summary 2 of 2</td><td>41–63</td><td>23</td></tr>
+    <tr><td></td><td>Spot review</td><td>15–63</td><td>24</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 1 of 20</span><span><b>Pages 2–4</b> · p. 2</span></div>
+  <h1>Limbic lobe, its functions and its eight parts</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="24-limbic-system-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="24-limbic-system-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="24-limbic-system-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Limbic lobe <small>p2</small></h2>
+<ul><li>Defined by <span class="k">Broca</span> in 1878 as a <span class="k">ring of gray matter</span> on the medial aspect of the hemisphere</li><li>Largest components: hippocampus, parahippocampal gyrus and cingulate gyrus</li></ul>
+<h2>Function <small>p3</small></h2>
+<ul><li>Concerned with <span class="k">visceral and motor responses</span> involved in defense and reproduction</li><li>Also involved in <span class="k">memory</span></li></ul>
+<h2>Components <small>p4</small></h2>
+<ul><li>Eight components: parahippocampal gyrus; hippocampal formation (hippocampus, dentate gyrus, subiculum); cingulate gyrus; amygdaloid nucleus; <span class="k">septal area</span>; mamillary body (hypothalamus); <span class="k">anterior thalamic nuclei</span>; <span class="k">habenular nucleus</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>List the eight components of the limbic system. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Parahippocampal gyrus, hippocampal formation, cingulate gyrus, amygdaloid nucleus, septal area, mamillary body, anterior thalamic nuclei, habenular nucleus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 2 of 20</span><span><b>Pages 5–8</b> · p. 3</span></div>
+  <h1>Parahippocampal gyrus and its neighbouring gyri</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="24-limbic-system-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="24-limbic-system-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="24-limbic-system-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="24-limbic-system-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Parahippocampal gyrus <small>p5</small></h2>
+<ul><li>The last gyrus of the <span class="k">temporal lobe</span></li><li>Continuous with the hippocampus</li><li>The hippocampus occupies the <span class="k">floor of the temporal horn</span> of the lateral ventricle</li></ul>
+<h2>Surfaces of the hemisphere <small>p6–7</small></h2>
+<ul><li>The lateral surface carries the superior, middle and inferior temporal gyri</li><li>On the inferior surface the inferior temporal gyrus, <span class="k">fusiform gyrus</span> and parahippocampal gyrus are labelled</li><li>The <span class="k">collateral sulcus</span> and rhinal sulcus are circled beside the parahippocampal gyrus</li></ul>
+<h2>Medial surface <small>p8</small></h2>
+<ul><li>The <span class="k">isthmus</span> (retrosplenial cortex) connects the cingulate and parahippocampal gyri</li><li>The uncus lies at the front of the parahippocampal gyrus</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which part of the lateral ventricle does the hippocampus occupy the floor of? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> The temporal (inferior) horn; the hippocampus is continuous with the parahippocampal gyrus, the last gyrus of the temporal lobe.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 3 of 20</span><span><b>Pages 9–11</b> · p. 4</span></div>
+  <h1>Hippocampus and the three parts of the hippocampal formation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="24-limbic-system-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="24-limbic-system-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="24-limbic-system-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Hippocampus <small>p9</small></h2>
+<ul><li>A dissected hippocampus is curved like a <span class="k">seahorse</span></li><li>The anterior thalamic tubercle (anterior thalamic nucleus) is labelled beside the hippocampus</li></ul>
+<h2>Hippocampal formation <small>p10–11</small></h2>
+<ul><li>Three parts: hippocampus (<span class="k">cornu ammonis</span>), <span class="k">dentate gyrus</span> and <span class="k">subiculum</span></li><li>On a coronal section they lie beside the inferior horn of the lateral ventricle and the fornix</li><li>The fimbria of the hippocampus and the alveus lie along the hippocampus next to the temporal horn</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Name the three parts of the hippocampal formation. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Hippocampus (cornu ammonis), dentate gyrus and subiculum.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 4 of 20</span><span><b>Pages 12–15</b> · p. 5</span></div>
+  <h1>Mamillary body, thalamic tubercle and the four limbic pathways</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="24-limbic-system-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="24-limbic-system-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="24-limbic-system-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="24-limbic-system-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Structures on the base of the brain <small>p12–13</small></h2>
+<ul><li>The mamillary body is seen on the <span class="k">ventral surface</span> of the brain</li><li>The anterior thalamic tubercle and the habenular nucleus are labelled on dissections with the hippocampus</li></ul>
+<h2>Pathways of the limbic system <small>p14–15</small></h2>
+<ul><li>Four pathways:<ul><li>Fornix</li><li><span class="k">Mamillothalamic fasciculus</span></li><li>Stria terminalis</li><li><span class="k">Stria medullaris thalami</span></li></ul></li><li>The habenular nucleus is labelled on a medial view with the pathways</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Name the four pathways of the limbic system. <span class="src">Check</span></li>
+<li>Which limbic structure belongs to the hypothalamus and is seen on the base of the brain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Fornix, mamillothalamic fasciculus, stria terminalis and stria medullaris thalami.</p>
+<p><b>2.</b> The mamillary body.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 5 of 20</span><span><b>Pages 16–18</b> · p. 6</span></div>
+  <h1>Hippocampal formation in dissected specimens</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="24-limbic-system-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="24-limbic-system-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="24-limbic-system-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Hippocampal output bundles <small>p16–17</small></h2>
+<ul><li>The <span class="k">fimbria</span> lies along the hippocampus and continues as the <span class="k">fornix</span></li><li>The stria terminalis is labelled beside the caudate nucleus and dorsal thalamus</li><li>The amygdala is labelled at the front end of the hippocampus</li></ul>
+<h2>Formation in section <small>p18</small></h2>
+<ul><li>Subiculum, dentate gyrus and hippocampus lie beside the <span class="k">inferior horn</span> of the lateral ventricle</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac78-s15.jpg" alt="Spot"><b>Spot</b></span>Identify structure A <span class="src">AC78 · Spot 15 · also AC76</span></li>
+<li class="spotq">Identify structure B <span class="src">AC78 · Spot 15 · also AC76</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Fornix, the pathway that continues from the fimbria of the hippocampus. Asked as AC76 station 4. Revise p. 16–18.</p>
+<p><b>2.</b> Hippocampus, beside the inferior horn of the lateral ventricle. Revise p. 16–18.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 6 of 20</span><span><b>Pages 19–22</b> · p. 7</span></div>
+  <h1>Layers of the hippocampus, CA fields and the dentate gyrus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="24-limbic-system-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="24-limbic-system-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="24-limbic-system-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="24-limbic-system-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Three layers of the hippocampus <small>p19</small></h2>
+<ul><li><span class="k">Molecular layer</span> lies in the middle and holds axons, <span class="k">Schaffer collaterals</span> and pyramidal cell dendrites</li><li><span class="k">Pyramidal cell layer</span> holds pyramidal cells; dendrites enter the <span class="k">molecular layer</span>, axons pass into the alveus and fimbria</li><li>Polymorphic layer: under the alveus; axons, dendrites, interneurons</li></ul>
+<h2>CA fields and pyramidal output <small>p20–21</small></h2>
+<ul><li>CA1 is next to the subiculum and <span class="k">CA3</span> next to the dentate gyrus</li><li>Pyramidal axon → alveus → fimbria → <span class="k">fornix</span></li><li>Its <span class="k">Schaffer collaterals</span> synapse on pyramidal cell dendrites</li></ul>
+<h2>Dentate gyrus <small>p22</small></h2>
+<ul><li>Layers: molecular, <span class="k">granular cell layer</span>, polymorphic</li><li>Granule cell axons are the <span class="k">mossy fibers</span>; they pass through the hilus</li><li>Mossy fibers synapse on pyramidal dendrites in CA3 and CA2</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of the following structures is located in the molecular layer of hippocampus? <span class="src">AC73 · AC75 · AC76</span><div class="opts"><span>A. Alveus</span><span>B. Fornix</span><span>C. Mossy fiber</span><span>D. Perforant fiber</span><span>E. Schaffer collateral</span></div></li>
+<li>Which of the following is an efferent fiber from the granular layer of dentate gyrus to synapse with pyramidal cell in hippocampus? <span class="src">AC77 · AC78 · AC81</span><div class="opts"><span>A. Schaffer collaterals</span><span>B. Fornix</span><span>C. Mossy fibers</span><span>D. Climbing fibers</span><span>E. Perforant column</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> Schaffer collaterals run in the molecular layer. Mossy fibers come from dentate granule cells; the alveus carries pyramidal axons out.</p>
+<p><b>2. C</b> Granule cell axons are mossy fibers, ending on CA3 and CA2 pyramidal dendrites. Schaffer collaterals come from pyramidal cells. AC81 reworded it; answer A there.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 7 of 20</span><span><b>Pages 23–24</b> · p. 8</span></div>
+  <h1>Long-term potentiation as a memory mechanism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="24-limbic-system-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="24-limbic-system-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Circuit and memory <small>p23</small></h2>
+<ul><li>The neuronal circuit of the hippocampal formation is the same in all mammals</li><li>It has been studied to find the cellular events of the rapid formation of new <span class="k">memories</span></li><li>One postulated mechanism is {long-term potentiation} (LTP)</li><li>LTP is a property of certain synapses, including those of the <span class="k">Schaffer collaterals</span> and the mossy fiber</li></ul>
+<h2>Definition of LTP <small>p24</small></h2>
+<ul><li>An increase in <span class="k">synaptic efficiency</span> that follows a few seconds of <span class="k">high frequency activity</span> of a presynaptic terminal</li><li>Fewer afferent impulses and less neurotransmitter are needed to depolarize the postsynaptic cell</li><li>The effect lasts for <span class="k">several days</span> and raises activity of the affected postsynaptic neurons</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>กระบวนการใดที่มีผลต่อการสร้างความจำ <span class="gloss">(Which process affects memory formation?)</span> <span class="src">AC67–71</span><div class="opts"><span>A. Lateral inhibition</span><span>B. LTP</span><span>C. Short-term potentiation</span><span>D. Nicotinic reaction</span><span>E. Muscarinic reaction</span></div></li>
+<li>What triggers LTP, and how long does its effect last? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> LTP is the postulated mechanism for rapid formation of new memories, at Schaffer collateral and mossy fiber synapses.</p>
+<p><b>2.</b> A few seconds of high-frequency activity of a presynaptic terminal; the effect lasts several days.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 8 of 20</span><span><b>Pages 25–27</b> · p. 9</span></div>
+  <h1>Afferent connections of the hippocampal formation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="24-limbic-system-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="24-limbic-system-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="24-limbic-system-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Main afferent source <small>p25</small></h2>
+<ul><li>The <span class="k">entorhinal area</span> is the rostral end of the parahippocampal gyrus</li><li>It brings all kinds of sensation into the formation through the subiculum</li><li>Next, the <span class="k">perforant fiber</span> carries them to the dentate gyrus</li><li>Then the mossy fiber carries them on to the hippocampus</li></ul>
+<h2>Fornix and fimbria <small>p26</small></h2>
+<ul><li>Carry afferent fibers from the contralateral hippocampus, the septal area and the basal cholinergic nuclei</li><li>The basal cholinergic nuclei sit in the <span class="k">substantia innominata</span> of Meynert</li><li>It lies dorsal to the anterior perforated substance and ventral to the anterior commissure</li></ul>
+<h2>Reciprocal connections of the substantia innominata (rat) <small>p27</small></h2>
+<ul><li>Bed nucleus of the stria terminalis, amygdala and striatum</li><li>Hypothalamus (lateral, anterior, posterior), medial preoptic area and ventral tegmental area</li><li>Caudal brainstem: dorsal raphe nucleus, parabrachial nucleus and nucleus of the solitary tract</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>What is the main area that send information to hippocampal formation? <span class="src">AC69 · AC67–71</span><div class="opts"><span>A. Uncus</span><span>B. Septal area</span><span>C. Entorhinal area</span><span>D. Mammillary body</span><span>E. Amygdaloid nucleus</span></div></li>
+<li>What are the efferent fibers from subiculum to dentate gyrus? <span class="src">AC79 · AC80</span><div class="opts"><span>A. Schaffer collaterals</span><span>B. Fornix</span><span>C. Mossy fibers</span><span>D. Climbing fibers</span><span>E. Perforant fibers</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> The entorhinal area brings all sensation in via the subiculum. The septal area sends afferents but is not the main source.</p>
+<p><b>2. E</b> Sensation passes subiculum → dentate gyrus by perforant fibers; mossy fibers then go dentate gyrus → hippocampus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 9 of 20</span><span><b>Pages 28–31</b> · p. 10</span></div>
+  <h1>Hippocampal efferents through the fornix and hippocampal function</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="24-limbic-system-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="24-limbic-system-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="24-limbic-system-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="24-limbic-system-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Fornix <small>p28–30</small></h2>
+<ul><li><span class="k">Precommissural fornix</span> (small) → septal area, anterior hypothalamus and substantia innominata</li><li><span class="k">Postcommissural fornix</span> (large) → mamillary body</li><li>Mamillary body → mamillothalamic fasciculus → anterior thalamic nucleus</li></ul>
+<h2>Function <small>p31</small></h2>
+<ul><li>Retains information in <span class="k">short term memory</span></li><li>Transfers it into <span class="k">long-term memory</span></li><li>Stored changes are believed to lie in the parieto-occipito-temporal and frontal association cortex</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac80-s11.jpg" alt="Spot"><b>Spot</b></span>21. Where does A originate from? <span class="src">AC80 · Spot 11</span>
+        <div class="opts"><span>a. Amygdala</span><span>b. Primary olfactory area</span><span>c. Septal area</span><span>d. Hippocampus</span><span>e. Habenula</span></div></li>
+<li class="spotq">22. Identify structure B <span class="src">AC80 · Spot 11</span>
+        <div class="opts"><span>a. Supraoptic nucleus</span><span>b. Hypothalamus</span><span>c. Subthalamic nucleus</span><span>d. Optic chiasm</span><span>e. Dorsal thalamus</span></div></li>
+<li>Where do the precommissural and the postcommissural fornix end? <span class="src">Check</span></li>
+<li>What does the hippocampal formation do for memory? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. d</b> Hippocampus. The fornix arises from the hippocampus. Revise p. 28–30.</p>
+<p><b>2. b</b> Hypothalamus, labelled medial and lateral on the sections. Revise p. 30.</p>
+<p><b>3.</b> Precommissural: septal area, anterior hypothalamus, substantia innominata. Postcommissural: mamillary body.</p>
+<p><b>4.</b> It retains information in short-term memory and transfers it into long-term memory.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 10 of 20</span><span><b>Pages 32–34</b> · p. 11</span></div>
+  <h1>Amygdaloid body: position and its three nuclear groups</h1>
+  <div class="slides">
+    <figure class="slide" data-page="32"><img src="24-limbic-system-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="24-limbic-system-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="24-limbic-system-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Position <small>p32</small></h2>
+<ul><li>Name from the Greek for an <span class="k">almond</span>-shaped mass, lying inside the uncus</li><li>Nuclear groups lie between the front of the temporal horn and the ventral surface of the lentiform nucleus, in front of the hippocampus</li></ul>
+<h2>Corticomedial group <small>p33</small></h2>
+<ul><li>Olfactory; <span class="k">poorly developed</span> in humans</li><li>Receives input from the olfactory bulb and is part of the lateral olfactory area</li></ul>
+<h2>Basolateral and central groups <small>p34</small></h2>
+<ul><li><span class="k">Basolateral group</span> (limbic): many neurons in the ventrolateral portion</li><li>Input from temporal, prefrontal and parietal association areas and the cingulate gyrus</li><li><span class="k">Central group</span>: few neurons</li><li>Input from brainstem visceral paths and from the <span class="k">basolateral group</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Name the three nuclear groups of the amygdala and the input of each. <span class="src">Check</span></li>
+<li>Which amygdaloid group is poorly developed in humans? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Corticomedial: olfactory bulb. Basolateral: association cortex and cingulate gyrus. Central: brainstem visceral paths and the basolateral group.</p>
+<p><b>2.</b> The corticomedial (olfactory) group.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 11 of 20</span><span><b>Pages 35–37</b> · p. 12</span></div>
+  <h1>Amygdala efferents: the stria terminalis route</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="24-limbic-system-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="24-limbic-system-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="24-limbic-system-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Amygdala to septal area and hypothalamus <small>p35</small></h2>
+<ul><li>Stria terminalis ends in the septal area and the <span class="k">anterior hypothalamus</span></li><li>Some fibers enter the <span class="k">medial forebrain bundle</span> and reach the dorsal vagus and solitary nuclei</li></ul>
+<h2>Onward routes <small>p36</small></h2>
+<ul><li>Septal area → stria medullaris thalami → habenular nucleus</li><li>Habenular nucleus → habenulointerpeduncular tract (fasciculus retroflexus) → interpeduncular nucleus</li><li>Interpeduncular nucleus → reticular formation → autonomic nuclei of the brainstem and spinal cord</li><li>Anterior hypothalamus → <span class="k">dorsal longitudinal fasciculus</span> (DLF) → autonomic nuclei</li></ul>
+<h2>Medial forebrain bundle <small>p37</small></h2>
+<ul><li>Amygdala → septal area by the stria terminalis</li><li>Medial forebrain bundle → raphe nuclei, reticular formation, and vagus and solitary nuclei</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which is an efferent fiber from Amygdala to septal area? <span class="src">AC69 · AC70 · AC71 · AC74 · AC67–71</span><div class="opts"><span>A. Fornix</span><span>B. Stria terminalis</span><span>C. Ventral tegmental tract</span><span>D. Median forebrain bundle</span><span>E. Stria medullaris thalami</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> The stria terminalis joins amygdala to septal area. The stria medullaris thalami runs septal area → habenula; the fornix is hippocampal. Shorter option lists appeared.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 12 of 20</span><span><b>Pages 38–40</b> · p. 13</span></div>
+  <h1>Other amygdala efferents and amygdala function</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="24-limbic-system-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="24-limbic-system-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="24-limbic-system-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Amygdala processing of an incoming stimulus</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart TD
+  CX["Cerebral cortex input"] --> BL["Basolateral group<br/>judges friendly or dangerous"]
+  BL --> CG["Central group"]
+  CG --> HY["Hypothalamic centers<br/>expression of emotion"]
+  HY --> RESP["Autonomic and<br/>motor response"]
+  MD["Medial dorsal<br/>thalamic nucleus"] --> OFC["Orbitofrontal cortex<br/>perception of emotion"]
+  LES["Bilateral amygdala lesion<br/>placid, no fear"] -.-> BL
+  class LES dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+<h2>Major output <small>p38</small></h2>
+<ul><li>The <span class="k">ventral amygdalofugal projection</span> is the major output and runs in the anterior perforated substance</li><li>Descending target: cardiovascular, respiratory and gastric control, tied to fear and stress-related behavior</li></ul>
+<h2>Other projections <small>p39</small></h2>
+<ul><li><span class="k">Amygdalocortical projection</span> → somatosensory cortex and nearby temporal lobe; thought to serve higher cognitive and motivational function</li><li><span class="k">Amygdalostriate projection</span> → neostriatum (caudate and putamen); integrates motor activity with emotional and motivational states</li></ul>
+<h2>Function <small>p40</small></h2>
+<ul><li>The corticomedial group responds to pleasant and unpleasant smells</li><li>The basolateral group judges input as friendly, unfriendly, frightening or dangerous</li><li>The hypothalamus produces the expression of emotion, whereas the orbitofrontal cortex gives the <span class="k">perception of emotion</span></li><li>Bilateral lesion: no expression of emotion, <span class="k">placid</span>, no fear or aggression</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of following is related to aggressive behavior? <span class="src">AC67–71</span><div class="opts"><span>A. Habenula</span><span>B. Amygdala</span><span>C. Septal area</span><span>D. Hippocampus</span><span>E. Cingulate gyrus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> Bilateral amygdala lesion makes the patient placid, with no fear or aggression, so the amygdala drives aggressive behavior.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 13 of 20</span><span><b>Pages 41–42</b> · p. 14</span></div>
+  <h1>Septal area: position and connections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="24-limbic-system-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="24-limbic-system-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Position <small>p41</small></h2>
+<ul><li>Lies below the rostrum of the corpus callosum and in front of the <span class="k">lamina terminalis</span></li><li>Includes the <span class="k">paraterminal gyrus</span> and the subcallosal area</li><li>Made of medium-sized neurons called septal nuclei</li></ul>
+<h2>Connections <small>p41–42</small></h2>
+<ul><li>Two-way connections with the hippocampus, amygdala, lateral hypothalamus and brainstem reticular formation</li><li>Afferent from the amygdala by the <span class="k">stria terminalis</span></li><li>Efferent to the habenula by the <span class="k">stria medullaris thalami</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of the following structure has reciprocal connections with hippocampus <span class="src">AC71 · AC72</span><div class="opts"><span>A. Amygdala</span><span>B. Septal area</span><span>C. Mamillary body</span><span>D. Entorhinal</span><span>E. Cingulate gyrus</span></div></li>
+<li>Which fiber connects from septal area to habenular ? <span class="src">AC76 · AC81</span><div class="opts"><span>A. Sulcus terminalis</span><span>B. Stria terminalis</span><span>C. Stria medullaris thalami</span><span>D. Sulcus medullaris</span><span>E. Stria vascularis</span></div></li>
+<li>Station 27. A: Iden / B: Orgin <span class="gloss">(Spot station recalled without a photo: identify the tract, then tell its origin; answers recalled: Stria medullaris thalami; Septal area)</span> <span class="src">AC70 · AC71</span></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac78-s12.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC78 · Spot 12</span></li>
+<li class="spotq">B. Tell its afferent connection <span class="src">AC78 · Spot 12</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> The septal area has two-way connections with the hippocampus. The amygdala is two-way with the septal area, not listed for the hippocampus.</p>
+<p><b>2. C</b> Septal efferents reach the habenula by the stria medullaris thalami. Stria terminalis carries amygdala fibers to the septal area.</p>
+<p><b>3.</b> Stria medullaris thalami, from the septal area to the habenula.</p>
+<p><b>4.</b> Septal area, below the rostrum of the corpus callosum. Revise p. 41–42.</p>
+<p><b>5.</b> Stria terminalis, from the amygdala. Revise p. 42.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 14 of 20</span><span><b>Pages 43–44</b> · p. 15</span></div>
+  <h1>Septal area in reward and the nucleus accumbens</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="24-limbic-system-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="24-limbic-system-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Septal area function <small>p43</small></h2>
+<ul><li>In animals it is a <span class="k">pleasure zone</span></li><li>Rats with septal electrodes (Olds and Milner) self-stimulate repeatedly for euphoria</li><li>Stimulation in patients gives sexual feeling</li><li>Role in reward and <span class="k">reinforcement</span>, working with the nucleus accumbens</li></ul>
+<h2>Nucleus accumbens <small>p43–44</small></h2>
+<ul><li>Lies lateral to the septum pellucidum, where the head of the caudate meets the front of the putamen</li><li>Linked to euphoria from psychostimulants such as <span class="k">amphetamine</span> and cocaine, which raise dopamine</li><li>Dopaminergic projection comes from the <span class="k">ventral tegmental area</span> of the midbrain</li><li>Two-way connections of orbitofrontal and prefrontal cortex with the accumbens and its midbrain source underlie reward and pleasure</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of the following is considered as a reward center? <span class="src">AC74 · AC67–71</span><div class="opts"><span>A. Cingulum</span><span>B. Habenula</span><span>C. Amygdala</span><span>D. Nucleus accumbens</span><span>E. Substantia innominate</span></div></li>
+<li>Which nucleus, when stimulated, can increase dopamine release from nucleus accumbens <span class="src">AC80</span><div class="opts"><span>A. Nucleus basalis</span><span>B. Substantia nigra, pars compacta</span><span>C. Ventral tegmental nucleus</span><span>D. substantia nigra, pars reticular</span><span>E. Locus coeruleus</span></div></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac75-s26.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 26 · also AC70</span></li>
+<li class="spotq">B. Tell its function? <span class="src">AC75 · Spot 26 · also AC70</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. D</b> The nucleus accumbens, with the septal area, serves reward and reinforcement. Shorter option lists appeared.</p>
+<p><b>2. C</b> The dopaminergic projection to the accumbens comes from the ventral tegmental area of the midbrain.</p>
+<p><b>3.</b> Nucleus accumbens, lateral to the septum pellucidum. Revise p. 43–44, 63.</p>
+<p><b>4.</b> Reward center; AC70 gave reward and reinforcement together with the septal area. Revise p. 43.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 15 of 20</span><span><b>Pages 45–46</b> · p. 16</span></div>
+  <h1>Habenula: connections and role in depression</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="24-limbic-system-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="24-limbic-system-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Connections <small>p45</small></h2>
+<ul><li>From the Latin <span class="k">habena</span>, meaning a rein; a group of neurons of the epithalamus</li><li>Input from the septal area by the stria medullaris thalami</li><li>Output to midbrain areas that release dopamine, norepinephrine and serotonin, by the <span class="k">retroflex fasciculus</span></li></ul>
+<h2>Function <small>p46</small></h2>
+<ul><li>Behaviors: pain processing, reproduction, nutrition, sleep-wake cycles, stress responses and learning</li><li>Habenula size is reduced in depression, with fewer right habenular neurons</li><li><span class="k">Deep brain stimulation</span> of the stria medullaris thalami, its major input, can treat depression</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac77-s19.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A (pin ชมพูอ่อน) <span class="gloss">(light pink pin)</span> <span class="src">AC77 · Spot 19 · also AC75</span></li>
+<li class="spotq">B. Identify structure B (pin ชมพูเข้ม) <span class="gloss">(dark pink pin)</span> <span class="src">AC77 · Spot 19 · also AC75</span></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac76-s45.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 45</span></li>
+<li class="spotq">B. Structure A receive signal from what structure? <span class="src">AC76 · Spot 45</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Stria medullaris thalami, the septal input to the habenula. AC75 asked the same pair. Revise p. 15, 45.</p>
+<p><b>2.</b> Habenula, an epithalamic nucleus. Revise p. 45.</p>
+<p><b>3.</b> Stria medullaris thalami. Revise p. 15, 45.</p>
+<p><b>4.</b> Septal area, which sends it to the habenula. Revise p. 42, 45.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 16 of 20</span><span><b>Pages 47–48</b> · p. 17</span></div>
+  <h1>Cingulate gyrus and mamillary body</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="24-limbic-system-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="24-limbic-system-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Cingulate gyrus <small>p47</small></h2>
+<ul><li>Lies above the corpus callosum; involved in emotion, learning and memory</li><li>Input from the thalamus and neocortex; output to the entorhinal area by the <span class="k">cingulum</span></li><li>The <span class="k">anterior cingulate cortex</span> is an inhibitory control center</li><li>Abnormal in drug addicts, who cannot stop despite knowing the results</li><li>Smaller in <span class="k">schizophrenia</span>, and larger in women than in men</li></ul>
+<h2>Mamillary body <small>p48</small></h2>
+<ul><li>Two round masses on the lower surface, part of the hypothalamus</li><li>Input from the amygdala and hippocampus by the postcommissural fornix</li><li>Output to the anterior thalamic nucleus by the mamillothalamic tract</li><li>Role in memory, believed to include olfactory memory</li><li>Damage from <span class="k">thiamine</span> deficiency → Wernicke-Korsakoff syndrome with <span class="k">anterograde amnesia</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of the following conditions affect the cingulate gyrus? <span class="src">AC80</span><div class="opts"><span>A. Schizophrenia</span><span>B. Alzheimer’s Disease</span><span>C. Kluver-Bucy syndrome</span><span>D. Korsakoff</span><span>E. Parkinson’s Disease</span></div></li>
+<li>Which structure’s lesion causes Korsakoff syndrome in alcoholic patients? <span class="src">AC77 · AC78 · AC79 · AC81</span><div class="opts"><span>A. Mamillary body</span><span>B. Habenula</span><span>C. Anterior thalamic nucleus</span><span>D. Amygdala</span><span>E. Hippocampus</span></div></li>
+<li>A 63-year-old homeless woman is brought to the emergency department (ED) by the police because she is disoriented and confused. On questioning the patient frequently forgets what she has been asked. She provides seemingly plausible details of the events prior to her coming to the hospital, but her accounts are entirely inconsistent with the police report. On physical examination she is emaciated and has nystagmus and an unsteady gait. ED records indicate that she has presented multiple times in the past for alcohol withdrawal and alcohol related injuries. The lesion accounting for the patient’s signs and symptoms is located in which part of the brain? [First Aid Q&amp;A USMLE step 1 3rd edition] <span class="src">AC69 · AC67–71</span><div class="opts"><span>A. Amygdala</span><span>B. Basal ganglia</span><span>C. Broca area</span><span>D. Mamillary bodies</span><span>E. Wernicke area</span></div></li>
+<li>Station 24 (Gross specimen (coronal section)). A: Identify this gyrus / B: Tell its efferent fiber <span class="gloss">(Spot station recalled without a photo; answers recalled: Cingulate gyrus; Cingulum)</span> <span class="src">AC70 · Spot 24</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> Anterior cingulate cortex is smaller in schizophrenia. Recall note: the long key says B, the short key and the lecture support A.</p>
+<p><b>2. A</b> Alcohol-related thiamine deficiency damages the mamillary body. Wording varied: chronic alcohol, Korsakoff lesion.</p>
+<p><b>3. D</b> Confabulation, nystagmus and ataxia in alcohol use mean Wernicke-Korsakoff syndrome, a mamillary body lesion. Recall note: the AC69 key also circles E.</p>
+<p><b>4.</b> Cingulate gyrus; its output goes to the entorhinal area by the cingulum.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 17 of 20</span><span><b>Pages 49–52</b> · p. 18</span></div>
+  <h1>Anterior thalamic nucleus and the circuit of Papez</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="24-limbic-system-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="24-limbic-system-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="24-limbic-system-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="24-limbic-system-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Anterior thalamic nucleus <small>p49–50</small></h2>
+<ul><li>Lies at the front of the dorsal thalamus</li><li>Afferent from the mamillary bodies by the <span class="k">mamillothalamic tract</span> and from the subiculum by the fornix</li><li>Efferent to the cingulate gyrus by <span class="k">thalamocingular fibers</span></li><li>Believed to modulate alertness, learning and memory</li></ul>
+<h2>Circuit of Papez <small>p51</small></h2>
+<ul><li>Postulated in <span class="k">1937</span> by James W Papez as a mechanism of emotion</li><li>Input from neocortex, thalamus, septal area, raphe nuclei, ventral tegmental area and reticular formation; output to neocortex and reticular formation</li><li>Largest descending pathway: <span class="k">mamillotegmental fasciculus</span>, ending in the raphe and midbrain reticular formation</li></ul>
+<h2>Loop order <small>p52</small></h2>
+<ul><li>Entorhinal area → hippocampus → fimbria and fornix → mamillary body</li><li>Mamillary body → <span class="k">mamillothalamic tract</span> → anterior thalamic nucleus</li><li>Anterior thalamic nucleus → <span class="k">thalamocingular fibers</span> → cingulate gyrus → cingulum → entorhinal area</li></ul>
+<div class="aid"><p>x.) not the septal area, habenula or amygdala: these limbic structures sit outside the loop of Papez.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which structure is not included in Papez's circuit? <span class="src">AC67–71 · AC70 · AC71 · AC72 · AC77 · AC78 · AC79</span><div class="opts"><span>A. Fornix</span><span>B. Mammillary body</span><span>C. Cingulate gyrus</span><span>D. Habenular nucleus</span><span>E. Anterior thalamic nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. D</b> The loop runs entorhinal area, hippocampus, fornix, mamillary body, anterior thalamic nucleus, cingulate gyrus. Other years rotated septal area, habenula, amygdaloid nucleus as the answer.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 18 of 20</span><span><b>Pages 53–56</b> · p. 19</span></div>
+  <h1>Memory loss: anterograde amnesia and Alzheimer disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="53"><img src="24-limbic-system-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="24-limbic-system-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="24-limbic-system-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="24-limbic-system-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Recap and Kandel <small>p53–54</small></h2>
+<ul><li>The limbic system handles visceral and motor responses in defense and reproduction, and memory processes</li><li>Eric Kandel won the <span class="k">2000 Nobel Prize</span> for the basis of memory storage in neurons (<span class="k">Aplysia</span>)</li></ul>
+<h2>Anterograde amnesia <small>p55</small></h2>
+<ul><li>Cannot store <span class="k">new information</span>, a loss of recent memory</li><li>Caused by destruction of both medial temporal lobes, including the hippocampus</li></ul>
+<h2>Alzheimer disease <small>p56</small></h2>
+<ul><li>Progressive dementia from cell degeneration in the hippocampus and entorhinal area</li><li>Also cholinergic neurons of the <span class="k">nucleus basalis</span> (substantia innominata)</li><li>Also noradrenergic neurons of the locus coeruleus and serotonergic neurons of the raphe nuclei</li><li>Signs: anterograde amnesia and cognitive deficit</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>ในระยะแรกของโรคอัลไซเมอร์ ส่วนใดของสมองเสียหายก่อน <span class="gloss">(Which brain part is damaged first in early Alzheimer disease?)</span> <span class="src">AC69–74</span><div class="opts"><span>A. Amygdala</span><span>B. Medial temporal lobe</span><span>C. Bilateral parietal lobe</span><span>D. Dorsolateral prefrontal cortex</span><span>E. Medial cingulate prefrontal cortex</span></div></li>
+<li>โรคอัลไซเมอร์ มีการเสียเริ่มต้นจาก <span class="gloss">(Alzheimer disease first loses which memory?)</span> <span class="src">AC69–74</span><div class="opts"><span>A. Recent memory</span><span>B. Remote memory</span><span>C. Working memory</span><span>D. Emotional memory</span><span>E. Procedural memory</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S7E13 “Don't Deceive Me (Please Don't Go)” (Alzheimer's disease): Derek Shepherd starts his Alzheimer's clinical trial with Meredith as his assistant, injecting a drug meant to raise nerve growth factor, or placebo, into patients' brains to slow the disease.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> Degeneration starts in the hippocampus and entorhinal area of the medial temporal lobe. The recalled key note says hippocampus.</p>
+<p><b>2. A</b> Alzheimer disease causes anterograde amnesia, the loss of recent memory.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 19 of 20</span><span><b>Pages 57–59</b> · p. 20</span></div>
+  <h1>Korsakoff syndrome, Klüver-Bucy syndrome and autism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="57"><img src="24-limbic-system-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="24-limbic-system-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="24-limbic-system-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Korsakoff syndrome <small>p57</small></h2>
+<ul><li>Seen in alcoholics with <span class="k">thiamine</span> deficiency</li><li>Anterograde and retrograde amnesia, and <span class="k">confabulation</span></li><li>Wernicke encephalopathy: ocular palsies, confusion, gait ataxia</li><li>Lesion in the mamillary body and dorsomedial thalamic nucleus</li><li>Replacement treats the encephalopathy but cannot reverse the amnesia</li></ul>
+<h2>Klüver-Bucy syndrome <small>p58</small></h2>
+<ul><li>Caused by <span class="k">bilateral lesions</span> of the amygdala and hippocampus, including the temporal lobe</li><li><span class="k">Placidity</span>: less aggression, fear and rage, from the amygdala lesion</li><li>Psychic blindness: visual agnosia for objects, from damage to the neocortical temporal lobe</li><li>Increased oral exploration (puts everything in the mouth)</li><li>Hypersexuality with loss of sex preference, and anterograde amnesia</li></ul>
+<h2>Autism <small>p59</small></h2>
+<ul><li>A developmental disorder of age 2 to 4: impaired social behavior, communication and attention</li><li>Pathology in the limbic system, frontal cortex and cerebellum</li><li>Small, dense neurons in the entorhinal area, hippocampus and amygdala</li><li>Larger frontal pyramidal neurons, <span class="k">Purkinje cell</span> loss in the vermis and hemisphere, macrocephaly</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>หญิงอายุ 30 ประสบอุบัติเหตุทำให้เกิด bilateral lesion of medial temporal lobe มีอาการ hypersexuality, hyperorality, diet change, visual agnosia ถามว่าเป็นโรค อะไร <span class="gloss">(A 30-year-old woman with bilateral medial temporal lesions, hypersexuality, hyperorality and visual agnosia: which disease?)</span> <span class="src">AC71 · AC72</span><div class="opts"><span>A. Horner syndrome</span><span>B. Korsakoff syndrome</span><span>C. Kluver bucy syndrome</span><span>D. Urbach Weithe syndrome</span></div></li>
+<li>What cannot be found in patients with bilateral lesion in amygdala and hippocampus in both sides? <span class="src">AC67–71</span><div class="opts"><span>A. Placidity</span><span>B. Hypersexuality</span><span>C. Psychic blindness</span><span>D. Retrograde amnesia</span><span>E. Increase oral exploration behavior</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S1E7 “22 Steps” (patient with autism): Dr. Shaun Murphy has to confront prejudice from an unlikely source when he takes on the case of a patient with autism, while Dr. Jared Kalu learns to accept his limitations as a surgeon.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> Hypersexuality, oral exploration and visual agnosia after bilateral temporal lesions are Klüver-Bucy syndrome. Korsakoff is a mamillary body lesion.</p>
+<p><b>2. D</b> Klüver-Bucy syndrome has anterograde amnesia, not retrograde; the other four options are listed signs.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Topic 20 of 20</span><span><b>Pages 60–63</b> · p. 21</span></div>
+  <h1>Labelled sections: habenula, amygdala, accumbens and caudate</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="24-limbic-system-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="24-limbic-system-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="24-limbic-system-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="24-limbic-system-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Sections <small>p60–63</small></h2>
+<ul><li>Habenula and <span class="k">mamillary body</span> are labelled on a section</li><li>Amygdala and fornix are labelled on a section</li><li><span class="k">Substantia innominata</span>, which holds the basal cholinergic nuclei, is labelled with the anterior thalamic nucleus and anterior commissure on a section</li><li>Caudate nucleus, putamen and the <span class="k">nucleus accumbens</span> are labelled on a section</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac77-s18.jpg" alt="Spot"><b>Spot</b></span>Identify structure A <span class="src">AC77 · Spot 18 · also AC78</span></li>
+<li class="spotq">Identify structure B <span class="src">AC77 · Spot 18 · also AC78</span></li>
+<li>Station 26 (รูป histo ในบท diencephalon ที่เห็น anterior thalamic nucleus, ant. white commissure). A: Identify this area / B: Which kind of neuron is found in this area? <span class="gloss">(Spot station recalled without a photo: a histology figure from the diencephalon lecture showing the anterior thalamic nucleus and anterior white commissure; answers recalled: Substantia innominata; Cholinergic neuron)</span> <span class="src">AC69 · Spot 26</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Nucleus accumbens, at the junction of caudate head and putamen. Revise p. 43, 63.</p>
+<p><b>2.</b> Amygdala (amygdaloid nucleus), labelled on a coronal section. Revise p. 61.</p>
+<p><b>3.</b> Substantia innominata, which holds the basal cholinergic nuclei. Revise p. 26, 62.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Summary 1 of 2</span><span><b>Pages 2–40</b> · p. 22</span></div>
+  <h1>Summary</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Parts and hippocampal formation <small>p2–24</small></h2>
+<ul><li>The <span class="k">limbic lobe</span> (Broca, 1878) is a ring of gray matter; the system serves visceral and motor responses, defense, reproduction and memory</li><li>The hippocampal formation is hippocampus, dentate gyrus and subiculum</li><li>Pyramidal axon → alveus → fimbria → fornix; dentate granule axons are <span class="k">mossy fibers</span></li><li><span class="k">Long-term potentiation</span> raises synaptic efficiency for days after high-frequency activity</li></ul>
+<h2>Connections and amygdala <small>p25–40</small></h2>
+<ul><li>Entorhinal area → subiculum → dentate gyrus by <span class="k">perforant fibers</span></li><li>Precommissural fornix → septal area; postcommissural fornix → <span class="k">mamillary body</span></li><li>The amygdala projects by the stria terminalis to the septal area and anterior hypothalamus</li><li>Bilateral amygdala lesion makes the patient <span class="k">placid</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: Which fiber carries sensation from the subiculum to the dentate gyrus, and which fiber leaves the dentate gyrus? <span class="src">Check</span></li>
+<li>Think: Why does bilateral amygdala damage leave a patient calm and fearless? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Perforant fibers go subiculum → dentate gyrus; mossy fibers leave the dentate gyrus for CA3 and CA2.</p>
+<p><b>2.</b> The basolateral group judges danger and signals hypothalamic centers; without it, emotional expression and fear responses are lost.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Limbic system · Summary 2 of 2</span><span><b>Pages 41–63</b> · p. 23</span></div>
+  <h1>Summary</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Septal and cingulate circuits <small>p41–48</small></h2>
+<ul><li>Septal area → stria medullaris thalami → <span class="k">habenula</span>; it is a pleasure zone working with the nucleus accumbens</li><li>Accumbens reward depends on dopamine from the <span class="k">ventral tegmental area</span></li><li>Deep brain stimulation of the stria medullaris thalami can treat depression</li><li>Anterior cingulate cortex is smaller in schizophrenia</li></ul>
+<h2>Papez circuit and memory disorders <small>p49–59</small></h2>
+<ul><li>Entorhinal area → hippocampus → fornix → mamillary body → anterior thalamic nucleus → cingulate gyrus → entorhinal area</li><li><span class="k">Korsakoff syndrome</span>: thiamine deficiency, mamillary body lesion, confabulation</li><li><span class="k">Klüver-Bucy syndrome</span>: bilateral amygdala and hippocampus lesion, placidity, hypersexuality</li><li>In Alzheimer disease, cells of the hippocampus and entorhinal area degenerate</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: List the links of the circuit of Papez in order. <span class="src">Check</span></li>
+<li>Think: A man with chronic alcohol use is confused, ataxic and confabulates. Which structure is damaged, and what can thiamine reverse? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Entorhinal area, hippocampus, fimbria and fornix, mamillary body, mamillothalamic tract, anterior thalamic nucleus, thalamocingular fibers, cingulate gyrus, cingulum.</p>
+<p><b>2.</b> The mamillary body (and dorsomedial thalamic nucleus); thiamine treats the encephalopathy but cannot reverse the amnesia.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Limbic system · Spot review</span><span><b>Pages 15–63</b> · p. 24</span></div>
+  <h1>Spot review 1 of 3</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Asked in more than one year <small>p15–63</small></h2>
+<ul><li>Stria medullaris thalami and habenula: AC75, AC76, AC77, AC78, AC79, AC80. Revise p. 15, 42, 45.</li><li>Nucleus accumbens: AC70, AC75, AC77, AC78. Revise p. 43–44, 63.</li><li>Dentate gyrus, mossy and perforant fibers: AC69, AC70, AC73, AC79, AC80, AC81. Revise p. 22, 25.</li><li>Fornix and hippocampus: AC76, AC77, AC78, AC79. Revise p. 16–18, 21, 28.</li><li>Amygdala: placidity, aggression; habenula: depression: AC80, AC81. Revise p. 40, 46, 58.</li></ul>
+<h2>Stations that did not fit on their topic page <small>p15–63</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac75-x03.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot (number not printed)</span></li>
+<li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot (number not printed)</span></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac77-s16.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure (orange pin) <span class="src">AC77 · Spot 16</span></li>
+<li class="spotq">B. Identify structure (blue pin) <span class="src">AC77 · Spot 16</span></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac81-s16.jpg" alt="Spot"><b>Spot</b></span>31. Which of the following structure gives mossy fiber(modified question) <span class="src">AC81 · Spot 16</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+<li class="spotq">32. Which of the following structure is efferent fiber from hippocampus <span class="src">AC81 · Spot 16</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac79-s14.jpg" alt="Spot"><b>Spot</b></span>14.1 Which of the following structure gives mossy fiber? <span class="src">AC79 · Spot 14</span><div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span></div></li>
+<li class="spotq">14.2 Which of the following structure gives perforant fiber? <span class="src">AC79 · Spot 14</span><div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span></div></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac80-s31.jpg" alt="Spot"><b>Spot</b></span>61. Identify structure A <span class="src">AC80 · Spot 31</span>
+        <div class="opts"><span>a. Fornix</span><span>b. Fasciculus retroflexus</span><span>c. Stria medullaris thalami</span><span>d. Stria terminalis</span><span>e. Mammillothalamic tract</span></div></li>
+<li class="spotq">62. Which structure does A project to? <span class="src">AC80 · Spot 31</span>
+        <div class="opts"><span>a. Interpeduncular nucleus</span><span>b. Anterior thalamic nucleus</span><span>c. Septal area</span><span>d. Habenular</span><span>e. Amygdaloid nucleus</span></div></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac69-s25.jpg" alt="Spot"><b>Spot</b></span>A: Identify this structure <span class="src">AC69 · Spot 25</span></li>
+<li class="spotq">B: What nucleus sent the afferent neuron to this structure? <span class="src">AC69 · Spot 25</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Subiculum. It is the part of the hippocampal formation labelled beside the dentate gyrus. Revise p. 10–11.</p>
+<p><b>2.</b> Dentate gyrus, the second part of the formation, beside the hippocampus. Revise p. 10–11.</p>
+<p><b>3.</b> Hippocampus (cornu ammonis), the main part of the formation. Revise p. 10–11.</p>
+<p><b>4.</b> Dentate gyrus, labelled beside the hippocampus and subiculum. Revise p. 10–11.</p>
+<p><b>5. c</b> Mossy fibers come from dentate granule cells, so C is the dentate gyrus. Revise p. 22.</p>
+<p><b>6. a</b> The efferent route of the hippocampus is alveus, fimbria and fornix. Revise p. 21.</p>
+<p><b>7. B</b> Mossy fibers are the dentate granule cell axons, going to the hippocampus. Revise p. 22, 25.</p>
+<p><b>8. A</b> Perforant fibers come from the entorhinal area and subiculum side, ending on the dentate gyrus. Revise p. 25.</p>
+<p><b>9. e</b> Mamillothalamic tract, from mamillary body to anterior thalamic nucleus. Revise p. 48–52.</p>
+<p><b>10. b</b> Anterior thalamic nucleus. Revise p. 49, 52.</p>
+<p><b>11.</b> Cingulate gyrus, which sits above the corpus callosum. Revise p. 47, 52.</p>
+<p><b>12.</b> Anterior thalamic nucleus, by thalamocingular fibers. Revise p. 49, 52.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Limbic system · Spot review</span><span><b>Pages 15–63</b> · p. 25</span></div>
+  <h1>Spot review 2 of 3</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Stations that did not fit on their topic page <small>p15–63</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac77-s17.jpg" alt="Spot"><b>Spot</b></span>Identify structure A (yellow pin) <span class="src">AC77 · Spot 17</span></li>
+<li class="spotq">Identify structure B <span class="src">AC77 · Spot 17</span></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac78-s14.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC78 · Spot 14</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC78 · Spot 14</span></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac79-s13.jpg" alt="Spot"><b>Spot</b></span>13.1 Which of the following structure gives fiber from septal area to habenular? <span class="src">AC79 · Spot 13</span><div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+<li class="spotq">13.2 Which of the following structure gives fiber from hippocampus to mamillary body? <span class="src">AC79 · Spot 13</span><div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac79-s15.jpg" alt="Spot"><b>Spot</b></span>15.1 Which of the following structure gives fiber to hippocampus? <span class="src">AC79 · Spot 15</span><div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span></div></li>
+<li class="spotq">15.2 Which of the following structure conveys fiber from hippocampus? <span class="src">AC79 · Spot 15</span><div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span></div></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac80-s07.jpg" alt="Spot"><b>Spot</b></span>13. Which structure sends fiber to a to habenula <span class="src">AC80 · Spot 7</span></li>
+<li class="spotq">14. What is structure a <span class="src">AC80 · Spot 7</span>
+        <div class="opts"><span>a. Stria terminalis</span><span>b. Stria medullaris thalami</span><span>c. Fornix</span><span>d. Septal area</span><span>e. Mammillary body</span></div></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac80-s08.jpg" alt="Spot"><b>Spot</b></span>15. Stimulation of which part of the brain result in aggressive behavior? (a. A to e. E) <span class="src">AC80 · Spot 8</span></li>
+<li class="spotq">16. Deep brain stimulation at which part can treat depression? (a. A to e. E) <span class="src">AC80 · Spot 8</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Fornix. Revise p. 16–18, 28.</p>
+<p><b>2.</b> Cingulate gyrus. Revise p. 47.</p>
+<p><b>3.</b> Cingulate gyrus. Revise p. 47.</p>
+<p><b>4.</b> Stria medullaris thalami (key writes striae medullaris thalami). Revise p. 15, 45.</p>
+<p><b>5. B</b> The stria medullaris thalami. Revise p. 42, 45.</p>
+<p><b>6. D</b> The postcommissural fornix. Revise p. 28–29.</p>
+<p><b>7. B</b> Key letter only. Afferent routes are entorhinal, fornix and fimbria. Revise p. 25–26.</p>
+<p><b>8. D</b> Key letter only. The efferent route is alveus, fimbria and fornix. Revise p. 21, 28.</p>
+<p><b>9. a</b> Key letter only. Habenula input comes from the septal area. Revise p. 42, 45.</p>
+<p><b>10. d</b> Septal area. Revise p. 41–42.</p>
+<p><b>11. a</b> Key letter only. Amygdala lesion removes aggression. Revise p. 40, 58.</p>
+<p><b>12. b</b> Key letter only. The lecture names the stria medullaris thalami. Revise p. 46.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Limbic system · Spot review</span><span><b>Pages 15–63</b> · p. 26</span></div>
+  <h1>Spot review 3 of 3</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Stations that did not fit on their topic page <small>p15–63</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac80-s09.jpg" alt="Spot"><b>Spot</b></span>17. Which fiber conveys signal from hippocampus (a. A to e. E) <span class="src">AC80 · Spot 9</span></li>
+<li class="spotq">18. Which structure has granular cell <span class="src">AC80 · Spot 9</span></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac80-s10.jpg" alt="Spot"><b>Spot</b></span>19. Which structure is known as the “pleasure center”? (a. A to e. E) <span class="src">AC80 · Spot 10</span></li>
+<li class="spotq">20. What structure sends efferent fiber to structure A <span class="src">AC80 · Spot 10</span>
+        <div class="opts"><span>a. Hippocampus</span><span>b. Entorhinal cortex</span><span>c. Amygdala</span><span>d. Anterior thalamus</span><span>e. Septal area</span></div></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac81-s14.jpg" alt="Spot"><b>Spot</b></span>27. Lesion of which structure will cause placidity? (a. A to d. D) <span class="src">AC81 · Spot 14</span></li>
+<li class="spotq">28. Pathology of which structure is related to drug addiction? (a. A to d. D) <span class="src">AC81 · Spot 14</span></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac81-s15.jpg" alt="Spot"><b>Spot</b></span>29. Stimulation of which structure leads to aggressive behavior? (a. A to d. D) <span class="src">AC81 · Spot 15</span></li>
+<li class="spotq">30. Deep brain stimulation of which structure can treat depression? (a. A to d. D) <span class="src">AC81 · Spot 15</span></li>
+<li class="spotq first"><span class="spot"><img src="24-limbic-system-handoutPM-slides/spot-ac81-s25.jpg" alt="Spot"><b>Spot</b></span>49. Which structure recieves dopamine which induce reward pursuing behavior? (a. A to e. E) <span class="src">AC81 · Spot 25</span></li>
+<li class="spotq">50. Which structure has neurons arranged in lamina pattern? (a. A to e. E) <span class="src">AC81 · Spot 25</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. d</b> Key letter only. Alveus, fimbria, fornix carry hippocampal output. Revise p. 21, 28.</p>
+<p><b>2. b</b> Key letter only. Granule cells belong to the dentate gyrus. Revise p. 22.</p>
+<p><b>3. e</b> Key letter only. The septal area is the pleasure zone. Revise p. 43.</p>
+<p><b>4. d</b> Key option d, anterior thalamus. Revise p. 49–52.</p>
+<p><b>5. c</b> Key letter only. Amygdala lesion causes placidity. Revise p. 40, 58.</p>
+<p><b>6. d</b> Key letter only. Lecture links addiction to the anterior cingulate cortex. Revise p. 44, 47.</p>
+<p><b>7. a</b> Key letter only. Revise p. 40, 58.</p>
+<p><b>8. c</b> Key letter only. Revise p. 46.</p>
+<p><b>9. b</b> Key letter only. Accumbens receives ventral tegmental dopamine. Revise p. 44, 63.</p>
+<p><b>10. e</b> Key letter only. Revise p. 61–63.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

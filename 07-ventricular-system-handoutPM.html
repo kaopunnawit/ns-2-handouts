@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ventricular System and Subarachnoid Cisterns · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Ventricular System &amp; Subarachnoid Cisterns</h1>
+  <p class="meta">Kritsada Leungchavaphongse, MD, PhD</p>
+  <p class="meta">Source: 2026MAR24 Ventricular System 2026.pdf (83 pages, PDF page numbering used)</p>
+  <p class="meta">24 topics · 12 past-paper items and 15 spot stations from AC67–AC81 · 2 summary pages · 2 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/07-ventricular-system-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m4 0h1m1 0h2m3 0h2m2 0h2m2 0h3m1 0h7m-37 1h1m5 0h1m3 0h1m2 0h1m1 0h2m4 0h1m1 0h1m3 0h2m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h9m2 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m10 0h2m1 0h1m2 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h1m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h2m3 0h3m2 0h2m1 0h1m2 0h1m-27 1h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h4m1 0h1m1 0h1m-32 1h1m1 0h1m2 0h1m7 0h1m1 0h2m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m-34 1h1m1 0h2m1 0h2m1 0h5m3 0h1m1 0h1m6 0h1m2 0h2m2 0h2m-37 1h4m5 0h1m1 0h4m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m-32 1h1m2 0h2m3 0h2m1 0h3m1 0h1m1 0h7m2 0h3m2 0h1m1 0h2m-37 1h2m3 0h1m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m4 0h3m2 0h1m1 0h1m-35 1h2m1 0h3m3 0h1m2 0h1m2 0h1m2 0h2m1 0h3m2 0h5m1 0h3m-36 1h1m2 0h1m3 0h2m1 0h2m2 0h3m3 0h1m1 0h4m1 0h3m1 0h1m3 0h1m-36 1h1m1 0h8m1 0h2m2 0h2m1 0h4m1 0h1m2 0h1m1 0h2m2 0h3m-35 1h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h1m4 0h1m1 0h1m1 0h1m2 0h2m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m5 0h1m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h2m-32 1h1m1 0h5m2 0h4m3 0h4m1 0h2m3 0h5m-35 1h1m2 0h1m1 0h2m3 0h1m8 0h2m3 0h4m1 0h1m1 0h1m2 0h1m-36 1h2m2 0h1m8 0h2m1 0h1m3 0h2m2 0h1m1 0h1m1 0h4m1 0h1m1 0h2m-36 1h6m1 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m7 0h1m-37 1h1m2 0h1m3 0h1m2 0h3m3 0h1m1 0h1m2 0h1m3 0h1m1 0h3m5 0h2m-37 1h8m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h3m2 0h3m2 0h1m2 0h1m-36 1h1m2 0h2m2 0h3m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h3m3 0h2m-37 1h1m1 0h2m1 0h3m1 0h4m1 0h5m3 0h2m2 0h1m4 0h1m1 0h2m1 0h1m-36 1h3m1 0h1m1 0h2m5 0h1m1 0h10m1 0h2m1 0h1m4 0h1m-36 1h7m8 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h7m1 0h1m-29 1h1m1 0h3m3 0h2m5 0h4m1 0h1m3 0h2m1 0h2m-37 1h7m4 0h1m2 0h1m1 0h1m4 0h1m3 0h4m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m1 0h3m1 0h4m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m3 0h4m-36 1h1m1 0h3m1 0h1m9 0h6m1 0h4m1 0h6m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m2 0h2m4 0h1m1 0h1m1 0h1m1 0h2m3 0h2m-33 1h1m1 0h3m1 0h1m3 0h2m5 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m1 0h3m-37 1h1m5 0h1m2 0h2m1 0h2m1 0h1m3 0h1m1 0h2m1 0h3m1 0h1m2 0h1m-32 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3m1 0h2m1 0h3m5 0h2"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Ventricles and their connecting channels</td><td>3–6</td><td>2</td></tr>
+    <tr><td>2</td><td>CSF flow and the choroid plexus</td><td>7–10</td><td>3</td></tr>
+    <tr><td>3</td><td>Blood supply of the choroid plexus</td><td>11–12</td><td>4</td></tr>
+    <tr><td>4</td><td>Lateral ventricle: its parts and the anterior horn</td><td>13–16</td><td>5</td></tr>
+    <tr><td>5</td><td>Body of the lateral ventricle and its choroid plexus</td><td>17–20</td><td>6</td></tr>
+    <tr><td>6</td><td>Choroid plexus in section; the posterior horn</td><td>21–24</td><td>7</td></tr>
+    <tr><td>7</td><td>Inferior horn and the ventricles in sagittal view</td><td>25–28</td><td>8</td></tr>
+    <tr><td>8</td><td>Third ventricle: walls, roof and floor</td><td>29–31</td><td>9</td></tr>
+    <tr><td>9</td><td>Cerebral aqueduct: boundaries and section</td><td>32–34</td><td>10</td></tr>
+    <tr><td>10</td><td>Fourth ventricle: roof, walls and floor</td><td>35–37</td><td>11</td></tr>
+    <tr><td>11</td><td>Floor of the fourth ventricle in section; the foramina</td><td>38–40</td><td>12</td></tr>
+    <tr><td>12</td><td>Subarachnoid space and its cisterns</td><td>41–44</td><td>13</td></tr>
+    <tr><td>13</td><td>Cisterns overview and cisterna chiasmatis</td><td>45–48</td><td>14</td></tr>
+    <tr><td>14</td><td>Interpeduncular and ambiens cisterns</td><td>49–52</td><td>15</td></tr>
+    <tr><td>15</td><td>Superior and cerebellopontine cisterns</td><td>53–56</td><td>16</td></tr>
+    <tr><td>16</td><td>Pontine cistern and cisterna magna</td><td>57–60</td><td>17</td></tr>
+    <tr><td>17</td><td>Carotid and Sylvian cisterns</td><td>61–62</td><td>18</td></tr>
+    <tr><td>18</td><td>CSF absorption into the venous sinuses</td><td>63–66</td><td>19</td></tr>
+    <tr><td>19</td><td>The complete CSF pathway</td><td>67–68</td><td>20</td></tr>
+    <tr><td>20</td><td>Cavum septum pellucidum and hydromyelia</td><td>70–72</td><td>21</td></tr>
+    <tr><td>21</td><td>Hydrocephalus: definition and causes</td><td>73–75</td><td>22</td></tr>
+    <tr><td>22</td><td>Non-communicating versus communicating hydrocephalus</td><td>76–77</td><td>23</td></tr>
+    <tr><td>23</td><td>Congenital and acquired hydrocephalus</td><td>78–79</td><td>24</td></tr>
+    <tr><td>24</td><td>Lumbar puncture: site and uses</td><td>80–82</td><td>25</td></tr>
+    <tr><td></td><td>Summary 1: ventricles and CSF circulation</td><td>5–68</td><td>26</td></tr>
+    <tr><td></td><td>Summary 2: cisterns and clinical applications</td><td>41–82</td><td>27</td></tr>
+    <tr><td></td><td>Spot review</td><td>9–66</td><td>28</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 1 of 24</span><span><b>Pages 3–6</b> · p. 2</span></div>
+  <h1>Ventricles and their connecting channels</h1>
+  <div class="slides"><figure class="slide" data-page="3"><img src="07-ventricular-system-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure><figure class="slide" data-page="4"><img src="07-ventricular-system-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure><figure class="slide" data-page="5"><img src="07-ventricular-system-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure><figure class="slide" data-page="6"><img src="07-ventricular-system-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Parts of the system <small>p5</small></h2>
+      <ul>
+        <li>Two <span class="k">lateral ventricles</span>, one 3rd ventricle and one 4th ventricle</li>
+        <li>The brain diagrams also label the septum pellucidum, the anterior, posterior and inferior horns, the lateral and median apertures and the central canal</li>
+      </ul>
+<h2>Channels between them <small>p6</small></h2>
+      <ul>
+        <li><span class="k">Interventricular foramina</span> (foramina of Monro) lead from each lateral ventricle to the 3rd ventricle</li>
+        <li><span class="k">Cerebral aqueduct</span> (aqueduct of Sylvius) leads from the 3rd ventricle to the 4th ventricle</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which channel joins the 3rd ventricle to the 4th ventricle? <span class="src">Check</span></li>
+      <li>Which channels join the lateral ventricles to the 3rd ventricle? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The cerebral aqueduct (aqueduct of Sylvius) joins the 3rd and 4th ventricles (p6–7).</p>
+    <p><b>2.</b> The interventricular foramina (foramina of Monro) join the lateral ventricles to the 3rd ventricle (p6–7).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 2 of 24</span><span><b>Pages 7–10</b> · p. 3</span></div>
+  <h1>CSF flow and the choroid plexus</h1>
+  <div class="slides"><figure class="slide" data-page="7"><img src="07-ventricular-system-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure><figure class="slide" data-page="8"><img src="07-ventricular-system-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure><figure class="slide" data-page="9"><img src="07-ventricular-system-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure><figure class="slide" data-page="10"><img src="07-ventricular-system-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Flow through the ventricles <small>p7</small></h2>
+      <ul>
+        <li>{CSF circulation} in the brain, in order:<ul><li>Lateral ventricles</li><li><span class="k">Interventricular foramina</span> (foramina of Monro)</li><li>3rd ventricle</li><li><span class="k">Cerebral aqueduct</span> (aqueduct of Sylvius)</li><li>4th ventricle</li></ul></li>
+      </ul>
+<h2>Choroid plexus <small>p8–10</small></h2>
+      <ul>
+        <li>Folded-like structure that secretes CSF</li>
+        <li>Forms the <span class="k">blood-CSF barrier</span></li>
+        <li>Absent from the <span class="k">anterior and posterior horns</span> of the lateral ventricles and from the <span class="k">cerebral aqueduct</span></li>
+        <li>Labelled in its drawing: choroidal capillaries, tight junctions, ventricular ependyma</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Choroid plexus is not found at which of the following structure? <span class="src">AC73 · AC76</span>
+        <div class="opts"><span>A. Roof of third ventricle</span><span>B. Interventricular foramen</span><span>C. Atrium of lateral ventricle</span><span>D. Occipital horn of lateral ventricle</span><span>E. Temporal horn of lateral ventricle</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Choroid plexus is absent from the occipital (posterior) horn, anterior horn and aqueduct (p9); it is present in the 3rd-ventricle roof and temporal horn (p12).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 3 of 24</span><span><b>Pages 11–12</b> · p. 4</span></div>
+  <h1>Blood supply of the choroid plexus</h1>
+  <div class="slides"><figure class="slide" data-page="11"><img src="07-ventricular-system-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure><figure class="slide" data-page="12"><img src="07-ventricular-system-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Four named arteries <small>p11</small></h2>
+      <ul>
+        <li><span class="k">Anterior choroidal artery</span></li>
+        <li><span class="k">Posterior choroidal artery</span></li>
+        <li>Anterior inferior cerebellar artery (AICA)</li>
+        <li>Posterior inferior cerebellar artery (PICA)</li>
+      </ul>
+<h2>Plexus sites drawn <small>p12</small></h2>
+      <ul>
+        <li>Plexus in the body, atrium and temporal horn of the lateral ventricle</li>
+        <li>Plexus in the roof of the 3rd ventricle</li>
+        <li>AICA and PICA end at the plexus of the <span class="k">4th ventricle</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the fourth ventricle choroid plexus blood supply? <span class="src">AC81</span>
+        <div class="opts"><span>A. Anterior and posterior inferior cerebellar artery</span><span>B. Posterior choroidal and anterior inferior cerebellar artery</span><span>C. Anterior and posterior choroidal artery</span><span>D. Anterior choroidal and posterior inferior cerebellar artery</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac69-s42.jpg" alt="Spot"><b>Spot</b></span>A: Identify this structure. <span class="src">AC69 · Spot 42 · also AC70</span></li>
+      <li class="spotq">B: Functions of structure A (2 answers). <span class="src">AC69 · Spot 42 · also AC70</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> AICA and PICA end at the plexus of the 4th ventricle (p12); the anterior and posterior choroidal arteries are listed separately (p11).</p>
+    <p><b>2.</b> Choroid plexus (p9, p17).</p>
+    <p><b>3.</b> It secretes CSF and forms the blood-CSF barrier (p9). Recall note: AC70 recalled “blood brain barrier”; the lecture says blood-CSF barrier.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 4 of 24</span><span><b>Pages 13–16</b> · p. 5</span></div>
+  <h1>Lateral ventricle: its parts and the anterior horn</h1>
+  <div class="slides"><figure class="slide" data-page="13"><img src="07-ventricular-system-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure><figure class="slide" data-page="14"><img src="07-ventricular-system-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure><figure class="slide" data-page="15"><img src="07-ventricular-system-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure><figure class="slide" data-page="16"><img src="07-ventricular-system-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Four parts <small>p13–15</small></h2>
+      <ul>
+        <li>Anterior horn (frontal horn)</li>
+        <li>Body</li>
+        <li>Posterior horn (<span class="k">occipital horn</span>)</li>
+        <li>Inferior horn (<span class="k">temporal horn</span>)</li>
+        <li>The atrium of the lateral ventricle is also labelled</li>
+        <li>Third-ventricle landmarks labelled: optic recess, interthalamic adhesion, infundibular recess, pineal recess, suprapineal recess</li>
+      </ul>
+<h2>Anterior horn boundaries <small>p16</small></h2>
+      <ul>
+        <li>Roof and rostral wall: <span class="k">corpus callosum</span></li>
+        <li>Lateral wall and floor: <span class="k">head of caudate nucleus</span></li>
+        <li>Medial wall: <span class="k">septum pellucidum</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure forms the lateral wall and floor of the anterior horn? <span class="src">Check</span></li>
+      <li>Name the four parts of the lateral ventricle. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The head of the caudate nucleus (p16).</p>
+    <p><b>2.</b> Anterior (frontal) horn, body, posterior (occipital) horn and inferior (temporal) horn (p13).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 5 of 24</span><span><b>Pages 17–20</b> · p. 6</span></div>
+  <h1>Body of the lateral ventricle and its choroid plexus</h1>
+  <div class="slides"><figure class="slide" data-page="17"><img src="07-ventricular-system-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure><figure class="slide" data-page="18"><img src="07-ventricular-system-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure><figure class="slide" data-page="19"><img src="07-ventricular-system-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure><figure class="slide" data-page="20"><img src="07-ventricular-system-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Walls of the body <small>p17–18</small></h2>
+      <ul>
+        <li>Roof: corpus callosum</li>
+        <li>Lateral wall: <span class="k">tail of caudate nucleus</span></li>
+        <li>Floor: choroid plexus and the dorsal surface of the <span class="k">dorsal thalamus</span></li>
+        <li>Medial wall: septum pellucidum and <span class="k">fornix</span></li>
+        <li>Posterior wall: <span class="k">splenium</span> of the corpus callosum</li>
+      </ul>
+<h2>Landmarks in section <small>p17, p19–20</small></h2>
+      <ul>
+        <li>The <span class="k">glomus</span> of the choroid plexus lies at the atrium</li>
+        <li>Horizontal sections label the foramen of Monro, the 3rd ventricle, the hippocampus and the anterior, inferior and posterior horns</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient has a large tumor protruding into the body of right lateral ventricle. Which of the following parts the LEAST likely to be affected? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Fornix</span><span>B. Fimbria</span><span>C. Choroid plexus</span><span>D. Dorsal thalamus</span><span>E. Corpus callosum</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The fimbria forms the medial wall of the inferior horn (p25); fornix, choroid plexus, dorsal thalamus and corpus callosum bound the body (p18).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 6 of 24</span><span><b>Pages 21–24</b> · p. 7</span></div>
+  <h1>Choroid plexus in section; the posterior horn</h1>
+  <div class="slides"><figure class="slide" data-page="21"><img src="07-ventricular-system-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure><figure class="slide" data-page="22"><img src="07-ventricular-system-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure><figure class="slide" data-page="23"><img src="07-ventricular-system-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure><figure class="slide" data-page="24"><img src="07-ventricular-system-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Plexus in section <small>p21–22</small></h2>
+      <ul>
+        <li>Choroid plexus lies in the <span class="k">body</span> and in the <span class="k">inferior horn</span></li>
+        <li>Coronal section also labels the tail of the caudate nucleus, the 3rd ventricle and the cerebral aqueduct</li>
+      </ul>
+<h2>Posterior horn boundaries <small>p23–24</small></h2>
+      <ul>
+        <li>Roof and medial wall: <span class="k">forceps major</span> (splenium of corpus callosum) and calcar avis (calcarine fissure)</li>
+        <li>Lateral wall: <span class="k">visual radiation</span></li>
+        <li>Floor: <span class="k">collateral eminence</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which fibre bundle forms the lateral wall of the posterior horn? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The visual radiation (p23).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 7 of 24</span><span><b>Pages 25–28</b> · p. 8</span></div>
+  <h1>Inferior horn and the ventricles in sagittal view</h1>
+  <div class="slides"><figure class="slide" data-page="25"><img src="07-ventricular-system-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure><figure class="slide" data-page="26"><img src="07-ventricular-system-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure><figure class="slide" data-page="27"><img src="07-ventricular-system-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure><figure class="slide" data-page="28"><img src="07-ventricular-system-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Inferior horn boundaries <small>p25–27</small></h2>
+      <ul>
+        <li>Roof and lateral wall: <span class="k">temporal lobe</span></li>
+        <li>Floor: collateral eminence</li>
+        <li>Medial wall: <span class="k">fimbria</span> and hippocampus</li>
+        <li>Dorsal view also labels the caudate nucleus, dorsal thalamus and corpus callosum</li>
+      </ul>
+<h2>Sagittal view of the system <small>p28</small></h2>
+      <ul>
+        <li>Labelled in sequence: lateral ventricle, <span class="k">foramen of Monro</span>, 3rd ventricle, cerebral aqueduct, 4th ventricle</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two structures form the medial wall of the inferior horn? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Fimbria and hippocampus (p25).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 8 of 24</span><span><b>Pages 29–31</b> · p. 9</span></div>
+  <h1>Third ventricle: walls, roof and floor</h1>
+  <div class="slides"><figure class="slide" data-page="29"><img src="07-ventricular-system-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure><figure class="slide" data-page="30"><img src="07-ventricular-system-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure><figure class="slide" data-page="31"><img src="07-ventricular-system-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Rostral wall and roof <small>p29</small></h2>
+      <ul>
+        <li>Rostral wall: foramina of Monro, anterior commissure, <span class="k">lamina terminalis</span></li>
+        <li>Roof: choroid plexus</li>
+      </ul>
+<h2>Lateral wall and floor <small>p29</small></h2>
+      <ul>
+        <li>Lateral wall: thalamus, hypothalamus, <span class="k">hypothalamic sulcus</span></li>
+        <li>Floor: optic chiasm, optic recess, infundibulum, infundibular recess, <span class="k">mammillary body</span></li>
+      </ul>
+<h2>Caudal wall <small>p29</small></h2>
+      <ul>
+        <li>Pineal recess, <span class="k">posterior commissure</span> and cerebral aqueduct</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the structures that form the lateral wall of the 3rd ventricle. <span class="src">Check</span></li>
+      <li>Which opening forms part of the rostral wall of the 3rd ventricle? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Thalamus, hypothalamus and the hypothalamic sulcus (p29).</p>
+    <p><b>2.</b> The foramina of Monro, together with the anterior commissure and lamina terminalis (p29).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 9 of 24</span><span><b>Pages 32–34</b> · p. 10</span></div>
+  <h1>Cerebral aqueduct: boundaries and section</h1>
+  <div class="slides"><figure class="slide" data-page="32"><img src="07-ventricular-system-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure><figure class="slide" data-page="33"><img src="07-ventricular-system-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure><figure class="slide" data-page="34"><img src="07-ventricular-system-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Boundaries <small>p32</small></h2>
+      <ul>
+        <li>Rostral: 3rd ventricle</li>
+        <li>Caudal: 4th ventricle</li>
+        <li>Roof: <span class="k">tectum of midbrain</span></li>
+        <li>Floor: <span class="k">tegmentum of midbrain</span></li>
+      </ul>
+<h2>Midbrain section <small>p33–34</small></h2>
+      <ul>
+        <li>Sagittal view labels the foramen of Monro, the aqueduct and the foramen of Magendie</li>
+        <li>Midbrain section labels periaqueductal gray, superior colliculus, medial geniculate, red nucleus, substantia nigra, cerebral peduncle and CN III</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of the midbrain forms the roof of the aqueduct? <span class="src">Check</span></li>
+      <li>Which two ventricles does the aqueduct join? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The tectum (p32); the tegmentum forms the floor.</p>
+    <p><b>2.</b> The 3rd ventricle rostrally and the 4th ventricle caudally (p32).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 10 of 24</span><span><b>Pages 35–37</b> · p. 11</span></div>
+  <h1>Fourth ventricle: roof, walls and floor</h1>
+  <div class="slides"><figure class="slide" data-page="35"><img src="07-ventricular-system-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure><figure class="slide" data-page="36"><img src="07-ventricular-system-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure><figure class="slide" data-page="37"><img src="07-ventricular-system-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Roof <small>p35</small></h2>
+      <ul>
+        <li>Anterior: anterior medullary velum</li>
+        <li>Apex: cerebellum</li>
+        <li>Posterior: <span class="k">posterior medullary velum</span> and choroid plexus</li>
+      </ul>
+<h2>Lateral wall and recess <small>p35–36</small></h2>
+      <ul>
+        <li>Lateral wall: <span class="k">restiform body</span>, brachium pontis, brachium conjunctivum</li>
+        <li>Floor: rhomboid fossa</li>
+        <li>Lateral recess is labelled on the dorsal view</li>
+      </ul>
+<h2>Landmarks on the floor <small>p37</small></h2>
+      <ul>
+        <li>Dorsomedian sulcus, medial eminence, striae medullares, hypoglossal trigone, sulcus limitans, obex</li>
+        <li><span class="k">Facial colliculus</span> and vestibular area</li>
+        <li><span class="k">Vagal trigone</span> and <span class="k">area postrema</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure is not on the floor of 4th ventricle? <span class="src">AC72 · AC73</span>
+        <div class="opts"><span>A. Vagal trigone</span><span>B. Area postrema</span><span>C. Vestibular area</span><span>D. Stria terminalis</span><span>E. Facial colliculus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Stria terminalis borders the lateral ventricle (p17); the floor has vagal trigone, area postrema, vestibular area (p37). AC73 asked clava (not in handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 11 of 24</span><span><b>Pages 38–40</b> · p. 12</span></div>
+  <h1>Floor of the fourth ventricle in section; the foramina</h1>
+  <div class="slides"><figure class="slide" data-page="38"><img src="07-ventricular-system-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure><figure class="slide" data-page="39"><img src="07-ventricular-system-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure><figure class="slide" data-page="40"><img src="07-ventricular-system-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Caudal pons <small>p38</small></h2>
+      <ul>
+        <li>Labelled at the floor: facial colliculus, <span class="k">abducens nucleus</span>, genu of CN VII, lateral gaze center (PPRF), superior vestibular nucleus</li>
+      </ul>
+<h2>Rostral medulla <small>p39</small></h2>
+      <ul>
+        <li>Labelled at the floor: nucleus prepositus, <span class="k">dorsal motor nucleus</span> of CN X, nucleus solitarius, medial and inferior vestibular nuclei</li>
+      </ul>
+<h2>Foramina <small>p40</small></h2>
+      <ul>
+        <li>The 4th ventricle opens through the <span class="k">foramen of Luschka</span> and the <span class="k">foramen of Magendie</span></li>
+        <li>Foramen of Monro, aqueduct of Sylvius and the central canal are labelled on the same drawing</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cranial nerve motor nucleus sits at the floor of the rostral medulla beside nucleus solitarius? <span class="src">Check</span></li>
+      <li>Name the two foramina through which the 4th ventricle opens. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The dorsal motor nucleus of CN X (p39).</p>
+    <p><b>2.</b> The foramina of Luschka and Magendie (p40, p68).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 12 of 24</span><span><b>Pages 41–44</b> · p. 13</span></div>
+  <h1>Subarachnoid space and its cisterns</h1>
+  <div class="slides"><figure class="slide" data-page="41"><img src="07-ventricular-system-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure><figure class="slide" data-page="42"><img src="07-ventricular-system-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure><figure class="slide" data-page="43"><img src="07-ventricular-system-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure><figure class="slide" data-page="44"><img src="07-ventricular-system-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Subarachnoid space <small>p41</small></h2>
+      <ul>
+        <li>Two groups: cisterns of the brain and cisterns of the spinal cord</li>
+      </ul>
+<h2>Cisterns of the brain <small>p42</small></h2>
+      <ul>
+        <li>Cisterna chiasmatis, cisterna interpeduncularis, cisterna ambiens</li>
+        <li>Cerebellopontine cistern, cisterna pontis, cisterna magna</li>
+        <li>Superior cistern, <span class="k">carotid cistern</span>, <span class="k">Sylvian cistern</span></li>
+      </ul>
+<h2>Cistern of the spinal cord <small>p43</small></h2>
+      <ul>
+        <li><span class="k">Lumbar cistern</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cistern is listed for the spinal cord? <span class="src">Check</span></li>
+      <li>How many cisterns of the brain does the lecture list? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The lumbar cistern (p43).</p>
+    <p><b>2.</b> Nine: chiasmatis, interpeduncularis, ambiens, cerebellopontine, pontis, magna, superior, carotid and Sylvian (p42).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 13 of 24</span><span><b>Pages 45–48</b> · p. 14</span></div>
+  <h1>Cisterns overview and cisterna chiasmatis</h1>
+  <div class="slides"><figure class="slide" data-page="45"><img src="07-ventricular-system-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure><figure class="slide" data-page="46"><img src="07-ventricular-system-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure><figure class="slide" data-page="47"><img src="07-ventricular-system-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure><figure class="slide" data-page="48"><img src="07-ventricular-system-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Overview <small>p45–46</small></h2>
+      <ul>
+        <li>Midline diagram labels cisterna chiasmatis, interpeduncularis, pontis, magna and the superior cistern</li>
+        <li>Axial MRI labels cisterna interpeduncularis and cisterna ambiens</li>
+      </ul>
+<h2>Cisterna chiasmatis <small>p47–48</small></h2>
+      <ul>
+        <li>Located <span class="k">under hypothalamus</span></li>
+        <li>Contains the anterior cerebral artery and the <span class="k">anterior communicating artery</span></li>
+        <li>Contains <span class="k">CN II</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยมีmass ที่ cisterna chiasmatis ถามว่าน่าจะเกิดจาก ไร <span class="gloss">(A patient has a mass at the cisterna chiasmatis; what is the likely cause?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Pineal tumor</span><span>B. choroid papilledema</span><span>C. rupture of retinal arterry</span><span>D. Oculomotor nerve schwannoma</span><span>E. Anterior communication aneurysm</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The chiasmatic cistern holds the anterior cerebral and anterior communicating arteries and CN II (p47), so an aneurysm of the latter fits.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 14 of 24</span><span><b>Pages 49–52</b> · p. 15</span></div>
+  <h1>Interpeduncular and ambiens cisterns</h1>
+  <div class="slides"><figure class="slide" data-page="49"><img src="07-ventricular-system-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure><figure class="slide" data-page="50"><img src="07-ventricular-system-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure><figure class="slide" data-page="51"><img src="07-ventricular-system-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure><figure class="slide" data-page="52"><img src="07-ventricular-system-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cisterna interpeduncularis <small>p49–50</small></h2>
+      <ul>
+        <li>Located <span class="k">between cerebral peduncles</span></li>
+        <li>Contains the <span class="k">posterior communicating artery</span></li>
+        <li>Contains <span class="k">CN III</span></li>
+      </ul>
+<h2>Cisterna ambiens <small>p51–52</small></h2>
+      <ul>
+        <li>Located <span class="k">lateral to midbrain</span></li>
+        <li>Two parts: supratentorial and infratentorial</li>
+        <li>Supratentorial part: <span class="k">posterior cerebral artery</span></li>
+        <li>Infratentorial part: superior cerebellar artery and CN IV</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not the cisterna ambiens, whose infratentorial part carries CN IV; the interpeduncular cistern carries the oculomotor nerve.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Subarachnoid cistern ใดมี nerve ที่ควบคุม Superior Oblique m. <span class="gloss">(Which subarachnoid cistern holds the nerve that supplies the superior oblique muscle?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Pontine cistern</span><span>B. Cisterna ambiens</span><span>C. Cerebellopontine cistern</span><span>D. Chiasmatic cistern</span><span>E. Cisterna interpeduncularis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> CN IV, which supplies superior oblique, lies in the cisterna ambiens (p51). Recall note: the AC70 key says C, but the lecture puts CN V, VII, VIII there (p55).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 15 of 24</span><span><b>Pages 53–56</b> · p. 16</span></div>
+  <h1>Superior and cerebellopontine cisterns</h1>
+  <div class="slides"><figure class="slide" data-page="53"><img src="07-ventricular-system-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure><figure class="slide" data-page="54"><img src="07-ventricular-system-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure><figure class="slide" data-page="55"><img src="07-ventricular-system-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure><figure class="slide" data-page="56"><img src="07-ventricular-system-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Superior cistern (quadrigeminal cistern) <small>p53–54</small></h2>
+      <ul>
+        <li>Located between the tectum of the midbrain and the <span class="k">splenium of corpus callosum</span></li>
+        <li>Contains the <span class="k">great cerebral vein of Galen</span></li>
+        <li>CN IV is in this space</li>
+      </ul>
+<h2>Cerebellopontine cistern <small>p55–56</small></h2>
+      <ul>
+        <li>Located at the cerebellopontine angle</li>
+        <li>Opening for the <span class="k">foramina of Luschka</span></li>
+        <li>Contains <span class="k">AICA</span></li>
+        <li>Contains <span class="k">CN V, VII, VIII</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Foramen of Lushka ไปเปิดที่ cistern ไหน <span class="gloss">(Into which cistern does the foramen of Luschka open?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Cisterna Pontis</span><span>B. Cerebellopontine cistern</span><span>C. Cisterna Magna</span><span>D. Cisterna Interpeduncularis</span><span>E. Quadrigeminal Cistern</span></div></li>
+      <li>A patient presents with unilateral hearing loss, tinnitus, and vertigo. Upon examination, the patient has mild facial weakness and decreased corneal reflex. Where is the lesion? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. Cerebellopontine cistern</span><span>B. Cisterna magna</span><span>C. Superior cistern</span><span>D. Interpeduncular cistern</span><span>E. Cisterna Ambiens</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Foramina of Luschka open into the cerebellopontine cistern (p55); the foramen of Magendie opens into the cisterna magna.</p>
+    <p><b>2. A</b> Hearing loss, vertigo, facial weakness and a reduced corneal reflex point to CN VIII, VII and V in the cerebellopontine cistern (p55). AC81 said angle.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 16 of 24</span><span><b>Pages 57–60</b> · p. 17</span></div>
+  <h1>Pontine cistern and cisterna magna</h1>
+  <div class="slides"><figure class="slide" data-page="57"><img src="07-ventricular-system-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure><figure class="slide" data-page="58"><img src="07-ventricular-system-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure><figure class="slide" data-page="59"><img src="07-ventricular-system-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure><figure class="slide" data-page="60"><img src="07-ventricular-system-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cisterna pontis (pontine cistern) <small>p57–58</small></h2>
+      <ul>
+        <li>Located between the <span class="k">clivus</span> and the ventral side of the pons</li>
+        <li>Contains the <span class="k">basilar artery</span></li>
+        <li>Contains <span class="k">CN VI</span></li>
+      </ul>
+<h2>Cisterna magna <small>p59–60</small></h2>
+      <ul>
+        <li>Located between the cerebellum and the medulla</li>
+        <li>Opening for the <span class="k">foramen of Magendie</span></li>
+        <li>Contains the vertebral artery and <span class="k">PICA</span></li>
+        <li>Contains <span class="k">CN IX, X, XI, XII</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following space contains abducens Nerve? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Cisterna pontis</span><span>B. Cisterna magna</span><span>C. Cisterna interpeduncularis</span><span>D. Superior cistern</span><span>E. Cisterna chiasmatis</span></div></li>
+      <li>Which of the following cisterns receive CSF outflow from ventricle? <span class="src">AC79</span>
+        <div class="opts"><span>A. Cerebellopontine cistern, Cisterna magna</span><span>B. Cisterna pontis, Cisterna ambiens</span><span>C. Cisterna magna, Cisterna interpeduncularis</span><span>D. Cisterna chiasmatis, Cerebellopontine cistern</span><span>E. Superior cistern, Cisterna magna</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The pontine cistern contains the basilar artery and CN VI (p57); CN III is in the interpeduncular cistern.</p>
+    <p><b>2. A</b> Foramina of Luschka open into the cerebellopontine cistern (p55); the foramen of Magendie opens into the cisterna magna (p59).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 17 of 24</span><span><b>Pages 61–62</b> · p. 18</span></div>
+  <h1>Carotid and Sylvian cisterns</h1>
+  <div class="slides"><figure class="slide" data-page="61"><img src="07-ventricular-system-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure><figure class="slide" data-page="62"><img src="07-ventricular-system-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Carotid cistern <small>p61</small></h2>
+      <ul>
+        <li>Located <span class="k">lateral to cisterna chiasmatis</span></li>
+        <li>Contains the <span class="k">internal carotid artery</span></li>
+      </ul>
+<h2>Sylvian cisterns <small>p62</small></h2>
+      <ul>
+        <li>Located at the <span class="k">Sylvian fissures</span></li>
+        <li>Contains the <span class="k">middle cerebral artery</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which artery runs in the Sylvian cisterns? <span class="src">Check</span></li>
+      <li>Which cistern lies lateral to the cisterna chiasmatis and which artery does it contain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The middle cerebral artery (p62).</p>
+    <p><b>2.</b> The carotid cistern, containing the internal carotid artery (p61).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 18 of 24</span><span><b>Pages 63–66</b> · p. 19</span></div>
+  <h1>CSF absorption into the venous sinuses</h1>
+  <div class="slides"><figure class="slide" data-page="63"><img src="07-ventricular-system-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure><figure class="slide" data-page="64"><img src="07-ventricular-system-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure><figure class="slide" data-page="65"><img src="07-ventricular-system-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure><figure class="slide" data-page="66"><img src="07-ventricular-system-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Route <small>p63–64</small></h2>
+      <ul>
+        <li>{CSF absorption} follows this route:<ul><li><span class="k">Arachnoid granulations</span></li><li><span class="k">Superior sagittal sinus</span></li><li>Dural venous sinuses</li><li><span class="k">Internal jugular vein</span></li></ul></li>
+      </ul>
+<h2>Labelled detail <small>p65–66</small></h2>
+      <ul>
+        <li>Detail view labels lateral lacuna of the sagittal sinus, intradural fluid channel, inner dural plexus, cortical draining vein and arachnoid barrier membrane</li>
+        <li>Whole-brain view labels the plexus of the lateral, 3rd and 4th ventricles, the cerebral aqueduct and the opening into the subarachnoid space</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which vein does CSF reach last in the lecture's absorption route? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The internal jugular vein, after the dural venous sinuses (p63).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 19 of 24</span><span><b>Pages 67–68</b> · p. 20</span></div>
+  <h1>The complete CSF pathway</h1>
+  <div class="slides"><figure class="slide" data-page="67"><img src="07-ventricular-system-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure><figure class="slide" data-page="68"><img src="07-ventricular-system-handoutPM-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure></div>
+  <figure class="diagram">
+    <figcaption><b>CSF pathway from choroid plexus to internal jugular vein</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart TD
+  subgraph R1[" "]
+    direction LR
+    A["Choroid plexus"] --> B["Lateral<br/>ventricles"]
+    B -->|"interventricular<br/>foramina"| C["3rd<br/>ventricle"]
+    C -->|"cerebral<br/>aqueduct"| D["4th<br/>ventricle"]
+  end
+  subgraph R2[" "]
+    direction LR
+    E["Subarachnoid<br/>space"] --> F["Arachnoid<br/>granulations"]
+    F --> G["Superior<br/>sagittal sinus"]
+    G --> H["Dural venous<br/>sinuses"]
+    H --> I["Internal<br/>jugular vein"]
+  end
+  R1 -->|"foramina of Magendie, Luschka"| R2
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>From plexus to 4th ventricle <small>p68</small></h2>
+      <ul>
+        <li>Steps inside the ventricles:<ul><li>Choroid plexus to the lateral ventricles</li><li><span class="k">Interventricular foramina</span> to the 3rd ventricle</li><li>Cerebral aqueduct to the 4th ventricle</li></ul></li>
+      </ul>
+<h2>Exit and return to blood <small>p68</small></h2>
+      <ul>
+        <li>The 4th ventricle empties through the <span class="k">foramina of Magendie and Luschka</span></li>
+        <li>CSF then enters the subarachnoid space</li>
+        <li>It returns to the systemic circulation via:<ul><li>Arachnoid granulations</li><li>Superior sagittal sinus</li><li>Dural venous sinuses</li><li><span class="k">Internal jugular vein</span></li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which foramina carry CSF from the 4th ventricle into the subarachnoid space? <span class="src">Check</span></li>
+      <li>Which sinus receives CSF from the arachnoid granulations? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The foramina of Magendie and Luschka (p68).</p>
+    <p><b>2.</b> The superior sagittal sinus, then the dural venous sinuses (p68).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 20 of 24</span><span><b>Pages 70–72</b> · p. 21</span></div>
+  <h1>Cavum septum pellucidum and hydromyelia</h1>
+  <div class="slides"><figure class="slide" data-page="70"><img src="07-ventricular-system-handoutPM-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure><figure class="slide" data-page="71"><img src="07-ventricular-system-handoutPM-slides/071.jpg" alt=""><figcaption>p. 71</figcaption></figure><figure class="slide" data-page="72"><img src="07-ventricular-system-handoutPM-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cavum septum pellucidum <small>p70</small></h2>
+      <ul>
+        <li>Called the <span class="k">5th ventricle</span></li>
+        <li>A <span class="k">common variation</span></li>
+      </ul>
+<h2>Hydromyelia (syringomyelia) <small>p71–72</small></h2>
+      <ul>
+        <li>Entrapment of CSF in the <span class="k">central canal</span> of the spinal cord</li>
+        <li>Can be <span class="k">asymptomatic</span> or cause serious illness</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What other name does the lecture give the cavum septum pellucidum? <span class="src">Check</span></li>
+      <li>Where is CSF entrapped in hydromyelia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S7E3 “Unwritten” (trauma-related syringomyelia): House's team races the clock to help author Alice Tanner, who had a seizure while attempting suicide, before her psychiatric hold ends.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The 5th ventricle, a common variation (p70).</p>
+    <p><b>2.</b> In the central canal of the spinal cord (p71).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 21 of 24</span><span><b>Pages 73–75</b> · p. 22</span></div>
+  <h1>Hydrocephalus: definition and causes</h1>
+  <div class="slides"><figure class="slide" data-page="73"><img src="07-ventricular-system-handoutPM-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure><figure class="slide" data-page="74"><img src="07-ventricular-system-handoutPM-slides/074.jpg" alt=""><figcaption>p. 74</figcaption></figure><figure class="slide" data-page="75"><img src="07-ventricular-system-handoutPM-slides/075.jpg" alt=""><figcaption>p. 75</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition <small>p73–74</small></h2>
+      <ul>
+        <li>Abnormal collection of <span class="k">CSF fluid</span></li>
+        <li>Enlargement of the ventricle(s) or the subarachnoid space</li>
+        <li>Labelled in its drawing: the <span class="k">cerebral aqueduct</span> is the most common site of obstruction</li>
+      </ul>
+<h2>Causes <small>p75</small></h2>
+      <ul>
+        <li><span class="k">Overproduction</span> of CSF</li>
+        <li><span class="k">Obstruction of the CSF pathway</span></li>
+        <li>Impaired CSF <span class="k">absorption</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>List the three causes of hydrocephalus. <span class="src">Check</span></li>
+      <li>Which ventricular site does the lecture label as the most common site of obstruction? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S6E3 “A Big Sign” (hydrocephalus): Cady, first thought to be bipolar, proves to have been misdiagnosed and actually has hydrocephalus, a build-up of fluid within the brain.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Overproduction of CSF, obstruction of the CSF pathway and impaired CSF absorption (p75).</p>
+    <p><b>2.</b> The cerebral aqueduct (p74).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 22 of 24</span><span><b>Pages 76–77</b> · p. 23</span></div>
+  <h1>Non-communicating versus communicating hydrocephalus</h1>
+  <div class="slides"><figure class="slide" data-page="76"><img src="07-ventricular-system-handoutPM-slides/076.jpg" alt=""><figcaption>p. 76</figcaption></figure><figure class="slide" data-page="77"><img src="07-ventricular-system-handoutPM-slides/077.jpg" alt=""><figcaption>p. 77</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Non-communicating (obstructive) <small>p76–77</small></h2>
+      <ul>
+        <li>Mechanism and result:<ul><li>Obstructed <span class="k">interventricular foramen</span> → enlarged lateral ventricles</li><li>Obstructed <span class="k">cerebral aqueduct</span> → enlarged lateral and 3rd ventricles</li></ul></li>
+      </ul>
+<h2>Communicating (non-obstructive) <small>p76–77</small></h2>
+      <ul>
+        <li>Mechanism:<ul><li>Increased production</li><li>Decreased absorption</li><li>Obstruction of the subarachnoid space</li></ul></li>
+        <li>Result: <span class="k">all ventricles</span> and the subarachnoid space are enlarged</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>CT image of enlarged right lateral ventricle, but left lateral ventricle appears normal size. What type of hydrocephalus is it, and where is the obstruction? <span class="src">AC74 · AC80</span>
+        <div class="opts"><span>A. Non-communicating hydrocephalus / central canal</span><span>B. Communicating hydrocephalus / foramen of Monro</span><span>C. Communicating hydrocephalus / cerebral aqueduct</span><span>D. Non-communicating hydrocephalus / cerebral aqueduct</span><span>E. Non-communicating hydrocephalus / foramen of Monro</span></div></li>
+      <li>An 11-year old boy was admitted to the hospital with progressive headaches, nausea and vomiting throughout a month. A magnetic resonance imaging revealed enlarged lateral ventricle and third ventricle but normal sized fourth ventricle. Which of the following is the most probable cause of the disease? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. Choroid plexus tumor</span><span>B. Foramen of Monro obstruction</span><span>C. Aqueduct of Sylvius stenosis</span><span>D. Foramen of Magendie obstruction</span><span>E. Subarachnoid hemorrhage</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac69-s43.jpg" alt="Spot"><b>Spot</b></span>A: Identify this structure. <span class="src">AC69 · Spot 43</span></li>
+      <li class="spotq">B: If structure A is completely occluded, please give a clinical symptom (be specific) <span class="src">AC69 · Spot 43</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> An obstructed foramen of Monro is non-communicating and enlarges only the lateral ventricle (p77); an aqueduct block would enlarge the 3rd ventricle too.</p>
+    <p><b>2. C</b> Aqueduct obstruction enlarges the lateral and 3rd ventricles and spares the 4th (p77); a foramen of Monro block enlarges only the lateral ventricle(s).</p>
+    <p><b>3.</b> Cerebral aqueduct (p32–34).</p>
+    <p><b>4.</b> Non-communicating hydrocephalus: lateral and 3rd ventricles enlarge (p77).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 23 of 24</span><span><b>Pages 78–79</b> · p. 24</span></div>
+  <h1>Congenital and acquired hydrocephalus</h1>
+  <div class="slides"><figure class="slide" data-page="78"><img src="07-ventricular-system-handoutPM-slides/078.jpg" alt=""><figcaption>p. 78</figcaption></figure><figure class="slide" data-page="79"><img src="07-ventricular-system-handoutPM-slides/079.jpg" alt=""><figcaption>p. 79</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Two presentations <small>p78–79</small></h2>
+      <ul>
+        <li>Congenital hydrocephalus is shown in an infant with a <span class="k">markedly enlarged head</span></li>
+        <li>Acquired hydrocephalus is shown on two <span class="k">axial</span> brain scans</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two labels does the lecture give to hydrocephalus by time of onset? <span class="src">Check</span></li>
+      <li>What does the lecture's photograph of congenital hydrocephalus show? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S7E8 “The Overview Effect” (hydrocephalus): a patient's newfound domestic desires are traced to hydrocephalus, excess fluid compressing his brain, a delayed consequence of his time in space.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Congenital and acquired hydrocephalus (p78–79).</p>
+    <p><b>2.</b> An infant with a markedly enlarged head (p78).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Topic 24 of 24</span><span><b>Pages 80–82</b> · p. 25</span></div>
+  <h1>Lumbar puncture: site and uses</h1>
+  <div class="slides"><figure class="slide" data-page="80"><img src="07-ventricular-system-handoutPM-slides/080.jpg" alt=""><figcaption>p. 80</figcaption></figure><figure class="slide" data-page="81"><img src="07-ventricular-system-handoutPM-slides/081.jpg" alt=""><figcaption>p. 81</figcaption></figure><figure class="slide" data-page="82"><img src="07-ventricular-system-handoutPM-slides/082.jpg" alt=""><figcaption>p. 82</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Site <small>p80–81</small></h2>
+      <ul>
+        <li>Levels <span class="k">L2-3, L3-4</span></li>
+        <li>Landmark: <span class="k">iliac crest</span> (L4)</li>
+        <li>The lumbar cistern spans <span class="k">L2-S2</span></li>
+      </ul>
+<h2>Uses <small>p82</small></h2>
+      <ul>
+        <li>Measure <span class="k">CSF pressure</span></li>
+        <li>CSF investigation for diagnosis</li>
+        <li><span class="k">Spinal block</span></li>
+        <li>Myelogram</li>
+        <li>Injection for treatment</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which vertebral level is the landmark for lumbar puncture? <span class="src">Check</span></li>
+      <li>Between which levels is the lumbar cistern found? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The iliac crest marks L4 (p80).</p>
+    <p><b>2.</b> L2 to S2 (p80).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Summary 1 of 2</span><span><b>Pages 5–68</b> · p. 26</span></div>
+  <h1>Summary: ventricles and CSF circulation</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Ventricles and channels <small>p5–7</small></h2>
+      <ul>
+        <li>Two lateral ventricles, the 3rd and the 4th ventricle are linked in that order</li>
+        <li><span class="k">Interventricular foramina</span> join the lateral ventricles to the 3rd ventricle</li>
+        <li>The <span class="k">cerebral aqueduct</span> joins the 3rd ventricle to the 4th ventricle</li>
+      </ul>
+<h2>Choroid plexus <small>p9–12</small></h2>
+      <ul>
+        <li>Secretes CSF and forms the <span class="k">blood-CSF barrier</span></li>
+        <li>Absent from the anterior and posterior horns and the aqueduct</li>
+        <li>The 4th-ventricle plexus is supplied by <span class="k">AICA</span> and PICA</li>
+      </ul>
+<h2>Walls worth knowing <small>p16–37</small></h2>
+      <ul>
+        <li>Anterior horn medial wall: septum pellucidum</li>
+        <li>Body floor: choroid plexus and <span class="k">dorsal thalamus</span></li>
+        <li>Posterior horn lateral wall: <span class="k">visual radiation</span></li>
+        <li>Inferior horn medial wall: fimbria and hippocampus</li>
+        <li>Aqueduct roof: tectum</li>
+        <li>Aqueduct floor: <span class="k">tegmentum</span> of the midbrain</li>
+      </ul>
+<h2>Leaving the ventricles <small>p63–68</small></h2>
+      <ul>
+        <li>4th ventricle → foramina of Magendie and Luschka → subarachnoid space → <span class="k">arachnoid granulations</span> → superior sagittal sinus → internal jugular vein</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which two foramina carry CSF out of the 4th ventricle? <span class="src">Check</span></li>
+      <li>Quiz: Which wall of the posterior horn is formed by the visual radiation? <span class="src">Check</span></li>
+      <li>Think: Why does a blocked cerebral aqueduct enlarge the lateral and 3rd ventricles but not the 4th? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The foramina of Magendie and Luschka (p68).</p>
+    <p><b>2.</b> The lateral wall (p23).</p>
+    <p><b>3.</b> CSF made upstream cannot pass the block, and the 4th ventricle lies beyond it (p32, p77).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Ventricular system · Summary 2 of 2</span><span><b>Pages 41–82</b> · p. 27</span></div>
+  <h1>Summary: cisterns and clinical applications</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Nerves and their cisterns <small>p47–59</small></h2>
+      <ul>
+        <li>Cisterna chiasmatis: <span class="k">CN II</span></li>
+        <li>Cisterna interpeduncularis: CN III</li>
+        <li>Cisterna ambiens: <span class="k">CN IV</span></li>
+        <li>Cisterna pontis: CN VI</li>
+        <li>Cerebellopontine cistern: <span class="k">CN V, VII, VIII</span></li>
+        <li>Cisterna magna: CN IX, X, XI, XII</li>
+      </ul>
+<h2>Openings and vessels <small>p55–62</small></h2>
+      <ul>
+        <li>Foramina of Luschka open at the cerebellopontine cistern</li>
+        <li>The foramen of Magendie opens at the cisterna magna</li>
+        <li>Superior cistern holds the <span class="k">great cerebral vein of Galen</span></li>
+        <li>Carotid cistern holds the internal carotid artery</li>
+        <li>Sylvian cisterns hold the middle cerebral artery</li>
+      </ul>
+<h2>Hydrocephalus <small>p75–77</small></h2>
+      <ul>
+        <li>Causes: overproduction, obstruction, impaired absorption</li>
+        <li><span class="k">Non-communicating</span>: foramen or aqueduct obstruction</li>
+        <li><span class="k">Communicating</span>: all ventricles and subarachnoid space enlarge</li>
+      </ul>
+<h2>Lumbar puncture <small>p80–82</small></h2>
+      <ul>
+        <li>Levels L2-3, L3-4 with the iliac crest (L4) as landmark</li>
+        <li>The lumbar cistern spans <span class="k">L2-S2</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which cistern contains the basilar artery and CN VI? <span class="src">Check</span></li>
+      <li>Quiz: Which type of hydrocephalus enlarges all the ventricles and the subarachnoid space? <span class="src">Check</span></li>
+      <li>Think: A patient has hearing loss, facial weakness and a reduced corneal reflex. Which cistern is involved? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The cisterna pontis (p57).</p>
+    <p><b>2.</b> Communicating (non-obstructive) hydrocephalus (p77).</p>
+    <p><b>3.</b> The cerebellopontine cistern, which holds CN V, VII and VIII (p55).</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Ventricular system · Spot review 1 of 2</span><span><b>Pages 9–66</b> · p. 28</span></div>
+  <h1>Spot review 1 of 2</h1>
+  <h2>Asked in more than one year <small>8 stations</small></h2>
+  <ul><li>Cisterna pontis, basilar artery, CN VI: AC75 · AC76; revise p57–58</li><li>4th ventricle and its contents: AC73 · AC75; revise p9, p35–37</li><li>Anterior and inferior horns of the lateral ventricle: AC75 · AC78; revise p13, p19</li><li>Anterior and posterior horns of the lateral ventricle: AC70 · AC77; revise p13, p20, p23</li><li>Cisterna magna and the foramen of Magendie: AC77 · AC78; revise p59–60</li><li>Cisterna magna and its cranial nerves: AC79 · AC80; revise p59–60</li><li>Cisterna interpeduncularis and CN III: AC71 · AC73 · AC81; revise p49–50</li><li>Choroid plexus and its functions: AC69 · AC70; revise p9–10</li></ul>
+  <h2>Stations that did not fit on their topic page <small>13 stations</small></h2>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac81-s36.jpg" alt="Spot"><b>Spot</b></span>Identify subarachnoid cistern A. <span class="src">AC81 · Spot 36 · also AC71, AC73</span>
+        <div class="opts"><span>a. Cisterna chiasmatis</span><span>b. Cisterna interpeduncularis</span><span>c. Superior cistern</span><span>d. Cisterna magna</span></div></li>
+      <li class="spotq">Which cranial nerve lies in subarachnoid cistern A? <span class="src">AC81 · Spot 36 · also AC71, AC73</span>
+        <div class="opts"><span>a. Optic nerve</span><span>b. Oculomotor nerve</span><span>c. Trochlear nerve</span><span>d. Abducens nerve</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac80-s36.jpg" alt="Spot"><b>Spot</b></span>Identify structure A. <span class="src">AC80 · Spot 36 · also AC79</span>
+        <div class="opts"><span>a. Cisterna interpeduncularis</span><span>b. Cerebellopontine cistern</span><span>c. Cisterna magna</span><span>d. Cisterna pontis</span></div></li>
+      <li class="spotq">Which cranial nerves located in this structure? <span class="src">AC80 · Spot 36 · also AC79</span>
+        <div class="opts"><span>a. III, IV, VI</span><span>b. VII, VIII</span><span>c. IX, X</span><span>d. XII</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac75-s42.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 42 · also AC76</span></li>
+      <li class="spotq">B. Tell CN and the largest vessel that lie in it? <span class="src">AC75 · Spot 42 · also AC76</span></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac75-s43.jpg" alt="Spot"><b>Spot</b></span>A. Identify this space? <span class="src">AC75 · Spot 43 · also AC73</span></li>
+      <li class="spotq">B. Tell its 2 contents <span class="src">AC75 · Spot 43 · also AC73</span></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac75-s45.jpg" alt="Spot"><b>Spot</b></span>A. Identify this space (be specific)? <span class="src">AC75 · Spot 45 · also AC78</span></li>
+      <li class="spotq">B. Identify this space (be specific)? <span class="src">AC75 · Spot 45 · also AC78</span></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac77-s10.jpg" alt="Spot"><b>Spot</b></span>Identify area A (yellow pin). <span class="src">AC77 · Spot 10 · also AC70</span></li>
+      <li class="spotq">Identify area B (red pin). <span class="src">AC77 · Spot 10 · also AC70</span></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac77-s11.jpg" alt="Spot"><b>Spot</b></span>Identify cistern A (ของจริงเป็นgrossในกล่องพลาสติกที่แช่น้ำไว้) <span class="gloss">(the real station was a gross specimen in a water-filled plastic box)</span> <span class="src">AC77 · Spot 11 · also AC78</span></li>
+      <li class="spotq">Which foramen link this cistern to the ventricular system <span class="src">AC77 · Spot 11 · also AC78</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. b</b> Cisterna interpeduncularis, between the cerebral peduncles (p49). Revise: p49–50</p>
+    <p><b>2. b</b> Oculomotor nerve (CN III) with the posterior communicating artery (p49). Revise: p49–50</p>
+    <p><b>3. c</b> Cisterna magna (p59). Revise: p59–60</p>
+    <p><b>4. c</b> CN IX and X; the cistern also holds CN XI and XII (p59). The AC79 station gave the same answer. Revise: p59–60</p>
+    <p><b>5.</b> Cisterna pontis (pontine cistern), between the clivus and the ventral pons (p57). Revise: p57–58</p>
+    <p><b>6.</b> Basilar artery and CN VI (abducens). AC76 asked only for the cranial nerve: CN VI (p57). Revise: p57–58</p>
+    <p><b>7.</b> 4th ventricle (floor and roof shown in p35–37). Revise: p9, p35–37</p>
+    <p><b>8.</b> CSF and choroid plexus; the plexus sits in the posterior part of the roof (p35, p9). Revise: p9, p35–37</p>
+    <p><b>9.</b> Anterior horn of the lateral ventricle (p13, p19). Revise: p13, p19</p>
+    <p><b>10.</b> Inferior horn of the lateral ventricle (p19). Revise: p13, p19</p>
+    <p><b>11.</b> Anterior horn of the lateral ventricle (p13, p20). Revise: p13, p20, p23–24</p>
+    <p><b>12.</b> Posterior horn of the lateral ventricle (p20, p23). Revise: p13, p20, p23–24</p>
+    <p><b>13.</b> Cisterna magna, between the cerebellum and the medulla (p59). Revise: p59–60</p>
+    <p><b>14.</b> Foramen of Magendie (median aperture), the opening of the 4th ventricle into this cistern (p59). Revise: p59–60</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Ventricular system · Spot review 2 of 2</span><span><b>Pages 9–66</b> · p. 29</span></div>
+  <h1>Spot review 2 of 2</h1>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac75-s41.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 41</span></li>
+      <li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot 41</span></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac80-s37.jpg" alt="Spot"><b>Spot</b></span>Identify space A. <span class="src">AC80 · Spot 37</span>
+        <div class="opts"><span>a. Body of lateral ventricle</span><span>b. Anterior horn of lateral ventricle</span><span>c. Temporal horn of lateral ventricle</span><span>d. Posterior horn of lateral ventricle</span></div></li>
+      <li class="spotq">Identify space B. <span class="src">AC80 · Spot 37</span>
+        <div class="opts"><span>a. Anterior horn of lateral ventricle</span><span>b. Posterior horn of lateral ventricle</span><span>c. Temporal horn of lateral ventricle</span><span>d. Atrium of lateral ventricle</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac81-s37.jpg" alt="Spot"><b>Spot</b></span>Identify this space A. <span class="src">AC81 · Spot 37</span>
+        <div class="opts"><span>a. Anterior horn of lateral ventricle</span><span>b. Body of lateral ventricle</span><span>c. Posterior horn lateral ventricle</span><span>d. Inferior horn of lateral ventricle</span></div></li>
+      <li class="spotq">Identify structure B. <span class="src">AC81 · Spot 37</span>
+        <div class="opts"><span>a. Caudate nucleus</span><span>b. Lenticular nucleus</span><span>c. Dorsal thalamus</span><span>d. Internal capsule</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac69-s53.jpg" alt="Spot"><b>Spot</b></span>A: Identify this structure (red arrow). <span class="src">AC69 · Spot 53</span></li>
+      <li class="spotq">B: Identify this structure (blue arrow). <span class="src">AC69 · Spot 53</span></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac76-s12.jpg" alt="Spot"><b>Spot</b></span>Identify structure A. <span class="src">AC76 · Spot 12</span></li>
+      <li class="spotq">Identify structure B. <span class="src">AC76 · Spot 12</span></li>
+      <li class="spotq first"><span class="spot"><img src="07-ventricular-system-handoutPM-slides/spot-ac76-s46.jpg" alt="Spot"><b>Spot</b></span>Identify structure A. <span class="src">AC76 · Spot 46</span></li>
+      <li class="spotq">Identify structure B. <span class="src">AC76 · Spot 46</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Septum pellucidum, the medial wall of the anterior horn and of the body (p16, p18). Revise: p16–18, p23</p>
+    <p><b>2.</b> Splenium of the corpus callosum, the posterior wall of the body (p18). Revise: p16–18, p23</p>
+    <p><b>3. a</b> Body of the lateral ventricle (p18, p22). Revise: p18, p22, p25</p>
+    <p><b>4. c</b> Temporal horn, the inferior horn, with choroid plexus in it (p22, p25). Revise: p18, p22, p25</p>
+    <p><b>5. b</b> Body of the lateral ventricle (p18, p22). Revise: p18, p21–22</p>
+    <p><b>6. c</b> Dorsal thalamus, which forms part of the floor of the body (p18, p22). Revise: p18, p21–22</p>
+    <p><b>7.</b> Genu of the corpus callosum (p17). Revise: p17, p28, p35</p>
+    <p><b>8.</b> 4th ventricle (p28, p35). Revise: p17, p28, p35</p>
+    <p><b>9.</b> Splenium of the corpus callosum; it is also the posterior wall of the body (p18, p23). Revise: p18, p23–24</p>
+    <p><b>10.</b> Forceps major, which forms the roof and medial wall of the posterior horn (p23). Revise: p18, p23–24</p>
+    <p><b>11.</b> Cerebral aqueduct (p32–34, p66). Revise: p33–34, p63–66</p>
+    <p><b>12.</b> Arachnoid granulations, where CSF enters the superior sagittal sinus (p63–66). Revise: p33–34, p63–66</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

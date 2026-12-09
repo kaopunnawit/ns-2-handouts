@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neural basis of somatic sensation and perception · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Neurophysiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Neural basis of somatic sensation and perception</h1>
+  <p class="meta">Saknan Bongsebandhu-phubhakdi, Ph.D.; MDCU Neurophysiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026MAR31 01 neural basis of somatic sensation and perception.pdf (48 pages, PDF page numbering used)</p>
+  <p class="meta">22 topics · 26 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/16-neural-basis-of-somatic-sensation-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h2m1 0h3m3 0h3m2 0h1m1 0h2m1 0h1m1 0h2m2 0h7m-41 1h1m5 0h1m2 0h2m4 0h1m2 0h1m3 0h1m3 0h3m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h1m2 0h2m1 0h2m2 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h3m2 0h4m5 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h3m2 0h5m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m2 0h3m1 0h1m1 0h1m1 0h3m2 0h6m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h6m4 0h1m1 0h2m2 0h1m3 0h1m3 0h1m-33 1h1m1 0h5m3 0h3m1 0h1m1 0h2m7 0h2m2 0h1m1 0h1m2 0h5m-36 1h1m1 0h1m2 0h4m1 0h3m3 0h3m1 0h1m4 0h5m1 0h3m1 0h3m-41 1h1m2 0h2m1 0h6m3 0h4m3 0h1m3 0h3m1 0h1m1 0h1m2 0h2m-35 1h1m2 0h1m3 0h4m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m1 0h4m3 0h1m-38 1h1m2 0h5m2 0h4m3 0h1m5 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-41 1h4m1 0h1m1 0h1m1 0h1m3 0h1m2 0h3m1 0h2m2 0h1m1 0h1m1 0h3m1 0h5m1 0h3m-41 1h2m1 0h1m2 0h2m5 0h3m2 0h2m1 0h2m3 0h2m5 0h1m3 0h1m-37 1h2m1 0h2m1 0h1m1 0h3m3 0h2m2 0h4m1 0h1m2 0h2m3 0h1m1 0h2m1 0h1m-35 1h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m2 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m-36 1h1m1 0h4m6 0h5m1 0h1m1 0h1m2 0h2m1 0h2m1 0h3m2 0h2m-39 1h2m1 0h4m1 0h2m1 0h2m1 0h2m2 0h2m4 0h3m3 0h2m2 0h1m1 0h1m-39 1h2m5 0h1m3 0h1m1 0h1m2 0h3m2 0h2m4 0h2m2 0h2m1 0h1m1 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m2 0h1m4 0h2m4 0h2m1 0h1m5 0h3m1 0h1m4 0h1m1 0h1m-40 1h2m4 0h1m1 0h1m5 0h2m1 0h3m1 0h4m2 0h1m1 0h2m1 0h4m1 0h3m-41 1h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m6 0h1m1 0h1m2 0h3m2 0h1m2 0h1m-31 1h2m2 0h2m5 0h3m3 0h2m1 0h1m3 0h2m2 0h1m2 0h2m1 0h1m2 0h1m-41 1h5m1 0h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h8m3 0h1m4 0h1m1 0h1m-38 1h1m3 0h1m2 0h2m1 0h1m2 0h1m1 0h3m2 0h1m4 0h1m1 0h2m1 0h5m1 0h2m-38 1h1m1 0h3m3 0h4m3 0h1m1 0h3m3 0h2m2 0h1m1 0h1m1 0h2m3 0h1m-40 1h2m2 0h2m1 0h2m4 0h1m1 0h1m5 0h3m3 0h1m3 0h2m1 0h1m1 0h2m1 0h2m-40 1h2m1 0h4m2 0h3m4 0h1m1 0h2m1 0h1m1 0h6m1 0h2m4 0h2m1 0h1m-41 1h1m1 0h2m1 0h1m1 0h4m3 0h2m1 0h2m6 0h2m1 0h1m1 0h3m1 0h7m-41 1h1m3 0h1m1 0h6m1 0h1m1 0h3m2 0h1m1 0h3m2 0h1m1 0h2m1 0h4m1 0h3m-40 1h1m1 0h1m1 0h1m2 0h1m1 0h8m4 0h1m1 0h1m2 0h2m4 0h4m3 0h1m-40 1h1m1 0h1m1 0h1m1 0h3m1 0h2m2 0h1m2 0h1m4 0h5m2 0h1m2 0h5m1 0h1m1 0h1m-33 1h1m1 0h2m1 0h4m1 0h3m1 0h3m3 0h3m1 0h1m3 0h1m2 0h2m-41 1h7m4 0h1m1 0h4m1 0h1m1 0h1m1 0h1m4 0h3m1 0h2m1 0h1m1 0h2m1 0h1m-40 1h1m5 0h1m1 0h3m1 0h1m6 0h1m3 0h2m3 0h1m1 0h3m3 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h4m1 0h1m1 0h1m2 0h2m1 0h1m4 0h1m2 0h8m-40 1h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h1m2 0h3m1 0h2m3 0h4m1 0h1m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m4 0h1m1 0h1m1 0h7m-38 1h1m5 0h1m2 0h2m1 0h2m3 0h8m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m5 0h2m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>General senses and receptor modalities</td><td>3–4</td><td>2</td></tr>
+    <tr><td>2</td><td>The four processes of normal pain</td><td>5</td><td>3</td></tr>
+    <tr><td>3</td><td>Intensity coding: frequency, population and noise</td><td>6–8</td><td>4</td></tr>
+    <tr><td>4</td><td>Weber-Fechner law</td><td>9</td><td>5</td></tr>
+    <tr><td>5</td><td>Receptive fields and two-point discrimination</td><td>10–11</td><td>6</td></tr>
+    <tr><td>6</td><td>Adaptation and sensory threshold</td><td>12–13</td><td>7</td></tr>
+    <tr><td>7</td><td>Four A-beta skin receptors</td><td>14</td><td>8</td></tr>
+    <tr><td>8</td><td>Grasping and lifting an object</td><td>15–16</td><td>9</td></tr>
+    <tr><td>9</td><td>Somatic receptor types and fibre groups</td><td>17</td><td>10</td></tr>
+    <tr><td>10</td><td>Micro-case: loss of vibration sense</td><td>18–19</td><td>11</td></tr>
+    <tr><td>11</td><td>The two ascending pathways</td><td>21–22</td><td>12</td></tr>
+    <tr><td>12</td><td>Brown-Séquard syndrome and Romberg's test</td><td>23–24</td><td>13</td></tr>
+    <tr><td>13</td><td>Lateral inhibition in the dorsal column nuclei</td><td>25–26</td><td>14</td></tr>
+    <tr><td>14</td><td>Micro-case: syringomyelia</td><td>27–28</td><td>15</td></tr>
+    <tr><td>15</td><td>Sensation versus perception</td><td>30</td><td>16</td></tr>
+    <tr><td>16</td><td>The somatosensory cortex and the homunculus</td><td>31–32</td><td>17</td></tr>
+    <tr><td>17</td><td>Multimodal integration, astereognosis and hemispatial neglect</td><td>33–34</td><td>18</td></tr>
+    <tr><td>18</td><td>Micro-case: sensory processing disorder</td><td>35–36</td><td>19</td></tr>
+    <tr><td>19</td><td>Clinical integration: what is lost tells where</td><td>38</td><td>20</td></tr>
+    <tr><td>20</td><td>Lecturer's questions 1 to 3</td><td>39–41</td><td>21</td></tr>
+    <tr><td>21</td><td>Lecturer's questions 4 and 5</td><td>42–43</td><td>22</td></tr>
+    <tr><td>22</td><td>Take-home messages and the spinning dancer</td><td>44, 47–48</td><td>23</td></tr>
+    <tr><td></td><td>Summary 1</td><td>3–19</td><td>24</td></tr>
+    <tr><td></td><td>Summary 2</td><td>21–48</td><td>25</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 1 of 22</span><span><b>Pages 3–4</b> · p. 2</span></div>
+  <h1>General senses and receptor modalities</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>General and special senses <small>p3</small></h2>
+      <ul><li>Special senses have specialized organs devoted to them</li><li>General senses are the <span class="k">somatic sensations</span></li><li>Special senses: receptor potential → neurotransmitter release (nerve APs unchanged, ↑ or ↓)<br>* whereas general senses fire action potentials</li></ul>
+      <h2>Four modalities of general receptors <small>p4</small></h2>
+      <ul><li><span class="k">Mechanoreceptors</span>:<ul><li>Tactile receptors: size, shape, texture, movement across skin</li><li>Baroreceptors</li><li>Proprioceptors: joint position</li></ul></li><li>Thermal receptors: warm/hot and cool/cold</li><li><span class="k">Nociceptors</span>: tissue damage, inflammation, pain and itch</li><li><span class="k">Chemoreceptors</span>: chemical irritation, itch (e.g. pruriceptors)</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which general receptor type responds to tissue damage, inflammation, pain and itch? <span class="src">Check</span></li>
+      <li>Which receptors does the slide list as mechanoreceptors? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Nociceptors. Chemoreceptors respond to chemical irritation and itch; mechanoreceptors handle touch, pressure and joint position.</p>
+    <p><b>2.</b> Tactile receptors, baroreceptors and proprioceptors (joint position).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 2 of 22</span><span><b>Pages 5</b> · p. 3</span></div>
+  <h1>The four processes of normal pain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Four processes of normal pain (nociception) <small>p5</small></h2>
+      <ul><li>{<span class="k">transduction</span>}: stimuli activate nerve endings → receptor potential (sensory potential) and/or AP</li><li>{transmission}: APs carried from PNS to CNS</li><li>{<span class="k">modulation</span>}: APs reduced in the sensory pathway</li><li>{perception}: subjective awareness produced by sensory AP signals</li></ul>
+      <h2>Receptor potential <small>p5</small></h2>
+      <ul><li>Produced by sensory transduction</li><li>Generally a depolarizing event, from inward current flow<br>* whereas some are hyperpolarizing</li><li>Reaching <span class="k">threshold</span> triggers an AP</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the four processes of normal pain (nociception), in order. <span class="src">Check</span></li>
+      <li>What happens when a receptor potential reaches threshold? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Transduction, transmission, modulation, perception. Injury is transduced, APs travel PNS to CNS, are reduced in the pathway, then perceived.</p>
+    <p><b>2.</b> An action potential is triggered.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 3 of 22</span><span><b>Pages 6–8</b> · p. 4</span></div>
+  <h1>Intensity coding: frequency, population and noise</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Frequency coding <small>p6</small></h2>
+      <ul><li>Information = number of APs one neuron fires in a given time</li><li>A stronger stimulus → <span class="k">faster firing</span></li></ul>
+      <h2>Population coding <small>p6</small></h2>
+      <ul><li>Information = simultaneous, collective activity of a <span class="k">group of neurons</span></li><li>Gives higher precision, reduced noise and more capacity for complex, multidimensional or multiple stimuli</li></ul>
+      <h2>Signal and background noise <small>p7–8</small></h2>
+      <ul><li>Intensity depends on signal and background noise (S/N ratio); in the checkerboard illusion, squares A and B look white and black but have the <span class="k">same color</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดเกี่ยวข้องกับการเพิ่มขึ้นของ intensity of sensory neuron <span class="gloss">(Which change goes with a stronger stimulus intensity in a sensory neuron?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Amplitude สูงขึ้น</span><span>B. Threshold ลดลง</span><span>C. Frequency สูงขึ้น</span></div></li>
+      <li>เอามือแช่น้ำเย็นแล้วเติมน้ำร้อนมือค่อยๆรู้สึกร้อนขึ้น เรื่อยๆเกิดจากอะไร <span class="gloss">(A hand in cold water slowly feels hotter as hot water is added; what causes this?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Increase AP frequency in thermal receptor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Intensity is coded by firing frequency: a stronger stimulus makes faster firing. Amplitude (A) is not what changes. Only three options recalled.</p>
+    <p><b>2. A</b> A stronger thermal stimulus raises the firing rate (frequency coding). Only this option was recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 4 of 22</span><span><b>Pages 9</b> · p. 5</span></div>
+  <h1>Weber-Fechner law</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Weber's law <small>p9</small></h2>
+      <ul><li>ΔI = K × I<sub>0</sub></li><li>ΔI = smallest difference between a reference stimulus I<sub>0</sub> and a second stimulus that can be discriminated</li><li>ΔI is the <span class="k">just noticeable difference</span> (JND)</li><li>K is a constant, the <span class="k">Weber fraction</span></li></ul>
+      <h2>Fechner's law <small>p9</small></h2>
+      <ul><li>Intensity of sensation ↑ as the <span class="k">logarithm</span> of the ↑ in energy</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In a test, a patient was instructed to detect when they felt a weight difference in one of their hands. First, the patient was holding a 50-gram weight and was able to detect a difference at 55 grams. Next, the patient was holding a 250-gram weight and was able to detect a difference at 275 grams. What is the principle used for the explanation of this mechanism? <span class="src">AC80 · AC81</span>
+        <div class="opts"><span>A. The absolute difference between the reference weight and the weight increase</span><span>B. The ratio of difference between the reference weight and the weight increase</span><span>C. The sensitisation of hands while holding the weights</span><span>D. Absence and presence of stimuli</span><span>E. The convergence of signals from different receptive fields</span></div></li>
+      <li>Romberg's sign of his left hand was normal. He was able to detect the change in weight of 0.50 pounds on a 5 pound dumbbell. If the initial weight is 15 pounds, what is the minimum weight he will be able to detect? <span class="src">AC67–71 · AC72 · AC73</span>
+        <div class="opts"><span>A. 0.25 pounds</span><span>B. 0.50 pounds</span><span>C. 0.75 pounds</span><span>D. 1.50 pounds</span><span>E. 3.00 pounds</span></div></li>
+      <li>What does Fechner's law say about sensation as stimulus energy increases? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> 5/50 and 25/250 are both 10%, so the ratio ΔI/I<sub>0</sub> is constant (Weber's law). The absolute difference (A) changes.</p>
+    <p><b>2. D</b> K = 0.5/5 = 0.1, so 0.1 × 15 = 1.5. Rotating numbers: AC72 gives 0.75 (0.25 on 5), AC73 gives 0.5 (at 10 lb).</p>
+    <p><b>3.</b> Intensity of sensation rises as the logarithm of the increase in energy.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 5 of 22</span><span><b>Pages 10–11</b> · p. 6</span></div>
+  <h1>Receptive fields and two-point discrimination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Receptive field (RF) <small>p10</small></h2>
+      <ul><li>RF = region of sensory space (e.g. skin surface) where a stimulus changes one neuron's firing rate</li><li>Density of the pink field = <span class="k">sensitivity</span> for responding</li><li>Shallow receptors have a <span class="k">smaller RF</span><br>* whereas deep receptors have a bigger RF</li></ul>
+      <h2>Two-point discrimination <small>p11</small></h2>
+      <ul><li>Large RF, low receptor density → <span class="k">convergence</span> → one signal to the brain, so two points feel like one</li><li>Small RF, high receptor density → two separate signals, so two points are felt</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดทำให้ความละเอียดของ 2-point discrimination สูงขึ้น <span class="gloss">(What raises the resolution of two-point discrimination?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. ลด receptive field size</span></div></li>
+      <li>neuronal difference on 2 point discrimination in hand and forearm <span class="src">AC72</span>
+        <div class="opts"><span>A. receptive field</span><span>B. neuronal adaptation</span><span>C. lateral inhibition</span><span>D. frequency coding</span><span>E. modality of stimulus</span></div></li>
+      <li>Very low two-point discrimination (low 2PD =low special resolution) in skin areas such as limbs, trunk, and back has which of the following conditions? <span class="src">AC77 · AC78 · AC79 · AC80</span>
+        <div class="opts"><span>A. Small receptive field &amp; Low receptor density</span><span>B. Large receptive field &amp; High receptor density</span><span>C. Large receptive field &amp; Low receptor density</span><span>D. Small receptive field &amp; High receptor density</span><span>E. None of the above</span></div></li>
+      <li>A 33-year-old female was suspected to have sensory loss due to burn injury of left hand. You, a neurologist, slowly draw 2-cm caliper apart on her left hand and she can discriminate two points several centimeter. You suggest that she has partial abnormality in superficial Meissner's corpuscle. If she can discriminate two points by few centimeter but testing on back skin use more distance. What is the reason? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. The receptive field of hand is smaller than back</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> A smaller RF with high receptor density gives two separate signals, so resolution rises. Only this option was recalled.</p>
+    <p><b>2. A</b> Receptive field size differs: a small RF with high receptor density resolves two points; a large RF with low density does not.</p>
+    <p><b>3. C</b> Large RF with low receptor density → convergence → one signal. Recall note: the AC78 key says B, but the lecture supports C.</p>
+    <p><b>4. A</b> Smaller RFs and denser receptors on the hand resolve two points at a shorter distance. Only this option was recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 6 of 22</span><span><b>Pages 12–13</b> · p. 7</span></div>
+  <h1>Adaptation and sensory threshold</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Slowly adapting (SA) receptors <small>p12–13</small></h2>
+      <ul><li>Fire <span class="k">continuous APs</span> while the stimulus lasts</li></ul>
+      <h2>Rapidly adapting (RA) receptors <small>p12–13</small></h2>
+      <ul><li>Fire APs at the <span class="k">beginning and end</span> of the stimulus</li><li>Encode the sense of <span class="k">motion</span> of an object:<ul><li>Fire when position changes (rate proportional to speed)</li><li>Stop firing when the object is at rest</li></ul></li></ul>
+      <h2>Firing rate <small>p13</small></h2>
+      <ul><li>AP/sec depends on <span class="k">stimulation force</span> (frequency coding)</li></ul>
+      <h2>Threshold <small>p13</small></h2>
+      <ul><li>Sensory threshold = minimum stimulus intensity that generates an AP</li><li>RAs have a <span class="k">lower touch threshold</span>, so they are more sensitive</li><li><span class="k">Pacinian corpuscles</span> are the most sensitive mechanoreceptor in conscious perception (0.1 msec from receptor to primary sensory cortex)</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>โจทย์เกี่ยวกับเด็กคนนึงไม่ชอบ tickled ถามว่า charateristic ของ tickle คือข้อไหน <span class="gloss">(A child dislikes being tickled; which describes the characteristic of tickling?)</span> <span class="src">AC74 · AC76</span>
+        <div class="opts"><span>A. Depolarization ตอนต้น ตอนกลาง ตอนปลายของการ tickle</span><span>B. Depolarization ตอนต้น กับปลาย only</span><span>C. Depolarization แค่ตอนต้น</span><span>D. Depolarization แค่ตอนกลาง กับตอนปลาย</span><span>E. Depolarization แค่ตอนกลาง</span></div></li>
+      <li>There was a man in his 20s who came to see the doctor. He had trouble tying his shoelaces. The doctor suspected it was a sensory-processing disorder. Lateral inhibition is found abnormal. "Why won't it get off my feet?" patients frequently lament. The cerebral cortex was imaged using diffusion-tensor imaging. It was then assumed that this person had a sensory modulation disorder as well as dyspraxia. When he “tightens” his shoelaces, what should his action potential at his dorsum be? <span class="src">AC73 · AC77</span>
+        <div class="opts"><span>A. Action potential is created while wearing shoes, and then the action potential drops. It will not appear again even when the shoe is removed.</span><span>B. Action potential is first created when the shoe is removed.</span><span>C. Action potential is created when putting on shoes and continues until the shoes are off.</span><span>D. Action potential is created while wearing shoes, and it continues to be generated until the shoe is removed.</span><span>E. Action potential is created while wearing shoes, and then the action potential drops. It will appear again when the shoe is removed.</span></div></li>
+      <li>Which class of receptor has the lower touch threshold, rapidly or slowly adapting? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Tickling is registered by rapidly adapting receptors, which fire only at the beginning and end (key note: Meissner, RA1).</p>
+    <p><b>2. C/D</b> Answer uncertain. Slowly adapting receptors fire continuously while the stimulus lasts. C and D read alike; AC77 key 'C,D ?', AC73 key D.</p>
+    <p><b>3.</b> Rapidly adapting: RA receptors have a lower touch threshold, so they are more sensitive.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 7 of 22</span><span><b>Pages 14</b> · p. 8</span></div>
+  <h1>Four A-beta skin receptors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Receptor types and their firing <small>p14</small></h2>
+      <ul><li>Meissner corpuscle (RA1): <span class="k">dynamic touch</span>, shape and surface; APs at beginning and end</li><li>Merkel cells (SA1): static touch, indentation; continuous APs</li><li>Pacinian corpuscle (RA2): <span class="k">vibration</span>; APs at beginning and end</li><li>Ruffini endings (SA2): <span class="k">skin stretch</span>, pressure; continuous APs</li></ul>
+      <h2>Key to the labels <small>p14</small></h2>
+      <ul><li>RA = rapidly adapting, SA = slowly adapting</li><li>1 = shallow, 2 = deep</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 50-year-old loss of accuracy to identify shape, stretch, sense of left hand พบ lesion ที่ dorsal column บริเวณ spinal cord-medulla Stretch จะมี action potential อย่างไร <span class="gloss">(What action potential pattern does stretch give?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Only at initiation, not terminal</span><span>B. Not at initiation, at terminal</span><span>C. ตั้งแต่เริ่ม -&gt; กลาง -&gt; เอาออก</span><span>D. ตั้งแต่เริ่ม -&gt; กลาง -&gt; เอาออก -&gt; หลังเอาออก</span></div></li>
+      <li>A 33-year-old female was suspected to have sensory loss due to burn injury of left hand. You, a neurologist, slowly draw 2-cm caliper apart on her left hand and she can discriminate two points several centimeter. You suggest that she has partial abnormality in superficial Meissner's corpuscle. When does Meissner's corpuscle fire the action potential? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. At initiation of touch but not at termination</span><span>B. At termination of touch but not at initiation</span><span>C. At initiation, termination, and during touching</span><span>D. At initiation and during touching, but not at termination</span><span>E. At initiation, termination but doesn't fire during touching</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Stretch is sensed by Ruffini endings (SA2), slowly adapting, so APs run from start to removal. The AC69 key marks no option.</p>
+    <p><b>2. E</b> Meissner corpuscles (RA1) fire at the beginning and end of touch, not during steady touch.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 8 of 22</span><span><b>Pages 15–16</b> · p. 9</span></div>
+  <h1>Grasping and lifting an object</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Grasp and release <small>p15–16</small></h2>
+      <ul><li>Meissner corpuscles: contact and release; ↑ grasp force</li><li>Pacinian corpuscles: <span class="k">transient pressure</span> at start and stop of grasp and lift</li></ul>
+      <h2>Grip force and gravity <small>p15–16</small></h2>
+      <ul><li>Grip force: Merkel cells fire continuously, in proportion to force</li><li>Gravitational pull: Ruffini endings, slowly adapting, <span class="k">sense stretch</span></li></ul>
+      <h2>The lifting task <small>p16</small></h2>
+      <ul><li>Four moments recorded: hand contact, start of lift, table contact, release</li><li>Load force, grip force and object height are plotted against the firing of each receptor</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>โจทย์อังกฤษ ถ้า vibration loss แล้วจะส่งผล กระทบต่อ lifting object ข้อใด <span class="gloss">(English stem: if vibration is lost, which part of lifting an object is affected?)</span> <span class="src">AC70 · AC71</span>
+        <div class="opts"><span>A. increase grip force</span><span>B. grasp and release</span><span>C. gravity pull</span><span>D. sense stretch</span></div></li>
+      <li>A patient presented with a tingling sensation in her hands and wrists. Further investigation revealed defects in skin receptors for detecting skin stretch. The patient was then instructed to grasp and lift a small box. The patient has difficulty detecting which of the following? <span class="src">AC77 · AC78 · AC79 · AC80</span>
+        <div class="opts"><span>A. Grasp and release</span><span>B. Transient pressure sense</span><span>C. Gravitational pull</span><span>D. Contact and release</span><span>E. Grasp force</span></div></li>
+      <li>A 33-year-old female was suspected to have sensory loss due to burn injury of left hand. You, a neurologist, slowly draw 2-cm caliper apart on her left hand and she can discriminate two points several centimeter. You suggest that she has partial abnormality in superficial Meissner's corpuscle. What moment during lifting an object will be affected by injury on her left hand? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Stretching of hand</span><span>B. Resisting vertical gravity</span><span>C. Increase holding force</span><span>D. Grasping and dropping the object</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Pacinian corpuscles (vibration) fire at start and stop of grasp and lift. Recall note: the AC70 key adds that 'transient pressure' is chosen if offered.</p>
+    <p><b>2. C</b> Ruffini endings (skin stretch) sense gravitational pull. Recall note: AC77–79 asked which movement was hardest (keys: vertical lifting; AC77 holding grip).</p>
+    <p><b>3. D</b> Meissner corpuscles signal contact and release, so grasping and dropping the object are affected. Only four options recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 9 of 22</span><span><b>Pages 17</b> · p. 10</span></div>
+  <h1>Somatic receptor types and fibre groups</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Touch and temperature <small>p17</small></h2>
+      <ul><li>Touch receptors all run in A-beta fibres:<ul><li>Meissner (tactile) corpuscle: dynamic touch</li><li>Merkel cell (disc): static touch, indentation</li><li>Pacinian (lamellar) corpuscle: <span class="k">vibration</span></li><li>Ruffini endings: pressure, skin stretch, temperature</li></ul></li><li>Cool (cold) receptor: A-delta, <span class="k">skin cooling</span></li><li>Warm (hot) receptor: C, <span class="k">skin warming</span></li></ul>
+      <h2>Pain <small>p17</small></h2>
+      <ul><li>Mechanical-thermal nociceptor: A-delta, sharp, fast, first, <span class="k">pricking pain</span></li><li>Polymodal-thermal nociceptor: C, slow, second, <span class="k">burning pain</span></li></ul>
+      <h2>Proprioception <small>p17</small></h2>
+      <ul><li>Muscle spindle: A-alpha and A-beta, muscle length and stretch</li><li>Golgi tendon organ: A-alpha, <span class="k">muscle contraction</span></li><li>Joint capsule: A-beta, <span class="k">joint angle</span></li></ul>
+      <h2>Fibre classes <small>p17</small></h2>
+      <ul><li>Large fibres: A-alpha = I, A-beta = II</li><li>Small fibres: A-delta = III, C = IV</li><li>Erlanger and Gasser letters (general), numerals (sensory)</li><li>Conduction velocity, fastest to slowest: A-alpha, A-beta, A-delta, C</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A-20-year-old medical student records the conduction velocity in various nerves after stimulating somatic sensory receptors. Which of the following receptors has the nerve that has the fastest conduction velocity? <span class="src">AC74 · AC75</span>
+        <div class="opts"><span>A. Golgi tendon organ</span><span>B. Free nerve endings</span><span>C. Pacinian’s corpuscles</span><span>D. Burning pain receptor</span><span>E. Mechanical-thermal receptor</span></div></li>
+      <li>Which fibre group carries slow, second, burning pain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Golgi tendon organ afferents are A-alpha, the fastest group. Pacinian is A-beta, mechanical-thermal is A-delta, burning pain is C.</p>
+    <p><b>2.</b> C fibres, from polymodal-thermal nociceptors. A-delta fibres carry sharp, fast, first, pricking pain.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 10 of 22</span><span><b>Pages 18–19</b> · p. 11</span></div>
+  <h1>Micro-case: loss of vibration sense</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The case <small>p18</small></h2>
+      <ul><li>45-year-old man, deep laceration on the ulnar side of the palm</li><li>Decreased vibration sense at the little finger (<span class="k">128-Hz tuning fork</span>)</li><li>Pain and temperature intact</li><li>Crude (non-discriminative) touch preserved</li></ul>
+      <h2>Physiological explanation <small>p19</small></h2>
+      <ul><li><span class="k">Pacinian corpuscle</span>: rapidly adapting mechanoreceptor</li><li>Sensitive to high-frequency vibration and <span class="k">deep pressure</span></li><li>Receptor damage → ↓ receptor potential → ↓ afferent firing in Aβ fibers → ↓ signal through the dorsal column–medial lemniscal pathway</li></ul>
+      <h2>Clinical correlation <small>p19</small></h2>
+      <ul><li>Selective loss of vibration sense; pain and temperature preserved</li><li>Dysfunction of a mechanoreceptor-specific sensory pathway</li></ul>
+      <div class="aid">
+        <p>x.) not a spinothalamic tract lesion, which would lose pain and temperature while vibration stays.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ใช้ตอบคำถามข้อ 3-4 A 65-year-old Women came up with occasional tingling in hand and finger. You have done complete neuro- examination. Reduced vibration in thumb and finger is found. Which of these sensory receptors would be responsible for the altered sensation <span class="gloss">(for questions 3-4)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Meissner' corpuscle</span><span>B. Merkel cell</span><span>C. Pacinian corpuscle</span><span>D. Free nerve ending</span><span>E. Ruffini ending</span></div></li>
+      <li>ใช้ตอบคำถามข้อ 4-5 A 35-year-old male had his hand partially crushed in an industrial accident. He was examined by neurologist. The patient reported loss of sensory function and disturbance of lateral inhibition of somatosensory pathways. The neurologist made us of tuning fork vibration and weber's fraction to examine sensory function. If sensory processes were functioning properly, which of the following trains of action potential is generated by tuning fork vibration. <span class="gloss">(for questions 4-5; open response)</span> <span class="src">AC70 · AC71</span></li>
+      <li>Why are pain and temperature preserved in this case? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Pacinian corpuscles detect vibration. Meissner is dynamic touch, Merkel static touch, Ruffini skin stretch.</p>
+    <p><b>2.</b> Pacinian corpuscle (rapidly adapting: APs at beginning and end). Recall note: options not recalled; the AC71 key note names the receptor; the AC70 key says only 'read'.</p>
+    <p><b>3.</b> Pain and temperature travel in the spinothalamic tract, which is intact; the loss is receptor-specific.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 11 of 22</span><span><b>Pages 21–22</b> · p. 12</span></div>
+  <h1>The two ascending pathways</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Dorsal column–medial lemniscal system <small>p21–22</small></h2>
+      <ul><li>Carries <span class="k">fine touch</span>, vibration and proprioception from limbs and trunk</li><li>Somatotopically organized from spinal to cortical level</li><li>Ascends the <span class="k">ipsilateral</span> side</li><li>Crosses to the contralateral side in the <span class="k">medulla</span></li><li>Relay: dorsal root ganglion → fasciculus gracilis and cuneatus → nucleus gracilis and cuneatus → medial lemniscus → thalamus → postcentral gyrus</li></ul>
+      <h2>Anterolateral system (spinothalamic tract) <small>p21–22</small></h2>
+      <ul><li>Carries <span class="k">pain and temperature</span> from limbs and trunk</li><li>Somatotopically organized from spinal to cortical level</li><li>Ascends the contralateral side</li><li>Crosses in the <span class="k">spinal cord</span></li><li>Relay: dorsal root ganglion → lateral spinothalamic tract → thalamus → postcentral gyrus</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>50-year-old man is unable to recognize a familiar object placed on his hand. เกี่ยวกับ ส่วนไหน <span class="gloss">(Which part is involved?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Dorsal column</span><span>B. Lateral column</span><span>C. Lateral spinothalamic tract</span><span>D. Dorsal spinocerebellar tract</span><span>E. Ventral spinocerebellar tract</span></div></li>
+      <li>Where does each ascending pathway cross to the other side? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The dorsal column carries fine touch and proprioception. Recall note: lecture p34 places astereognosis with intact primary sensation in parietal cortex.</p>
+    <p><b>2.</b> The dorsal column system crosses in the medulla; the spinothalamic tract crosses in the spinal cord.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 12 of 22</span><span><b>Pages 23–24</b> · p. 13</span></div>
+  <h1>Brown-Séquard syndrome and Romberg's test</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Brown-Séquard syndrome <small>p23</small></h2>
+      <ul><li>Damage to one half of the spinal cord (hemisection or decompression)</li><li><span class="k">Ipsilateral loss</span> of position and vibration sense (dorsal columns)</li><li><span class="k">Ipsilateral hemiparesis</span> (corticospinal tracts)</li><li><span class="k">Contralateral loss</span> of pain and temperature sense (lateral spinothalamic tract)</li></ul>
+      <h2>Romberg's test <small>p24</small></h2>
+      <ul><li>Balance is kept by visual, vestibular and proprioceptive senses</li><li>Eyes open, feet together, still unable to balance = <span class="k">cerebellar/motor ataxia</span></li><li>Eyes closed for 30 sec, swaying and unable to balance = positive, i.e. <span class="k">sensory ataxia</span> (proprioception impairment) or vestibular (labyrinthine) disorder</li><li>Causes: <span class="k">tabes dorsalis</span> (neurosyphilis), pernicious anemia (vitamin B12 anemia), multiple sclerosis</li></ul>
+      <div class="aid">
+        <p>x.) not cerebellar ataxia, which is unbalanced even with eyes open; the sensory kind is unbalanced only with eyes closed.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient came to the hospital with severe ataxia. Investigations reveal that the lesion is not located in the cerebellum but rather in the dorsal column. Which of the following is the anticipated result of the Romberg test? <span class="src">AC80</span>
+        <div class="opts"><span>A. Positive Romberg’s test due to loss proprioception</span><span>B. Positive Romberg’s test due to loss vestibular sensation</span><span>C. Negative Romberg’s test due to loss proprioception</span><span>D. Negative Romberg’s test due to loss vestibular sensation</span><span>E. The patient is in normal condition</span></div></li>
+      <li>In Brown-Séquard syndrome, on which side of the lesion is pain and temperature lost? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> A dorsal column lesion removes proprioception, so closing the eyes causes swaying (sensory ataxia). Loss of vestibular sensation (B) is not the cause here.</p>
+    <p><b>2.</b> The opposite side (contralateral). Position and vibration loss and hemiparesis are ipsilateral.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 13 of 22</span><span><b>Pages 25–26</b> · p. 14</span></div>
+  <h1>Lateral inhibition in the dorsal column nuclei</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The circuit <small>p25</small></h2>
+      <ul><li>Occurs in the dorsal column nuclei (gracile and cuneate nuclei)</li><li>Projection neuron plus local <span class="k">interneuron</span> driving {lateral inhibition}</li><li>Three forms drawn:<ul><li><span class="k">Feedforward</span> inhibition</li><li>Feedback inhibition</li><li>Distal inhibition</li></ul></li><li>Projection output goes to the thalamus</li></ul>
+      <h2>What it does <small>p26</small></h2>
+      <ul><li>A skin stimulus is registered by many relay neurons in brain stem and thalamus, most strongly in the center of the array</li><li>Inhibition by local interneurons confines excitation to the <span class="k">central zone</span> of strongest stimulation</li><li>Result: <span class="k">enhanced contrast</span> between strongly and weakly stimulated relay neurons</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ใช้ตอบคำถามข้อ 4-5 A 35-year-old male had his hand partially crushed in an industrial accident. He was examined by neurologist. The patient reported loss of sensory function and disturbance of lateral inhibition of somatosensory pathways. The neurologist made us of tuning fork vibration and weber's fraction to examine sensory function. Which of the following lateral inhibition(s) is/are disturbed by injury. <span class="gloss">(for questions 4-5)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Feedback and distal inhibition</span><span>B. Feedback, feedforward and distal inhibition</span><span>C. Feedback inhibition utilizing local interneuron</span><span>D. Feedforward inhibition utilizing local interneuron</span><span>E. Distal inhibition by arising fiber from cortex</span></div></li>
+      <li>What does lateral inhibition do to the contrast between strongly and weakly stimulated relay neurons? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Lateral inhibition runs through local interneurons; the key picks feedforward inhibition (key note: nerve injury disturbs it).</p>
+    <p><b>2.</b> It enhances it, confining excitation to the central zone where stimulation is strongest.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 14 of 22</span><span><b>Pages 27–28</b> · p. 15</span></div>
+  <h1>Micro-case: syringomyelia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The case <small>p27</small></h2>
+      <ul><li>28-year-old woman, progressive numbness over both shoulders and upper arms</li><li>Loss of pain and temperature in a bilateral <span class="k">cape-like</span> distribution</li><li>Vibration and proprioception preserved (Romberg's test normal)</li><li>Motor strength initially normal</li></ul>
+      <h2>Physiological explanation <small>p28</small></h2>
+      <ul><li>A syrinx (cyst or cavity) expands within the central canal</li><li>It compresses decussating spinothalamic fibers in the <span class="k">anterior white commissure</span></li><li>Pain and temperature are disrupted at the affected levels</li><li>Dorsal column–medial lemniscal pathway intact in early disease</li></ul>
+      <h2>Clinical correlation <small>p28</small></h2>
+      <ul><li><span class="k">Dissociated sensory loss</span>: pain and temperature ↓, vibration and proprioception preserved</li><li>Classic pathway-specific sensory dysfunction</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which fibers does a syrinx compress, and where? <span class="src">Check</span></li>
+      <li>Why are vibration and proprioception preserved early in syringomyelia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S7E3 “Unwritten” (trauma-related syringomyelia): House and his team race to help the author Alice Tanner, who had a seizure while attempting suicide, before her psychiatric hold ends.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Decussating spinothalamic fibers in the anterior white commissure, so pain and temperature are lost at those levels.</p>
+    <p><b>2.</b> The dorsal column–medial lemniscal pathway remains intact in early disease; only crossing spinothalamic fibers are compressed.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 15 of 22</span><span><b>Pages 30</b> · p. 16</span></div>
+  <h1>Sensation versus perception</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sensation <small>p30</small></h2>
+      <ul><li>Detection of physical stimuli by sensory receptors</li><li>Conversion of stimuli into neural signals (transduction)</li></ul>
+      <h2>Perception <small>p30</small></h2>
+      <ul><li><span class="k">Interpretation and conscious awareness</span> of sensory information</li><li>Needs cortical processing and integration with prior experience</li><li>An active construction by the brain, not a passive process</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In one line, how does perception differ from sensation? <span class="src">Check</span></li>
+      <li>Which two things does perception need beyond receptor detection? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Sensation is detection and transduction of stimuli; perception is interpretation and conscious awareness of that information.</p>
+    <p><b>2.</b> Cortical processing, and integration with prior experience.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 16 of 22</span><span><b>Pages 31–32</b> · p. 17</span></div>
+  <h1>The somatosensory cortex and the homunculus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Primary somatosensory cortex (S1) <small>p31</small></h2>
+      <ul><li>Receives modality-specific input from the thalamus (<span class="k">VPL nucleus</span>)</li><li>Encodes basic features: modality, intensity, location</li><li>Organized somatotopically (sensory homunculus)</li></ul>
+      <h2>Secondary somatosensory cortex (S2) <small>p31</small></h2>
+      <ul><li>Integrates <span class="k">bilateral and multimodal</span> sensory information</li><li>Contributes to higher-order perception, e.g. object recognition by touch</li></ul>
+      <h2>Sensory homunculus <small>p32</small></h2>
+      <ul><li>Homunculus = little man</li><li><span class="k">Width</span> of a cortical area correlates with the power of two-point discrimination of that organ</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which thalamic nucleus gives S1 its modality-specific input? <span class="src">Check</span></li>
+      <li>What does the width of a cortical area on the homunculus correlate with? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The VPL nucleus. S1 then encodes modality, intensity and location.</p>
+    <p><b>2.</b> The power of two-point discrimination of that organ.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 17 of 22</span><span><b>Pages 33–34</b> · p. 18</span></div>
+  <h1>Multimodal integration, astereognosis and hemispatial neglect</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Multimodal integration (BA 5 and 7) <small>p33</small></h2>
+      <ul><li>Perception emerges from integrating somatosensory, visual and proprioceptive input</li><li>BA 5 (superior parietal lobule, caudal postcentral gyrus): <span class="k">somatosensory information</span></li><li>BA 7 (superior parietal lobule, precuneus): visuomotor coordination (reaching, grasping), spatial mapping, attention</li></ul>
+      <h2>Attention <small>p33</small></h2>
+      <ul><li>Perception is strongly modulated by attention</li><li>Parietal cortex handles spatial attention and selection of behaviorally relevant stimuli</li><li>Damage to attentional networks can impair perception despite intact sensation</li></ul>
+      <h2>Astereognosis (tactile agnosia) <small>p34</small></h2>
+      <ul><li>Cannot recognize objects by touch, despite intact <span class="k">primary sensation</span></li><li>Dysfunction of the parietal association cortex</li><li>Test: eyes closed, object placed in hand, subject identifies it; test both hands, note speed and accuracy</li></ul>
+      <h2>Hemispatial neglect <small>p34</small></h2>
+      <ul><li>Failure to attend to stimuli on one side of space</li><li>Typically due to <span class="k">right parietal</span> lesions</li><li>A disorder of attention and perception, not sensation<br>* e.g. left neglect after right-sided stroke</li></ul>
+      <div class="aid">
+        <p>x.) not a loss of touch: in astereognosis the basic senses are intact and only recognition fails.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man can not identify object with his left hand when his eyes are closed. The test show astereognosis and agraphesthesia. But when he look at the object with his eyes open, he can name the object fluently and tell its function. Where is the lesion? <span class="src">AC74</span>
+        <div class="opts"><span>A. Primary visual</span><span>B. Secondary visual</span><span>C. Inferior temporal</span><span>D. Primary somatosensory</span><span>E. Secondary somatosensory</span></div></li>
+      <li>Where is the lesion of Asterrognosis? <span class="src">AC81</span>
+        <div class="opts"><span>A. Parietal association cortex</span></div></li>
+      <li>45-year-old right handed male came to hospital because of headache. On the examination he was asked to dash all of the lines he can see on the page. (รูปเส้นมีขีดๆเหมือน ในแอค 69 ที่เป็น neglect) Where is the lesion? <span class="gloss">(Thai: lines as in the AC69 neglect item)</span> <span class="src">AC69 · AC70</span>
+        <div class="opts"><span>A. Left Inferior parietal</span><span>B. Right inferior frontal</span><span>C. right inferior parietal</span><span>D. left superior temporal</span><span>E. right superior temporal</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Answer uncertain: S2 handles object recognition by touch (p31); astereognosis spares primary sensation (p34). Recall note: the recalled key says D, primary somatosensory.</p>
+    <p><b>2. A</b> Astereognosis (tactile agnosia) indicates parietal association cortex dysfunction despite intact primary sensation. Only option A was recalled.</p>
+    <p><b>3. C</b> Lines missed on one side = hemispatial neglect, typically right parietal. Recall note: the AC69 key wrote “Rt. sup. parietal lobe”, matching no option.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 18 of 22</span><span><b>Pages 35–36</b> · p. 19</span></div>
+  <h1>Micro-case: sensory processing disorder</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The case <small>p35</small></h2>
+      <ul><li>9-year-old child, extreme discomfort with everyday sensory stimuli</li><li>Distressed by light touch or clothing textures; overreacts to ordinary sounds</li><li>Normal pain, temperature, vibration and proprioception</li><li>No motor or peripheral nerve abnormalities</li></ul>
+      <h2>Physiological explanation <small>p36</small></h2>
+      <ul><li>Receptors and peripheral afferent pathways function normally</li><li>Dysfunction is in <span class="k">cortical association areas</span> and sensory integration networks</li><li>Impaired integration and interpretation → abnormal perceptual experience</li></ul>
+      <h2>Clinical correlation <small>p36</small></h2>
+      <ul><li>Normal <span class="k">sensation</span> (stimulus detection)<br>* whereas perception (interpretation and behavioral response) is abnormal</li><li>A disorder of higher-order sensory processing</li><li>Red flags pictured:<ul><li>Overreacts to touch</li><li>Avoids loud sounds</li><li>Seeks spinning or jumping</li><li>Picky with clothes and textures</li><li>Extreme food preferences</li><li>Meltdowns in busy places</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 7-year-old child is extremely distressed by the texture of certain fabrics and the feel of clothing labels against his skin, describing them as "painful" or "unbearable." Physical examination shows normal peripheral sensation and no skin abnormalities. This hypersensitivity to non-noxious tactile stimuli most likely reflects a dysfunction at which level of the nervous system? <span class="src">AC81</span>
+        <div class="opts"><span>A. Primary somatosensory receptors</span><span>B. Dorsal root ganglia</span><span>C. Spinothalamic tract</span><span>D. Cortical association areas and sensory integration networks</span><span>E. Ventroposterolateral nucleus of the thalamus</span></div></li>
+      <li>Which sensory findings are normal in this child? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Receptors and pathways are normal; the dysfunction lies in cortical association areas and sensory integration networks.</p>
+    <p><b>2.</b> Pain, temperature, vibration and proprioception; there are no motor or peripheral nerve abnormalities.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 19 of 22</span><span><b>Pages 38</b> · p. 20</span></div>
+  <h1>Clinical integration: what is lost tells where</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Key principle <small>p38</small></h2>
+      <ul><li>Somatic sensation runs in modality-specific pathways</li><li>Findings reflect receptor type, site of lesion along the pathway and cortical integration</li><li><span class="k">Selective sensory loss</span> → localized neural dysfunction</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What three things do clinical findings reflect in the somatic pathways? <span class="src">Check</span></li>
+      <li>What does selective sensory loss indicate? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The type of receptor involved, the site of the lesion along the pathway, and cortical integration.</p>
+    <p><b>2.</b> Localized neural dysfunction.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 20 of 22</span><span><b>Pages 39–41</b> · p. 21</span></div>
+  <h1>Lecturer's questions 1 to 3</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Question 1: position and vibration loss <small>p39</small></h2>
+      <ul><li>62-year-old man, loses foot position sense in the dark, stumbles</li><li>Joint position and vibration sense impaired; pain and temperature intact</li><li>Lesion = <span class="k">dorsal column–medial lemniscal</span> pathway</li></ul>
+      <h2>Question 2: central cord lesion <small>p40</small></h2>
+      <ul><li>Damage to decussating fibers in the <span class="k">anterior white commissure</span> → loss of pain and temperature</li><li>Crossing spinothalamic fibers are vulnerable in central cord lesions</li></ul>
+      <h2>Question 3: vibration receptor <small>p41</small></h2>
+      <ul><li><span class="k">Pacinian corpuscles</span> detect high-frequency vibration</li><li>Rapidly adapting mechanoreceptors, key for vibration sense and deep pressure</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man loses joint position and vibration sense but keeps pain and temperature. Which pathway is lesioned? <span class="src">Check</span></li>
+      <li>Which receptor is primarily responsible for detecting high-frequency vibration? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The dorsal column–medial lemniscal pathway, which carries vibration, fine touch and proprioception; the spinothalamic tract carries pain and temperature.</p>
+    <p><b>2.</b> Pacinian corpuscles, rapidly adapting mechanoreceptors for vibration and deep pressure.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 21 of 22</span><span><b>Pages 42–43</b> · p. 22</span></div>
+  <h1>Lecturer's questions 4 and 5</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Question 4: recognizing objects <small>p42</small></h2>
+      <ul><li>Touch detected but objects not recognized by palpation with eyes closed, primary modalities intact</li><li>Lesion = <span class="k">parietal association cortex</span></li><li>Astereognosis is a disorder of perception, not sensation</li></ul>
+      <h2>Question 5: sensory processing disorder <small>p43</small></h2>
+      <ul><li>SPD = <span class="k">abnormal cortical integration</span> of sensory inputs</li><li>Reinforces the distinction between sensation and perception</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Touch is detected but objects cannot be recognized by palpation with eyes closed; which cortical area is involved? <span class="src">Check</span></li>
+      <li>Which statement best describes sensory processing disorder? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Parietal association cortex; astereognosis is a disorder of perception, not sensation.</p>
+    <p><b>2.</b> Abnormal cortical integration of sensory inputs, not a lesion of the spinothalamic tract or the peripheral receptors.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Topic 22 of 22</span><span><b>Pages 44, 47–48</b> · p. 23</span></div>
+  <h1>Take-home messages and the spinning dancer</h1>
+  <div class="slides">
+    <figure class="slide" data-page="44"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="16-neural-basis-of-somatic-sensation-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Take-home messages <small>p44</small></h2>
+      <ul><li>Somatic sensation is organized by <span class="k">labeled-line coding</span></li><li>Clinical patterns reflect which pathway is affected: what is lost tells you <span class="k">where</span> the lesion is</li><li>Perception needs intact cortical integration, not just sensory detection</li><li>“Sensation detects the world; perception creates experience”</li></ul>
+      <h2>Spinning dancer <small>p47–48</small></h2>
+      <ul><li>A silhouette image that asks whether the dancer turns clockwise or anti-clockwise</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A researcher is performing a microstimulation experiment on a specific afferent nerve fiber connected to a Meissner’s corpuscle in the fingertip. Even though the actual stimulus provided is an electrical pulse rather than a mechanical vibration, the subject reports feeling a "light fluttering touch" on their skin. Which of the following principles best explains why the perceived modality remains constant regardless of how the sensory fiber is stimulated? <span class="src">AC81</span>
+        <div class="opts"><span>A. Intensity</span><span>B. Lateral inhibition</span><span>C. Labeled line principle</span><span>D. Population coding</span><span>E. Two-point discrimination</span></div></li>
+      <li>According to the take-home messages, what does a pattern of sensory loss tell you? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Somatic sensation is organized by labeled-line coding: each afferent line signals one modality (definition not on the slides).</p>
+    <p><b>2.</b> Which pathway is affected, so where the lesion is.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Summary 1</span><span><b>Pages 3–19</b> · p. 24</span></div>
+  <h1>Summary: receptors, coding and adaptation</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Receptors and processing <small>p3–5</small></h2>
+      <ul><li>General senses are the <span class="k">somatic sensations</span>, in four modalities: mechano-, thermal, noci- and chemoreceptors</li><li>Normal pain runs through four processes: {transduction}, {transmission}, {modulation}, {perception}</li><li>A receptor potential is generally depolarizing; reaching <span class="k">threshold</span> triggers an AP</li></ul>
+      <h2>Intensity coding <small>p6–9</small></h2>
+      <ul><li>Frequency coding: a stronger stimulus fires faster; population coding: a <span class="k">group of neurons</span> gives precision and less noise</li><li>Weber's law: ΔI = K × I<sub>0</sub>, so the difference needed is a <span class="k">constant fraction</span> of the reference</li><li>Fechner's law: sensation rises as the logarithm of the energy</li></ul>
+      <h2>Receptive fields and adaptation <small>p10–13</small></h2>
+      <ul><li>Small RF with high receptor density → two points felt; large RF with low density → one</li><li>RA receptors fire at beginning and end; SA receptors fire <span class="k">continuously</span></li><li>RAs are more sensitive; Pacinian corpuscles are the most sensitive</li></ul>
+      <h2>Skin receptors and fibres <small>p14–19</small></h2>
+      <ul><li>Meissner RA1 dynamic touch; Merkel SA1 static touch; Pacinian RA2 vibration; Ruffini SA2 skin stretch</li><li>In grasp and lift: Meissner contact and release, Pacinian transient pressure, Merkel grip force, Ruffini gravitational pull</li><li>Touch runs in A-beta, cooling and pricking pain in A-delta, warming and burning pain in C</li><li>Conduction velocity: A-alpha fastest, then A-beta, A-delta, C slowest</li><li>Pacinian damage → selective loss of <span class="k">vibration sense</span> with pain and temperature preserved</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which receptor is the most sensitive mechanoreceptor in conscious perception? <span class="src">Check</span></li>
+      <li>Quiz: A weight rise of 0.5 on 5 pounds is just noticed; what rise is needed on 15 pounds? <span class="src">Check</span></li>
+      <li>Think: Why does a deep receptor give a larger receptive field than a shallow one, and what does that do to two-point discrimination? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The Pacinian corpuscle.</p>
+    <p><b>2.</b> 1.5 pounds: K = 0.5/5 = 0.1, so 0.1 × 15 = 1.5.</p>
+    <p><b>3.</b> Deep receptors have a bigger RF; a large RF with low receptor density converges to one signal, so two-point discrimination is poorer.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neural basis of somatic sensation · Summary 2</span><span><b>Pages 21–48</b> · p. 25</span></div>
+  <h1>Summary: pathways, perception and clinical patterns</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Ascending pathways <small>p21–22</small></h2>
+      <ul><li>Dorsal column–medial lemniscal system: fine touch, vibration, proprioception; ipsilateral ascent, <span class="k">crosses in the medulla</span></li><li>Spinothalamic tract: pain and temperature; crosses in the <span class="k">spinal cord</span>, contralateral ascent</li></ul>
+      <h2>Lesion patterns <small>p23–28</small></h2>
+      <ul><li>Brown-Séquard: ipsilateral loss of position and vibration, ipsilateral hemiparesis, contralateral loss of pain and temperature</li><li>Romberg positive with eyes closed → sensory ataxia or vestibular disorder</li><li>Lateral inhibition in the dorsal column nuclei gives <span class="k">enhanced contrast</span></li><li>Syringomyelia compresses decussating fibers in the anterior white commissure → <span class="k">dissociated sensory loss</span></li></ul>
+      <h2>Perception <small>p30–36</small></h2>
+      <ul><li>S1 encodes modality, intensity and location; S2 integrates bilateral and multimodal input</li><li>Astereognosis and hemispatial neglect (typically <span class="k">right parietal</span>) are disorders of perception, not sensation</li><li>Sensory processing disorder: normal receptors, abnormal cortical integration</li></ul>
+      <h2>Clinical logic <small>p38–44</small></h2>
+      <ul><li>What is lost tells you <span class="k">where</span> the lesion is</li><li>Perception needs intact cortical integration, not just sensory detection</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Where does each ascending pathway cross? <span class="src">Check</span></li>
+      <li>Think: A patient detects touch with eyes closed but cannot name a key placed in the hand. Which kind of problem is this, and where is the lesion? <span class="src">Check</span></li>
+      <li>Think: Why does syringomyelia spare vibration and proprioception early on? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The dorsal column system crosses in the medulla; the spinothalamic tract crosses in the spinal cord.</p>
+    <p><b>2.</b> A disorder of perception (astereognosis), not sensation, with the lesion in the parietal association cortex.</p>
+    <p><b>3.</b> The dorsal column–medial lemniscal pathway stays intact in early disease; only crossing spinothalamic fibers are compressed.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

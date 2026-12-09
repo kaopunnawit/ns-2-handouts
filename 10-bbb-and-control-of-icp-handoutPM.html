@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Pharmacology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure</h1>
+  <p class="meta">Nipan Israsena MD, PhD · Department of Pharmacology</p>
+  <p class="meta">Source: 2026MAR26 BBB and control of ICP.pdf (106 pages, PDF page numbering used)</p>
+  <p class="meta">27 topics · 30 past-paper items from AC67–AC81 · 1 summary page</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/10-bbb-and-control-of-icp-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m3 0h3m1 0h1m4 0h1m2 0h2m3 0h1m2 0h7m-37 1h1m5 0h1m2 0h1m1 0h2m2 0h2m3 0h2m1 0h2m2 0h2m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h3m1 0h1m3 0h2m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m4 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h2m2 0h1m1 0h1m3 0h2m5 0h1m1 0h1m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h3m1 0h1m2 0h1m2 0h2m1 0h1m-24 1h1m2 0h1m1 0h2m1 0h1m2 0h2m2 0h3m1 0h3m2 0h6m1 0h1m-32 1h4m1 0h1m3 0h1m3 0h3m2 0h1m1 0h3m1 0h3m1 0h3m2 0h1m2 0h1m-35 1h1m1 0h5m1 0h1m1 0h1m6 0h1m1 0h1m6 0h1m3 0h2m1 0h2m-37 1h1m1 0h1m1 0h2m2 0h1m1 0h1m3 0h3m1 0h1m2 0h1m2 0h2m2 0h3m2 0h1m-33 1h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h7m1 0h4m2 0h1m1 0h2m-35 1h2m1 0h1m1 0h5m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m4 0h3m2 0h1m1 0h1m-37 1h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h4m2 0h5m1 0h3m-37 1h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h4m3 0h1m1 0h3m2 0h1m3 0h1m3 0h1m-34 1h1m2 0h3m1 0h2m2 0h1m4 0h3m2 0h1m2 0h1m1 0h3m1 0h3m-36 1h1m1 0h1m1 0h2m6 0h3m1 0h2m5 0h1m2 0h1m1 0h1m1 0h4m1 0h2m-36 1h2m3 0h1m1 0h1m1 0h1m2 0h2m3 0h1m1 0h2m2 0h1m1 0h1m3 0h1m3 0h3m-35 1h3m2 0h1m1 0h4m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m4 0h3m-34 1h2m2 0h1m1 0h3m1 0h4m4 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m-35 1h1m1 0h1m1 0h1m5 0h1m1 0h2m1 0h1m3 0h1m3 0h1m1 0h1m1 0h4m1 0h1m1 0h2m-37 1h8m2 0h1m3 0h1m1 0h1m2 0h2m1 0h1m5 0h2m6 0h1m-37 1h2m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h2m1 0h1m4 0h2m-35 1h3m1 0h1m1 0h2m1 0h1m2 0h8m1 0h3m2 0h3m2 0h1m2 0h1m-34 1h3m2 0h1m3 0h2m3 0h1m1 0h2m1 0h1m1 0h1m4 0h3m3 0h2m-37 1h1m2 0h1m2 0h2m3 0h1m2 0h1m1 0h3m3 0h2m2 0h1m5 0h3m1 0h1m-36 1h1m2 0h1m3 0h4m2 0h5m1 0h3m1 0h2m1 0h2m1 0h2m3 0h1m-36 1h5m1 0h1m2 0h2m6 0h1m2 0h5m1 0h7m1 0h3m-29 1h2m2 0h3m1 0h2m5 0h2m1 0h1m1 0h1m3 0h2m1 0h2m-37 1h7m2 0h1m1 0h3m2 0h2m4 0h1m4 0h2m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h4m1 0h1m3 0h1m3 0h4m-36 1h1m1 0h3m1 0h1m4 0h2m1 0h1m4 0h1m1 0h1m1 0h3m2 0h6m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m3 0h1m2 0h1m3 0h3m-34 1h1m1 0h3m1 0h1m2 0h1m2 0h3m2 0h1m1 0h1m1 0h2m6 0h1m1 0h2m1 0h3m-37 1h1m5 0h1m2 0h1m1 0h1m3 0h1m3 0h4m1 0h6m1 0h1m-32 1h7m1 0h2m2 0h1m2 0h3m2 0h6m2 0h1m1 0h1m4 0h2"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Early barrier experiments and CSF functions</td><td>2–7</td><td>2</td></tr>
+    <tr><td>2</td><td>CSF volume, meninges and the blood-CSF barrier</td><td>8–11</td><td>3</td></tr>
+    <tr><td>3</td><td>The choroid plexus and the CSF it secretes</td><td>12–15</td><td>4</td></tr>
+    <tr><td>4</td><td>Ion transport in CSF secretion and its inhibitors</td><td>16–19</td><td>5</td></tr>
+    <tr><td>5</td><td>CSF absorption and venous thrombosis</td><td>20–22</td><td>6</td></tr>
+    <tr><td>6</td><td>The glymphatic system</td><td>23–25</td><td>7</td></tr>
+    <tr><td>7</td><td>Hydrocephalus</td><td>26–29</td><td>8</td></tr>
+    <tr><td>8</td><td>Ventriculoperitoneal shunt and normal pressure hydrocephalus</td><td>30–33</td><td>9</td></tr>
+    <tr><td>9</td><td>NPH tap test and drug delivery through the CSF</td><td>34–37</td><td>10</td></tr>
+    <tr><td>10</td><td>CNS immune privilege</td><td>39–41</td><td>11</td></tr>
+    <tr><td>11</td><td>Brain capillaries and the endothelial barrier</td><td>42–45</td><td>12</td></tr>
+    <tr><td>12</td><td>BBB properties and neurovascular coupling</td><td>46–49</td><td>13</td></tr>
+    <tr><td>13</td><td>BBB breakdown in infection and meningeal lymphatics</td><td>50–53</td><td>14</td></tr>
+    <tr><td>14</td><td>Transport routes across the BBB</td><td>54–56</td><td>15</td></tr>
+    <tr><td>15</td><td>Amino acid carriers and the enzymatic barrier</td><td>57–59</td><td>16</td></tr>
+    <tr><td>16</td><td>Efflux transporters</td><td>60–62</td><td>17</td></tr>
+    <tr><td>17</td><td>Drug delivery across the BBB</td><td>63–66</td><td>18</td></tr>
+    <tr><td>18</td><td>Kernicterus, brain tumor and brain edema</td><td>67–70</td><td>19</td></tr>
+    <tr><td>19</td><td>Edema time course and its treatment</td><td>71–74</td><td>20</td></tr>
+    <tr><td>20</td><td>Intracranial volume and cerebral perfusion pressure</td><td>76–79</td><td>21</td></tr>
+    <tr><td>21</td><td>Cerebral blood flow and pressure regulation</td><td>80–83</td><td>22</td></tr>
+    <tr><td>22</td><td>Autoregulation by CO2 and acute mountain sickness</td><td>84–87</td><td>23</td></tr>
+    <tr><td>23</td><td>Intracranial volume-pressure curve</td><td>88–91</td><td>24</td></tr>
+    <tr><td>24</td><td>Cushing’s triad</td><td>92–94</td><td>25</td></tr>
+    <tr><td>25</td><td>Cheyne-Stokes breathing and raised ICP: causes and treatment</td><td>95–98</td><td>26</td></tr>
+    <tr><td>26</td><td>Diagnosing raised ICP, lumbar puncture and herniation</td><td>99–102</td><td>27</td></tr>
+    <tr><td>27</td><td>ICP monitoring and Lundberg waves</td><td>103–106</td><td>28</td></tr>
+    <tr><td></td><td>Summary</td><td>2–106</td><td>29</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 1 of 27</span><span><b>Pages 2–7</b> · p. 2</span></div>
+  <h1>Early barrier experiments and CSF functions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="10-bbb-and-control-of-icp-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="10-bbb-and-control-of-icp-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="10-bbb-and-control-of-icp-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="10-bbb-and-control-of-icp-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Dye experiments <small>p2–3</small></h2>
+      <ul><li>Paul Ehrlich (1885, 1906) and Edwin Goldman (1909, 1913) injected water soluble dyes</li><li>Dye injected into the peripheral circulation:<ul><li><span class="k">did not stain</span> the brain or the CSF</li><li>heavily stained the <span class="k">choroid plexus</span></li></ul></li><li>Dye injected into the subarachnoid space:<ul><li>colored the brain and the CSF</li><li>did not color the <span class="k">peripheral tissues</span></li></ul></li></ul>
+      <h2>Barriers around the CSF <small>p6</small></h2>
+      <ul><li>Three barriers are labelled around the CSF space: the <span class="k">pial-glial barrier</span>, the ependymal layer and the blood-CSF barrier</li></ul>
+      <h2>Functions of the CSF <small>p7</small></h2>
+      <ul><li>Maintains a constant external environment for neurons and glia</li><li>Removes potentially harmful brain <span class="k">metabolites</span></li><li>Acts as a <span class="k">mechanical cushion</span></li><li>Serves as a conduit for hormone</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Where did the dyes of Ehrlich and Goldman stain the brain and CSF? <span class="src">Check</span></li>
+      <li>Name two functions of the CSF. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Only when injected into the subarachnoid space</b> Dye given into the peripheral circulation missed brain and CSF but heavily stained the choroid plexus.</p><p><b>2. Any two</b> Constant environment for neurons and glia, removal of harmful metabolites, mechanical cushion, conduit for hormone.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 2 of 27</span><span><b>Pages 8–11</b> · p. 3</span></div>
+  <h1>CSF volume, meninges and the blood-CSF barrier</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="10-bbb-and-control-of-icp-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="10-bbb-and-control-of-icp-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="10-bbb-and-control-of-icp-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="10-bbb-and-control-of-icp-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Volume and turnover <small>p8</small></h2>
+      <ul><li>Total CSF volume in normal adults is about <span class="k">90–200 ml</span></li><li>Distribution:<ul><li>20 ml in the ventricles</li><li>30 ml in the spinal subarachnoid space</li><li>90 ml in the cranial subarachnoid space</li></ul></li><li>Formation rate in adults is <span class="k">0.35 ml/minute</span> (500 ml/day)</li><li>Turnover rate is <span class="k">3–5 times</span> per day</li></ul>
+      <h2>Meningeal membranes <small>p9–10</small></h2>
+      <ul><li>Dura mater, arachnoid mater and pia mater</li><li><span class="k">Protective function</span> and involved in the production and reabsorption of CSF</li><li>CSF circulates in the <span class="k">subarachnoid space</span></li></ul>
+      <h2>Blood-CSF barrier <small>p11</small></h2>
+      <ul><li>Made of the <span class="k">choroid plexus epithelial cells</span>, the <span class="k">tight junctions</span> between them and the basement membrane</li><li>It restricts the movement of solutes into the CSF</li><li>Four routes across the epithelial cell:<ul><li><span class="k">{Passive diffusion}</span> of lipid soluble non-polar molecules</li><li>ABC efflux transporters (P-gp, BCRP, MRP)</li><li>Solute carrier transporters</li><li>{Receptor-mediated transcytosis} of transferrin, insulin, leptin and LDL</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the CSF turnover rate? <span class="src">AC77 · AC78</span>
+        <div class="opts"><span>A. 2 hours</span><span>B. 6 hours</span><span>C. 12 hours</span><span>D. 24 hours</span><span>E. 2 days</span></div></li>
+      <li>ข้อใดขนส่งผ่าน Blood-CSF barrier ด้วยวิธี active transport <span class="gloss">(Which is carried across the blood-CSF barrier by active transport?)</span> <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. RNA</span><span>B. Albumin</span><span>C. Transferrin</span><span>D. L-DOPA</span><span>E. Dopamine</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Turnover is 3–5 times per day, so every 5–8 hours. Recall note: the AC78 key gave E (24 hrs), but the lecture supports 5 hrs.</p><p><b>2. A</b> Answer uncertain. One key marks D, but L-DOPA crosses the BBB by facilitated diffusion (p58), and p19 shows ribonucleosides actively transported into CSF, favoring A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 3 of 27</span><span><b>Pages 12–15</b> · p. 4</span></div>
+  <h1>The choroid plexus and the CSF it secretes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="10-bbb-and-control-of-icp-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="10-bbb-and-control-of-icp-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="10-bbb-and-control-of-icp-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="10-bbb-and-control-of-icp-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Capillary versus epithelium <small>p12–13</small></h2>
+      <ul><li>Choroid plexus capillaries are <span class="k">fenestrated</span> (allow diffusion)</li><li>The choroid epithelium has <span class="k">tight junctions</span>, so it presents the barrier</li><li>The epithelial (ependymal) covering reverts from "tight" to moderately "open" at the base</li></ul>
+      <h2>Composition <small>p14</small></h2>
+      <ul><li><span class="k">Very low protein</span>: 35 versus 7000 mg/dl in serum</li><li>Low K<sup>+</sup>, Ca<sup>2+</sup> and glucose:<ul><li>K<sup>+</sup> 2.8 versus 4.5</li><li>Ca<sup>2+</sup> 2.1 versus 4.8</li><li>glucose 60 versus 90 mg/dl</li></ul></li><li><span class="k">High Na<sup>+</sup> and Cl<sup>−</sup></span>:<ul><li>Na<sup>+</sup> 150 versus 145</li></ul></li><li>Water 99 versus 93, pH 7.33 versus 7.41, Mg<sup>2+</sup> 0.3 versus 1.7</li></ul>
+      <h2>Secretion, not filtration <small>p15</small></h2>
+      <ul><li>CSF forms by <span class="k">{active secretion}</span>, not just filtration of plasma</li><li>Because:<ul><li>its ionic composition is not as predicted by the <span class="k">Gibbs–Donnan equilibrium</span> for an ultrafiltrate</li><li>the concentration of major ions is constant</li><li>it is slightly hypertonic</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following substances has higher concentration in cerebrospinal fluid than in serum? <span class="src">AC72 · AC76</span>
+        <div class="opts"><span>A. Glucose</span><span>B. Protein</span><span>C. Chloride ion</span><span>D. Calcium ion</span><span>E. Potassium ion</span></div></li>
+      <li>What component in CSF is in higher concentration than in the blood? <span class="src">AC67–71 · AC69 · AC78</span>
+        <div class="opts"><span>A. Potassium</span><span>B. HCO<sub>3</sub><sup>−</sup></span><span>C. Protein</span><span>D. Sodium</span><span>E. Glucose</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> CSF has high Na<sup>+</sup> and Cl<sup>−</sup>, very low protein, and low K<sup>+</sup>, Ca<sup>2+</sup> and glucose. AC72 asked the same with other option letters.</p><p><b>2. D</b> CSF Na<sup>+</sup> is 150 versus 145 in serum, while K<sup>+</sup>, protein and glucose are lower. HCO<sub>3</sub><sup>−</sup> is not on the slide.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 4 of 27</span><span><b>Pages 16–19</b> · p. 5</span></div>
+  <h1>Ion transport in CSF secretion and its inhibitors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="10-bbb-and-control-of-icp-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="10-bbb-and-control-of-icp-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="10-bbb-and-control-of-icp-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="10-bbb-and-control-of-icp-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Polarity of the epithelium <small>p16–17</small></h2>
+      <ul><li>In most epithelia ⟨Na<sup>+</sup>, K<sup>+</sup>-ATPase⟩, the Na<sup>+</sup>, K<sup>+</sup>, 2Cl<sup>−</sup> co-transporter and the K<sup>+</sup> channel lie in the basolateral membrane, while the Cl<sup>−</sup> channel is apical</li><li>In the choroid plexus the ⟨Na<sup>+</sup>, K<sup>+</sup>-ATPase⟩ and the co-transporter have an <span class="k">apical location</span></li><li>The choroid plexus also has high activity of <span class="k">⟨carbonic anhydrase⟩</span> (CA)</li></ul>
+      <h2>Carbonic anhydrase route <small>p17</small></h2>
+      <ul><li>⟨CA⟩ catalyses dissociation of carbonic acid into HCO<sub>3</sub><sup>−</sup> and H<sup>+</sup></li><li>HCO<sub>3</sub><sup>−</sup> and H<sup>+</sup> are exchanged for <span class="k">Cl<sup>−</sup> and Na<sup>+</sup></span> by basolateral ion exchangers</li><li>Net movement into the CSF is NaCl, NaHCO<sub>3</sub> and water</li></ul>
+      <h2>Inhibitors <small>p18</small></h2>
+      <ul><li><span class="k">Acetazolamide</span>: CA inhibitor</li><li><span class="k">Furosemide</span>: blocks K-Cl cotransport by KCC3</li><li><span class="k">Bumetanide</span>: inhibits the Na-K-2Cl cotransporter</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เอนไซม์อะไรที่สำคัญต่อการสร้าง CSF <span class="gloss">(Which enzyme is important for CSF formation?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. P-protein (อะไรสักอย่าง)</span><span>B. Carbonic anhydrase</span><span>C. MAO</span><span>D. COMT</span></div></li>
+      <li>ผู้ป่วยมี tumor คล้าย cerebral tumor (pseudotumor cerebri) แพทย์ได้ให้ยาเพื่อรักษา อยากทราบว่ายานั้นไปมีผลยับยั้งต่อสิ่งใด <span class="gloss">(A pseudotumor cerebri patient is given a drug. What does it inhibit?)</span> <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Na<sup>+</sup>/K<sup>+</sup> pump ของ ependymal ที่ apical</span><span>B. Na<sup>+</sup>/K<sup>+</sup> pump ของ ependymal ที่ basolateral</span><span>C. CO<sub>2</sub> + H2O ↔ HCO<sub>3</sub><sup>−</sup> + H<sup>+</sup></span></div></li>
+      <li>A 29-year-old obese female with papilledema and elevated opening pressure on lumbar puncture is treated with Acetazolamide. What is the drug's primary mechanism in this patient? <span class="src">AC67–71 · AC81</span>
+        <div class="opts"><span>A. Osmotic diuresis that pulls fluid from the brain parenchyma into the vasculature</span><span>B. Inhibition of carbonic anhydrase in the choroid plexus, decreasing CSF production</span><span>C. Blockade of NCC cotransporters in the thick ascending limb of Henle</span><span>D. Antagonism of aldosterone receptors in the distal convoluted tubule</span><span>E. Increasing the reabsorption of CSF through the arachnoid villi</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The choroid epithelium has high carbonic anhydrase activity, making HCO<sub>3</sub><sup>−</sup> and H<sup>+</sup> for the ion exchange that drives secretion.</p><p><b>2. C</b> Acetazolamide inhibits carbonic anhydrase, the CO<sub>2</sub> + H2O reaction, cutting CSF secretion. Recall note: the AC69 file marks no key; the older recall says C.</p><p><b>3. B</b> Acetazolamide inhibits carbonic anhydrase in the choroid plexus, lowering CSF production. The AC67–71 version (headache, raised ICP, no mass) also keyed acetazolamide.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 5 of 27</span><span><b>Pages 20–22</b> · p. 6</span></div>
+  <h1>CSF absorption and venous thrombosis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="10-bbb-and-control-of-icp-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="10-bbb-and-control-of-icp-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="10-bbb-and-control-of-icp-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Absorption routes <small>p20–21</small></h2>
+      <ul><li>Through the <span class="k">arachnoid villi</span>, protrusions of arachnoid membrane into the central venous sinus and other sinuses:<ul><li>a valve opens when CSF pressure exceeds <span class="k">venous pressure</span></li><li>transport within the villi is thought to be by giant vacuoles</li></ul></li><li>Absorption by veins and capillaries of the CNS</li></ul>
+      <h2>Cerebral venous thrombosis <small>p22</small></h2>
+      <ul><li>Increased intracranial pressure is common in cerebral venous thrombosis (CVT)</li><li><span class="k">Hydrocephalus</span> is rarely reported in these patients</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>When does the valve of the arachnoid villi open? <span class="src">Check</span></li>
+      <li>In cerebral venous thrombosis, which is common and which is rarely reported? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. When CSF pressure exceeds venous pressure</b> CSF passes into the venous sinus through the villi only when its pressure is higher than venous pressure.</p><p><b>2. Raised ICP is common; hydrocephalus is rare</b> The slide states increased intracranial pressure is common in CVT but hydrocephalus is rarely reported.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 6 of 27</span><span><b>Pages 23–25</b> · p. 7</span></div>
+  <h1>The glymphatic system</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="10-bbb-and-control-of-icp-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="10-bbb-and-control-of-icp-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="10-bbb-and-control-of-icp-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pathway and timing <small>p23–24</small></h2>
+      <ul><li>Identified in <span class="k">2012</span></li><li>Subserves the flow of CSF into the brain along <span class="k">arterial perivascular spaces</span>, then into the brain interstitium</li><li>Flow is facilitated by <span class="k">aquaporin 4</span> (AQP4) water channels</li><li>Predominantly active during <span class="k">sleep</span>, when clearance of amyloid β rises two-fold relative to waking</li></ul>
+      <h2>Pathology <small>p25</small></h2>
+      <ul><li>Altered AQP4 expression is seen in brain tissue from patients with <span class="k">Alzheimer’s disease</span> or normal pressure hydrocephalus</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which molecule is responsible for CSF-ICF flow? <span class="src">AC74 · AC79</span>
+        <div class="opts"><span>A. P-glycoprotein</span><span>B. Carbonic anhydrase</span><span>C. Transferrin</span><span>D. Na/K ATPase</span><span>E. AQP4</span></div></li>
+      <li>When is glymphatic clearance of amyloid β highest? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> AQP4 water channels facilitate glymphatic flow of CSF into the interstitium. The AC74 Thai stem asked about interstitial fluid clearance with the same answer.</p><p><b>2. During sleep</b> Clearance of harmful metabolites such as amyloid β increases two-fold in sleep compared with waking.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 7 of 27</span><span><b>Pages 26–29</b> · p. 8</span></div>
+  <h1>Hydrocephalus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="10-bbb-and-control-of-icp-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="10-bbb-and-control-of-icp-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="10-bbb-and-control-of-icp-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="10-bbb-and-control-of-icp-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Obstruction <small>p26</small></h2>
+      <ul><li>Obstruction to CSF flow at any point dilates the ventricular system <span class="k">proximal to the obstruction</span></li><li>It has a profound effect on intracranial pressure</li></ul>
+      <h2>Definition and symptoms <small>p27</small></h2>
+      <ul><li>An abnormal <span class="k">increase in CSF volume</span> (water on the brain)</li><li>Symptoms include <span class="k">papilledema</span>, bulging of the skull in the young, spastic paresis, seizures, cranial nerve deficits and vestibular signs</li></ul>
+      <h2>Types <small>p28–29</small></h2>
+      <ul><li><span class="k">Communicating</span>: excessive formation of CSF or lack of absorption</li><li><span class="k">Non-communicating</span>: obstruction of flow through the ventricle system</li><li>MRI of a choroid plexus papilloma shows a ventricular mass with dilated ventricles</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Patient with choroid plexus papilloma. Which of the following is most likely to happen? <span class="src">AC80</span>
+        <div class="opts"><span>A. Increase CSF production</span><span>B. Decrease CSF production</span><span>C. Increase CSF reabsorption</span><span>D. Decrease CSF reabsorption</span><span>E. No effect on CSF production</span></div></li>
+      <li>ข้อใดทำให้เกิด unilateral hydrocephalus จาก lateral ventricle โต? <span class="gloss">(Which causes unilateral hydrocephalus with an enlarged lateral ventricle?)</span> <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. Choroid plexus papilloma</span><span>B. Cerebral aqueduct ตัน</span><span>C. Hydromyelia</span><span>D. Middle meningeal rupture</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S6E3 “A Big Sign” (hydrocephalus): Cady, misdiagnosed as bipolar, turns out to have hydrocephalus, a build-up of fluid within the brain.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The papilloma arises from the CSF-secreting choroid plexus and makes excess CSF (not in the handout). The slide pictures it with dilated ventricles.</p><p><b>2. A</b> The slide pictures a papilloma with dilated ventricles. An aqueduct block would enlarge both lateral ventricles (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 8 of 27</span><span><b>Pages 30–33</b> · p. 9</span></div>
+  <h1>Ventriculoperitoneal shunt and normal pressure hydrocephalus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="10-bbb-and-control-of-icp-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="10-bbb-and-control-of-icp-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="10-bbb-and-control-of-icp-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="10-bbb-and-control-of-icp-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Shunt <small>p30</small></h2>
+      <ul><li>A catheter runs from the <span class="k">lateral ventricle</span>, under the skin, into the peritoneal cavity</li><li>Ventricles are smaller after the shunt</li></ul>
+      <h2>Normal pressure hydrocephalus (NPH) <small>p31</small></h2>
+      <ul><li>Imaging shows enlarged ventricles on CT and MRI</li></ul>
+      <h2>Adams triad <small>p32</small></h2>
+      <ul><li><span class="k">Gait disturbances</span></li><li><span class="k">Dementia</span></li><li>Urinary <span class="k">incontinence</span></li></ul>
+      <h2>Cause of NPH <small>p33</small></h2>
+      <ul><li>The cause remains <span class="k">undetermined</span></li><li>Speculated trigger: decreased reabsorption of CSF through <span class="k">arachnoid granulations</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>List the three features of the Adams triad. <span class="src">Check</span></li>
+      <li>Where does a ventriculoperitoneal shunt drain CSF from and to? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S6E9 “New History” (normal pressure hydrocephalus): Izzie brings an old teacher from her hometown of Chehalis to Derek, who is to treat the teacher's normal pressure hydrocephalus.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Gait disturbances, dementia, urinary incontinence</b> The slide lists these three as the Adams triad of normal pressure hydrocephalus.</p><p><b>2. From the lateral ventricle to the peritoneal cavity</b> The catheter is placed in the lateral ventricle and tunneled under the skin into the peritoneal cavity.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 9 of 27</span><span><b>Pages 34–37</b> · p. 10</span></div>
+  <h1>NPH tap test and drug delivery through the CSF</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="10-bbb-and-control-of-icp-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="10-bbb-and-control-of-icp-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="10-bbb-and-control-of-icp-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="10-bbb-and-control-of-icp-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>CSF tap test <small>p34</small></h2>
+      <ul><li>A large-volume lumbar puncture withdrawing <span class="k">40–50 ml</span> of CSF</li><li>Symptomatic improvement afterwards raises the likelihood of a favorable response to <span class="k">shunt placement</span></li><li>Positive predictive value is 73–100%</li></ul>
+      <h2>Entry from the CSF <small>p35–36</small></h2>
+      <ul><li>Access to the brain parenchyma can occur across the <span class="k">ependymal layer</span> or the pial–glial barrier of the subarachnoid space and Virchow–Robin spaces</li><li>Distribution into the CSF depends on transport across the <span class="k">choroid plexus</span>, not across the BBB</li><li>A drug injected into the CSF moves rapidly into the blood by {bulk flow}</li><li>It penetrates tissue poorly and does not reach parenchyma more than <span class="k">1–2 mm</span> from the CSF</li></ul>
+      <h2>Intrathecal delivery <small>p37</small></h2>
+      <ul><li>Chemotherapy: <span class="k">methotrexate</span> and cytosine arabinoside for meningeal spread of leukemia</li><li><span class="k">Spinal anesthesia</span>: small doses of local anesthetic injected into the subarachnoid space</li><li>Steroids</li><li>Antisense oligonucleotides for SMA</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How much CSF is withdrawn in the CSF tap test? <span class="src">Check</span></li>
+      <li>How far into brain parenchyma does a drug injected into the CSF distribute? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 40–50 ml</b> The tap test is a large-volume lumbar puncture removing 40–50 ml of CSF; improvement predicts shunt response.</p><p><b>2. Not more than 1–2 mm from the CSF</b> Diffusion limits penetration; the drug distributes to blood and the brain surface only.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 10 of 27</span><span><b>Pages 39–41</b> · p. 11</span></div>
+  <h1>CNS immune privilege</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="10-bbb-and-control-of-icp-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="10-bbb-and-control-of-icp-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="10-bbb-and-control-of-icp-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Concept <small>p39</small></h2>
+      <ul><li>Tissues rapidly rejected when grafted into skin show <span class="k">prolonged survival</span> when grafted into the CNS</li><li>BCG fails to initiate a pro-inflammatory T-cell response</li></ul>
+      <h2>Evidence <small>p40</small></h2>
+      <ul><li>Ventral midbrain cells transplanted into the putamina of people with Parkinson’s disease survive up to <span class="k">14 years</span></li><li>They show immunoreactivity for dopaminergic and serotoninergic markers</li></ul>
+      <h2>Contributors <small>p41</small></h2>
+      <ul><li>The BBB</li><li>Lack of lymphatic drainage (flagged with a question mark)</li><li>Lack of potent antigen presenting cells: <span class="k">microglia</span></li><li>Immunosuppressive factors:<ul><li><span class="k">TGF-β</span></li><li>FASL</li><li>ganglioside</li><li>PDL1</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name two immunosuppressive factors that contribute to CNS immune privilege. <span class="src">Check</span></li>
+      <li>How long did transplanted ventral midbrain cells survive in Parkinson’s patients? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Any two of TGF-β, FASL, ganglioside, PDL1</b> The slide lists these factors together with the BBB, lack of lymphatic drainage and weak antigen presenting cells.</p><p><b>2. Up to 14 years</b> They survived up to 14 years and showed dopaminergic and serotoninergic markers.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 11 of 27</span><span><b>Pages 42–45</b> · p. 12</span></div>
+  <h1>Brain capillaries and the endothelial barrier</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="10-bbb-and-control-of-icp-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="10-bbb-and-control-of-icp-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="10-bbb-and-control-of-icp-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="10-bbb-and-control-of-icp-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Capillaries <small>p42</small></h2>
+      <ul><li>Capillaries make up <span class="k">85%</span> of the vasculature of the brain</li><li>They are the principal contributors to BBB function</li></ul>
+      <h2>Cells around the capillary <small>p43–44</small></h2>
+      <ul><li>The capillary wall is surrounded by the endothelial cell with its glycocalyx and tight junction, the basal lamina, pericytes, astrocyte end-feet, microglia and neurons</li></ul>
+      <h2>How brain endothelium differs <small>p45</small></h2>
+      <ul><li>Cells are joined by <span class="k">tight junctions</span> of high electrical resistance</li><li>The capillary is continuous, <span class="k">not fenestrated</span></li><li>{Pinocytosis} and vesicles are rare</li><li>Capillaries touch foot processes of <span class="k">astrocytes</span>, which essentially separate them from the neurones</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What percentage of the brain’s vasculature is capillaries? <span class="src">Check</span></li>
+      <li>Give two ways brain endothelial cells differ from peripheral ones. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 85%</b> Capillaries make up 85% of brain vasculature and are the principal contributors to BBB function.</p><p><b>2. Any two</b> Tight junctions of high resistance, continuous not fenestrated, rare pinocytosis and vesicles, contact with astrocyte foot processes.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 12 of 27</span><span><b>Pages 46–49</b> · p. 13</span></div>
+  <h1>BBB properties and neurovascular coupling</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="10-bbb-and-control-of-icp-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="10-bbb-and-control-of-icp-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="10-bbb-and-control-of-icp-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="10-bbb-and-control-of-icp-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Properties of the BBB <small>p46</small></h2>
+      <ul><li>Specialized <span class="k">tight junctions</span></li><li><span class="k">Suppressed {transcytosis}</span></li><li>Transporters</li><li>Low expression of luminal adhesion molecules</li></ul>
+      <h2>Regions without a barrier <small>p47</small></h2>
+      <ul><li>The <span class="k">area postrema</span> and the <span class="k">posterior pituitary</span> area lack the BBB</li><li>Their capillaries are fenestrated like those in peripheral tissues</li></ul>
+      <h2>Neurovascular coupling <small>p48–49</small></h2>
+      <ul><li>Excitatory neurons, interneurons and astrocytes release vasoactive compounds directly onto smooth muscle cells near the brain surface</li><li>{Neurovascular coupling} increases regional blood flow after local neural activation to supply <span class="k">nutrients</span> and remove metabolic waste</li><li>Neural signals to capillary endothelium include glutamate, GABA and K<sup>+</sup></li><li>Endothelium expresses NMDA receptors, GABA type A receptors and the <span class="k">Kir2.1</span> channel</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following areas lacks blood-brain barrier? <span class="src">AC76</span>
+        <div class="opts"><span>A. Hypothalamus</span><span>B. Posterior pituitary</span><span>C. Choroid plexus</span><span>D. Floor of third ventricle</span><span>E. Floor of fourth ventricle</span></div></li>
+      <li>ข้อใดเป็น fenestrated capillary <span class="gloss">(Which has fenestrated capillaries?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Hippocampus</span><span>B. Cerebral cortex</span><span>C. Area postrema</span><span>D. Anterior pituitary</span><span>E. Amygdale</span><span>F. Mammillary body</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The slide names the area postrema and the posterior pituitary as regions lacking the BBB, with fenestrated capillaries.</p><p><b>2. C</b> The area postrema lacks the BBB and has fenestrated capillaries. The slide names the posterior pituitary, not the anterior pituitary.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 13 of 27</span><span><b>Pages 50–53</b> · p. 14</span></div>
+  <h1>BBB breakdown in infection and meningeal lymphatics</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="10-bbb-and-control-of-icp-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="10-bbb-and-control-of-icp-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="10-bbb-and-control-of-icp-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="10-bbb-and-control-of-icp-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Infection <small>p50–51</small></h2>
+      <ul><li>Dye staining of the brain deepens from 0 to 72 hours of CNS infection compared with control</li><li>Leukocyte passage runs through <span class="k">rolling</span>, adhesion and {extravasation}</li><li>ICAM1 and VCAM1 are barely detectable on the endothelial surface normally</li><li>Their expression is <span class="k">up-regulated</span> by IL1, TNF and IFN-gamma</li></ul>
+      <h2>Meningeal lymphatics <small>p52–53</small></h2>
+      <ul><li>The CNS lacks a classical <span class="k">lymphatic drainage</span> system</li><li>Louveau et al. (2015) found functional lymphatic vessels lining the <span class="k">dural sinuses</span></li><li>They show the molecular hallmarks of lymphatic endothelial cells</li><li>They carry fluid and immune cells from the CSF to the <span class="k">deep cervical lymph nodes</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 20-year-old college student is diagnosed with bacterial meningitis. The physician decides to treat the patient with high-dose intravenous Penicillin. Under normal physiological conditions, Penicillin has poor penetration into the cerebrospinal fluid. However, it is highly effective in this clinical scenario. Which of the following best explains why Penicillin G can reach therapeutic concentrations in this patient’s brain? <span class="src">AC81</span>
+        <div class="opts"><span>A. Penicillin is highly lipid-soluble, allowing it to cross the BBB easily.</span><span>B. The drug is actively transported into the CSF by organic anion transporters.</span><span>C. Inflammation increases the permeability of the blood-brain barrier by disrupting tight junctions.</span><span>D. The acidic environment of the infected CSF traps the drug through ion-trapping.</span><span>E. High-dose administration saturates the albumin binding sites, increasing the free drug fraction.</span></div></li>
+      <li>Which two adhesion molecules are up-regulated on endothelium by proinflammatory cytokines? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Injury or inflammation lowers BBB resistance, which lets some antibiotics reach the brain. Penicillin is not lipid-soluble, and the slides do not teach ion-trapping.</p><p><b>2. ICAM1 and VCAM1</b> Barely detectable normally, they rise in response to IL1, TNF and IFN-gamma.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 14 of 27</span><span><b>Pages 54–56</b> · p. 15</span></div>
+  <h1>Transport routes across the BBB</h1>
+  <div class="slides">
+    <figure class="slide" data-page="54"><img src="10-bbb-and-control-of-icp-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="10-bbb-and-control-of-icp-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="10-bbb-and-control-of-icp-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Rules of passage <small>p54</small></h2>
+      <ul><li><span class="k">Lipid soluble</span> molecules will cross</li><li>Negatively charged molecules cross more freely than positively charged ones</li><li>High CO<sub>2</sub> or low O<sub>2</sub> produce vasodilation and decrease the resistance of the BBB</li><li>Injury or inflammation decreases BBB resistance, which allows some antibiotics to be used for treatment</li></ul>
+      <h2>Six routes <small>p55–56</small></h2>
+      <ul><li>Routes across the brain endothelial cell:<ul><li>A: paracellular aqueous pathway for water-soluble agents</li><li>B: transcellular lipophilic pathway for lipid-soluble agents</li><li>C: <span class="k">transport proteins</span> for glucose, amino acids and purines</li><li>D: specific {receptor-mediated endocytosis} for insulin and transferrin</li><li>E: <span class="k">{adsorptive endocytosis}</span> of albumin and other plasma proteins</li><li>F: pgp, MRP and OAT efflux pumps for drugs and xenobiotics</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following factors enhances the diffusion of a drug across the blood-brain barrier? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. High lipid solubility</span><span>B. High molecular weight</span><span>C. High plasma protein bound</span><span>D. High plasma-brain concentration gradient</span><span>E. High ionization degree at physiological pH</span></div></li>
+      <li>Which of the following statement is true about BBB? <span class="gloss">(Option A: hydrogen ions can pass.)</span> <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. hydrogen ion ผ่านได้</span><span>B. Mainly component is endothelial cell.</span><span>C. neonatal lesser permeability than adult</span><span>D. restrict glucose diffusion</span><span>E. It is affected functionally by CNS infection.</span></div></li>
+      <li>Which of the following molecules can pass through the blood-brain barrier? <span class="src">AC78</span>
+        <div class="opts"><span>A. Insulin</span><span>B. Albumin</span><span>C. Penicillin G</span><span>D. Levodopa</span><span>E. Antibodies</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Lipid soluble molecules cross the BBB. Large size, protein binding and ionization limit passage, and a concentration gradient alone does not enhance it.</p><p><b>2. D</b> Key D: glucose cannot simply diffuse and uses a transport protein. Recall note: B and E also fit the slides; the AC67–71 recall marked no key.</p><p><b>3. A</b> Insulin crosses by receptor-mediated endocytosis. Recall note: the compilation highlights A and D; levodopa also crosses by the L system, but the AC78 key says A.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 15 of 27</span><span><b>Pages 57–59</b> · p. 16</span></div>
+  <h1>Amino acid carriers and the enzymatic barrier</h1>
+  <div class="slides">
+    <figure class="slide" data-page="57"><img src="10-bbb-and-control-of-icp-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="10-bbb-and-control-of-icp-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="10-bbb-and-control-of-icp-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Amino acid carrier systems <small>p57–58</small></h2>
+      <ul><li>Three distinct carrier systems</li><li><span class="k">L system</span>:<ul><li>large neutral amino acids</li><li>Na<sup>+</sup> independent, facilitative transporter</li></ul></li><li><span class="k">A system</span>:<ul><li>glycine; energy-dependent, Na<sup>+</sup> dependent</li></ul></li><li><span class="k">ASC system</span>:<ul><li>alanine, serine, cysteine; energy-dependent, Na<sup>+</sup> dependent</li></ul></li><li>Glucose crosses on Glut1, and L-DOPA crosses by facilitated diffusion</li></ul>
+      <h2>Enzyme system <small>p59</small></h2>
+      <ul><li>Endothelial cells of the barrier contain a high amount of ⟨DOPA decarboxylase⟩ and ⟨MAO⟩</li><li>Levodopa crosses the barrier and is converted to <span class="k">dopamine</span> by ⟨DOPA decarboxylase⟩</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>สารไหนผ่าน BBB ไม่ได้ <span class="gloss">(Which substance cannot pass the BBB?)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. insulin</span><span>B. glycine</span><span>C. albumin</span><span>D. glucose</span><span>E. dopamine</span></div></li>
+      <li>Which substances does not across blood brain barrier? <span class="src">AC74</span>
+        <div class="opts"><span>A. Valine</span><span>B. Tyrosine</span><span>C. Glutamate</span><span>D. Phenylalanine</span></div></li>
+      <li>Which of the following can freely cross the blood-CSF barrier? <span class="src">AC77</span>
+        <div class="opts"><span>A. Levodopa</span><span>B. Vitamin C</span><span>C. Albumin</span><span>D. Immunoglobulin</span><span>E. T-cell</span></div></li>
+      <li>Why levodopa is used to treat Parkinson’s disease instead of dopamine <span class="src">AC80</span>
+        <div class="opts"><span>A. It binds with albumin and pass across blood brain barrier</span><span>B. It can passively diffuse through plasma membrane</span><span>C. It can be converted into Dopamine before passively diffuse through BBB</span><span>D. Levodopa is changed into dopamine before passing through blood brain barrier via specific receptor</span><span>E. Levodopa can pass through specific channel</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Levodopa crosses on the L system and becomes dopamine; dopamine itself is not shown crossing. Insulin, glycine, albumin and glucose each have a route.</p><p><b>2. C</b> The L system carries large neutral amino acids such as valine, tyrosine and phenylalanine; charged glutamate is not carried (not in the handout).</p><p><b>3. A</b> Levodopa uses the L system carrier for large neutral amino acids. Albumin, immunoglobulin and T-cells are not carried; vitamin C needs active transport (p19).</p><p><b>4. E</b> Key E: levodopa crosses by a specific carrier, the L system, then ⟨DOPA decarboxylase⟩ makes dopamine. Recall note: option D also names a specific route.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 16 of 27</span><span><b>Pages 60–62</b> · p. 17</span></div>
+  <h1>Efflux transporters</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="10-bbb-and-control-of-icp-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="10-bbb-and-control-of-icp-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="10-bbb-and-control-of-icp-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Active efflux <small>p60</small></h2>
+      <ul><li>Some lipid-soluble molecules enter the brain less readily than their lipophilicity suggests</li><li>The reason is active efflux by <span class="k">ATP-binding cassette</span> (ABC) transporters</li></ul>
+      <h2>Drug transporters <small>p61</small></h2>
+      <ul><li><span class="k">P-glycoprotein</span> (Pgp, MDR1, ABCB1): subfamily B member 1 of that family</li><li><span class="k">Multidrug resistance associated protein</span> (MRP): ABCC family</li></ul>
+      <h2>Multidrug transporter hypothesis <small>p62</small></h2>
+      <ul><li>After seizures the multidrug transporters are overexpressed</li><li>Expression rises in endothelial cells, perivascular astrocytes, parenchymal astrocytes and neurons</li><li>Drug uptake falls and drug <span class="k">extrusion</span> rises</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why penicillin does not readily enter the CNS? <span class="src">AC67–71</span></li>
+      <li>What happens to drug uptake and extrusion when multidrug transporters are overexpressed? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Efflux transporters such as MRP pump it out</b> Active efflux by ATP-binding cassette transporters limits entry. Recall note: the answer comes from a handwritten note, and slides p60–61 support it.</p><p><b>2. Uptake falls and extrusion rises</b> Raised expression in endothelial cells and perivascular astrocytes lowers drug uptake and raises drug extrusion.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 17 of 27</span><span><b>Pages 63–66</b> · p. 18</span></div>
+  <h1>Drug delivery across the BBB</h1>
+  <div class="slides">
+    <figure class="slide" data-page="63"><img src="10-bbb-and-control-of-icp-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="10-bbb-and-control-of-icp-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="10-bbb-and-control-of-icp-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+    <figure class="slide" data-page="66"><img src="10-bbb-and-control-of-icp-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Surface area <small>p63</small></h2>
+      <ul><li>The BBB is the most important barrier: its surface is about <span class="k">3 orders of magnitude</span> larger than that of the blood-CSF barrier</li><li>About 400 miles of capillaries with a surface area of about 12 m<sup>2</sup>, 1000 times the surface of the choroid plexus</li><li>Every neuron has its own capillary</li></ul>
+      <h2>Limits <small>p64</small></h2>
+      <ul><li>Most pharmaceuticals cannot enter by passive transcytosis</li><li>Exceptions:<ul><li>hydrophilic compounds with mass under <span class="k">150 Da</span></li><li>highly hydrophobic compounds with mass under <span class="k">400–600 Da</span></li></ul></li><li>Receptor-mediated routes include LRP (low density lipoprotein-related protein receptor)</li></ul>
+      <h2>New delivery strategies <small>p65–66</small></h2>
+      <ul><li>Intracerebral injection (with dilution) and the olfactory route</li><li>BBB modulation: bradykinin, mannitol, electromagnetic field, ultrasound</li><li>Use of endogenous transporters and inhibition of <span class="k">efflux mechanisms</span></li><li>Cell penetrating peptide vectors, liposomes and nanoparticles</li><li>Gene therapy for CNS diseases is still quite a challenge</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which compounds can enter the brain by passive transcytosis despite the tight BBB? <span class="src">Check</span></li>
+      <li>Name two ways to modulate the BBB for drug delivery. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Hydrophilic under 150 Da, highly hydrophobic under 400–600 Da</b> The slide gives these two mass limits as exceptions to the barrier.</p><p><b>2. Any two of bradykinin, mannitol, electromagnetic field, ultrasound</b> The slide lists these agents under BBB modulation.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 18 of 27</span><span><b>Pages 67–70</b> · p. 19</span></div>
+  <h1>Kernicterus, brain tumor and brain edema</h1>
+  <div class="slides">
+    <figure class="slide" data-page="67"><img src="10-bbb-and-control-of-icp-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="10-bbb-and-control-of-icp-handoutPM-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+    <figure class="slide" data-page="69"><img src="10-bbb-and-control-of-icp-handoutPM-slides/069.jpg" alt=""><figcaption>p. 69</figcaption></figure>
+    <figure class="slide" data-page="70"><img src="10-bbb-and-control-of-icp-handoutPM-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Kernicterus <small>p67</small></h2>
+      <ul><li>Kernicterus is <span class="k">bilirubin-induced</span> brain dysfunction</li><li>An immature BBB in the developing brain is questioned as the cause (marked ???X)</li><li>Unconjugated bilirubin binds tightly to plasma albumin</li><li>A key factor, but not the only one, is when the <span class="k">binding capacity</span> of albumin is exceeded</li></ul>
+      <h2>Brain tumor <small>p68–69</small></h2>
+      <ul><li>A tumor compromises BBB integrity, giving a heterogeneous <span class="k">blood-tumor barrier</span> (BTB)</li><li>The BTB has varying degrees of vascular permeability</li><li>Edema around a renal cell brain metastasis is best seen on <span class="k">T2 or FLAIR</span> MRI</li></ul>
+      <h2>Brain edema <small>p70</small></h2>
+      <ul><li>Brain volume increases from abnormal accumulation of fluid in the cerebral parenchyma</li><li>Classified mainly into <span class="k">vasogenic and cytotoxic</span> edema</li><li>Vasogenic: <span class="k">{extravasation}</span> and extracellular accumulation of fluid caused by disruption of the BBB</li><li>Cytotoxic: intracellular accumulation of fluid and Na<sup>+</sup>, resulting in <span class="k">cell swelling</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which factor is key in the occurrence of kernicterus? <span class="src">Check</span></li>
+      <li>Which type of brain edema follows disruption of the BBB? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Binding capacity of albumin for unconjugated bilirubin is exceeded</b> The slide calls this a key factor but not the only one.</p><p><b>2. Vasogenic edema</b> Vasogenic edema is extracellular fluid leaking through a disrupted BBB; cytotoxic edema is intracellular.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 19 of 27</span><span><b>Pages 71–74</b> · p. 20</span></div>
+  <h1>Edema time course and its treatment</h1>
+  <div class="slides">
+    <figure class="slide" data-page="71"><img src="10-bbb-and-control-of-icp-handoutPM-slides/071.jpg" alt=""><figcaption>p. 71</figcaption></figure>
+    <figure class="slide" data-page="72"><img src="10-bbb-and-control-of-icp-handoutPM-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure>
+    <figure class="slide" data-page="73"><img src="10-bbb-and-control-of-icp-handoutPM-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure>
+    <figure class="slide" data-page="74"><img src="10-bbb-and-control-of-icp-handoutPM-slides/074.jpg" alt=""><figcaption>p. 74</figcaption></figure>
+  </div>
+  <figure class="diagram">
+    <figcaption><b>Choosing treatment by edema type</b><span>AI-generated diagram · check against slides</span></figcaption>
+    <pre class="mermaid">
+flowchart TD
+  S["Brain swelling"] --> C["Cytotoxic<br/>intracellular fluid"]
+  S --> V["Vasogenic<br/>BBB disrupted"]
+  C -->|"IV bolus"| M["Hypertonic mannitol<br/>draws water out of brain"]
+  V -->|"indicated"| ST["Steroids"]
+  V -.->|"mannitol would"| W["Draw fluid into interstitium<br/>and increase swelling"]
+  class M,ST,W dx
+    </pre>
+  </figure>
+  <div class="body">
+    <div class="concept">
+      <h2>After ischemic stroke <small>p71–72</small></h2>
+      <ul><li>Cytotoxic edema appears within a <span class="k">few hours</span> and declines within 1 day</li><li>Vasogenic edema forms within <span class="k">two to three days</span> and lasts several days</li><li>The BBB stays intact to macromolecules during the early ionic edema phase</li></ul>
+      <h2>Steroids <small>p73</small></h2>
+      <ul><li>Steroids are indicated for <span class="k">vasogenic edema</span> but not for cytotoxic edema</li></ul>
+      <h2>Hypertonic therapy <small>p74</small></h2>
+      <ul><li>Swelling in practice is often caused by both, and treatment differs</li><li>Cytotoxic swelling: an IV bolus of hypertonic <span class="k">mannitol</span> draws water into the vasculature and out of the brain</li><li>Vasogenic swelling: the same drug would draw fluid into the interstitial space and increase swelling</li><li>It poorly crosses the vessel wall but crosses <span class="k">injured vessels</span> more easily, as in intracranial hemorrhage</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which edema appears first after ischemic stroke, and when does the other form? <span class="src">Check</span></li>
+      <li>Why can mannitol worsen vasogenic edema? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Cytotoxic first; vasogenic in two to three days</b> Cytotoxic edema appears within hours and declines in a day; vasogenic edema forms within two to three days.</p><p><b>2. It draws fluid into the interstitial space</b> With a disrupted vessel wall, mannitol pulls fluid into the interstitium and increases swelling.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 20 of 27</span><span><b>Pages 76–79</b> · p. 21</span></div>
+  <h1>Intracranial volume and cerebral perfusion pressure</h1>
+  <div class="slides">
+    <figure class="slide" data-page="76"><img src="10-bbb-and-control-of-icp-handoutPM-slides/076.jpg" alt=""><figcaption>p. 76</figcaption></figure>
+    <figure class="slide" data-page="77"><img src="10-bbb-and-control-of-icp-handoutPM-slides/077.jpg" alt=""><figcaption>p. 77</figcaption></figure>
+    <figure class="slide" data-page="78"><img src="10-bbb-and-control-of-icp-handoutPM-slides/078.jpg" alt=""><figcaption>p. 78</figcaption></figure>
+    <figure class="slide" data-page="79"><img src="10-bbb-and-control-of-icp-handoutPM-slides/079.jpg" alt=""><figcaption>p. 79</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Normal ICP and volumes <small>p76</small></h2>
+      <ul><li>Normal ICP is <span class="k">0–15 mm Hg</span></li><li>Average intracranial volume 1700 ml:<ul><li>brain 80% (1400 ml)</li><li>CSF 10% (150 ml)</li><li>blood 10% (150 ml)</li></ul></li></ul>
+      <h2>Perfusion pressure <small>p77–78</small></h2>
+      <ul><li>CPP = MAP − ICP</li><li>MAP = ⅓ (systolic − diastolic) + diastolic</li><li>Example: MAP 100 and ICP 10 give a CPP of <span class="k">90 mm Hg</span></li><li>Normal CPP is <span class="k">70–100 mm Hg</span>; under 50 mm Hg → ischemia; over 150 mm Hg → hyperemia</li></ul>
+      <h2>Thresholds <small>p77–79</small></h2>
+      <ul><li>For adequate CBF, CPP should <span class="k">exceed 50 mm Hg</span></li><li>Ischemia occurs if CPP is under 30–40 mm Hg; 60–70 mm Hg is the minimum needed</li><li>After head injury, CBF depends on <span class="k">systolic BP</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>BP 180/90, ICP 50, ถาม CPF <span class="gloss">(What is the cerebral perfusion pressure?)</span> <span class="src">AC67–71 · AC72 · AC73</span>
+        <div class="opts"><span>A. 40</span><span>B. 50</span><span>C. 70</span><span>D. 90</span><span>E. 120</span></div></li>
+      <li>Blood pressure 160/100 Intracranial pressure 70 Cerebral perfusion pressure? <span class="src">AC75</span></li>
+      <li>Which of the following vital signs is likely to cause brain ischemia? <span class="src">AC77 · AC79</span>
+        <div class="opts"><span>A. BP 150/90 &amp; intracranial pressure 30 mmHg</span><span>B. BP 150/90 &amp; intracranial pressure 10 mmHg</span><span>C. BP 90/45 &amp; intracranial pressure 30 mmHg</span><span>D. BP 90/45 &amp; intracranial pressure 10 mmHg</span><span>E. BP 120/60 &amp; intracranial pressure 10 mmHg</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> MAP = 120, so CPP = 120 − 50 = 70. The 190/100 (ICP 60) and 140/80 (ICP 30) variants also give 70.</p><p><b>2. 50 mm Hg</b> MAP = 100 + ⅓(60) = 120; CPP = 120 − 70 = 50 mm Hg.</p><p><b>3. C</b> MAP 60 − ICP 30 gives CPP 30, under the 50 mm Hg ischemia cut-off. The other options give CPP 50 to 100.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 21 of 27</span><span><b>Pages 80–83</b> · p. 22</span></div>
+  <h1>Cerebral blood flow and pressure regulation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="80"><img src="10-bbb-and-control-of-icp-handoutPM-slides/080.jpg" alt=""><figcaption>p. 80</figcaption></figure>
+    <figure class="slide" data-page="81"><img src="10-bbb-and-control-of-icp-handoutPM-slides/081.jpg" alt=""><figcaption>p. 81</figcaption></figure>
+    <figure class="slide" data-page="82"><img src="10-bbb-and-control-of-icp-handoutPM-slides/082.jpg" alt=""><figcaption>p. 82</figcaption></figure>
+    <figure class="slide" data-page="83"><img src="10-bbb-and-control-of-icp-handoutPM-slides/083.jpg" alt=""><figcaption>p. 83</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cerebral blood flow <small>p80–81</small></h2>
+      <ul><li>CBF is 750 mL/minute, <span class="k">15%</span> of the cardiac output (80% carotid, 20% vertebral)</li><li>Normal CBF is 45–50 ml/100g/min: 20 in white matter to 70 in grey matter, highest in the neurohypophysis</li><li>Under 10–23 ml/100g/min cell electrical function begins to fail: the <span class="k">ischemic penumbra</span></li><li>Under 8 ml/100g/min → irreversible cell death from ionic membrane transport failure</li></ul>
+      <h2>Regulation by blood pressure <small>p82–83</small></h2>
+      <ul><li>When BP rises, cerebral arterioles <span class="k">constrict</span> to keep blood entering the brain steady</li><li>When BP falls, arterioles dilate to increase blood flow</li><li>CBF is auto-regulated between arterial pressure limits of <span class="k">60 and 140 mm Hg</span> (its plateau spans 50 to 150)</li><li>Below the plateau: impaired dilation, artery collapse and ischemia</li><li>Above it: force-mediated dilation, increased flow and vasogenic edema</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What fraction of cardiac output goes to the brain? <span class="src">Check</span></li>
+      <li>What happens to CBF above the autoregulation plateau? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. 15%, or 750 mL/minute</b> The slide gives CBF of 750 mL/minute, 15% of cardiac output.</p><p><b>2. Flow rises with force-mediated dilation, risking vasogenic edema</b> Above the upper limit arterioles are forced open, flow increases and vasogenic edema can follow.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 22 of 27</span><span><b>Pages 84–87</b> · p. 23</span></div>
+  <h1>Autoregulation by CO2 and acute mountain sickness</h1>
+  <div class="slides">
+    <figure class="slide" data-page="84"><img src="10-bbb-and-control-of-icp-handoutPM-slides/084.jpg" alt=""><figcaption>p. 84</figcaption></figure>
+    <figure class="slide" data-page="85"><img src="10-bbb-and-control-of-icp-handoutPM-slides/085.jpg" alt=""><figcaption>p. 85</figcaption></figure>
+    <figure class="slide" data-page="86"><img src="10-bbb-and-control-of-icp-handoutPM-slides/086.jpg" alt=""><figcaption>p. 86</figcaption></figure>
+    <figure class="slide" data-page="87"><img src="10-bbb-and-control-of-icp-handoutPM-slides/087.jpg" alt=""><figcaption>p. 87</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Metabolic regulation <small>p84</small></h2>
+      <ul><li>Cerebral vessels are self regulated</li><li>Low O<sub>2</sub> and increased CO<sub>2</sub> cause <span class="k">{vasodilation}</span></li><li>PCO<sub>2</sub> is a vasodilator: each 1 mmHg change alters blood flow by 1–2 cc per 100 g of brain</li><li>Hypercapnia <span class="k">increases CBF</span>, whereas hypocapnia decreases CBF</li></ul>
+      <h2>CBF curves <small>p85–86</small></h2>
+      <ul><li>The CBF–pressure curve sits highest in hypercapnia and lowest in hypocapnia</li><li>In hypercapnia the autoregulation plateau sits higher and shorter than in normocapnia</li></ul>
+      <h2>Acute mountain sickness (AMS) <small>p87</small></h2>
+      <ul><li>Symptoms (headache, fatigue, somnolence) reflect early cerebral edema with raised ICP</li><li>Mechanism: loss of <span class="k">{cerebral autoregulation}</span> with vasogenic edema, or osmotic swelling of brain cells (cytotoxic edema)</li><li>Hypoventilation contributes, and a brisk rise in ventilation on ascent lowers incidence</li><li><span class="k">Acetazolamide</span>, a ⟨carbonic anhydrase⟩ inhibitor, is listed</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient woman had a car accident. She was not hurt but got fainted and hyperventilated. What happened to her? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Increased blood pressure</span><span>B. Decreased cerebral blood flow</span><span>C. Increased cerebral resistance</span><span>D. Increased cerebral perfusion</span></div></li>
+      <li>Which of the following changes happen during acute mountain sickness? <span class="src">AC79</span>
+        <div class="opts"><span>A. Decreases intracranial pressure</span><span>B. Increases CPP</span><span>C. Cerebral vessel vasoconstriction</span><span>D. Hypocapnia</span><span>E. Vasogenic brain edema</span></div></li>
+      <li>What is the pathophysiology of mountain sickness syndrome? <span class="src">AC81</span>
+        <div class="opts"><span>A. BBB properties change leading to brain edema</span><span>B. Vasoconstriction</span><span>C. Hypocapnia</span><span>D. High heart rate</span><span>E. Hypoxia</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Hyperventilation lowers PCO<sub>2</sub>; hypocapnia decreases CBF. Recall note: the AC69 file marks no key, the older recall gives B.</p><p><b>2. E</b> AMS reflects early cerebral edema with raised ICP, with loss of autoregulation leading to vasogenic edema. Recall note: the compilation highlights D and E, key E.</p><p><b>3. A</b> Edema from lost autoregulation, with vasogenic edema meaning BBB disruption, drives AMS. Vasodilation, not vasoconstriction, belongs to the cascade.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 23 of 27</span><span><b>Pages 88–91</b> · p. 24</span></div>
+  <h1>Intracranial volume-pressure curve</h1>
+  <div class="slides">
+    <figure class="slide" data-page="88"><img src="10-bbb-and-control-of-icp-handoutPM-slides/088.jpg" alt=""><figcaption>p. 88</figcaption></figure>
+    <figure class="slide" data-page="89"><img src="10-bbb-and-control-of-icp-handoutPM-slides/089.jpg" alt=""><figcaption>p. 89</figcaption></figure>
+    <figure class="slide" data-page="90"><img src="10-bbb-and-control-of-icp-handoutPM-slides/090.jpg" alt=""><figcaption>p. 90</figcaption></figure>
+    <figure class="slide" data-page="91"><img src="10-bbb-and-control-of-icp-handoutPM-slides/091.jpg" alt=""><figcaption>p. 91</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Volume compartments <small>p88</small></h2>
+      <ul><li>Normally brain 80%, CSF 10% and blood 10%</li><li>With an added mass: brain <span class="k">90%</span>, CSF 5% and blood 5%</li></ul>
+      <h2>Volume-pressure curve <small>p89–90</small></h2>
+      <ul><li>ICP stays near baseline as volume is added, then climbs <span class="k">steeply</span></li><li>Steeper curves mean higher <span class="k">elastance</span>, flatter curves higher <span class="k">compliance</span></li></ul>
+      <h2>Two opposite properties <small>p91</small></h2>
+      <ul><li><span class="k">Compliance</span>: distensibility of the intracranial contents that lets them adapt to an expanding lesion</li><li><span class="k">Elastance</span>: resistance to expansion of an intracranial mass, the inverse of <span class="k">compliance</span></li><li>Shifted by:<ul><li>decreased by hypercapnia, hypoxia, sleep and anesthesia</li><li>increased by hypocapnia, hyperoxia (PaO<sub>2</sub> over 1000 mm Hg), hypothermia and barbiturates</li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name two conditions that decrease intracranial compliance. <span class="src">Check</span></li>
+      <li>What is elastance, and how does it relate to compliance? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Any two of hypercapnia, hypoxia, sleep, anesthesia</b> The slide lists these four as decreasing compliance.</p><p><b>2. Resistance to expansion of a mass; the inverse of compliance</b> Elastance is the resistance offered by the intracranial contents to an expanding mass.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 24 of 27</span><span><b>Pages 92–94</b> · p. 25</span></div>
+  <h1>Cushing’s triad</h1>
+  <div class="slides">
+    <figure class="slide" data-page="92"><img src="10-bbb-and-control-of-icp-handoutPM-slides/092.jpg" alt=""><figcaption>p. 92</figcaption></figure>
+    <figure class="slide" data-page="93"><img src="10-bbb-and-control-of-icp-handoutPM-slides/093.jpg" alt=""><figcaption>p. 93</figcaption></figure>
+    <figure class="slide" data-page="94"><img src="10-bbb-and-control-of-icp-handoutPM-slides/094.jpg" alt=""><figcaption>p. 94</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Vital sign changes <small>p92</small></h2>
+      <ul><li>Systolic pressure rises, so <span class="k">pulse pressure widens</span></li><li>The heart slows (<span class="k">bradycardia</span>) by reflex in response to the raised systolic pressure</li><li>Respiration becomes <span class="k">slowed</span></li></ul>
+      <h2>Meaning <small>p93</small></h2>
+      <ul><li>Reflects rising ICP with direct pressure on the <span class="k">medullary center</span></li><li>Often seen in the terminal stage and associated with irreversible brain stem damage</li></ul>
+      <h2>Stages of rising ICP <small>p94</small></h2>
+      <ul><li>Compensation: ipsilateral pupil dilatation, rising systolic pressure, full and bounding pulse, deep stertorous respiration</li><li>Decompensation: bilateral pupil dilatation and fixation, falling BP, <span class="k">Cheyne-Stokes</span> respiration, temperature rising to 107°</li><li>Surgical intervention is usually urgent in compensation and usually futile in decompensation</li></ul>
+      <div class="aid"><p>[USMLE] Hypertension with a wide pulse pressure, a slow pulse and slow breathing signals dangerously raised ICP.</p></div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following factors will decrease if intracranial pressure increases? <span class="src">AC67–71 · AC69 · AC77</span>
+        <div class="opts"><span>A. Heart rate</span><span>B. Stroke volume</span><span>C. Systolic pressure</span><span>D. Mean arterial pressure</span><span>E. Diastolic pressure</span></div></li>
+      <li>A female patient came to the hospital with a history of head trauma. She has elevated blood pressure with bradycardia and slow respiratory rate. What is the most likely pathogenesis presented in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Brain Hemorrhage causing sympathetic activation</span><span>B. Brain Ischemia due to hypovolemic shock</span><span>C. Brain herniation</span><span>D. Increased intracranial pressure due to vasoconstriction</span><span>E. Acute mountain sickness due to vasogenic edema</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Bradycardia follows the rise in systolic pressure in Cushing’s triad. Older recalls offered CSF volume and peripheral resistance instead; both were keyed to heart rate.</p><p><b>2. C</b> Cushing’s triad reflects rising ICP pressing on the medulla, with irreversible brain stem damage; herniation fits. Hypovolemia would lower BP.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 25 of 27</span><span><b>Pages 95–98</b> · p. 26</span></div>
+  <h1>Cheyne-Stokes breathing and raised ICP: causes and treatment</h1>
+  <div class="slides">
+    <figure class="slide" data-page="95"><img src="10-bbb-and-control-of-icp-handoutPM-slides/095.jpg" alt=""><figcaption>p. 95</figcaption></figure>
+    <figure class="slide" data-page="96"><img src="10-bbb-and-control-of-icp-handoutPM-slides/096.jpg" alt=""><figcaption>p. 96</figcaption></figure>
+    <figure class="slide" data-page="97"><img src="10-bbb-and-control-of-icp-handoutPM-slides/097.jpg" alt=""><figcaption>p. 97</figcaption></figure>
+    <figure class="slide" data-page="98"><img src="10-bbb-and-control-of-icp-handoutPM-slides/098.jpg" alt=""><figcaption>p. 98</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cheyne-Stokes breathing <small>p95–96</small></h2>
+      <ul><li>Waxing and waning ventilation, sometimes with periods of <span class="k">apnea</span>, in cycles</li><li>Due to a <span class="k">delay</span> in the medullary chemoreceptor response to blood gas changes</li></ul>
+      <h2>Common causes <small>p97</small></h2>
+      <ul><li>Vascular abnormalities: AV malformations, aneurysms, <span class="k">stroke</span></li><li>Diffuse cerebral ischemia: closed head trauma, shaken baby, vasospasm</li><li>CNS infections, tumors, trauma</li><li><span class="k">Obstruction of CSF flow</span></li></ul>
+      <h2>Medical treatment <small>p98</small></h2>
+      <ul><li>Sedation and positioning</li><li>Hypertonic solutions: <span class="k">mannitol</span> 0.5–1 g/kg over 30 min as a bolus; glycerol orally or IV</li><li>Furosemide reduces brain edema and CSF production</li><li>Steroids: dexamethasone 4 mg four times a day</li><li>Hyperventilation, hyperbaric oxygen (rarely used) and hypothermia</li><li>Induced <span class="k">barbiturate coma</span> reduces ICP in head injuries</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which symptoms suggest that patients with brain herniation reach the medullary stage? <span class="src">AC67–71 · AC77</span>
+        <div class="opts"><span>A. Dilated pupils</span><span>B. Constricted pupils</span><span>C. Decorticate posture</span><span>D. Decerebrate posture</span><span>E. Cheyne-stoke breathing</span></div></li>
+      <li>Name two hypertonic or diuretic agents used to treat raised ICP. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S7E11 “Disarm” (decompressive craniectomy): John Sturgeon falls four stories in a college shooting and arrives with an open skull fracture and high intracranial pressure.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Cheyne-Stokes breathing appears in decompensation, with pressure on the medullary center. Posture signs are not on the slides, and dilated pupils also occur earlier.</p><p><b>2. Any two of mannitol, furosemide, glycerol</b> The slide lists mannitol, furosemide and glycerol under hypertonic solutions.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 26 of 27</span><span><b>Pages 99–102</b> · p. 27</span></div>
+  <h1>Diagnosing raised ICP, lumbar puncture and herniation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="99"><img src="10-bbb-and-control-of-icp-handoutPM-slides/099.jpg" alt=""><figcaption>p. 99</figcaption></figure>
+    <figure class="slide" data-page="100"><img src="10-bbb-and-control-of-icp-handoutPM-slides/100.jpg" alt=""><figcaption>p. 100</figcaption></figure>
+    <figure class="slide" data-page="101"><img src="10-bbb-and-control-of-icp-handoutPM-slides/101.jpg" alt=""><figcaption>p. 101</figcaption></figure>
+    <figure class="slide" data-page="102"><img src="10-bbb-and-control-of-icp-handoutPM-slides/102.jpg" alt=""><figcaption>p. 102</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Diagnosis <small>p99</small></h2>
+      <ul><li>Overt symptoms</li><li><span class="k">Papilledema</span></li><li>Nuchal rigidity</li><li>Lumbar puncture</li></ul>
+      <h2>Lumbar puncture <small>p100–101</small></h2>
+      <ul><li>Contraindicated with:<ul><li>focal signs</li><li>an <span class="k">intracranial mass</span></li><li>papilledema</li><li>cardiorespiratory compromise</li><li>infection of the skin</li></ul></li><li>LP in the presence of raised ICP <span class="k">may result in herniation</span></li></ul>
+      <h2>Herniation types <small>p102</small></h2>
+      <ul><li><span class="k">Tentorial</span>: midbrain and diencephalon through the tentorium</li><li>Uncal</li><li><span class="k">Tonsillar</span>: cerebellar tonsils through the foramen magnum</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Why is lumbar puncture contraindicated when ICP is raised? <span class="src">Check</span></li>
+      <li>Name the three types of herniation on the slide. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. It may result in herniation</b> Draining CSF below a raised intracranial pressure can pull brain downward, causing herniation.</p><p><b>2. Tentorial, uncal, tonsillar</b> Midbrain and diencephalon cross the tentorium; cerebellar tonsils pass through the foramen magnum.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Topic 27 of 27</span><span><b>Pages 103–106</b> · p. 28</span></div>
+  <h1>ICP monitoring and Lundberg waves</h1>
+  <div class="slides">
+    <figure class="slide" data-page="103"><img src="10-bbb-and-control-of-icp-handoutPM-slides/103.jpg" alt=""><figcaption>p. 103</figcaption></figure>
+    <figure class="slide" data-page="104"><img src="10-bbb-and-control-of-icp-handoutPM-slides/104.jpg" alt=""><figcaption>p. 104</figcaption></figure>
+    <figure class="slide" data-page="105"><img src="10-bbb-and-control-of-icp-handoutPM-slides/105.jpg" alt=""><figcaption>p. 105</figcaption></figure>
+    <figure class="slide" data-page="106"><img src="10-bbb-and-control-of-icp-handoutPM-slides/106.jpg" alt=""><figcaption>p. 106</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Monitoring <small>p103–104</small></h2>
+      <ul><li>ICP is monitored with an <span class="k">intraventricular catheter</span>, a subarachnoid screw (bolt) or an epidural sensor</li><li>Normal ICP shows a low flat waveform, while the recording is divided into C-waves, B-waves and A-waves</li></ul>
+      <h2>Lundberg waves <small>p105</small></h2>
+      <ul><li>Three patterns: A, B and C waves</li><li><span class="k">A waves</span> are pathological: a rapid rise to 50–100 mm Hg, a variable plateau, then a rapid fall</li><li>Truncated versions under 50 mm Hg are early indicators of neurological deterioration</li><li>B waves relate to respiration and C waves to Traube-Hering-Mayer waves, with little clinical significance</li></ul>
+      <h2>A waves (plateau waves) <small>p106</small></h2>
+      <ul><li>Steep rises and abrupt falls peaking at 50–100 mm Hg and lasting <span class="k">5–20 minutes</span></li><li>May signify intracranial vasomotor decompensation</li><li>Pathogenesis: dilation of resistance vessels, raised intracranial blood volume, falling flow and rising pressure</li><li>Reflect loss of {autoregulation}</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which Lundberg waves are pathological? <span class="src">Check</span></li>
+      <li>How high do A waves peak and how long do they last? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A waves (plateau waves)</b> B and C waves are part of normal physiology with little clinical significance.</p><p><b>2. 50–100 mm Hg for 5–20 minutes</b> A waves are steep rises and abrupt falls peaking at 50–100 mm Hg for 5–20 minutes.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>CSF, Blood-Brain-Barrier and the Control of Intracranial Pressure · Summary</span><span><b>Pages 2–106</b> · p. 29</span></div>
+  <h1>Summary</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>CSF <small>p7–37</small></h2>
+      <ul><li>Adults hold 90–200 ml of CSF, formed at 0.35 ml/minute and turned over 3–5 times per day</li><li>The choroid epithelium secretes CSF actively, using ⟨carbonic anhydrase⟩ and an <span class="k">apical</span> ⟨Na<sup>+</sup>, K<sup>+</sup>-ATPase⟩</li><li>CSF has very low protein and high Na<sup>+</sup> and Cl<sup>−</sup></li><li>It is absorbed through the arachnoid villi when CSF pressure exceeds venous pressure</li><li>{Glymphatic} flow along perivascular spaces, through <span class="k">aquaporin 4</span>, is greatest in sleep</li><li>Obstruction dilates the ventricles proximal to it: hydrocephalus</li><li>Normal pressure hydrocephalus gives the <span class="k">Adams triad</span>: gait disturbances, dementia and urinary incontinence</li></ul>
+      <h2>Blood-brain barrier and edema <small>p42–74</small></h2>
+      <ul><li>Brain endothelium has tight junctions, no fenestrae, rare pinocytosis and astrocyte foot processes</li><li>The <span class="k">area postrema</span> and posterior pituitary lack the BBB</li><li><span class="k">Lipid soluble</span> molecules cross, the L system carries amino acids and levodopa, and efflux pumps remove drugs</li><li><span class="k">Vasogenic edema</span> follows BBB disruption and responds to steroids, whereas cytotoxic edema is treated with mannitol</li></ul>
+      <h2>Intracranial pressure <small>p76–106</small></h2>
+      <ul><li>CPP = MAP − ICP, and ischemia follows when CPP falls <span class="k">under 50 mm Hg</span></li><li>CBF is auto-regulated between about 60 and 140 mm Hg, and hypercapnia increases CBF</li><li>Cushing’s triad: rising systolic pressure, <span class="k">bradycardia</span> and slowed respiration</li><li>Compliance falls with hypercapnia and hypoxia, and elastance is its inverse</li><li>Cheyne-Stokes breathing reflects a delay in the medullary chemoreceptor response</li><li>A waves (plateau waves) peak at 50–100 mm Hg for 5–20 minutes and reflect loss of autoregulation</li><li>LP is contraindicated in raised ICP, which may result in <span class="k">herniation</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which enzyme drives CSF secretion, and which drug inhibits it? <span class="src">Check</span></li>
+      <li>Quiz: BP is 150/90 and ICP is 20 mm Hg. What is the CPP? <span class="src">Check</span></li>
+      <li>Think: Why does mannitol fail in vasogenic edema? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. ⟨Carbonic anhydrase⟩; acetazolamide</b> The choroid epithelium has high carbonic anhydrase activity, and acetazolamide is the carbonic anhydrase inhibitor.</p><p><b>2. 90 mm Hg</b> MAP = 90 + ⅓(60) = 110; CPP = 110 − 20 = 90 mm Hg.</p><p><b>3. It draws fluid into the interstitial space</b> A disrupted BBB lets mannitol cross, so it pulls fluid into the interstitium and increases swelling.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

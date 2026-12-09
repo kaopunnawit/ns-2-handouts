@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>External morphology of the brain · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>External morphology of the brain</h1>
+  <p class="meta">Vilai Chentanez MD, Ph.D, Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026MAR20 External morphology of the brain.pdf (69 pages, PDF page numbering used)</p>
+  <p class="meta">21 topics · 14 past-paper items from AC67–AC81 · 2 summary pages · 1 spot review page</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/01-external-morphology-of-the-brain-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h2m2 0h1m3 0h6m1 0h1m1 0h1m2 0h5m1 0h7m-41 1h1m5 0h1m1 0h1m2 0h1m1 0h4m1 0h1m4 0h1m4 0h3m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m9 0h2m1 0h1m5 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m5 0h1m1 0h1m4 0h4m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h2m3 0h1m2 0h1m2 0h1m2 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m6 0h1m1 0h1m3 0h1m6 0h1m2 0h1m1 0h2m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h1m2 0h1m1 0h1m1 0h1m5 0h1m2 0h5m-31 1h1m1 0h2m1 0h3m1 0h2m2 0h2m2 0h3m1 0h2m1 0h1m1 0h5m3 0h1m2 0h1m1 0h2m-41 1h3m2 0h1m2 0h1m2 0h1m3 0h1m3 0h3m1 0h1m4 0h5m1 0h3m1 0h3m-40 1h1m1 0h2m1 0h1m1 0h1m6 0h1m1 0h2m1 0h1m2 0h2m3 0h2m3 0h2m1 0h1m1 0h2m-39 1h3m1 0h1m2 0h3m1 0h2m4 0h3m4 0h2m5 0h2m1 0h2m3 0h1m-40 1h3m2 0h3m3 0h2m3 0h1m2 0h1m2 0h5m1 0h1m1 0h1m3 0h1m1 0h4m-41 1h3m2 0h1m1 0h5m2 0h3m1 0h1m1 0h1m2 0h3m1 0h2m4 0h2m5 0h1m-36 1h3m2 0h1m1 0h1m1 0h3m2 0h2m2 0h1m2 0h1m3 0h2m2 0h1m1 0h1m2 0h2m-41 1h4m3 0h1m5 0h1m7 0h3m2 0h3m1 0h1m3 0h2m1 0h1m-37 1h2m1 0h1m1 0h1m1 0h2m1 0h4m3 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m3 0h1m-37 1h3m1 0h1m4 0h1m4 0h2m4 0h6m1 0h3m2 0h2m1 0h1m2 0h1m-39 1h2m2 0h3m2 0h1m3 0h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h3m3 0h1m2 0h1m-34 1h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h6m1 0h2m1 0h1m2 0h1m2 0h4m2 0h1m1 0h1m-36 1h10m4 0h2m3 0h2m1 0h4m3 0h1m1 0h4m-38 1h1m1 0h2m2 0h1m4 0h1m1 0h2m2 0h2m2 0h3m2 0h1m1 0h2m1 0h4m2 0h2m-41 1h5m1 0h1m5 0h1m1 0h1m1 0h3m1 0h6m3 0h1m2 0h1m2 0h1m1 0h3m-39 1h1m2 0h1m2 0h1m4 0h1m5 0h2m2 0h4m4 0h1m4 0h1m-35 1h1m2 0h3m1 0h1m2 0h3m2 0h2m1 0h2m1 0h8m8 0h1m1 0h1m-40 1h1m1 0h3m1 0h1m1 0h3m1 0h5m1 0h1m1 0h1m2 0h1m1 0h4m1 0h4m2 0h2m1 0h1m-41 1h4m2 0h1m1 0h1m4 0h1m2 0h2m1 0h2m3 0h3m1 0h1m2 0h5m1 0h1m1 0h2m-41 1h1m3 0h2m2 0h1m2 0h3m1 0h2m1 0h1m2 0h3m3 0h1m3 0h2m2 0h1m1 0h1m-35 1h4m2 0h1m1 0h1m4 0h1m1 0h8m4 0h2m1 0h1m1 0h3m1 0h2m-39 1h1m2 0h1m3 0h1m3 0h1m1 0h3m1 0h4m2 0h3m1 0h1m1 0h3m1 0h1m2 0h1m-39 1h1m2 0h1m1 0h4m1 0h3m2 0h3m1 0h1m1 0h2m2 0h3m1 0h1m3 0h3m1 0h2m-36 1h3m3 0h1m1 0h2m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m-40 1h3m2 0h2m1 0h1m1 0h2m1 0h4m2 0h2m2 0h1m4 0h11m-32 1h1m1 0h1m1 0h4m1 0h5m1 0h1m1 0h1m2 0h3m1 0h1m3 0h5m-41 1h7m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h3m2 0h2m1 0h2m1 0h1m1 0h3m-39 1h1m5 0h1m1 0h8m1 0h1m6 0h1m2 0h1m4 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m3 0h2m1 0h2m1 0h2m1 0h1m2 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h1m2 0h1m2 0h1m3 0h3m1 0h1m1 0h1m3 0h2m1 0h1m-40 1h1m1 0h3m1 0h1m1 0h6m1 0h3m1 0h3m2 0h2m2 0h4m3 0h1m1 0h4m-41 1h1m5 0h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h3m4 0h1m1 0h1m2 0h6m1 0h2m1 0h1m1 0h2m5 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Nervous system divisions and the meninges</td><td>3–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Brain vesicles and what they form</td><td>7–10</td><td>3</td></tr>
+    <tr><td>3</td><td>Cerebrum and its lobes</td><td>11–14</td><td>4</td></tr>
+    <tr><td>4</td><td>Limbic lobe and major cortical areas</td><td>15–16</td><td>5</td></tr>
+    <tr><td>5</td><td>Deep telencephalic nuclei</td><td>17–19</td><td>6</td></tr>
+    <tr><td>6</td><td>Sections through the telencephalon</td><td>20–23</td><td>7</td></tr>
+    <tr><td>7</td><td>Diencephalon: four subdivisions</td><td>24–27</td><td>8</td></tr>
+    <tr><td>8</td><td>Dorsal thalamus and its neighbours</td><td>28–30</td><td>9</td></tr>
+    <tr><td>9</td><td>Midbrain: limits, colliculi and nerves</td><td>31–32</td><td>10</td></tr>
+    <tr><td>10</td><td>Hindbrain and the pons</td><td>33–35</td><td>11</td></tr>
+    <tr><td>11</td><td>Brainstem: dorsal and ventral surfaces</td><td>36–37</td><td>12</td></tr>
+    <tr><td>12</td><td>Cerebellum: position and surfaces</td><td>38–41</td><td>13</td></tr>
+    <tr><td>13</td><td>Cerebellar vermis: lobes and fissures</td><td>42</td><td>14</td></tr>
+    <tr><td>14</td><td>Medulla: limits, surfaces and nerves</td><td>43–45</td><td>15</td></tr>
+    <tr><td>15</td><td>Cerebellar peduncles</td><td>46–47</td><td>16</td></tr>
+    <tr><td>16</td><td>Homunculi: body maps in the brain</td><td>48–51</td><td>17</td></tr>
+    <tr><td>17</td><td>Cranial nerves on the brain surface</td><td>52–54</td><td>18</td></tr>
+    <tr><td>18</td><td>Terminology: cell collections and fibre bundles</td><td>55–58</td><td>19</td></tr>
+    <tr><td>19</td><td>Terminology: fibre groupings of the CNS</td><td>59–62</td><td>20</td></tr>
+    <tr><td>20</td><td>Terminology: peduncle and lemniscus</td><td>63–64</td><td>21</td></tr>
+    <tr><td>21</td><td>Crossing connections between the two sides</td><td>65–67</td><td>22</td></tr>
+    <tr><td></td><td>Summary 1: parts of the brain</td><td>3–54</td><td>23</td></tr>
+    <tr><td></td><td>Summary 2: homunculi and terminology</td><td>48–67</td><td>24</td></tr>
+    <tr><td></td><td>Spot review</td><td>20–47</td><td>25</td></tr>
+  </table>
+<div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 1 of 21</span><span><b>Pages 3–6</b> · p. 2</span></div>
+  <h1>Nervous system divisions and the meninges</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="01-external-morphology-of-the-brain-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="01-external-morphology-of-the-brain-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="01-external-morphology-of-the-brain-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="01-external-morphology-of-the-brain-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Two divisions <small>p3–4</small></h2>
+<ul><li>Two subdivisions: central nervous system (<span class="k">CNS</span>) and peripheral nervous system (<span class="k">PNS</span>)</li><li>CNS: the <span class="k">brain</span> and the <span class="k">spinal cord</span></li></ul>
+<h2>Parts of the PNS <small>p5</small></h2>
+<ul><li>Cranial nerves: <span class="k">12 pairs</span>, with ganglia</li><li>Spinal nerves: <span class="k">31 pairs</span>, with ganglia</li><li><span class="k">Autonomic nerves</span>, with ganglia</li></ul>
+<h2>Meninges <small>p6</small></h2>
+<ul><li>Three layers: <span class="k">dura mater</span>, <span class="k">arachnoid mater</span>, <span class="k">pia mater</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>How many pairs of cranial nerves and of spinal nerves make up the PNS? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> 12 pairs of cranial nerves and 31 pairs of spinal nerves, each with their ganglia (p5).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 2 of 21</span><span><b>Pages 7–10</b> · p. 3</span></div>
+  <h1>Brain vesicles and what they form</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="01-external-morphology-of-the-brain-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="01-external-morphology-of-the-brain-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="01-external-morphology-of-the-brain-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="01-external-morphology-of-the-brain-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Three divisions <small>p7</small></h2>
+<ul><li><span class="k">Forebrain</span> (prosencephalon), midbrain (mesencephalon), <span class="k">hindbrain</span> (rhombencephalon)</li></ul>
+<h2>Five secondary vesicles and their derivatives <small>p8</small></h2>
+<ul><li>Telencephalon → cerebral hemispheres; cavity: lateral ventricles</li><li>Diencephalon → thalami; cavity: <span class="k">third ventricle</span></li><li>Mesencephalon → midbrain; cavity: <span class="k">aqueduct</span></li><li>Metencephalon → pons and cerebellum; cavity: upper part of fourth ventricle</li><li>Myelencephalon → medulla; cavity: lower part of fourth ventricle</li></ul>
+<h2>Prosencephalon contents <small>p9–10</small></h2>
+<ul><li>Telencephalon: cerebrum (cerebral hemisphere)<ul><li>Deep nuclei: caudate nucleus, lenticular nucleus (globus pallidus, putamen), amygdaloid nucleus, hippocampus</li></ul></li><li>Diencephalon: the <span class="k">thalamus</span></li><li><span class="k">Basal ganglia</span>: the caudate and lenticular nuclei</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which secondary vesicles come from the hindbrain, and which adult structures does each form? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Metencephalon forms pons and cerebellum; myelencephalon forms medulla (p8).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 3 of 21</span><span><b>Pages 11–14</b> · p. 4</span></div>
+  <h1>Cerebrum and its lobes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="01-external-morphology-of-the-brain-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="01-external-morphology-of-the-brain-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="01-external-morphology-of-the-brain-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="01-external-morphology-of-the-brain-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Cerebral hemispheres <small>p11</small></h2>
+<ul><li>Two hemispheres separated by the <span class="k">longitudinal fissure</span> and falx cerebri (a dura mater sheet)</li><li>Joined by the <span class="k">corpus callosum</span></li><li>Surface of gyri and sulci; deep sulci are called <span class="k">fissures</span></li></ul>
+<h2>Lobes <small>p12–14</small></h2>
+<ul><li>Five lobes: frontal, parietal, temporal, occipital and <span class="k">insular</span></li><li>Lateral view landmarks: <span class="k">central sulcus</span>, <span class="k">Sylvian fissure</span>, preoccipital notch</li><li>Parieto-occipital fissure and septum pellucidum are labelled on the medial view</li><li>Insular lobe lies among frontal, parietal and temporal lobes; the operculum is labelled beside it</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which fissure and which structure separate and join the two cerebral hemispheres? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> The longitudinal fissure, with the falx cerebri, separates them; the corpus callosum joins them (p11).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 4 of 21</span><span><b>Pages 15–16</b> · p. 5</span></div>
+  <h1>Limbic lobe and major cortical areas</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="01-external-morphology-of-the-brain-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="01-external-morphology-of-the-brain-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Limbic lobe <small>p15</small></h2>
+<ul><li>Parts labelled on the medial surface:<ul><li><span class="k">cingulate gyrus</span></li><li><span class="k">parahippocampal gyrus</span></li><li>Uncus</li><li>Isthmus</li><li>Septal area</li><li>Entorhinal cortex</li></ul></li></ul>
+<h2>Major cortical areas <small>p16</small></h2>
+<ul><li>Seven areas marked: motor, sensory, visual, auditory and gustatory areas</li><li>Language areas: <span class="k">Broca’s area</span> and <span class="k">Wernicke’s area</span></li><li>Visual area is marked on the medial surface; auditory and gustatory areas on the opened lateral surface</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which two language areas are marked among the major cortical areas? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Broca’s area and Wernicke’s area (p16).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 5 of 21</span><span><b>Pages 17–19</b> · p. 6</span></div>
+  <h1>Deep telencephalic nuclei</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="01-external-morphology-of-the-brain-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="01-external-morphology-of-the-brain-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="01-external-morphology-of-the-brain-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Basal ganglia <small>p17</small></h2>
+<ul><li>Subcortical nuclei of the telencephalon:<ul><li><span class="k">caudate nucleus</span></li><li><span class="k">lenticular nucleus</span>: <span class="k">putamen</span> and <span class="k">globus pallidus</span></li></ul></li><li>Amygdala and hippocampus are also listed with the deep telencephalic nuclei</li></ul>
+<h2>Caudate nucleus <small>p18</small></h2>
+<ul><li>Parts: <span class="k">head</span>, <span class="k">body</span>, <span class="k">tail</span></li><li>Medial view shows it beside the lateral ventricle and thalamus, with the <span class="k">sulcus terminalis</span> labelled</li></ul>
+<h2>Lenticular nucleus <small>p19</small></h2>
+<ul><li>Lateral view of a dissected hemisphere, with the <span class="k">corona radiata</span> labelled</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which structure is not classified as deep telencephalic nucleus? <span class="src">AC67–74</span><div class="opts"><span>A. Putamen</span><span>B. Caudate</span><span>C. Globus pallidus</span><span>D. Amygdaloid nucleus</span><span>E. Suprachiasmatic nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> Putamen, caudate, globus pallidus and amygdala are deep telencephalic nuclei (p10, p17). Suprachiasmatic nucleus is hypothalamic (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 6 of 21</span><span><b>Pages 20–23</b> · p. 7</span></div>
+  <h1>Sections through the telencephalon</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="01-external-morphology-of-the-brain-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="01-external-morphology-of-the-brain-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="01-external-morphology-of-the-brain-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="01-external-morphology-of-the-brain-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Horizontal section <small>p20</small></h2>
+<ul><li>Anterior limb and posterior limb of the <span class="k">internal capsule</span> lie between the lenticular nucleus and the caudate nucleus with the thalamus</li><li>Corpus callosum and lateral ventricle are labelled</li></ul>
+<h2>Coronal sections <small>p21–22</small></h2>
+<ul><li>Anterior coronal section: caudate nucleus and putamen on either side of the capsule's anterior limb, beside the anterior horn of the lateral ventricle</li><li>Posterior coronal section: putamen and <span class="k">globus pallidus</span> form the lenticular nucleus; the insular lobe lies lateral to it</li><li>The capsule's posterior limb lies beside the dorsal thalamus</li></ul>
+<h2>Temporal structures <small>p23</small></h2>
+<ul><li>Superior and lateral views show the <span class="k">amygdala</span> and the <span class="k">hippocampus</span> with the inferior horn of the lateral ventricle</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which limbs of the internal capsule are labelled on the horizontal section? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> The anterior limb and the posterior limb (p20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 7 of 21</span><span><b>Pages 24–27</b> · p. 8</span></div>
+  <h1>Diencephalon: four subdivisions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="01-external-morphology-of-the-brain-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="01-external-morphology-of-the-brain-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="01-external-morphology-of-the-brain-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="01-external-morphology-of-the-brain-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Subdivisions <small>p24</small></h2>
+<ul><li><span class="k">Epithalamus</span></li><li><span class="k">Dorsal thalamus</span></li><li><span class="k">Hypothalamus</span></li><li><span class="k">Ventral thalamus</span> (subthalamus)</li></ul>
+<h2>Pineal region <small>p25</small></h2>
+<ul><li>Contains the <span class="k">pineal gland</span> and the <span class="k">habenula</span></li><li>Posterior commissure is labelled beside them</li></ul>
+<h2>Medial view landmarks <small>p26</small></h2>
+<ul><li>Labelled: fornix, <span class="k">lamina terminalis</span>, <span class="k">optic chiasm</span>, <span class="k">mamillary body</span>, hypothalamic sulcus</li></ul>
+<h2>Subthalamus <small>p27</small></h2>
+<ul><li>Coronal section labels the posterior limb of the internal capsule and the <span class="k">subthalamic nucleus</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Name the four subdivisions of the diencephalon. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Epithalamus, dorsal thalamus, hypothalamus and ventral thalamus (subthalamus) (p24).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 8 of 21</span><span><b>Pages 28–30</b> · p. 9</span></div>
+  <h1>Dorsal thalamus and its neighbours</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="01-external-morphology-of-the-brain-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="01-external-morphology-of-the-brain-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="01-external-morphology-of-the-brain-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Coronal section <small>p28</small></h2>
+<ul><li><span class="k">Hypothalamic sulcus</span> lies between dorsal thalamus above and hypothalamus below</li><li>Posterior limb of the internal capsule lies beside the dorsal thalamus</li></ul>
+<h2>Superior view <small>p29</small></h2>
+<ul><li><span class="k">Sulcus terminalis</span> is labelled between the caudate nucleus and the thalamus</li></ul>
+<h2>Horizontal section <small>p30</small></h2>
+<ul><li>Dorsal thalamus lies <span class="k">medial</span> to the posterior limb of the internal capsule</li><li>Lenticular nucleus and caudate nucleus are labelled beside the internal capsule</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>In the horizontal section of the brain, which one describes the position of dorsal thalamus? <span class="src">AC67–74</span><div class="opts"><span>A. It lies just superior to the hypothalamic sulcus</span><span>B. It lies just medial to the third ventricle</span><span>C. It lies just inferior to the fornix</span><span>D. It lies just medial to the lenticular nucleus</span><span>E. It lies just medial to the posterior limbs of internal capsule</span><span>F. It lies just inferior to the posterior limb of internal capsule</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> Horizontal section (p30): dorsal thalamus medial to the posterior limb of the internal capsule. D tempts, but the capsule separates thalamus from lenticular nucleus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 9 of 21</span><span><b>Pages 31–32</b> · p. 10</span></div>
+  <h1>Midbrain: limits, colliculi and nerves</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="01-external-morphology-of-the-brain-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="01-external-morphology-of-the-brain-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Position and limits <small>p31</small></h2>
+<ul><li>Mesencephalon lies between the diencephalon and the pons</li><li>Extends from the <span class="k">posterior commissure</span> to the <span class="k">frenulum of anterior medullary velum</span></li></ul>
+<h2>Features <small>p32</small></h2>
+<ul><li>Corpora quadrigemina: <span class="k">superior colliculus</span> and <span class="k">inferior colliculus</span></li><li>Cerebral peduncles and the cerebral aqueduct are labelled</li><li>Oculomotor nerve (CN3) leaves <span class="k">ventrally</span>; trochlear nerve (CN4) leaves <span class="k">dorsally</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which cranial nerve leaves the midbrain dorsally, and which leaves ventrally? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Trochlear nerve (CN4) leaves dorsally; oculomotor nerve (CN3) leaves ventrally (p32).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 10 of 21</span><span><b>Pages 33–35</b> · p. 11</span></div>
+  <h1>Hindbrain and the pons</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="01-external-morphology-of-the-brain-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="01-external-morphology-of-the-brain-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="01-external-morphology-of-the-brain-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Rhombencephalon <small>p33</small></h2>
+<ul><li><span class="k">Metencephalon</span>:<ul><li>Pons</li><li>Cerebellum</li></ul></li><li><span class="k">Myelencephalon</span>:<ul><li>Medulla</li></ul></li></ul>
+<h2>Pons <small>p34–35</small></h2>
+<ul><li>Lies between the midbrain and the medulla</li><li>Extends from the superior pontine sulcus to the inferior pontine sulcus</li><li>Its dorsal surface forms the anterior part of the floor of the 4th ventricle</li><li>Nerves it gives off:<ul><li>CN V through the <span class="k">mid-pons</span></li><li>CN VI at the <span class="k">pontomedullary junction</span></li><li>CN VII and CN VIII at the <span class="k">cerebellopontine angle</span></li></ul></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Where do CN VII and CN VIII leave the brainstem? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> At the cerebellopontine angle (p35).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 11 of 21</span><span><b>Pages 36–37</b> · p. 12</span></div>
+  <h1>Brainstem: dorsal and ventral surfaces</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="01-external-morphology-of-the-brain-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="01-external-morphology-of-the-brain-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Brainstem <small>p36</small></h2>
+<ul><li>Brainstem = <span class="k">midbrain</span> + <span class="k">pons</span> + <span class="k">medulla</span></li></ul>
+<h2>Dorsal surface <small>p36</small></h2>
+<ul><li>Labelled: anterior medullary velum, floor of the 4th ventricle, <span class="k">striae medullares</span></li></ul>
+<h2>Ventral surface <small>p37</small></h2>
+<ul><li>Labelled: cerebral peduncle, <span class="k">interpeduncular fossa</span>, superior pontine sulcus, inferior pontine sulcus</li><li>Mamillary body belongs to the diencephalon</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which three parts make up the brainstem? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Midbrain, pons and medulla (p36).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 12 of 21</span><span><b>Pages 38–41</b> · p. 13</span></div>
+  <h1>Cerebellum: position and surfaces</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="01-external-morphology-of-the-brain-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="01-external-morphology-of-the-brain-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="01-external-morphology-of-the-brain-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="01-external-morphology-of-the-brain-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Origin and position <small>p38</small></h2>
+<ul><li>Develops from the <span class="k">alar plates</span> (rhombic lips) of the metencephalon</li><li>Lies in the <span class="k">infratentorial</span> compartment of the posterior cranial fossa</li><li>Lies between the occipital lobes and the brainstem</li></ul>
+<h2>Surfaces <small>p39–41</small></h2>
+<ul><li>Dorsal view: two cerebellar hemispheres joined by the <span class="k">cerebellar vermis</span></li><li>Posterior view: posterior lobe of the hemisphere, vermis and the <span class="k">cerebellar tonsil</span></li><li>Ventral view: <span class="k">flocculus</span>, brachium pontis, N.V, N.VII and N.VIII, with the cerebellopontine angle labelled</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which midline structure joins the two cerebellar hemispheres on the dorsal view? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> The cerebellar vermis (p39).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 13 of 21</span><span><b>Pages 42</b> · p. 14</span></div>
+  <h1>Cerebellar vermis: lobes and fissures</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="01-external-morphology-of-the-brain-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Midsagittal view of the vermis <small>p42</small></h2>
+<ul><li>Labelled:<ul><li>Anterior lobe</li><li><span class="k">Primary fissure</span></li><li>Posterior lobe</li><li><span class="k">Posterolateral fissure</span></li><li><span class="k">Nodulus</span></li></ul></li><li>Midbrain, pons and medulla are labelled beside the vermis</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which fissure is labelled between the anterior lobe and the posterior lobe? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> The primary fissure (p42).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 14 of 21</span><span><b>Pages 43–45</b> · p. 15</span></div>
+  <h1>Medulla: limits, surfaces and nerves</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="01-external-morphology-of-the-brain-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="01-external-morphology-of-the-brain-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="01-external-morphology-of-the-brain-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Position and limits <small>p43</small></h2>
+<ul><li>Lies between the pons and the spinal cord</li><li>Extends from the inferior pontine sulcus down to the <span class="k">first cervical nerve</span></li></ul>
+<h2>Surfaces and nerves <small>p44–45</small></h2>
+<ul><li>Dorsal surface forms the posterior part of the floor of the 4th ventricle</li><li>Ventral view: <span class="k">pyramid</span> and <span class="k">olive</span></li><li>Nerves it gives off:<ul><li>CN IX and X at the <span class="k">post-olivary sulcus</span></li><li>CN XII at the <span class="k">preolivary sulcus</span></li></ul></li><li>Dorsal view: striae medullares, obex and dorsomedian sulcus</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>At which sulcus does CN XII leave the medulla, and at which do CN IX and X leave? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> CN XII leaves at the preolivary sulcus; CN IX and X leave at the post-olivary sulcus (p44).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 15 of 21</span><span><b>Pages 46–47</b> · p. 16</span></div>
+  <h1>Cerebellar peduncles</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="01-external-morphology-of-the-brain-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="01-external-morphology-of-the-brain-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Three peduncles <small>p46–47</small></h2>
+<ul><li>Cerebellar peduncles:<ul><li><span class="k">superior cerebellar peduncle</span></li><li><span class="k">middle cerebellar peduncle</span></li><li><span class="k">inferior cerebellar peduncle</span></li></ul></li><li>Dorsal view shows all three, with the midbrain tectum and anterior medullary velum</li><li>Ventral view shows the middle and inferior peduncles, with the cerebral peduncle, pons and medulla</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which cerebellar peduncles show on the ventral surface of the brainstem? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> The middle and the inferior cerebellar peduncles (p47).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 16 of 21</span><span><b>Pages 48–51</b> · p. 17</span></div>
+  <h1>Homunculi: body maps in the brain</h1>
+  <div class="slides">
+    <figure class="slide" data-page="48"><img src="01-external-morphology-of-the-brain-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="01-external-morphology-of-the-brain-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="01-external-morphology-of-the-brain-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="01-external-morphology-of-the-brain-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Body maps <small>p48</small></h2>
+<ul><li>Maps of the body in the brain: <span class="k">somatotopic representation</span></li><li>Three maps: motor, sensory and cerebellar homunculus</li></ul>
+<h2>Cortical homunculi <small>p49–50</small></h2>
+<ul><li>Motor homunculus lies in the <span class="k">primary motor cortex</span> (Area 4), with Area 6 in front of it</li><li>Somatosensory homunculus is drawn on the cortex with a distorted model figure with enlarged hands and lips</li></ul>
+<h2>Cerebellar homunculus <small>p51</small></h2>
+<ul><li>Unfolded cerebellum: <span class="k">vermis</span>, paravermis and lateral hemisphere in strips</li><li>Lobes: anterior lobe, posterior lobe and <span class="k">flocculonodular lobe</span></li><li>Primary fissure lies between anterior and posterior lobes; flocculus and nodule are labelled in the third lobe</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Name the three homunculi shown in the lecture. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Motor, sensory (somatosensory) and cerebellar homunculus (p48).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 17 of 21</span><span><b>Pages 52–54</b> · p. 18</span></div>
+  <h1>Cranial nerves on the brain surface</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="01-external-morphology-of-the-brain-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="01-external-morphology-of-the-brain-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="01-external-morphology-of-the-brain-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>PNS recap <small>p52</small></h2>
+<ul><li>PNS: <span class="k">12 pairs</span> of cranial nerves, <span class="k">31 pairs</span> of spinal nerves and autonomic nerves, each with ganglia</li></ul>
+<h2>Ventral view of the brain <small>p53</small></h2>
+<ul><li>Olfactory tract, then CN II, III, IV, V, VI, VII and VIII, IX and X labelled in order</li><li>CN VII and CN VIII are labelled together</li></ul>
+<h2>Brainstem view <small>p54</small></h2>
+<ul><li>CN V, VI, VII, VIII, IX, X and XII are labelled</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="01-external-morphology-of-the-brain-handoutPM-slides/spot-ac75-s05.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 5</span></li>
+<li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot 5</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Optic n. CN II, labelled after the olfactory tract on p53, is the optic nerve (name not in the handout).</p>
+<p><b>2.</b> Trigeminal n. CN V is the trigeminal nerve, labelled on p53 and p54 (name not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 18 of 21</span><span><b>Pages 55–58</b> · p. 19</span></div>
+  <h1>Terminology: cell collections and fibre bundles</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="01-external-morphology-of-the-brain-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="01-external-morphology-of-the-brain-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="01-external-morphology-of-the-brain-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="01-external-morphology-of-the-brain-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Nucleus <small>p55–56</small></h2>
+<ul><li>Distinct <span class="k">cluster of neurons</span> in the <span class="k">CNS</span></li><li>Example: hypoglossal nucleus in the medulla</li></ul>
+<h2>Ganglion <small>p55, 57</small></h2>
+<ul><li><span class="k">Cluster of neurons</span> in the <span class="k">PNS</span></li><li>Example: dorsal root ganglion</li></ul>
+<h2>Tract <small>p55, 58</small></h2>
+<ul><li>Fibres with the same <span class="k">origin, termination and function</span> in the <span class="k">CNS</span></li><li>Examples: spinal tract of the trigeminal nerve, pyramidal tract</li></ul>
+<h2>Nerve <small>p55</small></h2>
+<ul><li>Group of fibres in the <span class="k">PNS</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Is the dorsal root ganglion a nucleus or a ganglion, and why? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> A ganglion, because it is a collection of neurons outside the CNS (p57).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 19 of 21</span><span><b>Pages 59–62</b> · p. 20</span></div>
+  <h1>Terminology: fibre groupings of the CNS</h1>
+  <div class="slides">
+    <figure class="slide" data-page="59"><img src="01-external-morphology-of-the-brain-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="01-external-morphology-of-the-brain-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="01-external-morphology-of-the-brain-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="01-external-morphology-of-the-brain-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Fasciculus <small>p59</small></h2>
+<ul><li>A <span class="k">small bundle</span> of nerve fibres</li><li>Example: medial longitudinal fasciculus (MLF); fasciculus gracilis is also labelled</li></ul>
+<h2>Funiculus <small>p60</small></h2>
+<ul><li>A <span class="k">fascicle</span> of nerve fibres</li><li>Example: lateral funiculus; dorsal, lateral and ventral funiculi are labelled in the sacral cord</li></ul>
+<h2>Column <small>p61</small></h2>
+<ul><li>A <span class="k">pillar-like</span> structure</li><li>Example: dorsal column; dorsal, lateral and ventral columns are labelled in the sacral cord</li></ul>
+<h2>Bundle <small>p62</small></h2>
+<ul><li>A <span class="k">band</span> of nerve fibres</li><li>Example: medial forebrain bundle</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which term means a small bundle of nerve fibres, with the MLF as an example? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Fasciculus (p59).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 20 of 21</span><span><b>Pages 63–64</b> · p. 21</span></div>
+  <h1>Terminology: peduncle and lemniscus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="63"><img src="01-external-morphology-of-the-brain-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="01-external-morphology-of-the-brain-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Peduncle <small>p63</small></h2>
+<ul><li>A <span class="k">stem or supporting part</span> like an arm</li><li>Examples: cerebral peduncle (midbrain) and cerebellar peduncle (superior peduncle at the midpons)</li></ul>
+<h2>Lemniscus <small>p64</small></h2>
+<ul><li>A band of longitudinal nerve fibres in the CNS after <span class="k">midline decussation</span></li><li>Example: medial lemniscus, shown in the pons</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>What is a lemniscus, and where does it start? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> A band of longitudinal fibres in the CNS after midline decussation, such as the medial lemniscus (p64).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Topic 21 of 21</span><span><b>Pages 65–67</b> · p. 22</span></div>
+  <h1>Crossing connections between the two sides</h1>
+  <div class="slides">
+    <figure class="slide" data-page="65"><img src="01-external-morphology-of-the-brain-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+    <figure class="slide" data-page="66"><img src="01-external-morphology-of-the-brain-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="01-external-morphology-of-the-brain-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Decussation <small>p65–66</small></h2>
+<ul><li><span class="k">Vertical</span> connections from one side of the CNS to the other</li><li>Examples: motor decussation, sensory decussation</li><li>Decussation of pyramids carries approximately <span class="k">80%</span> of corticospinal fibres</li></ul>
+<h2>Commissure <small>p65, 67</small></h2>
+<ul><li><span class="k">Horizontal</span> (lateral) connections from one side of the CNS to the other</li><li>Examples: anterior commissure, posterior commissure, ventral white commissure</li><li>Axons cross to the opposite side in the anterior white commissure; posterior commissure is labelled on the dorsal brainstem</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>A band joins the two sides horizontally. Is it a decussation or a commissure? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> A commissure; a decussation is a vertical connection (p65).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Summary 1 of 2</span><span><b>Pages 3–54</b> · p. 23</span></div>
+  <h1>Summary 1: parts of the brain</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Organization and divisions <small>p3–10</small></h2>
+<ul><li>CNS = brain and spinal cord; PNS includes 12 pairs of cranial nerves and <span class="k">31 pairs</span> of spinal nerves</li><li>Forebrain → telencephalon and diencephalon; hindbrain → <span class="k">metencephalon</span> (pons, cerebellum) and myelencephalon (medulla)</li></ul>
+<h2>Forebrain <small>p11–30</small></h2>
+<ul><li>Cerebrum has five lobes: frontal, parietal, temporal, occipital, <span class="k">insular</span></li><li>Deep nuclei: caudate nucleus, <span class="k">lenticular nucleus</span> (putamen, globus pallidus), amygdala, hippocampus</li><li>Diencephalon has four parts; <span class="k">dorsal thalamus</span> lies medial to the posterior limb of the internal capsule</li></ul>
+<h2>Brainstem and cerebellum <small>p31–47</small></h2>
+<ul><li>CN3 leaves the midbrain ventrally; CN4 leaves <span class="k">dorsally</span></li><li>Pons: CN V mid-pons, CN VI pontomedullary junction, CN VII and VIII at the <span class="k">cerebellopontine angle</span></li><li>Medulla: CN IX and X at the post-olivary sulcus, CN XII at the <span class="k">preolivary sulcus</span></li><li>Cerebellum lies in the posterior cranial fossa with three peduncles</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: Which nerves leave at the cerebellopontine angle? <span class="src">Check</span></li>
+<li>Quiz: Which cranial nerve leaves the brainstem at the preolivary sulcus? <span class="src">Check</span></li>
+<li>Think: Lesion in the posterior limb of the internal capsule is near which diencephalic structure? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> CN VII and CN VIII (p35).</p>
+<p><b>2.</b> CN XII (p44).</p>
+<p><b>3.</b> The dorsal thalamus, which lies medial to that limb (p28, p30).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>External morphology of the brain · Summary 2 of 2</span><span><b>Pages 48–67</b> · p. 24</span></div>
+  <h1>Summary 2: homunculi and terminology</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Body maps <small>p48–51</small></h2>
+<ul><li>Three homunculi: motor, sensory and <span class="k">cerebellar</span></li><li>Motor homunculus lies in <span class="k">Area 4</span> (primary motor cortex)</li></ul>
+<h2>Cells and fibres <small>p55–64</small></h2>
+<ul><li><span class="k">Nucleus</span> (CNS) and <span class="k">ganglion</span> (PNS) are collections of neurons</li><li><span class="k">Tract</span> (CNS) and <span class="k">nerve</span> (PNS) are groups of fibres</li><li><span class="k">Lemniscus</span>: longitudinal fibres in the CNS after crossing the midline</li></ul>
+<h2>Crossing connections <small>p65–67</small></h2>
+<ul><li>Decussation is <span class="k">vertical</span>; commissure is <span class="k">horizontal</span></li><li>Examples of commissures: anterior, posterior and ventral white commissure</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: Which term is used for a cluster of neurons in the PNS? <span class="src">Check</span></li>
+<li>Think: Motor fibres cross in the medulla. Is that a decussation or a commissure? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Ganglion (p55, p57).</p>
+<p><b>2.</b> A decussation, because the fibres connect the two sides vertically (p65–66).</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>External morphology of the brain · Spot review</span><span><b>Pages 20–47</b> · p. 25</span></div>
+  <h1>Spot review</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Asked in more than one year <small>p39–47</small></h2>
+      <ul><li>Cerebellar vermis and cerebellar tonsil: AC69, AC75, AC77, AC78, AC80. Revise p. 39–40.</li><li>Flocculus (with CN VIII, or with the tonsil): AC70, AC75, AC81. Revise p. 40–41.</li><li>Brachium pontis: AC69, AC70, recalled without a photo. Revise p. 41, p. 47.</li></ul>
+      <h2>Stations that did not fit on their topic page <small>p20–41</small></h2>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="01-external-morphology-of-the-brain-handoutPM-slides/spot-ac80-s20.jpg" alt="Spot"><b>Spot</b></span>Identify structure A <span class="src">AC80 · Spot 20 · also AC69, AC75, AC77, AC78</span><div class="opts"><span>a. Cerebellar hemisphere</span><span>b. Cerebellar tonsil</span><span>c. Cerebellar vermis</span><span>d. Cerebellar flocculus</span></div></li>
+<li class="spotq">Identify structure B <span class="src">AC80 · Spot 20 · also AC69, AC75, AC77, AC78</span><div class="opts"><span>a. Cerebellar hemisphere</span><span>b. Cerebellar tonsil</span><span>c. Cerebellar vermis</span><span>d. Cerebellar flocculus</span></div></li>
+<li class="spotq first"><span class="spot"><img src="01-external-morphology-of-the-brain-handoutPM-slides/spot-ac81-s21.jpg" alt="Spot"><b>Spot</b></span>Identify A <span class="src">AC81 · Spot 21</span><div class="opts"><span>a. Flocculus</span><span>b. Nodulus</span><span>c. Cerebellar tonsil</span><span>d. Cerebellar vermis</span></div></li>
+<li class="spotq">Identify B <span class="src">AC81 · Spot 21</span><div class="opts"><span>a. Flocculus</span><span>b. Nodulus</span><span>c. Cerebellar tonsil</span><span>d. Cerebellar vermis</span></div></li>
+<li class="spotq first"><span class="spot"><img src="01-external-morphology-of-the-brain-handoutPM-slides/spot-ac75-s19.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 19</span></li>
+<li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot 19</span></li>
+<li class="spotq first"><span class="spot"><img src="01-external-morphology-of-the-brain-handoutPM-slides/spot-ac80-s22.jpg" alt="Spot"><b>Spot</b></span>Identify structure A? <span class="src">AC80 · Spot 22</span><div class="opts"><span>a. Dorsal thalamus</span><span>b. Caudate nucleus</span><span>c. Internal capsule</span><span>d. Lenticular nucleus</span></div></li>
+<li class="spotq">Identify structure B? <span class="src">AC80 · Spot 22</span><div class="opts"><span>a. Dorsal thalamus</span><span>b. Caudate nucleus</span><span>c. Internal capsule</span><span>d. Lenticular nucleus</span></div></li>
+<li class="spotq first"><span class="spot"><img src="01-external-morphology-of-the-brain-handoutPM-slides/spot-ac80-s23.jpg" alt="Spot"><b>Spot</b></span>Identify structure A? <span class="src">AC80 · Spot 23</span><div class="opts"><span>a. Dorsal thalamus</span><span>b. Caudate nucleus</span><span>c. Internal capsule</span><span>d. Lenticular nucleus</span></div></li>
+<li class="spotq">Identify structure B? <span class="src">AC80 · Spot 23</span><div class="opts"><span>a. Dorsal thalamus</span><span>b. Caudate nucleus</span><span>c. Internal capsule</span><span>d. Lenticular nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> Cerebellar tonsil. Cerebellar tonsil, seen on the posterior view beside the medulla. Revise p. 40.</p>
+<p><b>2. C</b> Cerebellar vermis. Cerebellar vermis, the midline part between the hemispheres; AC69, AC75 and AC78 swapped A and B. Revise p. 39–40.</p>
+<p><b>3. C</b> Cerebellar tonsil. Cerebellar tonsil on the posterior view. Revise p. 40.</p>
+<p><b>4. A</b> Flocculus. Flocculus on the ventral view, beside CN VIII; nodulus belongs to the vermis. Revise p. 41–42.</p>
+<p><b>5.</b> Flocculus. Flocculus is labelled on the ventral view of the cerebellum, near N.VIII. Revise p. 41.</p>
+<p><b>6.</b> CN VIII. CN VIII is labelled N.VIII at the cerebellopontine angle on the ventral view. Revise p. 41.</p>
+<p><b>7. B</b> Caudate nucleus. Caudate nucleus lies beside the lateral ventricle. Revise p. 21–22.</p>
+<p><b>8. C</b> Internal capsule. Internal capsule runs between the lenticular nucleus and the thalamus. Revise p. 22.</p>
+<p><b>9. D</b> Lenticular nucleus. Lenticular nucleus (putamen with globus pallidus) lies lateral to the internal capsule. Revise p. 21–22.</p>
+<p><b>10. C</b> Internal capsule. Same arrow as the previous station: the internal capsule. Revise p. 22.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

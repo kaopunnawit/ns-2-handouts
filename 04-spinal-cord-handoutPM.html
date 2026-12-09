@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Internal morphology of spinal cord · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Internal morphology of spinal cord</h1>
+  <p class="meta">Sithiporn Agthong, MD, PhD, Anatomy</p>
+  <p class="meta">Source: 2026MAR23 Spinal cord-slide.pdf (41 pages, PDF page numbering used)</p>
+  <p class="meta">19 topics · 53 past-paper items from AC67–AC81 · 2 summary pages · 2 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/04-spinal-cord-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m3 0h1m1 0h4m1 0h1m1 0h5m1 0h2m1 0h1m1 0h7m-37 1h1m5 0h1m1 0h4m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m2 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m2 0h1m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m3 0h2m2 0h3m3 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m4 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h3m-29 1h1m5 0h1m1 0h6m2 0h1m2 0h1m3 0h1m1 0h2m2 0h2m2 0h3m-35 1h2m1 0h2m1 0h1m3 0h1m1 0h1m2 0h3m3 0h1m3 0h2m3 0h2m1 0h2m-34 1h2m1 0h4m1 0h2m2 0h3m2 0h1m4 0h4m4 0h2m1 0h2m-34 1h2m5 0h5m4 0h2m5 0h2m1 0h1m1 0h2m3 0h1m-36 1h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h3m4 0h1m1 0h3m2 0h2m1 0h2m4 0h1m-36 1h1m1 0h1m4 0h3m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-36 1h1m4 0h2m2 0h1m1 0h6m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h4m2 0h1m-35 1h1m4 0h5m1 0h1m5 0h2m1 0h1m3 0h2m1 0h3m1 0h3m-36 1h3m1 0h3m1 0h1m3 0h1m2 0h1m2 0h1m3 0h1m2 0h2m1 0h3m1 0h1m1 0h2m-31 1h1m2 0h1m2 0h4m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-35 1h1m1 0h1m2 0h2m1 0h2m2 0h1m2 0h5m2 0h1m1 0h3m1 0h2m1 0h3m1 0h1m-37 1h1m1 0h1m5 0h2m1 0h1m1 0h4m1 0h1m7 0h5m1 0h1m3 0h1m-37 1h1m1 0h1m1 0h1m1 0h1m4 0h4m1 0h2m2 0h1m1 0h1m2 0h2m2 0h2m1 0h3m-35 1h1m1 0h1m4 0h3m1 0h2m1 0h2m1 0h3m1 0h3m3 0h1m4 0h1m1 0h1m-35 1h3m1 0h3m3 0h1m2 0h5m3 0h1m5 0h3m1 0h3m2 0h1m-37 1h1m7 0h1m2 0h2m2 0h6m3 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-33 1h1m2 0h1m3 0h2m1 0h2m2 0h1m2 0h1m6 0h5m3 0h2m-37 1h3m4 0h4m2 0h1m4 0h1m2 0h3m3 0h2m2 0h1m1 0h2m-35 1h1m1 0h7m1 0h2m1 0h4m1 0h1m2 0h1m4 0h4m5 0h2m-37 1h1m1 0h2m1 0h1m1 0h2m3 0h1m3 0h1m6 0h1m2 0h4m2 0h5m-37 1h1m1 0h1m2 0h4m3 0h1m2 0h1m1 0h1m1 0h1m2 0h4m1 0h6m1 0h1m-27 1h1m2 0h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-36 1h7m8 0h5m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m2 0h2m1 0h3m1 0h1m2 0h2m2 0h1m3 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m2 0h2m2 0h1m1 0h9m1 0h3m-37 1h1m1 0h3m1 0h1m4 0h1m5 0h1m1 0h1m1 0h3m1 0h2m1 0h3m3 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h4m1 0h1m4 0h3m-37 1h1m5 0h1m3 0h2m2 0h3m1 0h1m1 0h1m1 0h1m5 0h2m2 0h2m2 0h1m-37 1h7m1 0h1m7 0h1m3 0h1m1 0h3m3 0h1m1 0h2m4 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Gray and white matter organisation</td><td>3–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Sensory entry and the dorsal horn</td><td>6–7</td><td>3</td></tr>
+    <tr><td>3</td><td>Lateral spinothalamic pathway</td><td>8–9</td><td>4</td></tr>
+    <tr><td>4</td><td>Dorsal column: gracilis and cuneatus</td><td>10–11</td><td>5</td></tr>
+    <tr><td>5</td><td>Dorsal column pathway to the cortex</td><td>12</td><td>6</td></tr>
+    <tr><td>6</td><td>Spinocerebellar pathways</td><td>13–15</td><td>7</td></tr>
+    <tr><td>7</td><td>Corticospinal pathway to the ventral horn</td><td>17–18</td><td>8</td></tr>
+    <tr><td>8</td><td>Anterior horn cells and the motor neuron types</td><td>19–20</td><td>9</td></tr>
+    <tr><td>9</td><td>Stretch reflex and specific motor nuclei</td><td>21–22</td><td>10</td></tr>
+    <tr><td>10</td><td>Autonomic neurons in the cord</td><td>23–24</td><td>11</td></tr>
+    <tr><td>11</td><td>Other white matter tracts and somatotopy</td><td>25–26</td><td>12</td></tr>
+    <tr><td>12</td><td>Reading the cord level, and arterial supply</td><td>27–28</td><td>13</td></tr>
+    <tr><td>13</td><td>Cord lesions: mechanism, site and meninges</td><td>29–30</td><td>14</td></tr>
+    <tr><td>14</td><td>Lesion level, complete transection and hemisection</td><td>31–32</td><td>15</td></tr>
+    <tr><td>15</td><td>Central cord syndrome</td><td>33</td><td>16</td></tr>
+    <tr><td>16</td><td>Anterior 2/3 syndrome and motor neuron disease</td><td>34–35</td><td>17</td></tr>
+    <tr><td>17</td><td>Cord injury: causes and phases</td><td>36–37</td><td>18</td></tr>
+    <tr><td>18</td><td>Poor recovery and consequences</td><td>38–39</td><td>19</td></tr>
+    <tr><td>19</td><td>Neurogenic shock and lecture recap</td><td>40–41</td><td>20</td></tr>
+    <tr><td></td><td>Summary 1: structure of the cord</td><td>3–28</td><td>21</td></tr>
+    <tr><td></td><td>Summary 2: lesions and cord injury</td><td>29–41</td><td>22</td></tr>
+    <tr><td></td><td>Spot review, pages 23–24</td><td>7–31</td><td>23</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 1 of 19</span><span><b>Pages 3–4</b> · p. 2</span></div>
+  <h1>Gray and white matter organisation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="04-spinal-cord-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="04-spinal-cord-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>What each matter holds <small>p3</small></h2>
+      <ul>
+        <li>Gray matter holds the <span class="k">cell bodies</span> of neurons, grouped in several nuclei</li>
+        <li>White matter holds <span class="k">nerve fibers</span> in several tracts (fasciculi)</li>
+      </ul>
+      <h2>Zones of the gray matter <small>p4</small></h2>
+      <ul>
+        <li>Rexed laminae are groups of neurons</li>
+        <li>Dorsal horn: <span class="k">sensory neurons</span></li>
+        <li>Intermediate zone: interneurons<ul><li>Lateral horn: <span class="k">autonomic neurons</span></li></ul></li>
+        <li>Ventral horn: <span class="k">motor neurons</span></li>
+        <li>Lamina II is the substantia gelatinosa, and lamina IX holds the motor neuron pools</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which type of neuron is found in the lateral horn? <span class="src">Check</span></li>
+      <li>Which Rexed lamina is the substantia gelatinosa, and which holds the motor neuron pools? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Autonomic neurons. The lateral horn is part of the intermediate zone, which otherwise holds interneurons. Revise p4.</p>
+    <p><b>2.</b> Lamina II is the substantia gelatinosa and lamina IX holds the motor neuron pools, both labelled on the diagram. Revise p4.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 2 of 19</span><span><b>Pages 6–7</b> · p. 3</span></div>
+  <h1>Sensory entry and the dorsal horn</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="04-spinal-cord-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="04-spinal-cord-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Entry of sensory fibers <small>p6</small></h2>
+      <ul>
+        <li>Primary sensory neurons have their cell bodies in the <span class="k">dorsal root ganglion</span> (DRG) and enter through the dorsal root (DR)</li>
+        <li>The root divides into a medial division of large fibers and a lateral division of small fibers</li>
+      </ul>
+      <h2>Substantia gelatinosa <small>p7</small></h2>
+      <ul>
+        <li>Lies in the <span class="k">posterior part</span> of the dorsal horn</li>
+        <li>Present at <span class="k">all levels</span> of the cord</li>
+        <li>Associated with <span class="k">pain</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure is found in every spinal cord level? <span class="src">AC76</span><div class="opts"><span>A. Clarke’s Nucleus</span><span>B. Fasciculus Cuneatus</span><span>C. Substantia Gelatinosa</span><span>D. Intermediolateral Cell Column</span><span>E. Sacral Parasympathetic Nucleus</span></div></li>
+      <li>Where are the cell bodies of primary sensory neurons found? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Substantia gelatinosa is present at every cord level. Clarke’s nucleus, cuneatus, the intermediolateral column and the sacral parasympathetic nucleus sit at restricted levels.</p>
+    <p><b>2.</b> In the dorsal root ganglion (DRG), whose fibers enter the cord through the dorsal root. Revise p6.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 3 of 19</span><span><b>Pages 8–9</b> · p. 4</span></div>
+  <h1>Lateral spinothalamic pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="8"><img src="04-spinal-cord-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="04-spinal-cord-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Position and signal <small>p9</small></h2>
+      <ul>
+        <li>Lies in the lower part of the lateral column, near the ventral horn</li>
+        <li>Carries <span class="k">pain and temperature</span> from the <span class="k">contralateral</span> side to the brain</li>
+      </ul>
+      <h2>Course to the cortex <small>p8</small></h2>
+      <ul>
+        <li>Fibers relay near the substantia gelatinosa and cross</li>
+        <li>They ascend through the medulla to the <span class="k">thalamus</span> and then the cerebral cortex</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Loss of pain &amp; temperature sensation of the body which tract? <span class="src">AC72 · AC74</span><div class="opts"><span>A. lateral spinothalamic tract</span><span>B. dorsal spinocerebellar tract</span><span>C. ventral spinocerebellar tract</span></div></li>
+      <li>From which side of the body does the lateral spinothalamic tract carry pain? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The lateral spinothalamic tract carries pain and temperature from the contralateral side; spinocerebellar tracts carry unconscious proprioception.</p>
+    <p><b>2.</b> From the contralateral side: its fibers cross, then ascend to the thalamus. Revise p8–9.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 4 of 19</span><span><b>Pages 10–11</b> · p. 5</span></div>
+  <h1>Dorsal column: gracilis and cuneatus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="04-spinal-cord-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="04-spinal-cord-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lower trunk and legs <small>p10</small></h2>
+      <ul>
+        <li><span class="k">Fasciculus gracilis</span> runs at all levels of the cord</li>
+        <li>Carries conscious proprioception, <span class="k">vibration</span> and tactile discrimination</li>
+      </ul>
+      <h2>Upper trunk and arms <small>p11</small></h2>
+      <ul>
+        <li><span class="k">Fasciculus cuneatus</span> lies lateral to the gracilis</li>
+        <li>Present only at <span class="k">cervical and T1–T6</span></li>
+        <li>Carries the same three modalities</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure cannot be found at the lumbar level? <span class="src">AC78 · AC79 · AC80 · AC81</span><div class="opts"><span>A. Fasciculus cuneatus</span><span>B. Fasciculus gracilis</span><span>C. Substantia gelatinosa</span><span>D. Lateral Corticospinal tract</span><span>E. Lateral spinothalamic tract</span></div></li>
+      <li>Which structure is found at Sacral spinal cord level? <span class="src">AC75</span><div class="opts"><span>A. Clarke’s Nucleus</span><span>B. Fasciculus Gracilis</span><span>C. Fasciculus Cuneatus</span><span>D. Intermediolateral Cell Column</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac81-s18.jpg" alt="Spot"><b>Spot</b></span>35. Identify fasiculus gracilis (modified choices) <span class="src">AC81 · Spot 18 · also AC77, AC79</span><div class="opts"><span>a. 1</span><span>b. 2</span><span>c. 3</span><span>d. 4</span></div></li>
+      <li class="spotq">36. Identify substantia gelatinosa (modified choices) <span class="src">AC81 · Spot 18 · also AC77, AC79</span><div class="opts"><span>a. 1</span><span>b. 2</span><span>c. 3</span><span>d. 4</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Cuneatus exists only at cervical and T1–T6. Years rotated the level (T10, lumbar, sacral); the answer stayed cuneatus. Recall note: AC81 recalled “sacral or lumbar”.</p>
+    <p><b>2. B</b> Fasciculus gracilis runs at all levels, including sacral. Clarke’s nucleus is C8–L2/3, cuneatus cervical to T6, intermediolateral column T1–L2.</p>
+    <p><b>3. a</b> Fasciculus gracilis, the medial part of the dorsal column. Revise p10.</p>
+    <p><b>4. b</b> Substantia gelatinosa, in the posterior part of the dorsal horn. Revise p7.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 5 of 19</span><span><b>Pages 12</b> · p. 6</span></div>
+  <h1>Dorsal column pathway to the cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="04-spinal-cord-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Path to the brain <small>p12</small></h2>
+      <ul>
+        <li>Dorsal column fibers ascend on the same side to the gracile and cuneate nuclei of the medulla</li>
+        <li>They cross in the <span class="k">lemniscal decussation</span></li>
+        <li>Then ascend in the <span class="k">medial lemniscus</span> to the thalamus and cerebral cortex</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is responsible for conscious proprioceptive sensation? <span class="src">AC77</span><div class="opts"><span>A. Medial lemniscus</span><span>B. Lateral lemniscus</span><span>C. Spinothalamic tract</span><span>D. Cuneocerebellar tract</span><span>E. Dorsal spinocerebellar tract</span></div></li>
+      <li>Where do dorsal column fibers cross? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Dorsal column fibers relay to the medial lemniscus, which carries conscious proprioception to the thalamus. Spinocerebellar tracts carry unconscious proprioception.</p>
+    <p><b>2.</b> In the lemniscal decussation of the medulla, so the cord carries them on the same side. Revise p12.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 6 of 19</span><span><b>Pages 13–15</b> · p. 7</span></div>
+  <h1>Spinocerebellar pathways</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="04-spinal-cord-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="04-spinal-cord-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="04-spinal-cord-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin of the pathway <small>p13</small></h2>
+      <ul>
+        <li>Clarke’s nucleus (nucleus dorsalis) lies at the base of the dorsal horn</li>
+        <li>It spans <span class="k">C8–L2/3</span></li>
+        <li>Serves <span class="k">unconscious proprioception</span></li>
+      </ul>
+      <h2>Tracts in the lateral column <small>p14–15</small></h2>
+      <ul>
+        <li>Dorsal spinocerebellar tract: dorsally near the surface, from Clarke’s nucleus</li>
+        <li>Ventral spinocerebellar tract: ventrally near the surface</li>
+        <li>Dorsal tract: inferior cerebellar peduncle; ventral tract: superior cerebellar peduncle</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which nucleus is the origin of dorsal spinocerebellar tract? <span class="src">AC72</span><div class="opts"><span>A. Clarke’s nucleus</span><span>B. Substantia gelatinosa</span><span>C. Intermediolateral cell column</span><span>D. Spinal boarder cells</span><span>E. Nucleus gracilis</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Clarke’s nucleus gives rise to the dorsal spinocerebellar tract. Substantia gelatinosa handles pain; the intermediolateral cell column is autonomic.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 7 of 19</span><span><b>Pages 17–18</b> · p. 8</span></div>
+  <h1>Corticospinal pathway to the ventral horn</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="04-spinal-cord-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="04-spinal-cord-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Course of the pathway <small>p17</small></h2>
+      <ul>
+        <li>Fibers start in the cortex, pass the medullary pyramids and cross at the <span class="k">pyramidal decussation</span></li>
+        <li>They descend in the <span class="k">lateral corticospinal tract</span> to arm and leg muscles</li>
+      </ul>
+      <h2>Position and function of the tract <small>p18</small></h2>
+      <ul>
+        <li>Lies in the upper part of the lateral column, near the dorsal horn</li>
+        <li>Descending motor fibers end on <span class="k">alpha motor neurons</span></li>
+        <li>Controls <span class="k">fine movement</span> of <span class="k">ipsilateral</span> limbs</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Damage to which of the following structures can cause spastic paralysis? <span class="src">AC67–71</span><div class="opts"><span>A. Spinal nerve</span><span>B. Ventral nerve root</span><span>C. Ventral horn of spinal cord</span><span>D. Dorsal column of spinal cord</span><span>E. Lateral column of spinal cord</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac81-s17.jpg" alt="Spot"><b>Spot</b></span>33. Lesion of which structure causes UMN lesion? <span class="src">AC81 · Spot 17</span><div class="opts"><span>a. 1</span><span>b. 2</span><span>c. 3</span><span>d. 4</span></div></li>
+      <li class="spotq">34. Lesion of which structure causes LMN lesion? <span class="src">AC81 · Spot 17</span><div class="opts"><span>a. 1</span><span>b. 2</span><span>c. 3</span><span>d. 4</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The lateral corticospinal tract runs in the lateral column; damaging it gives spastic paralysis, unlike ventral horn damage (not in the handout). Recall note: another copy printed E as “Ventral column”.</p>
+    <p><b>2. c</b> The lateral corticospinal tract holds the upper motor neuron fibers (UMN terms are not in the handout). Revise p17–18.</p>
+    <p><b>3. d</b> The ventral horn holds the alpha motor neurons, the lower motor neurons (LMN term not in the handout). Revise p19–20.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 8 of 19</span><span><b>Pages 19–20</b> · p. 9</span></div>
+  <h1>Anterior horn cells and the motor neuron types</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="04-spinal-cord-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="04-spinal-cord-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Groups of anterior horn cells <small>p19</small></h2>
+      <ul>
+        <li>Medial group supplies <span class="k">proximal muscles</span></li>
+        <li>Lateral group supplies <span class="k">distal muscles</span></li>
+      </ul>
+      <h2>Two kinds of motor neuron <small>p20</small></h2>
+      <ul>
+        <li><span class="k">Alpha motor neuron</span> → contraction of extrafusal muscle fibers</li>
+        <li><span class="k">Gamma motor neuron</span> → controls <span class="k">muscle tone</span> by modulating the sensitivity of the muscle spindle</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the function of gamma motor neuron? (modified question and choices but about gamma motor neuron) <span class="src">AC79</span><div class="opts"><span>A. Contraction of extrafusal muscle fiber</span><span>B. Touch sensation</span><span>C. Control muscle tone</span><span>D. Dull-aching pain sensation</span><span>E. Preganglionic Autonomic nerve</span></div></li>
+      <li>Which group of anterior horn cells supplies the distal muscles? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The gamma motor neuron controls muscle tone by setting muscle spindle sensitivity. The alpha motor neuron drives extrafusal fiber contraction (option A).</p>
+    <p><b>2.</b> The lateral group; the medial group supplies proximal muscles. Revise p19.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 9 of 19</span><span><b>Pages 21–22</b> · p. 10</span></div>
+  <h1>Stretch reflex and specific motor nuclei</h1>
+  <div class="slides">
+    <figure class="slide" data-page="21"><img src="04-spinal-cord-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="04-spinal-cord-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Stretch reflex <small>p21</small></h2>
+      <ul>
+        <li>{Deep tendon reflex} (DTR): tapping the biceps tendon stretches the biceps and stimulates the muscle spindle</li>
+        <li>The primary sensory neuron carries this to the cord, which fires the <span class="k">alpha motor neuron</span> → the biceps contracts</li>
+      </ul>
+      <h2>Specific motor nuclei <small>p22</small></h2>
+      <ul>
+        <li><span class="k">Accessory nucleus</span> (C1–C5/6): axons in CN XI to sternocleidomastoid and trapezius</li>
+        <li><span class="k">Phrenic nucleus</span> (C3–C5): diaphragm</li>
+        <li><span class="k">Onuf nucleus</span> (S2–S4): external urethral and anal sphincters, levator ani and perineal muscles via the pudendal nerve</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure is found in Sacral spinal cord? <span class="src">AC77</span><div class="opts"><span>A. Intermediolateral Cell Column</span><span>B. Phrenic Nucleus</span><span>C. Clarke’s Nucleus</span><span>D. Onuf’s Nucleus</span><span>E. Accessory Nucleus</span></div></li>
+      <li>ถ้าเกิด lesion ที่ upper thoracic อะไรจะไม่เสีย <span class="gloss">(If a lesion occurs at the upper thoracic level, what is not lost?)</span> <span class="src">AC67–71</span><div class="opts"><span>A. Phrenic nerve</span><span>B. Fasciculus gracilis</span><span>C. Fasciculus cuneatus</span><span>D. Substantia gelatinosa</span><span>E. Intermediolateral cell column</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Onuf nucleus (S2–S4) is the sacral motor nucleus. Phrenic and accessory nuclei are cervical; Clarke’s nucleus and the intermediolateral column are thoracic-lumbar.</p>
+    <p><b>2. A</b> The phrenic nucleus (C3–C5) lies above an upper thoracic lesion, so it is spared. The other options span thoracic levels.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 10 of 19</span><span><b>Pages 23–24</b> · p. 11</span></div>
+  <h1>Autonomic neurons in the cord</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="04-spinal-cord-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="04-spinal-cord-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Autonomic pathway <small>p23</small></h2>
+      <ul>
+        <li>Visceral motor nuclei in the hypothalamus send descending autonomic fibers in the <span class="k">bilateral</span> lateral columns</li>
+        <li>They reach <span class="k">preganglionic neurons</span> in the cord, which synapse on ganglionic neurons in autonomic ganglia</li>
+        <li>Ganglionic neurons supply smooth muscle, glands, cardiac muscle and adipocytes</li>
+      </ul>
+      <h2>Lateral horn <small>p24</small></h2>
+      <ul>
+        <li><span class="k">Intermediolateral cell column</span>: T1–L2, sympathetic</li>
+        <li><span class="k">Sacral parasympathetic nucleus</span>: <span class="k">S2–S4</span>, parasympathetic</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the followings is not associated with sensory system? <span class="src">AC67–71</span><div class="opts"><span>A. Fasciculus gracilis</span><span>B. Fasciculus cuneatus</span><span>C. Clarke’s nucleus</span><span>D. Substantia gelatinosa</span><span>E. Intermediolateral cell column</span></div></li>
+      <li>Which type of neuron is located in the intermediolateral cell column of the spinal cord? <span class="src">AC78</span><div class="opts"><span>A. Sympathetic Neuron</span><span>B. Parasympathetic Neuron</span><span>C. Sensory Neuron</span><span>D. Motor Neuron</span><span>E. Interneuron</span></div></li>
+      <li>Which level of spinal cord has the preganglionic parasympathetic neuron? <span class="src">AC67–71 · AC80</span><div class="opts"><span>A. C3-C5</span><span>B. C5-T1</span><span>C. T4-L3</span><span>D. S2-S4</span><span>E. C8-L2</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac78-s18.jpg" alt="Spot"><b>Spot</b></span>A. Name structure A <span class="src">AC78 · Spot 18</span></li>
+      <li class="spotq">B. Which type of neuron is mainly found in B? <span class="src">AC78 · Spot 18</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The intermediolateral cell column is autonomic (sympathetic). Gracilis, cuneatus, Clarke’s nucleus and substantia gelatinosa serve sensation. AC69 asked the same item.</p>
+    <p><b>2. A</b> The intermediolateral cell column (T1–L2) holds preganglionic sympathetic neurons. The lecturer’s key agrees, with a different option order.</p>
+    <p><b>3. D</b> The sacral parasympathetic nucleus (S2–S4) holds preganglionic parasympathetic neurons. Earlier years listed level names; the answer stayed sacral.</p>
+    <p><b>4.</b> Intermediolateral cell column (T1–L2). The answer page labels the section thoracic cord. Revise p24.</p>
+    <p><b>5.</b> Motor neurons, because B is the ventral horn. Revise p4, p19–20.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 11 of 19</span><span><b>Pages 25–26</b> · p. 12</span></div>
+  <h1>Other white matter tracts and somatotopy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="04-spinal-cord-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="04-spinal-cord-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Tracts by column <small>p25</small></h2>
+      <ul>
+        <li>Lateral column<ul><li>Spinotectal and spino-olivary tracts</li><li><span class="k">Rubrospinal tract</span> (motor)</li></ul></li>
+        <li>Ventral column<ul><li>Ventral corticospinal tract (motor)</li><li>Ventral spinothalamic tract: <span class="k">pressure</span> (sensory)</li><li>Vestibulospinal and reticulospinal tracts (motor)</li></ul></li>
+      </ul>
+      <h2>Somatotopy <small>p26</small></h2>
+      <ul>
+        <li>Dorsal column (proprioception): gracile fasciculus carries sacral and lumbar, cuneate fasciculus carries thoracic and cervical</li>
+        <li>Lateral corticospinal tract (motor): cervical and lumbar parts</li>
+        <li>Spinothalamic tracts (pain): sacral and cervical parts</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tract in the ventral column carries pressure? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac76-s26.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 26</span></li>
+      <li class="spotq">B. Tell 1 motor and 1 sensory tract found in structure A <span class="src">AC76 · Spot 26</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The ventral spinothalamic tract (sensory). Vestibulospinal and reticulospinal tracts in the same column are motor. Revise p25.</p>
+    <p><b>2.</b> Lateral column (lateral funiculus) of the spinal cord. Revise p25–26.</p>
+    <p><b>3.</b> Sensory: dorsal or ventral spinocerebellar, lateral spinothalamic. Motor: lateral corticospinal or rubrospinal. Recall note: the compiler’s key adds reticulospinal, which the lecture places in the ventral column. Revise p9, p15, p18, p25.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 12 of 19</span><span><b>Pages 27–28</b> · p. 13</span></div>
+  <h1>Reading the cord level, and arterial supply</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="04-spinal-cord-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="04-spinal-cord-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Landmarks that tell the level <small>p7, p10–13, p22, p24</small></h2>
+      <ul>
+        <li>Substantia gelatinosa and fasciculus gracilis: <span class="k">all levels</span></li>
+        <li>Fasciculus cuneatus: <span class="k">cervical and T1–T6</span> only</li>
+        <li>Clarke’s nucleus: <span class="k">C8–L2/3</span></li>
+        <li>Intermediolateral cell column: T1–L2</li>
+        <li>Sacral level: Onuf nucleus and sacral parasympathetic nucleus (S2–S4)</li>
+      </ul>
+      <h2>Arterial supply <small>p28</small></h2>
+      <ul>
+        <li><span class="k">Anterior spinal artery</span> in the ventral median fissure: supplies the <span class="k">anterior 2/3</span> of the cord</li>
+        <li>Posterior spinal arteries in the dorsolateral sulci: supply the posterior 1/3</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which artery supplies the anterior 2/3 of the cord, and which supply the posterior 1/3? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac76-s15.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A and tell spinal cord level <span class="src">AC76 · Spot 15</span></li>
+      <li class="spotq">B. Identify structure B and tell spinal cord level <span class="src">AC76 · Spot 15</span></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac79-s17.jpg" alt="Spot"><b>Spot</b></span>17.1 Which of the following choice is in this section? <span class="src">AC79 · Spot 17 · also AC78</span><div class="opts"><span>a. Substantia gelatinosa</span><span>b. Fasciculus cuneatus</span><span>c. Intermediolateral cell column</span><span>d. Clarke’s nucleus</span><span>e. Phrenic nucleus</span></div></li>
+      <li class="spotq">17.2 Which level of the spinal cord is this section? <span class="src">AC79 · Spot 17 · also AC78</span><div class="opts"><span>a. Cervical</span><span>b. Thoracic</span><span>c. Lumbar</span><span>d. Sacral</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The anterior spinal artery supplies the anterior 2/3; the posterior spinal arteries supply the posterior 1/3. Revise p28.</p>
+    <p><b>2.</b> Fasciculus cuneatus, cervical level. Cuneatus is present only at cervical and T1–T6. Revise p11, p27.</p>
+    <p><b>3.</b> Substantia gelatinosa, lumbar level. The slides do not label sections by level (key from the compiled exam). Revise p7, p27.</p>
+    <p><b>4. a</b> Substantia gelatinosa, marked by the asterisks. Revise p7.</p>
+    <p><b>5. d</b> Sacral (compiled exam key; the slides do not label sections by level). Revise p27.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 13 of 19</span><span><b>Pages 29–30</b> · p. 14</span></div>
+  <h1>Cord lesions: mechanism, site and meninges</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="04-spinal-cord-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="04-spinal-cord-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Clinical correlations <small>p29</small></h2>
+      <ul>
+        <li>An injured cord beside a <span class="k">fractured vertebral body</span> is illustrated next to an MRI of the neck</li>
+      </ul>
+      <h2>Mechanisms and sites <small>p30</small></h2>
+      <ul>
+        <li>Mechanisms: congenital anomaly, tumor, infection, inflammation, degeneration, trauma</li>
+        <li>Sites: spinal cord, meninges, vertebrae and intervertebral disc</li>
+      </ul>
+      <h2>Lesion position relative to the meninges <small>p30</small></h2>
+      <ul>
+        <li>Intramedullary: tumors of glia, <span class="k">syringomyelia</span></li>
+        <li>Intradural and extramedullary (subarachnoid): <span class="k">meningioma</span>, Schwannoma</li>
+        <li>Extradural (epidural): <span class="k">disc herniation</span>, metastases</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the two lesions that sit inside the subarachnoid space but outside the cord. <span class="src">Check</span></li>
+      <li>Which lesions are extradural (epidural), and which are intramedullary? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Meningioma and Schwannoma (intradural and extramedullary). Revise p30.</p>
+    <p><b>2.</b> Extradural: disc herniation, metastases. Intramedullary: tumors of glia, syringomyelia. Revise p30.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 14 of 19</span><span><b>Pages 31–32</b> · p. 15</span></div>
+  <h1>Lesion level, complete transection and hemisection</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="04-spinal-cord-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="04-spinal-cord-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Level of lesion and weakness <small>p31</small></h2>
+      <ul>
+        <li>High injuries cause <span class="k">tetraplegia</span>: arms and legs are affected</li>
+        <li>Lower injuries cause <span class="k">paraplegia</span>: the legs only</li>
+      </ul>
+      <h2>Patterns of lesion <small>p32</small></h2>
+      <ul>
+        <li>Complete cord transection: the whole cross-section of the cord is lesioned</li>
+        <li>Hemisection (Brown-Sequard syndrome): one half of the cord is lesioned</li>
+      </ul>
+      <h2>Why hemisection splits the signs <small>p9, p12, p18</small></h2>
+      <ul>
+        <li>Lateral corticospinal tract: fine movement of <span class="k">ipsilateral</span> limbs → weakness on the lesion side</li>
+        <li>Dorsal column fibers stay on the <span class="k">same side</span> until the lemniscal decussation → proprioception and vibration lost on the lesion side</li>
+        <li>Lateral spinothalamic tract: pain and temperature from the contralateral side → lost on the <span class="k">opposite side</span></li>
+      </ul>
+      <div class="aid">
+        <p>x.) not complete transection, which abolishes all modalities and movement below the lesion on both sides; hemisection splits the loss by side.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient presented with paralysis on the right side of the body. He also had loss of pain sensation on the left side and loss of proprioception on the right side. What was the most likely diagnosis? <span class="src">AC75 · AC77</span><div class="opts"><span>A. Central cord syndrome</span><span>B. Hemicord syndrome</span><span>C. Amyotrophic lateral sclerosis</span><span>D. Anterior cord syndrome</span><span>E. Posterior cord syndrome</span></div></li>
+      <li>Which of the following symptoms is not found in a patient with hemisection of spinal cord? <span class="src">AC77</span><div class="opts"><span>A. Weakness of ipsilateral voluntary movement below the lesion</span><span>B. Loss of ipsilateral proprioception below the lesion</span><span>C. Loss of contralateral pain sensation 1 level below the lesion</span><span>D. Loss of contralateral vibration below the lesion</span><span>E. Muscle weakness or paralysis on one side of body</span></div></li>
+      <li>After a motorcycle accident, a 25-year-old man presents with weakness of his right leg. Loss of pain sensation is found in his left leg whereas proprioception is impaired in the right leg. Which is the most likely condition in this patient? <span class="src">AC74 · AC78 · AC79 · AC81</span><div class="opts"><span>A. Central cord syndrome</span><span>B. Brown-Sequard syndrome</span><span>C. Complete cord transection</span><span>D. Amyotrophic lateral sclerosis</span><span>E. Posterolateral cord syndrome</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Right weakness (corticospinal) and right proprioceptive loss (dorsal column) with left pain loss (crossed spinothalamic) is hemicord syndrome.</p>
+    <p><b>2. D</b> Vibration travels in the dorsal column, which stays uncrossed in the cord, so it is lost on the lesion side, not contralaterally.</p>
+    <p><b>3. B</b> Right weakness, right proprioceptive loss and left pain loss is Brown-Sequard syndrome. Complete transection would abolish all sensation. AC74 asked it open-ended.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 15 of 19</span><span><b>Pages 33</b> · p. 16</span></div>
+  <h1>Central cord syndrome</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="04-spinal-cord-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Causes <small>p33</small></h2>
+      <ul>
+        <li><span class="k">Syringomyelia</span>, spinal tumors and cord contusion</li>
+      </ul>
+      <h2>Involved structures <small>p33</small></h2>
+      <ul>
+        <li>Early: <span class="k">anterior white commissure</span> and <span class="k">ventral horn</span></li>
+        <li>Late: <span class="k">corticospinal tracts</span> and spinothalamic tracts</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Classic picture: cape-like loss of pain and temperature over the arms with preserved dorsal column sensation, as crossing spinothalamic fibers are cut at the midline.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which symptom is found in early central cord syndrome? <span class="src">AC67–71 · AC77 · AC80</span><div class="opts"><span>A. Flaccid paralysis</span><span>B. Spastic paralysis</span><span>C. Loss of proprioception</span><span>D. Suspended sensory loss</span><span>E. Urinary incontinence</span></div></li>
+      <li>A patient presents with suspended sensory loss of C5-T1. Flaccid paralysis and severe muscle atrophy are observed in both upper extremities. What is the most likely condition in this patient? <span class="src">AC72 · AC78 · AC79</span><div class="opts"><span>A. Central cord syndrome</span><span>B. Brown-Sequard syndrome</span><span>C. Complete cord transection</span><span>D. Amyotrophic lateral sclerosis</span><span>E. Anterior 2/3 cord syndrome</span></div></li>
+      <li>A male patient experienced a suspended sensory loss, with paralysis or loss of fine control of movements in the arms and hands, with relatively less impairment of leg movements. The patient also lost bladder control. Which of the following is the most likely diagnosis? <span class="src">AC76 · AC81</span><div class="opts"><span>A. Central cord syndrome</span><span>B. Hemicord syndrome</span><span>C. Complete cord transection</span><span>D. Amyotrophic lateral sclerosis</span><span>E. Anterior cord syndrome</span></div></li>
+      <li>Patient loss pain and temperature sensation at both right and left of neck to arm. Doctors diagnose it as a central cord lesion. What is the pathophysiology of the syndrome ? <span class="src">AC81</span><div class="opts"><span>A. Compression of dorsal column</span><span>B. Compression of anterior white commissure</span><span>C. Compression of corticospinal tract</span><span>D. Compression of sensory decussation</span><span>E. Compression of spinothalamic tract</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S7E3 “Unwritten” (trauma-related syringomyelia): House’s team races to help author Alice Tanner, who had a seizure during a suicide attempt, before her psychiatric hold ends.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Crossing spinothalamic fibers are cut early, so suspended sensory loss comes first (not in the handout). Years reworded the stem; the answer stayed D.</p>
+    <p><b>2. A</b> Suspended sensory loss at C5–T1 with flaccid, wasted arms is central cord syndrome: commissure plus ventral horn. ALS has no sensory loss.</p>
+    <p><b>3. A</b> Suspended sensory loss with arms affected more than legs points to central cord syndrome, not hemisection or transection.</p>
+    <p><b>4. B</b> Central lesions hit the anterior white commissure, where pain and temperature fibers cross. AC81 also asked “first structure affected”: the commissure.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 16 of 19</span><span><b>Pages 34–35</b> · p. 17</span></div>
+  <h1>Anterior 2/3 syndrome and motor neuron disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="04-spinal-cord-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="04-spinal-cord-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Anterior spinal artery syndrome <small>p34</small></h2>
+      <ul>
+        <li>Blood supply through the anterior spinal artery falls from <span class="k">systemic hypotension</span></li>
+        <li>Or from occlusion of segmental arteries by atherosclerosis or <span class="k">dissection of aorta</span></li>
+        <li>Or from surgery of the aorta; lower T levels are the most vulnerable</li>
+      </ul>
+      <h2>What is spared <small>p10, p28</small></h2>
+      <ul>
+        <li>The posterior spinal arteries supply the posterior 1/3, which holds the <span class="k">dorsal columns</span></li>
+        <li>So conscious proprioception is spared</li>
+      </ul>
+      <h2>Motor neuron disease (ALS) <small>p35</small></h2>
+      <ul>
+        <li>Involves the <span class="k">anterior horn cell</span> and the <span class="k">corticospinal tract</span></li>
+        <li>Only motor structures are involved, so sensory pathways are spared</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ชาย 25 ปี Dx เป็น Anterior 2/3 cord syndromeจาก occlusion ของ anterior spinal artery functionใดควรปกติ <span class="gloss">(Male 25, anterior 2/3 cord syndrome from anterior spinal artery occlusion: which function stays normal?)</span> <span class="src">AC67–71</span><div class="opts"><span>A. Pain sensation</span><span>B. Sphincter control</span><span>C. Deep tendon reflex</span><span>D. Voluntary movement</span><span>E. Proprioceptive sensation</span></div></li>
+      <li>อะไรไม่เจอในคนที่เป็น Amyotrophic lateral sclerosis? <span class="gloss">(Which finding is not seen in amyotrophic lateral sclerosis?)</span> <span class="src">AC73</span><div class="opts"><span>A. Hyperreflexia</span><span>B. Spasticity</span><span>C. Loss of proprioception</span><span>D. Sustained ankle clonus</span></div></li>
+      <li>A 58-year-old retired medical professional, presented with a 10-month history of progressive muscle weakness, initially starting in his right hand and gradually involving both upper and lower limbs, leading to frequent tripping and difficulty walking. He also reported muscle fasciculations in the arms and shoulders, cramping in the calves, slurred speech, and recent difficulty swallowing liquids. He denied any sensory changes. His past medical history includes well-controlled hypertension, with no history of diabetes, stroke, or autoimmune disease. What is the most likely diagnosis? <span class="src">AC80</span><div class="opts"><span>A. Guillain Barré syndrome</span><span>B. Myasthenia Gravis</span><span>C. Amyotrophic Lateral Sclerosis</span><span>D. Anterior ⅔ syndrome</span><span>E. Brown-Sequard syndrome</span></div></li>
+      <li>แขน plastic paralysis, ขา flaccid paralysis และ muscular atrophy, ไม่พบ sensory loss น่าจะเกิดจากโรคใด <span class="gloss">(Arms “plastic” paralysis, legs flaccid with muscle atrophy, no sensory loss: which disease?)</span> <span class="src">AC67–71</span><div class="opts"><span>A. ALS</span><span>B. Hemicord syndrome</span><span>C. Central cord syndrome</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The anterior spinal artery supplies the anterior 2/3; the dorsal columns (proprioception) lie in the posterior 1/3, spared. AC69 asked it too.</p>
+    <p><b>2. C</b> ALS spares sensory tracts, so proprioception is preserved. The other options are upper motor neuron signs (not in the handout).</p>
+    <p><b>3. C</b> Progressive weakness with fasciculations, bulbar signs and no sensory change is ALS (ventral horn plus corticospinal tract). Guillain-Barre and myasthenia are not cord syndromes.</p>
+    <p><b>4. A</b> Spastic arms need corticospinal involvement, flaccid atrophic legs need ventral horn loss, sensation is spared: ALS. Recall note: stem prints “plastic” (probably spastic); three options recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 17 of 19</span><span><b>Pages 36–37</b> · p. 18</span></div>
+  <h1>Cord injury: causes and phases</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="04-spinal-cord-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="04-spinal-cord-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Causes <small>p36</small></h2>
+      <ul>
+        <li>Mechanical compression: accident (vehicle, fall) and violence (gun shot, stab, blow to the neck)</li>
+        <li>Largest shares since 2015: <span class="k">vehicular</span> 39.3% and <span class="k">falls</span> 31.8%</li>
+      </ul>
+      <h2>Direct and indirect injury <small>p37</small></h2>
+      <ul>
+        <li>Direct (primary): immediate tissue damage and vascular compromise → hypoxia and ischemia/infarction</li>
+        <li>Indirect (secondary): e.g. inflammation and <span class="k">oxidative stress</span></li>
+      </ul>
+      <h2>Phases <small>p37</small></h2>
+      <ul>
+        <li>Acute (minutes to hours): edema, calcium influx, cell death</li>
+        <li>Subacute (days): {Wallerian degeneration}, demyelination, <span class="k">glial scar</span></li>
+        <li>Chronic (weeks to months): cystic cavity (<span class="k">syrinx</span>) and mature fibroglial scar</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the two leading causes of cord injury since 2015. <span class="src">Check</span></li>
+      <li>In which phase do the cystic cavity (syrinx) and mature fibroglial scar form? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Vehicular (39.3%) and falls (31.8%). Violence 13.5% and sports 8.0% follow. Revise p36.</p>
+    <p><b>2.</b> The chronic phase (weeks to months); the acute phase is minutes to hours and the subacute phase is days. Revise p37.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 18 of 19</span><span><b>Pages 38–39</b> · p. 19</span></div>
+  <h1>Poor recovery and consequences</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="04-spinal-cord-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="04-spinal-cord-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Why recovery is poor <small>p38</small></h2>
+      <ul>
+        <li>Lost neurons have <span class="k">no replacement</span></li>
+        <li>Distal axons degenerate anterogradely (axonal dieback)</li>
+        <li>CNS regeneration is blocked by <span class="k">myelin debris</span> and oligodendrocytes, and by the glial scar from astrocytes</li>
+      </ul>
+      <h2>Consequences <small>p39</small></h2>
+      <ul>
+        <li>Disability: motor <span class="k">paralysis</span>, sensory loss of pain, autonomic inability to control urination and defecation</li>
+        <li>Co-morbidity: <span class="k">deep vein thrombosis</span> (DVT) and <span class="k">pressure ulceration</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What process does not occur after spinal cord injury <span class="src">AC80 · AC81</span><div class="opts"><span>A. Wallerian degeneration</span><span>B. Glial scar forming</span><span>C. Complete nerve regeneration</span><span>D. Oxidative stress</span><span>E. Inflammation</span></div></li>
+      <li>Name two co-morbidities of spinal cord injury. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Complete regeneration does not occur: neurons are not replaced and the glial scar blocks growth. AC81 asked “neuronal proliferation” as the odd option instead.</p>
+    <p><b>2.</b> Deep vein thrombosis (DVT) and pressure ulceration. Revise p39.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Topic 19 of 19</span><span><b>Pages 40–41</b> · p. 20</span></div>
+  <h1>Neurogenic shock and lecture recap</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="04-spinal-cord-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="04-spinal-cord-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neurogenic shock <small>p40</small></h2>
+      <ul>
+        <li>Cause: acute cord injury <span class="k">above T6</span>, or high spinal anesthesia</li>
+        <li>Markedly reduced <span class="k">sympathetic outflow</span></li>
+        <li>Findings: hypotension/shock and <span class="k">bradycardia</span></li>
+      </ul>
+      <h2>Lecture recap <small>p41</small></h2>
+      <ul>
+        <li>Gray matter: sensory dorsal horn, motor ventral horn, autonomic lateral horn</li>
+        <li>White matter: ascending dorsal column; ascending and descending lateral and ventral columns</li>
+        <li>Cord disease impact depends on <span class="k">level and extent</span>; recovery is poor, care is supportive and rehabilitative</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which level of injury and which finding define neurogenic shock? <span class="src">Check</span></li>
+      <li>Which gray-matter horn holds autonomic neurons, and which holds motor neurons? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S1E16 “Pain” (neurogenic shock): after surgery on an arachnoid meningioma wrapped around his spinal cord, Hunter goes into neurogenic shock and still cannot walk.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Acute cord injury above T6 (or high spinal anesthesia) with hypotension and bradycardia from markedly reduced sympathetic outflow. Revise p40.</p>
+    <p><b>2.</b> Lateral horn holds autonomic neurons and ventral horn holds motor neurons (recap slide). Revise p41.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Summary 1 of 2</span><span><b>Pages 3–28</b> · p. 21</span></div>
+  <h1>Summary 1</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Gray matter <small>p4, p24</small></h2>
+      <ul>
+        <li>Dorsal horn: sensory neurons; ventral horn: <span class="k">motor neurons</span>; lateral horn: autonomic neurons</li>
+        <li>Intermediolateral cell column: T1–L2 (sympathetic); sacral parasympathetic nucleus: S2–S4</li>
+      </ul>
+      <h2>Sensory tracts <small>p9–15</small></h2>
+      <ul>
+        <li>Lateral spinothalamic tract: pain and temperature from the contralateral side</li>
+        <li>Dorsal column (gracilis at all levels, cuneatus at cervical and T1–T6): conscious proprioception, vibration, tactile discrimination</li>
+        <li>Clarke’s nucleus (C8–L2/3) → dorsal spinocerebellar tract: <span class="k">unconscious proprioception</span></li>
+      </ul>
+      <h2>Motor system <small>p18–22</small></h2>
+      <ul>
+        <li>Lateral corticospinal tract → alpha motor neuron: fine movement of <span class="k">ipsilateral</span> limbs</li>
+        <li>Gamma motor neuron sets muscle tone; Onuf nucleus (S2–S4) supplies the sphincters through the <span class="k">pudendal nerve</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Give the cord levels of Clarke’s nucleus, the intermediolateral cell column and the sacral parasympathetic nucleus. <span class="src">Check</span></li>
+      <li>Quiz: Which tract carries pain and temperature, and from which side of the body? <span class="src">Check</span></li>
+      <li>Think: Which fibers of the dorsal column and the spinothalamic tract cross, and where does each cross, in the cord or higher? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> C8–L2/3, T1–L2 and S2–S4 (p13, p24).</p>
+    <p><b>2.</b> The lateral spinothalamic tract, from the contralateral side (p9).</p>
+    <p><b>3.</b> Dorsal column fibers cross at the lemniscal decussation in the medulla (p12); pain fibers cross in the cord and ascend contralaterally (p8–9).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Internal morphology of spinal cord · Summary 2 of 2</span><span><b>Pages 29–41</b> · p. 22</span></div>
+  <h1>Summary 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Lesion patterns <small>p30–35</small></h2>
+      <ul>
+        <li>Intramedullary: glial tumors, syringomyelia; subarachnoid: meningioma, Schwannoma; epidural: disc herniation, metastases</li>
+        <li>Hemisection (Brown-Sequard): ipsilateral weakness and proprioception, contralateral pain</li>
+        <li><span class="k">Central cord syndrome</span>: anterior white commissure and ventral horn early</li>
+        <li>Anterior spinal artery syndrome spares the dorsal columns; ALS hits anterior horn cell and corticospinal tract</li>
+      </ul>
+      <h2>Cord injury <small>p36–40</small></h2>
+      <ul>
+        <li>Primary then secondary injury; subacute {Wallerian degeneration}; chronic syrinx and <span class="k">glial scar</span></li>
+        <li>Poor regeneration: myelin debris, oligodendrocytes and the <span class="k">glial scar</span></li>
+        <li>Neurogenic shock: injury above <span class="k">T6</span> with hypotension and bradycardia</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which structures are involved early in central cord syndrome? <span class="src">Check</span></li>
+      <li>Think: Why does anterior spinal artery occlusion spare proprioception? <span class="src">Check</span></li>
+      <li>Think: Why does neurogenic shock cause bradycardia and hypotension? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The anterior white commissure and the ventral horn (p33).</p>
+    <p><b>2.</b> The posterior spinal arteries supply the posterior 1/3, which holds the dorsal columns that carry conscious proprioception (p10, p28, p34).</p>
+    <p><b>3.</b> Sympathetic outflow from the thoracic cord is markedly reduced when injury lies above T6 (p40).</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Internal morphology of spinal cord · Spot review 1 of 2</span><span><b>Pages 7–31</b> · p. 23</span></div>
+  <h1>Spot review 1 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Asked in more than one year <small>stations</small></h2>
+      <ul>
+        <li>Fasciculus gracilis and substantia gelatinosa: AC77, AC79, AC81 (topic 4); revise p7, p10</li>
+        <li>Clarke’s nucleus and intermediolateral cell column: AC79, AC80, AC81; revise p13, p24</li>
+        <li>Clarke’s nucleus with fasciculus gracilis or cuneatus: AC76, AC77, AC78; revise p10, p11, p13</li>
+        <li>Fasciculus cuneatus and cervical level: AC75, AC79; revise p11, p27</li>
+        <li>Substantia gelatinosa and sacral level: AC78, AC79 (topic 12); revise p7, p27</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning · stations that did not fit on their topic page</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac81-s19.jpg" alt="Spot"><b>Spot</b></span>37. Identify intermediolateral cell column (modified choices) <span class="src">AC81 · Spot 19 · also AC79, AC80</span><div class="opts"><span>a. 1</span><span>b. 2</span><span>c. 3</span><span>d. 4</span></div></li>
+      <li class="spotq">38. Identify Clarke’s nucleus (modified choices) <span class="src">AC81 · Spot 19 · also AC79, AC80</span><div class="opts"><span>a. 1</span><span>b. 2</span><span>c. 3</span><span>d. 4</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac75-s30.jpg" alt="Spot"><b>Spot</b></span>A. Identify this nucleus? <span class="src">AC75 · Spot 30</span></li>
+      <li class="spotq">B. tell its function? <span class="src">AC75 · Spot 30</span></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac79-s20.jpg" alt="Spot"><b>Spot</b></span>20.1 Which of the following is A? <span class="src">AC79 · Spot 20 · also AC75</span><div class="opts"><span>a. Substantia gelatinosa</span><span>b. Fasciculus cuneatus</span><span>c. Fasciculus gracilis</span><span>d. Intermediolateral cell column</span><span>e. Clarke’s nucleus</span></div></li>
+      <li class="spotq">20.2 Which level of the spinal cord is this section? <span class="src">AC79 · Spot 20 · also AC75</span><div class="opts"><span>a. Cervical</span><span>b. Thoracic</span><span>c. Lumbar</span><span>d. Sacral</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac78-s19.jpg" alt="Spot"><b>Spot</b></span>A. What is structure A? <span class="src">AC78 · Spot 19 · also AC76</span></li>
+      <li class="spotq">B. What is structure B? <span class="src">AC78 · Spot 19 · also AC76</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. d</b> Intermediolateral cell column, in the lateral horn (T1–L2, sympathetic). Revise p24.</p>
+    <p><b>2. c</b> Clarke’s nucleus, at the base of the dorsal horn. Revise p13.</p>
+    <p><b>3.</b> Clarke’s nucleus (nucleus dorsalis), at the base of the dorsal horn. Revise p13.</p>
+    <p><b>4.</b> Transmits unconscious proprioception to the cerebellum through the dorsal spinocerebellar tract. Revise p13, p15.</p>
+    <p><b>5. b</b> Fasciculus cuneatus, found at cervical and T1–T6. Revise p11, p27.</p>
+    <p><b>6. a</b> Cervical, where fasciculus cuneatus is present. Revise p11, p27.</p>
+    <p><b>7.</b> Fasciculus cuneatus, lateral to the dorsal intermediate septum, as p11 marks on this section. Recall note: the recalled key says gracilis. Revise p11.</p>
+    <p><b>8.</b> Clarke’s nucleus, at the base of the dorsal horn. Revise p13.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Internal morphology of spinal cord · Spot review 2 of 2</span><span><b>Pages 7–31</b> · p. 24</span></div>
+  <h1>Spot review 2 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <ul><li>Continued from the previous page.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning · stations that did not fit on their topic page</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac77-s26.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 26</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC77 · Spot 26</span></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac77-s25.jpg" alt="Spot"><b>Spot</b></span>A. Tell the level of this spinal cord <span class="src">AC77 · Spot 25</span></li>
+      <li class="spotq">B. Bilateral lesion lead to … <span class="src">AC77 · Spot 25</span></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac80-s17.jpg" alt="Spot"><b>Spot</b></span>33. Which spinal cord level is this section? <span class="src">AC80 · Spot 17</span><div class="opts"><span>a. Cervical</span><span>b. Thoracic</span><span>c. Lumbar</span><span>d. Sacral</span></div></li>
+      <li class="spotq">34. Identify substantia gelatinosa <span class="src">AC80 · Spot 17</span><div class="opts"><span>a. *</span><span>b. #</span><span>c. $</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="04-spinal-cord-handoutPM-slides/spot-ac80-s19.jpg" alt="Spot"><b>Spot</b></span>37. Identify fasciculus gracilis? <span class="src">AC80 · Spot 19</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+      <li class="spotq">38. Which of the following contains lower motor neuron? <span class="src">AC80 · Spot 19</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Fasciculus cuneatus. Revise p11.</p>
+    <p><b>2.</b> Clarke’s nucleus. Revise p13.</p>
+    <p><b>3.</b> Cervical (answer from the compiled key; the slides do not label sections by level). Revise p27.</p>
+    <p><b>4.</b> Quadriplegia (tetraplegia): high injuries affect arms and legs. Revise p31.</p>
+    <p><b>5. c</b> Lumbar (answer from the exam key; the slides do not label sections by level). Revise p27.</p>
+    <p><b>6. a</b> The asterisk marks the substantia gelatinosa in the posterior dorsal horn. Revise p7.</p>
+    <p><b>7. a</b> Fasciculus gracilis in the dorsal column. Revise p10.</p>
+    <p><b>8. b</b> The ventral horn holds alpha motor neurons, the lower motor neurons (term not in the handout). Revise p19–20.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

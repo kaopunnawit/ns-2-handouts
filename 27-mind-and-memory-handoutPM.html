@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mind and memory · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Mind and memory</h1>
+  <p class="meta">Saknan Bongsebandhu-phubhakdi, Ph.D. · Thachamai Smitasiri, M.D., M.Sc. · Large Group Discussion</p>
+  <p class="meta">Source: 2026APR10 Mind_Mem for students.pdf (60 pages, PDF page numbering used)</p>
+  <p class="meta">22 topics · 25 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/27-mind-and-memory-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m4 0h5m2 0h4m1 0h1m4 0h1m1 0h7m-37 1h1m5 0h1m2 0h1m4 0h5m1 0h3m1 0h1m2 0h2m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h1m1 0h3m3 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h4m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h3m1 0h3m3 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h8m4 0h1m1 0h1m1 0h1m1 0h2m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m2 0h5m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m-29 1h1m1 0h5m2 0h1m1 0h1m3 0h2m1 0h2m2 0h5m3 0h5m-34 1h1m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m1 0h7m4 0h1m4 0h1m1 0h1m-34 1h5m1 0h2m1 0h1m1 0h1m1 0h2m7 0h5m4 0h4m-36 1h3m1 0h1m6 0h1m1 0h2m4 0h2m1 0h1m2 0h4m1 0h1m1 0h1m2 0h1m-36 1h1m2 0h1m1 0h1m2 0h3m1 0h5m5 0h4m2 0h2m1 0h1m1 0h3m-35 1h3m6 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m-35 1h10m3 0h3m1 0h1m1 0h3m1 0h4m1 0h1m1 0h3m2 0h1m-37 1h2m2 0h1m3 0h2m3 0h1m1 0h2m1 0h2m1 0h2m3 0h1m1 0h5m2 0h1m-36 1h1m1 0h2m1 0h2m1 0h1m2 0h5m2 0h1m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h2m-36 1h4m1 0h1m1 0h4m1 0h1m1 0h7m1 0h2m1 0h2m1 0h1m2 0h1m3 0h1m-36 1h4m1 0h4m1 0h1m2 0h1m4 0h1m3 0h1m4 0h2m1 0h1m1 0h1m1 0h3m-37 1h1m2 0h3m5 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h8m2 0h1m-37 1h2m1 0h1m2 0h1m1 0h4m4 0h2m1 0h2m1 0h1m2 0h2m2 0h2m1 0h3m-30 1h1m1 0h1m1 0h2m1 0h2m2 0h6m1 0h1m2 0h1m1 0h1m4 0h1m-34 1h3m2 0h8m2 0h3m3 0h2m2 0h1m1 0h2m1 0h4m2 0h1m-36 1h1m1 0h2m3 0h1m1 0h1m5 0h6m2 0h1m2 0h6m2 0h1m-35 1h3m2 0h1m2 0h1m2 0h3m1 0h1m2 0h1m1 0h7m1 0h2m1 0h1m1 0h1m1 0h1m-37 1h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h3m1 0h2m2 0h1m4 0h1m2 0h1m-35 1h1m1 0h1m1 0h1m1 0h4m3 0h4m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h2m-37 1h1m2 0h1m3 0h2m2 0h2m1 0h2m3 0h4m1 0h1m2 0h3m2 0h1m2 0h2m-37 1h1m1 0h1m3 0h7m2 0h1m1 0h1m1 0h1m2 0h4m1 0h9m-28 1h3m2 0h2m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1m3 0h2m1 0h1m-36 1h7m4 0h3m1 0h1m2 0h1m1 0h2m6 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h2m2 0h1m1 0h3m2 0h3m1 0h1m2 0h1m1 0h1m3 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h4m2 0h2m1 0h2m1 0h2m1 0h6m1 0h3m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m6 0h1m2 0h1m1 0h1m2 0h3m1 0h1m5 0h2m-37 1h1m5 0h1m2 0h1m3 0h2m1 0h1m1 0h1m1 0h3m4 0h3m2 0h1m3 0h1m-37 1h7m1 0h2m3 0h1m3 0h1m1 0h1m3 0h4m5 0h5"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Types of memory</td><td>2–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Types of learning and the two kinds of conditioning</td><td>5–6</td><td>3</td></tr>
+    <tr><td>3</td><td>Four quadrants of operant conditioning</td><td>7</td><td>4</td></tr>
+    <tr><td>4</td><td>Alzheimer's disease: the case “A Gift”</td><td>11–12</td><td>6</td></tr>
+    <tr><td>5</td><td>The Auguste Deter interview</td><td>13–14</td><td>7</td></tr>
+    <tr><td>6</td><td>Severe anterograde amnesia: 10 Second Tom</td><td>15–16</td><td>8</td></tr>
+    <tr><td>7</td><td>The H.M. interview</td><td>17–18</td><td>9</td></tr>
+    <tr><td>8</td><td>Sleep deprivation: case and cognitive effects</td><td>19–22</td><td>10</td></tr>
+    <tr><td>9</td><td>Time-on-task effect and the model of memory storage</td><td>23–25</td><td>11</td></tr>
+    <tr><td>10</td><td>Prefrontal and amygdala activity in sleep deprivation</td><td>26–27</td><td>12</td></tr>
+    <tr><td>11</td><td>Urbach–Wiethe disease</td><td>28–29</td><td>13</td></tr>
+    <tr><td>12</td><td>Klüver–Bucy syndrome</td><td>30–32</td><td>14</td></tr>
+    <tr><td>13</td><td>PTSD: case, definition and symptoms</td><td>33–35</td><td>15</td></tr>
+    <tr><td>14</td><td>PTSD: fear circuit and emotional modulation</td><td>36–37</td><td>16</td></tr>
+    <tr><td>15</td><td>PTSD: brain changes and the conditioning hypothesis</td><td>38–39</td><td>17</td></tr>
+    <tr><td>16</td><td>PTSD: treatment</td><td>40–41</td><td>18</td></tr>
+    <tr><td>17</td><td>Depression: case and diagnostic criteria</td><td>42–44</td><td>19</td></tr>
+    <tr><td>18</td><td>Pathogenesis of major depressive disorder</td><td>45–47</td><td>20</td></tr>
+    <tr><td>19</td><td>HPA axis and brain changes in depression</td><td>48–49</td><td>21</td></tr>
+    <tr><td>20</td><td>Treatment of depression</td><td>50–53</td><td>22</td></tr>
+    <tr><td>21</td><td>Schizophrenia</td><td>54–55</td><td>23</td></tr>
+    <tr><td>22</td><td>Memory, emotion and perception together</td><td>56–57</td><td>24</td></tr>
+    <tr><td></td><td>Summary: memory, learning and the amygdala</td><td>2–32</td><td>25</td></tr>
+    <tr><td></td><td>Summary: PTSD, depression and schizophrenia</td><td>33–57</td><td>26</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 1 of 22</span><span><b>Pages 2–4</b> · p. 2</span></div>
+  <h1>Types of memory</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="27-mind-and-memory-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="27-mind-and-memory-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="27-mind-and-memory-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Memory model <small>p. 2</small></h2>
+      <ul>
+        <li>{Encoding} → {storage} → <span class="k">{retrieval}</span> make up memory.</li>
+        <li>Short-term memory (working memory) feeds long-term memory.</li>
+        <li>Long-term memory has two branches:<ul>
+          <li><span class="k">Declarative</span>: episodic and semantic (language information)</li>
+          <li><span class="k">Nondeclarative</span>: priming, procedural, associative and nonassociative learning (behavior or skill)</li>
+        </ul></li>
+      </ul>
+      <h2>Explicit memory <small>p. 3</small></h2>
+      <ul>
+        <li>Episodic and semantic memory both depend on the <span class="k">medial temporal lobe</span>.</li>
+        <li>Episodic memory holds <span class="k">events</span> (what, where, who, why, when) and experiences.</li>
+        <li>Semantic memory holds <span class="k">facts</span> and general knowledge, such as “Whales are large aquatic mammals.”</li>
+      </ul>
+      <h2>Implicit memory <small>p. 4</small></h2>
+      <ul>
+        <li>Priming (neocortex): a previous experience changes later behavior through a <span class="k">subliminal</span> effect of 0.1 sec.</li>
+        <li>Procedural memory (<span class="k">basal ganglia, cerebellum</span>): skill and habit.</li>
+        <li>Procedural memory needs repetition and practice, through <span class="k">{long-term depression}</span> (LTD).</li>
+      </ul>
+
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Back during the 2000 presidential election, George W. Bush's campaign aired an attack ad against Al Gore's health-care plan that featured a bizarre quirk. Near the end of the ad, the word “RATS” quickly flashed on the screen, barely noticeable, before the words “BUREAUCRATS DECIDE” appeared. Which of the following effects is related to this subliminal phenomenon? <span class="src">AC70 · AC73 · AC78 · AC79 · AC80</span>
+        <div class="opts"><span>A. Priming</span><span>B. Semantic memory</span><span>C. Episodic memory</span><span>D. Non-associative learning</span><span>E. Associative learning</span></div></li>
+      <li>A Thai couple came to the hospital. The husband told the doctor that his wife cannot recall her friends name, frequently forget where she put her things in the house, and sometimes lose her way in the vicinity they have been living together for twenty years. Which is the type of memory the wife lost? <span class="src">AC67–71 · AC76 · AC77</span>
+        <div class="opts"><span>A. Priming</span><span>B. Implicit memory</span><span>C. Episodic memory</span><span>D. Procedural memory</span><span>E. Associative memory</span></div></li>
+      <li>A 20-year-old woman is presenting with unstoppable seizure for 30 minutes. Two weeks ago, the clinical course started with episodic memory loss, following by emotional lability, then progressing to behavioral change. Based on clinical information, which of the following structure should be primarily affected? <span class="src">AC74</span>
+        <div class="opts"><span>A. Occipital cortex</span><span>B. Temporal neocortex</span><span>C. Medial temporal cortex</span><span>D. Medial prefrontal cortex</span><span>E. Dorsolateral prefrontal cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Priming: a subliminal exposure of 0.1 sec changes later behavior (neocortex). The AC70, AC73 and AC80 versions rotate distractors such as semantic, episodic and procedural.</p>
+    <p><b>2. C</b> Episodic memory covers events and experiences, in the medial temporal lobe; the other options are nondeclarative. AC67–71 version: Papez-circuit amnesia, same answer.</p>
+    <p><b>3. C</b> Episodic memory loss points to the medial temporal lobe (p. 3); temporal neocortex is the tempting wrong option.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 2 of 22</span><span><b>Pages 5–6</b> · p. 3</span></div>
+  <h1>Types of learning and the two kinds of conditioning</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="27-mind-and-memory-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="27-mind-and-memory-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Learning types <small>p. 5</small></h2>
+      <ul>
+        <li>Non-associative learning uses a <span class="k">single stimulus</span>:<ul>
+          <li>{Habituation}</li><li>{Dishabituation}</li><li>{Sensitization}</li></ul></li>
+        <li>Associative learning uses <span class="k">more than 1 stimulus</span>:<ul>
+          <li>{Classical conditioning}</li><li>{Operant conditioning}</li></ul></li>
+      </ul>
+      <h2>Operant versus classical <small>p. 6</small></h2>
+      <ul>
+        <li>Operant behaviour is <span class="k">voluntary</span> and actively chosen based on its consequences.<br>* whereas classical behaviour is involuntary, an automatic or reflexive response.</li>
+        <li>In operant conditioning the consequence follows the behaviour (reinforcement or punishment).<br>* whereas in classical conditioning the stimulus comes before the response.</li>
+        <li>Main theorist of operant conditioning: B.F. <span class="k">Skinner</span>.<br>* whereas the main theorist of classical conditioning is Ivan <span class="k">Pavlov</span>.</li>
+        <li>Operant conditioning is used in behaviour modification, where rewards and consequences shape learning.<br>* whereas classical conditioning explains associations and emotional responses, such as phobias and conditioned reflexes.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which kind of conditioning is voluntary behaviour chosen for its consequences, and who is its main theorist? <span class="src">Check</span></li>
+      <li>Name the three non-associative learning types, and say how many stimuli they involve. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Operant conditioning, main theorist B.F. Skinner. Classical conditioning is the involuntary, reflexive kind linked to Ivan Pavlov.</p>
+    <p><b>2.</b> Habituation, dishabituation and sensitization; each involves a single stimulus, whereas associative learning involves more than one.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 3 of 22</span><span><b>Pages 7</b> · p. 4</span></div>
+  <h1>Four quadrants of operant conditioning</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="27-mind-and-memory-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Reinforcement versus punishment <small>p. 7</small></h2>
+      <ul>
+        <li>Reinforcement <span class="k">increases</span> behavior<br>* whereas punishment <span class="k">decreases</span> it.</li>
+        <li>“Positive” means adding a stimulus and “negative” means removing one, not good or bad.</li>
+        <li>A “positive” stimulus can be desirable or undesirable.</li>
+      </ul>
+      <h2>The four quadrants <small>p. 7</small></h2>
+      <ul>
+        <li>Positive reinforcement: <span class="k">add something desirable</span>; behavior ↑ (praise for good work).</li>
+        <li>Negative reinforcement: <span class="k">remove something aversive</span>; behavior ↑ (seatbelt buckled, beeping stops).</li>
+        <li>Positive punishment: <span class="k">add something aversive</span>; behavior ↓ (speeding gets a ticket).</li>
+        <li>Negative punishment: <span class="k">remove something desirable</span>; behavior ↓ (misbehave, lose recess).</li>
+      </ul>
+      <h2>Common misconception <small>p. 7</small></h2>
+      <ul>
+        <li>Negative reinforcement is <span class="k">not punishment</span>: it raises behavior (cleaning a room to stop nagging).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A medical student was woken up by a ringing alarm which ADDED loud noises into his bedroom, but he proceeded to turn it off and CONTINUE sleeping. Which of the following is this type of reinforcement? <span class="src">AC73 · AC77 · AC79</span>
+        <div class="opts"><span>A. Classical conditioning</span><span>B. Positive reinforcement</span><span>C. Negative reinforcement</span><span>D. Punishment</span><span>E. Extinction</span></div></li>
+      <li>Teachers make an application that will sound an alarm if students forget to summit their work on time. Therefore, one of the students summit his/her work to disable the alarm. Which type of operant conditioning is this student? <span class="src">AC81</span>
+        <div class="opts"><span>A. Positive reinforcement</span><span>B. Negative reinforcement</span><span>C. Negative punishment</span><span>D. Positive punishment</span><span>E. Extinction</span></div></li>
+      <li>Dr. Anna is a child psychologist who works with children with autism. To encourage children, she introduced a reward system using colorful stickers. Each time they paid attention to the class, they would earn a sticker. The children began to engage more actively in the activities. Which of the following is this type of reinforcement? <span class="src">AC80</span>
+        <div class="opts"><span>A. Negative reinforcement</span><span>B. Positive reinforcement</span><span>C. Extinction</span><span>D. Punishment</span><span>E. Classical conditioning</span></div></li>
+      <li>A teacher assigns students more homework. The students then spend less time on studying. Which of the following is this type of reinforcement? <span class="src">AC75 · AC76 · AC78</span>
+        <div class="opts"><span>A. Classical conditioning</span><span>B. Positive reinforcement</span><span>C. Negative reinforcement</span><span>D. Punishment</span><span>E. Extinction</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Turning off the alarm removes an aversive stimulus and the behavior (sleeping on) rises. Recall note: the AC77 key says E (extinction); the AC73 key says negative reinforcement.</p>
+    <p><b>2. B</b> Submitting work removes the aversive alarm and raises the behavior: negative reinforcement. Positive reinforcement would add something desirable.</p>
+    <p><b>3. B</b> Stickers add something desirable and attention rises: positive reinforcement. Negative reinforcement would remove something aversive.</p>
+    <p><b>4. D</b> Added homework (aversive) lowers studying: punishment. Reinforcement would raise the behavior.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 3 of 22 (continued)</span><span><b>Pages 7</b> · p. 5</span></div>
+  <h1>Four quadrants of operant conditioning (continued)</h1>
+  <div class="body">
+    <div class="concept"></div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A Boy continues to cry when mother push the toys away เป็นแบบไหน <span class="gloss">(What kind of conditioning is this? Only three options were recalled)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. punishment</span><span>B. positive reinforcement</span><span>C. negative rein</span></div></li>
+      <li>Medical students usually have hypersensitive reactions when the lecturer ask someone to answer the question. These reaction disappear after the lecturer continue to assign task for the class. What describes this phenomenon? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. Extinct</span><span>B. Punishment</span><span>C. Classical conditioning</span><span>D. Positive reinforcement</span><span>E. Negative reinforcement</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Removing the stimulus raises the behavior: negative reinforcement. Recall note: the recalled stem is broken and only three options survive.</p>
+    <p><b>2. B</b> The key gives punishment: the reaction decreases. Recall note: the wording is ambiguous, and extinction or habituation also seem plausible.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 4 of 22</span><span><b>Pages 11–12</b> · p. 6</span></div>
+  <h1>Alzheimer's disease: the case “A Gift”</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="27-mind-and-memory-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="27-mind-and-memory-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Memory failure in the case <small>p. 11</small></h2>
+      <ul>
+        <li>The patient cannot form new memories (<span class="k">anterograde amnesia</span>).</li>
+        <li>He cannot recognize his daughter in the present and refers back to older memories (his deceased wife).</li>
+        <li>“When new memories cannot be formed, the patient <span class="k">lives in the past</span>.”</li>
+      </ul>
+      <h2>Brain areas involved <small>p. 11</small></h2>
+      <ul>
+        <li>Alzheimer's disease involves widespread <span class="k">cortical degeneration</span>.</li>
+        <li><span class="k">Hippocampus</span> → memory {encoding}.</li>
+        <li><span class="k">Association cortex</span> → identity, recognition, integration.</li>
+        <li>Result: failure to recognize loved ones, loss of personal identity, regression to child-like behavior.</li>
+        <li>“Alzheimer's is not just memory loss: it is the loss of the self.”</li>
+      </ul>
+      <h2>The physician's role <small>p. 12</small></h2>
+      <ul>
+        <li>The patient slowly loses the ability to remember loved ones.<br>* whereas the family remembers everything.</li>
+        <li>The physician's role is to <span class="k">support the family</span> and protect their humanity in a professional way, even when memory is gone.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>โรคอัลไซเมอร์ มีการเสียเริ่มต้นจาก <span class="gloss">(Alzheimer's disease begins with loss of which memory?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Recent memory</span><span>B. Remote memory</span><span>C. Working memory</span><span>D. Emotional memory</span><span>E. Procedural memory</span></div></li>
+      <li>ในระยะแรกของโรคอัลไซเมอร์ ส่วนไหนของสมองเสียหายก่อน <span class="gloss">(In early Alzheimer's disease, which part of the brain is damaged first?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Amygdala</span><span>B. Medial temporal lobe</span><span>C. Bilateral parietal lobe</span><span>D. Dorsolateral prefrontal cortex</span><span>E. Medial cingulate prefrontal cortex</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S7E13 “Don't Deceive Me (Please Don't Go)” (Alzheimer's disease): Derek starts his Alzheimer's clinical trial, with Meredith as his assistant.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> He cannot form new memories (anterograde amnesia) yet recalls older ones, so recent memory goes first. Remote memory is the tempting wrong option.</p>
+    <p><b>2. B</b> The hippocampus encodes memory and lies in the medial temporal lobe (p. 11, p. 15). Which area fails first is not stated in the handout.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 5 of 22</span><span><b>Pages 13–14</b> · p. 7</span></div>
+  <h1>The Auguste Deter interview</h1>
+  <div class="slides">
+    <figure class="slide" data-page="13"><img src="27-mind-and-memory-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="27-mind-and-memory-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The interview <small>p. 13</small></h2>
+      <ul>
+        <li>Dr. Alois Alzheimer interviews Auguste Deter.</li>
+        <li>She answers “Auguste” to her name and her family name, and hesitates over her <span class="k">husband's name</span>.</li>
+        <li>She says she is confused and is “here and everywhere”.</li>
+        <li>Her errors:<ul>
+          <li>Says “Spinach” while chewing meat</li>
+          <li>Writes <span class="k">“A woman”</span> when asked for a 5</li>
+          <li>Writes “Auguste” when asked for an 8</li>
+        </ul></li>
+        <li>She says “I have lost myself, so to say.”</li>
+      </ul>
+      <h2>What the answers show <small>p. 14</small></h2>
+      <ul>
+        <li>Anterograde impairment: confusion and inability to retain ongoing context → <span class="k">new memory encoding</span> failure.</li>
+        <li>Retrograde and semantic loss: cannot recall the name of her husband, a loss of <span class="k">personal knowledge</span>.</li>
+        <li>Semantic and language dysfunction (a wrong word written for a 5, misidentified food) → <span class="k">cortical association</span> breakdown.</li>
+        <li>Disorientation (“Here and everywhere”) → impaired integration of self and environment.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ให้บทสนทนา case ความจำเสื่อมของ Auguste Which memory was lost in this patient? <span class="gloss">(Given the Auguste dialogue of a memory-loss case)</span> <span class="src">AC72</span>
+        <div class="opts"><span>A. Priming</span><span>B. Implicit memory</span><span>C. Episodic memory</span><span>D. Procedural memory</span><span>E. Nondeclarative memory</span></div></li>
+      <li>Based on the provided dialogue, which of the following best describes the cognitive and memory profile lost in this patient? <span class="gloss">(the exam printed the Auguste Deter interview, as on p. 13)</span> <span class="src">AC81</span>
+        <div class="opts"><span>A. Impairment of short-term memory with preservation of long-term semantic memory</span><span>B. Isolated loss of semantic memory with completely intact executive cognition</span><span>C. Global impairment of declarative memory accompanied by language and cognitive deficits</span><span>D. Loss of non-declarative memory with preservation of language skills</span><span>E. Acute global loss of working memory and attention without long-term memory deficits</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Failure to retain events and loss of personal knowledge are declarative losses (p. 14); episodic is the only declarative option. The other options are nondeclarative.</p>
+    <p><b>2. C</b> Encoding failure, lost personal knowledge and language errors make a global declarative deficit with cortical breakdown (p. 14). Semantic loss alone is too narrow.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 6 of 22</span><span><b>Pages 15–16</b> · p. 8</span></div>
+  <h1>Severe anterograde amnesia: 10 Second Tom</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="27-mind-and-memory-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="27-mind-and-memory-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The case <small>p. 15</small></h2>
+      <ul>
+        <li>Tom cannot form new memories beyond a few seconds, so he repeatedly resets (“Hi, I'm Tom”).</li>
+        <li>Preserved: language, immediate interaction, partly preserved social behavior.</li>
+        <li>Impaired: short-term → long-term transfer, an <span class="k">encoding</span> failure.</li>
+        <li>This is the hallmark of H.M. (Henry Molaison): bilateral <span class="k">medial temporal lobe</span> and hippocampus damage, so no new declarative memories form.</li>
+        <li>“The hippocampus is for turning the moment into memory.”</li>
+      </ul>
+      <h2>Deficit and what remains <small>p. 16</small></h2>
+      <ul>
+        <li>Anterograde amnesia: cannot form new memories<br>* whereas retrograde amnesia is loss of past memories.</li>
+        <li>He lives in a continuous “present moment”, feels he has just woken up, and shows consciousness without continuity.</li>
+        <li><span class="k">Procedural</span> memory is intact: he can still play piano and conduct.</li>
+        <li><span class="k">Emotional</span> memory is preserved: deep love for his wife.</li>
+        <li>Real-life example: Clive Wearing, a British musician whose memory lasts 7–30 seconds after a 1985 virus.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not Alzheimer's disease, which loses identity, whereas 10 Second Tom (H.M.-like) loses continuity of experience.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which memory types stay intact in 10 Second Tom, and which stage fails? <span class="src">Check</span></li>
+      <li>Which structure does the lecture credit with turning the moment into memory? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Procedural memory (piano, conducting) and emotional memory stay intact, as do language and immediate interaction. Transfer from short-term to long-term memory fails (p. 15–16).</p>
+    <p><b>2.</b> The hippocampus; H.M. lost it with the medial temporal lobe on both sides and cannot form new declarative memories (p. 15).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 7 of 22</span><span><b>Pages 17–18</b> · p. 9</span></div>
+  <h1>The H.M. interview</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="27-mind-and-memory-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="27-mind-and-memory-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The interview <small>p. 17</small></h2>
+      <ul>
+        <li>H.M. cannot name the current US president and says only that it is probably a man.</li>
+        <li>He cannot recall what he did yesterday, this morning, or what he had for lunch.</li>
+      </ul>
+      <h2>What the answers show <small>p. 18</small></h2>
+      <ul>
+        <li>Severe <span class="k">anterograde amnesia</span> of episodic memory: cannot recall yesterday or this morning.</li>
+        <li>New semantic learning is impaired: he cannot identify the current president, a failure to acquire new factual knowledge.</li>
+        <li><span class="k">Remote memory</span> is partially preserved.</li>
+        <li>The hippocampus is not for storage but for <span class="k">encoding</span> all memories.</li>
+        <li>He says what researchers find out about him helps other people, and his brain is called “the most famous brain”.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient is interviewed by his physician. The interview notes are as follows. Use these notes to answer questions number 4 – 5. Dr. – "Who is the president of the United States now?" H.M. – "That I don’t – I couldn’t tell you. I don’t remember exactly at all." Dr. – "Is it a man or woman?" H.M. – "I think it is a man." Dr. – "His initials are G.B. Does that help?" H.M. – "No, it doesn’t help." Dr. – "Do you know what you did yesterday?" H.M. – "No, I don’t." Dr. – "How about this morning?" H.M. – "I don’t even remember that." Dr. – "Could you tell me what you had for lunch today?" H.M. – "I don’t know, to tell you the truth." Which area of his brain has a defect? <span class="gloss">(the exam printed the H.M. interview as an image)</span> <span class="src">AC77</span>
+        <div class="opts"><span>A. Hippocampus</span><span>B. Cingulate gyrus</span><span>C. Mamillary body</span><span>D. Frontotemporal lobe</span><span>E. Prefrontal cortex</span></div></li>
+      <li>A patient is interviewed by his physician. The interview notes are as follows. Use these notes to answer questions number 4 – 5. Dr. – "Who is the president of the United States now?" H.M. – "That I don’t – I couldn’t tell you. I don’t remember exactly at all." Dr. – "Is it a man or woman?" H.M. – "I think it is a man." Dr. – "His initials are G.B. Does that help?" H.M. – "No, it doesn’t help." Dr. – "Do you know what you did yesterday?" H.M. – "No, I don’t." Dr. – "How about this morning?" H.M. – "I don’t even remember that." Dr. – "Could you tell me what you had for lunch today?" H.M. – "I don’t know, to tell you the truth." What will also be impaired? <span class="src">AC73 · AC78 · AC79</span>
+        <div class="opts"><span>A. Introducing himself to strangers</span><span>B. Recalling his relatives</span><span>C. Repairing electricity circuit breaker</span><span>D. Recalling familiar physician after surgery</span><span>E. Riding a bike</span></div></li>
+      <li>Consider the following dialogue: Dr. – “Who is the president of the United States now?” Patient – “That I don’t – I couldn’t tell you. I don’t remember exactly at all.” Dr. – “Is it a man or woman?” Patient – “I think it is a man” Dr. – “His initials are J.B. Does that help?” Patient – “No, it doesn’t help.” Which of the following will also be impaired in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Performing practiced movement</span><span>B. Recalling his childhood experiences</span><span>C. Recognizing his family members' voice</span><span>D. Remembering what he has for breakfast earlier today</span><span>E. Naming object</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> H.M. had hippocampal damage; the hippocampus encodes memories (p. 15, p. 18). Mamillary body and cingulate are not named.</p>
+    <p><b>2. D</b> New learning fails, so he cannot recall a physician met after surgery. Procedural skills and remote memories are spared. The AC73 version had four options.</p>
+    <p><b>3. D</b> He cannot recall this morning (p. 17–18), an anterograde failure. Practiced movement is procedural and childhood events are remote memory, both preserved.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 8 of 22</span><span><b>Pages 19–22</b> · p. 10</span></div>
+  <h1>Sleep deprivation: case and cognitive effects</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="27-mind-and-memory-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="27-mind-and-memory-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="27-mind-and-memory-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="27-mind-and-memory-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The case <small>p. 19</small></h2>
+      <ul>
+        <li>A 19-year-old medical student with worsening grades plays games until 3–4 a.m. and sleeps only <span class="k">3–4 hours</span> a day.</li>
+        <li>The student is tired by day, falls asleep in class, and cannot concentrate, so rereads and asks friends to repeat.</li>
+        <li>The student has no childhood attention problem, denies substance use and has normal mood.</li>
+      </ul>
+      <h2>Effects on cognition <small>p. 20</small></h2>
+      <ul>
+        <li>Alertness ↓ and <span class="k">inattention</span>.</li>
+        <li>Impaired working memory and <span class="k">memory encoding</span>.</li>
+        <li>Impaired decision making and emotional reactivity.</li>
+      </ul>
+      <h2>Attention task result <small>p. 21–22</small></h2>
+      <ul>
+        <li>Errors in the attention task should <span class="k">increase</span> in the sleep-deprived student.</li>
+        <li>Fewer hours in bed (total time in bed 4.2, 5.2, 6.2 or 8.2 hours a day) → more errors at every time of day.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which result of the attention task should be increased in a medical student with sleep deprivation? <span class="src">Check</span></li>
+      <li>Name three effects of sleep deprivation on cognitive function. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Errors in the attention task (p. 21–22); the 4.2 hours a day group makes the most, the 8.2 hours group the fewest.</p>
+    <p><b>2.</b> Any three: lower alertness, inattention, impaired working memory and memory encoding, impaired decision making, emotional reactivity (p. 20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 9 of 22</span><span><b>Pages 23–25</b> · p. 11</span></div>
+  <h1>Time-on-task effect and the model of memory storage</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="27-mind-and-memory-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="27-mind-and-memory-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="27-mind-and-memory-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Time-on-task effect <small>p. 23</small></h2>
+      <ul>
+        <li>Response time (ms) is plotted across study days (baseline, E1–E7, recovery R1–R3) for 3, 5, 7 and 9 hours in bed.</li>
+        <li>With <span class="k">3 hours</span> in bed, response time climbs most, to about 700 ms by day E7.</li>
+        <li>With 9 hours in bed, response time stays flat (about 250 ms).</li>
+        <li>Within each day response times rise as the session goes on, and they fall again on the recovery days.</li>
+      </ul>
+      <h2>Model of memory storage <small>p. 24–25</small></h2>
+      <ul>
+        <li>Sensory inputs enter the <span class="k">sensory register</span>.</li>
+        <li>Attention and rehearsal are the labelled steps below it.</li>
+        <li>{Decay} is marked at two levels of the model.</li>
+        <li>{Interference} is marked at the same two levels.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In the time-on-task graph, which group's response time climbs most across the sleep-restriction days? <span class="src">Check</span></li>
+      <li>Which two forgetting mechanisms does the model of memory storage mark? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The 3 hours in bed group, reaching about 700 ms by day E7; the 9 hours group stays near 250 ms (p. 23).</p>
+    <p><b>2.</b> Decay and interference, each marked at two levels of the model (p. 24–25).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 10 of 22</span><span><b>Pages 26–27</b> · p. 12</span></div>
+  <h1>Prefrontal and amygdala activity in sleep deprivation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="27-mind-and-memory-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="27-mind-and-memory-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Prefrontal cortex <small>p. 26</small></h2>
+      <ul>
+        <li>Sleep deprivation <span class="k">decreases</span> prefrontal activity.</li>
+        <li>Result: impaired attention, working memory, executive function and decision making.</li>
+        <li>Result: <span class="k">uncontrolled emotion</span>.</li>
+      </ul>
+      <h2>Amygdala <small>p. 27</small></h2>
+      <ul>
+        <li>Sleep deprivation <span class="k">increases</span> amygdala activity.</li>
+        <li>Result: emotional instability.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A student with lack of sleep has reduced attention during daytime. Which one is correct? <span class="src">AC81</span>
+        <div class="opts"><span>A. Reduced response time</span><span>B. Reduced prefrontal cortex activity</span><span>C. Reduce amygdala activity</span><span>D. Increase hippocampus activity</span><span>E. Increase cingulate gyrus activity</span></div></li>
+      <li>Which structure shows increased activity in sleep deprivation, and what follows? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Prefrontal activity falls, impairing attention (p. 26). Amygdala activity rises, and response time lengthens rather than shortens.</p>
+    <p><b>2.</b> The amygdala; its raised activity gives emotional instability (p. 27).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 11 of 22</span><span><b>Pages 28–29</b> · p. 13</span></div>
+  <h1>Urbach–Wiethe disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="28"><img src="27-mind-and-memory-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="27-mind-and-memory-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Role of the amygdala <small>p. 28</small></h2>
+      <ul>
+        <li>The amygdala is the key structure for <span class="k">fear processing</span> and threat detection.</li>
+        <li>It assigns <span class="k">emotional salience</span> to stimuli.</li>
+        <li>“Fear is not just emotion: it is a survival signal.”</li>
+      </ul>
+      <h2>Effect of damage <small>p. 28</small></h2>
+      <ul>
+        <li>Damage causes inability to feel fear and impaired recognition of danger.</li>
+        <li>“She knows” (cognitive) is preserved<br>* whereas “she does not feel” (emotional) is lost.</li>
+        <li>Without the amygdala, danger is not urgent and <span class="k">risk is not avoided</span>.</li>
+      </ul>
+      <h2>Patient S.M. <small>p. 29</small></h2>
+      <ul>
+        <li>S.M. understands danger but cannot feel why it matters.</li>
+        <li>Loss summary: Alzheimer's → identity; H.M. → continuity of experience; S.M. → fear.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient was diagnosed with Urbach-Wiethe disease. Upon further testing via functional MRI, it was found that the patient has atrophy of the amygdala. Which of the following symptoms are most likely to be present in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Inappropriate trust in strangers</span><span>B. Placing and chewing inedible things</span><span>C. Emotional inability</span><span>D. Confabulation</span><span>E. Inability to recognize fear in others’ facial expressions</span></div></li>
+      <li>What lesion decreases anger and fear <span class="src">AC75</span>
+        <div class="opts"><span>A. Hypothalamus</span><span>B. Amygdala</span><span>C. Anterior cingulate cortex</span><span>D. Posterior cingulate cortex</span><span>E. Orbitofrontal cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Amygdala damage impairs recognition of danger and feeling of fear (p. 28); facial-expression wording is not in the handout. Placing inedible things is Klüver–Bucy.</p>
+    <p><b>2. B</b> The amygdala handles fear (p. 28, p. 32); anger is not in the handout. Cingulate and orbitofrontal cortex are not named for fear.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 12 of 22</span><span><b>Pages 30–32</b> · p. 14</span></div>
+  <h1>Klüver–Bucy syndrome</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="27-mind-and-memory-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="27-mind-and-memory-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="27-mind-and-memory-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The case <small>p. 30–31</small></h2>
+      <ul>
+        <li>A 35-year-old woman has <span class="k">high fever</span> and acute behavioral change over 4–5 days.</li>
+        <li>She makes inappropriate advances toward her husband and strangers of either gender, and shows emotional dysregulation.</li>
+        <li>She is confused, does not recognize her husband, has language difficulties, and puts food and non-food items (fingers, clothing) in her mouth.</li>
+        <li>History: recurrent orolabial herpes simplex treated intermittently with acyclovir.</li>
+      </ul>
+      <h2>Key features <small>p. 32</small></h2>
+      <ul>
+        <li><span class="k">Hypersexuality</span>, hyperorality, behavioral disinhibition, emotional changes.</li>
+        <li>Visual or agnostic features (implied); acute onset with fever suggests an infectious cause.</li>
+      </ul>
+      <h2>Localization and cause <small>p. 32</small></h2>
+      <ul>
+        <li>Suggests bilateral amygdala and <span class="k">medial temporal lobe</span> dysfunction, likely from <span class="k">herpes simplex encephalitis</span>.</li>
+        <li>Human impact: caregiver burden, social consequences, need for protection, not judgment.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>หญิงอายุ 30 ประสบอุบัติเหตุทำให้เกิด bilateral lesion of medial temporal lobe มีอาการ hypersexuality, hyperorality, diet change, visual agnosia ถามว่าเป็นโรคอะไร <span class="gloss">(A 30-year-old woman has bilateral medial temporal lobe lesions after an accident, with hypersexuality, hyperorality, diet change and visual agnosia. Which syndrome?)</span> <span class="src">AC75 · AC76</span>
+        <div class="opts"><span>A. Horner syndrome</span><span>B. Korsakoff syndrome</span><span>C. Kluver bucy syndrome</span><span>D. Urbach Weithe syndrome</span><span>E. Wernicke’s encephalopathy</span></div></li>
+      <li>A 35-year-old woman was brought to the hospital by her husband. Her husband reported changes in behavior of the patient including hypersexuality and making inappropriate sexual remarks in public. The patient had a history of herpes simplex infection at her lips. She was diagnosed with Klüver–Bucy syndrome. Which of the following symptoms was also found in this patient? <span class="src">AC77</span>
+        <div class="opts"><span>A. She had weakness of one or more ocular muscles, causing binocular diplopia.</span><span>B. She couldn’t do some complicated motor tasks such as opening a water bottle.</span><span>C. She always had something in her mouth, whether it’s edible or not.</span><span>D. She had confabulation, meaning that she spontaneously created memories or actual events that never occurred or have been distorted to another place or time.</span><span>E. She had symptoms of movement problems such as ocular palsy, confusion and gait ataxia</span></div></li>
+      <li>A patient infected with Herpes simplex encephalitis. What is the symptom? <span class="src">AC81</span>
+        <div class="opts"><span>A. Hyperorality</span><span>B. Aggressive</span><span>C. Retrograde amnesia</span><span>D. Hypometamorphosis</span><span>E. Hyposexuality</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Hypersexuality, hyperorality and diet change after bilateral medial temporal lesions are Klüver–Bucy (p. 32). Urbach–Wiethe is amygdala fear loss without these features.</p>
+    <p><b>2. C</b> Hyperorality, placing food and non-food items in the mouth, is a Klüver–Bucy feature (p. 31–32). The other options are ocular, motor or confabulation signs.</p>
+    <p><b>3. A</b> Herpes simplex encephalitis is the likely cause of Klüver–Bucy, whose features include hyperorality (p. 32). Hyposexuality is the opposite of hypersexuality.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 13 of 22</span><span><b>Pages 33–35</b> · p. 15</span></div>
+  <h1>PTSD: case, definition and symptoms</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="27-mind-and-memory-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="27-mind-and-memory-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="27-mind-and-memory-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>The case <small>p. 33</small></h2>
+      <ul>
+        <li>A 30-year-old man has insomnia and nightmares for 3 months after a severe car accident.</li>
+        <li>He has <span class="k">flashbacks</span> and detailed, replay-like recall of the event.</li>
+        <li>He avoids driving and talking about it, and feels alert, irritable and easily startled.</li>
+      </ul>
+      <h2>Definition <small>p. 34</small></h2>
+      <ul>
+        <li>A mental health condition that develops after an <span class="k">extremely stressful</span> or terrifying event.</li>
+        <li>Examples: interpersonal violence, combat, life-threatening accidents, natural disasters.</li>
+      </ul>
+      <h2>Symptoms <small>p. 35</small></h2>
+      <ul>
+        <li>Distressing, <span class="k">intrusive memories</span> and nightmares of the trauma.</li>
+        <li>Irritability and hypervigilance (an enhanced state of threat sensitivity or preoccupation with the potential for danger).</li>
+        <li>Difficulty sleeping, poor concentration, emotional withdrawal.</li>
+        <li><span class="k">Avoidance</span> of places, activities or things that remind them of the trauma.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man has nightmares and flashbacks, avoids driving and startles easily 3 months after a severe car accident. Which condition fits? <span class="src">Check</span></li>
+      <li>Name the four kinds of event that can precede PTSD. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S4E6 “Lim” (PTSD): As Chief of Surgery Dr. Audrey Lim struggles to cope with the residual emotional trauma of COVID-19, she encounters a young war veteran fighting debilitating PTSD.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Post-traumatic stress disorder: intrusive memories, avoidance and hyperarousal after an extremely stressful event (p. 33–35).</p>
+    <p><b>2.</b> Interpersonal violence, combat, life-threatening accidents and natural disasters (p. 34).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 14 of 22</span><span><b>Pages 36–37</b> · p. 16</span></div>
+  <h1>PTSD: fear circuit and emotional modulation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="36"><img src="27-mind-and-memory-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="27-mind-and-memory-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Regulation of the fear response <small>p. 36</small></h2>
+      <ul>
+        <li>The <span class="k">medial prefrontal cortex</span> and the hippocampus inhibit the amygdala, and the two are linked to each other.</li>
+        <li>The amygdala drives fear and panic responses:<ul>
+          <li>Lateral hypothalamus: heart rate, blood pressure</li>
+          <li>Dorsal vagal nucleus: bradycardia, ulcers</li>
+          <li>Parabrachial nucleus: panting, respiratory distress</li>
+          <li>Basal forebrain: arousal, vigilance, attention</li>
+          <li>Caudal pontine reticular nucleus: increased startle response</li>
+          <li>Central gray area: freezing, social interaction</li>
+          <li>Paraventricular nucleus: corticosteroid release</li>
+        </ul></li>
+      </ul>
+      <h2>Emotional modulation <small>p. 37</small></h2>
+      <ul>
+        <li>Emotional <span class="k">undermodulation</span>: insula and amygdala ↑, prefrontal and rostral anterior cingulate cortex ↓.</li>
+        <li>This gives hyperarousal and re-experiencing.</li>
+        <li>Emotional overmodulation gives <span class="k">hypoarousal</span>: depersonalization, derealization, emotional numbing and analgesia.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Where is the lesion of patients with post-traumatic stress disorder (PTSD)? <span class="src">AC81</span>
+        <div class="opts"><span>A. Posterior cingulate</span><span>B. Prefrontal cortex</span><span>C. Septal area</span><span>D. Habenular</span><span>E. Mammillary body</span></div></li>
+      <li>Which two regions inhibit the amygdala in the fear circuit? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> PTSD shows lower medial prefrontal activity with an overactive amygdala (p. 36–37). The other options are not named in the PTSD slides.</p>
+    <p><b>2.</b> The medial prefrontal cortex and the hippocampus (p. 36).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 15 of 22</span><span><b>Pages 38–39</b> · p. 17</span></div>
+  <h1>PTSD: brain changes and the conditioning hypothesis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="27-mind-and-memory-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="27-mind-and-memory-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neurophysiological change <small>p. 38</small></h2>
+      <ul>
+        <li><span class="k">Amygdala</span> activation increases.</li>
+        <li><span class="k">Hippocampal volume</span> is smaller.</li>
+        <li>Blood flow to the <span class="k">anterior cingulate cortex</span> is lower.</li>
+      </ul>
+      <h2>Classical conditioning hypothesis <small>p. 39</small></h2>
+      <ul>
+        <li>The traumatic event is the <span class="k">unconditioned stimulus</span>, and it produces fear (unconditioned response).</li>
+        <li>Co-stimuli such as sound or a witness are neutral stimuli, paired with the trauma.</li>
+        <li>After the event the co-stimuli become <span class="k">conditioned stimuli</span> and trigger fear (conditioned response).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the three brain changes shown in PTSD. <span class="src">Check</span></li>
+      <li>In the classical conditioning hypothesis of PTSD, what does the traumatic event serve as, and what do the co-stimuli become? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Increased amygdala activation, smaller hippocampal volume and lower blood flow to the anterior cingulate cortex (p. 38).</p>
+    <p><b>2.</b> The event is the unconditioned stimulus; the paired neutral co-stimuli become conditioned stimuli that provoke fear (p. 39).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 16 of 22</span><span><b>Pages 40–41</b> · p. 18</span></div>
+  <h1>PTSD: treatment</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="27-mind-and-memory-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="27-mind-and-memory-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Treatment choices <small>p. 41</small></h2>
+      <ul>
+        <li>Non-pharmacologic treatment is <span class="k">psychotherapy</span>.</li>
+        <li>Pharmacologic treatment is less effective:<ul><li>Anxiolytic drugs</li><li>Antidepressants</li></ul></li>
+      </ul>
+      <h2>Timing of care <small>p. 40–41</small></h2>
+      <ul>
+        <li>Sequence: pre-event → trauma → consolidation → retrieval → post-retrieval modification of memory.</li>
+        <li><span class="k">Primary prevention</span> (before the event): resiliency enhancement.</li>
+        <li>Secondary prevention (after trauma, at consolidation): event-based treatment in the <span class="k">golden hours</span>.</li>
+        <li>Treatment (retrieval and after): <span class="k">psychotherapy</span> augmented with medication during exposure-based “windows of opportunity”.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the main non-pharmacologic treatment of PTSD, and which drug classes are used? <span class="src">Check</span></li>
+      <li>Which stage of care applies event-based treatment in the “golden hours”? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Psychotherapy; drugs (anxiolytics, antidepressants) are less effective (p. 41).</p>
+    <p><b>2.</b> Secondary prevention, after the trauma and at consolidation (p. 41).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 17 of 22</span><span><b>Pages 42–44</b> · p. 19</span></div>
+  <h1>Depression: case and diagnostic criteria</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="27-mind-and-memory-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="27-mind-and-memory-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="27-mind-and-memory-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Case and epidemiology <small>p. 42–43</small></h2>
+      <ul>
+        <li>A 20-year-old woman has had low mood for 6–8 months, with loss of interest, poor concentration, insomnia, fatigue, poor appetite and weight loss.</li>
+        <li>A common mental disorder: <span class="k">6%</span> of adults suffer from depression (World Health Organization).</li>
+        <li>Women are affected more than men, and it can happen to anyone.</li>
+        <li>It results from or leads to problems at school and at work, and can lead to suicide.</li>
+      </ul>
+      <h2>DSM-5-TR criteria for major depressive disorder <small>p. 44</small></h2>
+      <ul>
+        <li>Core features (at least 1): depressed mood, and <span class="k">anhedonia</span>, a markedly diminished interest or pleasure in all activities.</li>
+        <li>Additional features (at least 5):<ul>
+          <li>Significant weight loss, or decreased or increased appetite</li>
+          <li>Insomnia or hypersomnia</li>
+          <li>Psychomotor agitation or retardation</li>
+          <li>Fatigue or loss of energy</li>
+          <li>Feelings of inappropriate guilt</li>
+          <li>Diminished ability to think or concentrate, or indecisiveness</li>
+          <li>Recurrent thoughts of death, suicidal ideation or suicide attempt</li>
+        </ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>How many core features of major depressive disorder are required, and what are the two core features? <span class="src">Check</span></li>
+      <li>Define anhedonia. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> At least 1 core feature: depressed mood or anhedonia (p. 44).</p>
+    <p><b>2.</b> A markedly diminished interest or pleasure in all activities (p. 44).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 18 of 22</span><span><b>Pages 45–47</b> · p. 20</span></div>
+  <h1>Pathogenesis of major depressive disorder</h1>
+  <div class="slides">
+    <figure class="slide" data-page="45"><img src="27-mind-and-memory-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="27-mind-and-memory-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="27-mind-and-memory-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Multifactorial causes <small>p. 45</small></h2>
+      <ul>
+        <li>Hypotheses: neurotransmitter abnormalities, <span class="k">HPA axis</span> dysfunction, structural and functional brain remodeling, the inflammatory hypothesis, genetic and epigenetic anomaly, and social psychological factors.</li>
+      </ul>
+      <h2>Neurotransmitter hypothesis <small>p. 46</small></h2>
+      <ul>
+        <li>Deficiency of monoamines:<ul>
+          <li>Serotonin (5-HT): <span class="k">raphe nuclei</span></li>
+          <li>Norepinephrine (NE): <span class="k">locus ceruleus</span></li>
+          <li>Dopamine (DA): reward circuit</li>
+        </ul></li>
+        <li>Weak evidence: ↑ glutamate in frontal cortex → excitotoxicity.</li>
+        <li>Weak evidence: ↑ adenosine-2A receptors → depressive-like behavior in animals.</li>
+      </ul>
+      <h2>Monoamine projections <small>p. 47</small></h2>
+      <ul>
+        <li>Serotonergic projection: <span class="k">neuromodulation</span>.</li>
+        <li>Noradrenergic projection: arousal, stress response.</li>
+        <li>Dopaminergic projection: motivation, reward system, <span class="k">movement</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which nucleus supplies serotonin and which supplies norepinephrine in the monoamine hypothesis? <span class="src">Check</span></li>
+      <li>Which monoamine projection is linked with motivation, reward and movement? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Serotonin from the raphe nuclei; norepinephrine from the locus ceruleus (p. 46).</p>
+    <p><b>2.</b> The dopaminergic projection (p. 47).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 19 of 22</span><span><b>Pages 48–49</b> · p. 21</span></div>
+  <h1>HPA axis and brain changes in depression</h1>
+  <div class="slides">
+    <figure class="slide" data-page="48"><img src="27-mind-and-memory-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="27-mind-and-memory-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Stress axis in depression <small>p. 48</small></h2>
+      <ul>
+        <li>In the {HPA axis}, the amygdala excites and the hippocampus inhibits the hypothalamus.</li>
+        <li>Chain: hypothalamus → corticotropin-releasing factor → pituitary → corticotropin → adrenal gland → <span class="k">cortisol</span>.</li>
+        <li>It feeds back negatively, via glucocorticoid receptors, on the hypothalamus, pituitary and hippocampus.</li>
+        <li>In MDD, this <span class="k">negative feedback</span> is decreased.</li>
+      </ul>
+      <h2>Structural and functional change <small>p. 49</small></h2>
+      <ul>
+        <li>Volume ↓: anterior cingulate cortex, prefrontal cortex, hippocampus.</li>
+        <li><span class="k">Subgenual cingulate</span>: activity ↓ and volume ↓.</li>
+        <li>Orbitofrontal cortex: activity ↑ and volume ↓.</li>
+        <li>Ventral striatum (nucleus accumbens): activity ↓ and volume ↓.</li>
+        <li>Amygdala: activity ↑ and volume ↓.</li>
+        <li>Pituitary: volume ↑.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Researchers conducted an experiment to study the brain systems activated by sad event in normal people and in patients with depression. The two groups underwent functional magnetic resonance imaging twice during an experiment. Which of the following is the most likely result regarding activities of anterior cingulate cortex of the two groups? <span class="src">AC76</span>
+        <div class="opts"><span>A. Increased activities in both normal people and patients with depression</span><span>B. Decreased activities in both normal people and patients with depression</span><span>C. Increased activities in normal people but decreased in patients with depression</span><span>D. Decreased activities in normal people but increased in patients with depression</span><span>E. Stable activities in normal people but fluctuated in patients with depression</span></div></li>
+      <li>A patient comes to the hospital with persistent low mood, loss of interest in activities that usually excites them, insomnia and decreased appetite. Upon further testing the patient was diagnosed with chronic depression. Which of the following areas of the brain would show decreased activity in this patient? <span class="src">AC78 · AC79 · AC80</span>
+        <div class="opts"><span>A. Posterior cingulate cortex</span><span>B. Subgenual cingulate cortex</span><span>C. Dorsolateral prefrontal cortex</span><span>D. Orbitofrontal cortex</span><span>E. hypothalamus</span></div></li>
+      <li>What happens to negative feedback of the HPA axis in major depressive disorder? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Cingulate activity falls in depression (p. 49); a rise in normal people on sad recall is not in the handout. Recall note: the AC75–79 compilation marks A, but the AC76 key gives C.</p>
+    <p><b>2. B</b> Subgenual cingulate activity and volume fall in depression (p. 49); orbitofrontal activity rises. The AC78 and AC79 version listed it as option E.</p>
+    <p><b>3.</b> It is decreased, so cortisol restrains the axis less (p. 48).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 20 of 22</span><span><b>Pages 50–53</b> · p. 22</span></div>
+  <h1>Treatment of depression</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="27-mind-and-memory-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="27-mind-and-memory-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="27-mind-and-memory-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="27-mind-and-memory-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Non-pharmacologic: prevention strategies <small>p. 51</small></h2>
+      <ul>
+        <li>Four strategies: <span class="k">sleep improvement</span>, dietary adjustment, exercise, social intervention.</li>
+        <li>Exercise: stimulates neurotrophin release (BDNF, NGF), regulates HPA activity and lowers pro-inflammatory factors.</li>
+        <li>Social intervention: social support, improved self-awareness and emotional support.</li>
+      </ul>
+      <h2>Pharmacologic treatment <small>p. 52–53</small></h2>
+      <ul>
+        <li>Tricyclic antidepressants (TCA):<ul>
+          <li>Inhibit reuptake of 5-HT, NE and DA</li>
+          <li>Promote NE and DA release in cortical area</li>
+          <li>Block histamine-1 receptors</li>
+          <li>Block muscarinic acetylcholine receptors</li></ul></li>
+        <li>SSRI: inhibit presynaptic <span class="k">serotonin transporter</span> (SERT) → 5-HT ↑ in the synaptic cleft.</li>
+        <li>SNRI: inhibit presynaptic SERT and <span class="k">norepinephrine transporter</span> (NET) → 5-HT and NE ↑.</li>
+        <li>Other antidepressant classes: MAOI (at ⟨MAO⟩), NaSSA, SARI, NRI, NDRI.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which transporter do SSRIs inhibit, and what does an SNRI add? <span class="src">Check</span></li>
+      <li>Name the four strategies of the psychotherapy wheel. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> SSRIs inhibit the serotonin transporter (SERT); SNRIs also inhibit the norepinephrine transporter (NET), raising 5-HT and NE (p. 52).</p>
+    <p><b>2.</b> Sleep improvement, dietary adjustment, exercise and social intervention (p. 51).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 21 of 22</span><span><b>Pages 54–55</b> · p. 23</span></div>
+  <h1>Schizophrenia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="54"><img src="27-mind-and-memory-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="27-mind-and-memory-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Features <small>p. 54</small></h2>
+      <ul>
+        <li>Nash sees and hears things that are not there: a classic <span class="k">hallucination</span>.</li>
+        <li>Hallucinations are often accompanied by <span class="k">delusions</span> (fixed false beliefs).</li>
+        <li>The core problem is not just “seeing things” but believing they are real.</li>
+      </ul>
+      <h2>Mechanism <small>p. 54</small></h2>
+      <ul>
+        <li><span class="k">Prefrontal cortex</span> → reality testing and insight.</li>
+        <li><span class="k">Dopamine</span> dysregulation → assigns “importance” (salience) to irrelevant stimuli.</li>
+        <li>Result: hallucinations feel real and the false beliefs become fixed.</li>
+      </ul>
+      <h2>Compared with the other cases <small>p. 55</small></h2>
+      <ul>
+        <li>Alzheimer's → loss of the past (memory); H.M. → loss of new experience (encoding).</li>
+        <li>S.M. → loss of fear (emotion); schizophrenia → loss of reality (perception).</li>
+      </ul>
+
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two features does the lecture assign to the mechanism of schizophrenia? <span class="src">Check</span></li>
+      <li>What is a delusion? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S6E3 “I Always Feel Like Somebody's Watchin' Me” (schizophrenia): Tom Crowley, a paranoid schizophrenic, will not trust the doctors treating his mother after a car accident.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Prefrontal cortex (reality testing, insight) and dopamine dysregulation (salience assigned to irrelevant stimuli) (p. 54).</p>
+    <p><b>2.</b> A fixed false belief, which often accompanies hallucinations (p. 54).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Topic 22 of 22</span><span><b>Pages 56–57</b> · p. 24</span></div>
+  <h1>Memory, emotion and perception together</h1>
+  <div class="slides">
+    <figure class="slide" data-page="56"><img src="27-mind-and-memory-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="27-mind-and-memory-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three systems <small>p. 56</small></h2>
+      <ul>
+        <li>Memory (who we are): <span class="k">hippocampus</span>, episodic and semantic memory, Alzheimer's and H.M.<br>* without memory the past and the self begin to disappear.</li>
+        <li>Emotion (how we feel): <span class="k">amygdala</span>, fear and salience, Klüver–Bucy and S.M.<br>* without emotion the world loses meaning or becomes unsafe.</li>
+        <li>Perception (what we believe is real): <span class="k">prefrontal cortex plus dopamine</span>, reality testing, schizophrenia.<br>* without perception reality itself becomes uncertain.</li>
+      </ul>
+      <h2>Sex differences <small>p. 57</small></h2>
+      <ul>
+        <li>Women predominate: depressive or anxiety disorder, anorexia nervosa.</li>
+        <li>Both sexes: <span class="k">bipolar disorder</span>, schizophrenia.</li>
+        <li>Men predominate: autism spectrum disorder, attention deficit hyperactivity disorder.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Match memory, emotion and perception to the structures and disorders the lecture links with each. <span class="src">Check</span></li>
+      <li>Which two disorders sit in the overlap of the sex-difference diagram? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Memory: hippocampus, Alzheimer's, H.M. Emotion: amygdala, Klüver–Bucy, S.M. Perception: prefrontal cortex plus dopamine, schizophrenia (p. 56).</p>
+    <p><b>2.</b> Bipolar disorder and schizophrenia (p. 57).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Summary</span><span><b>Pages 2–32</b> · p. 25</span></div>
+  <h1>Summary: memory, learning and the amygdala</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Memory and learning <small>p. 2–18</small></h2>
+      <ul>
+        <li>Long-term memory splits into declarative and nondeclarative; <span class="k">episodic memory</span> and semantic memory depend on the medial temporal lobe.</li>
+        <li>Associative learning uses more than 1 stimulus; <span class="k">negative reinforcement</span> removes something aversive and raises behavior.</li>
+        <li>Alzheimer's disease and H.M. both fail to form new memories; the <span class="k">hippocampus</span> encodes rather than stores.</li>
+      </ul>
+      <h2>Sleep deprivation <small>p. 19–27</small></h2>
+      <ul>
+        <li>Prefrontal activity <span class="k">falls</span>, so attention, working memory and decision making suffer.</li>
+        <li>Amygdala activity rises, giving emotional instability.</li>
+      </ul>
+      <h2>Amygdala disorders <small>p. 28–32</small></h2>
+      <ul>
+        <li>Urbach–Wiethe disease: loss of <span class="k">fear</span> with preserved knowledge of danger.</li>
+        <li>Klüver–Bucy syndrome: hypersexuality, <span class="k">hyperorality</span> and disinhibition, likely from herpes simplex encephalitis.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which memory stays intact in a patient with H.M.-type amnesia? <span class="src">Check</span></li>
+      <li>Think: Why can a student short of sleep talk normally yet fail to learn the lecture? <span class="src">Check</span></li>
+      <li>Think: Why does an amygdala lesion leave a patient who knows what is dangerous but feels no fear? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Procedural and emotional memory stay intact; new declarative memory fails (p. 15–18).</p>
+    <p><b>2.</b> Prefrontal activity falls, impairing attention and memory encoding (p. 20, p. 26); language and social skills are not the failing parts.</p>
+    <p><b>3.</b> The amygdala assigns emotional salience; cognitive knowledge of danger survives but the feeling is lost (p. 28–29).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Mind and memory · Summary</span><span><b>Pages 33–57</b> · p. 26</span></div>
+  <h1>Summary: PTSD, depression and schizophrenia</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>PTSD <small>p. 33–41</small></h2>
+      <ul>
+        <li>Intrusive memories, avoidance and <span class="k">hyperarousal</span> follow an extremely stressful event.</li>
+        <li>Amygdala ↑, medial prefrontal cortex ↓, hippocampal volume smaller; <span class="k">psychotherapy</span> is the main treatment.</li>
+      </ul>
+      <h2>Major depressive disorder <small>p. 42–53</small></h2>
+      <ul>
+        <li>Core features (at least 1): depressed mood or <span class="k">anhedonia</span>.</li>
+        <li>Monoamine deficiency (three monoamines) and decreased HPA negative feedback.</li>
+        <li><span class="k">SSRI</span> inhibits SERT; SNRI inhibits SERT and NET.</li>
+      </ul>
+      <h2>Schizophrenia <small>p. 54–57</small></h2>
+      <ul>
+        <li>Prefrontal reality testing fails and <span class="k">dopamine</span> dysregulation assigns salience to irrelevant stimuli.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which regions are overactive and which are underactive in emotional undermodulation in PTSD? <span class="src">Check</span></li>
+      <li>Think: Why do SNRIs raise two monoamines while SSRIs raise one? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Insula and amygdala are overactive; medial prefrontal cortex and rostral anterior cingulate cortex are underactive (p. 37).</p>
+    <p><b>2.</b> SSRIs block only SERT (5-HT), whereas SNRIs block SERT and NET, raising 5-HT and NE (p. 52).</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

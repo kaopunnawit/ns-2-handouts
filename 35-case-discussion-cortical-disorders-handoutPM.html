@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case discussion: cortical disorders · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Physiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Case discussion: cortical disorders</h1>
+  <p class="meta">Sekh Thanprasertsuk, M.D., Department of Physiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026APR17 case discussion summary (cortical disorders).pdf (60 pages, PDF page numbering used)</p>
+  <p class="meta">13 topics · 7 past-paper items from AC75–AC80 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/35-case-discussion-cortical-disorders-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m2 0h1m2 0h5m1 0h1m4 0h1m1 0h2m2 0h7m-41 1h1m5 0h1m3 0h3m1 0h1m2 0h1m3 0h1m4 0h2m6 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h4m2 0h3m1 0h2m4 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m7 0h1m4 0h1m1 0h1m1 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h9m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m2 0h6m1 0h1m1 0h3m2 0h6m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h2m6 0h2m1 0h1m1 0h2m3 0h1m3 0h1m-33 1h1m1 0h5m3 0h4m1 0h1m1 0h1m7 0h2m2 0h1m1 0h1m2 0h5m-39 1h2m1 0h3m1 0h1m1 0h4m1 0h2m3 0h3m1 0h1m4 0h5m1 0h3m1 0h3m-41 1h3m1 0h3m2 0h1m1 0h1m1 0h2m1 0h1m4 0h2m3 0h3m1 0h1m1 0h1m1 0h2m3 0h1m-39 1h2m2 0h1m1 0h2m5 0h1m1 0h1m3 0h3m1 0h1m1 0h3m1 0h5m1 0h2m2 0h1m-40 1h2m2 0h2m2 0h1m1 0h1m2 0h5m1 0h1m2 0h7m1 0h2m2 0h1m1 0h3m-40 1h1m4 0h1m1 0h1m2 0h7m1 0h1m2 0h1m3 0h2m1 0h9m1 0h1m1 0h1m-39 1h8m2 0h5m3 0h5m2 0h1m4 0h2m3 0h1m-35 1h3m3 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m2 0h2m4 0h1m1 0h2m1 0h1m-38 1h1m1 0h1m2 0h3m2 0h2m3 0h3m2 0h1m1 0h5m1 0h2m3 0h1m1 0h1m2 0h3m-39 1h1m1 0h1m2 0h3m1 0h1m2 0h1m3 0h3m2 0h3m2 0h1m1 0h3m1 0h3m2 0h2m-40 1h1m4 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h3m-38 1h1m1 0h2m2 0h1m3 0h1m3 0h2m2 0h2m5 0h1m3 0h3m1 0h1m1 0h2m1 0h2m-41 1h1m1 0h1m2 0h3m2 0h2m1 0h1m1 0h2m1 0h6m1 0h3m3 0h1m1 0h1m4 0h1m1 0h1m-41 1h1m1 0h1m6 0h2m1 0h1m1 0h1m1 0h1m2 0h2m2 0h3m2 0h1m1 0h2m1 0h8m-41 1h2m1 0h1m2 0h1m1 0h6m1 0h1m4 0h1m1 0h1m2 0h3m2 0h1m2 0h1m1 0h3m-37 1h4m4 0h1m6 0h1m4 0h1m1 0h1m3 0h2m2 0h1m2 0h1m1 0h2m1 0h1m-36 1h1m1 0h2m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h8m5 0h1m2 0h2m-38 1h1m2 0h1m1 0h3m1 0h10m2 0h1m4 0h1m1 0h2m1 0h5m2 0h1m-38 1h2m1 0h1m2 0h1m2 0h1m1 0h2m4 0h3m3 0h2m2 0h1m1 0h1m2 0h2m-37 1h3m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m4 0h3m3 0h1m3 0h3m1 0h3m1 0h2m-40 1h1m3 0h4m2 0h2m2 0h3m1 0h1m2 0h1m1 0h4m1 0h1m1 0h2m4 0h3m-40 1h1m4 0h1m3 0h2m1 0h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h11m-41 1h1m3 0h3m2 0h3m2 0h3m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h4m1 0h2m-39 1h1m1 0h4m2 0h1m1 0h1m1 0h1m6 0h4m1 0h1m1 0h1m1 0h1m2 0h5m3 0h1m-40 1h1m3 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h2m1 0h6m1 0h1m-31 1h1m2 0h3m1 0h3m1 0h5m1 0h1m2 0h3m1 0h1m3 0h1m2 0h2m-41 1h7m2 0h2m1 0h1m1 0h4m2 0h2m4 0h3m2 0h2m1 0h1m1 0h4m-40 1h1m5 0h1m1 0h1m1 0h1m1 0h4m1 0h3m1 0h2m1 0h1m3 0h1m2 0h2m3 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m4 0h1m2 0h1m4 0h2m1 0h8m-40 1h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h9m3 0h4m1 0h1m1 0h1m2 0h3m-41 1h1m1 0h3m1 0h1m1 0h6m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h5m-37 1h1m5 0h1m4 0h1m1 0h1m5 0h1m1 0h4m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h1m3 0h1m1 0h1m2 0h2m3 0h1m2 0h2m1 0h2m5 0h2m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Patient 1: history and examination</td><td>3–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Problem list and anatomical localization</td><td>7–10</td><td>3</td></tr>
+    <tr><td>3</td><td>Etiology of the lesion</td><td>12–14</td><td>4</td></tr>
+    <tr><td>4</td><td>Provisional diagnosis and brain imaging</td><td>16–19</td><td>5</td></tr>
+    <tr><td>5</td><td>Diagnosis, discordant findings and stroke types</td><td>20–24</td><td>6</td></tr>
+    <tr><td>6</td><td>Time is brain: rescue treatment</td><td>25–28</td><td>7</td></tr>
+    <tr><td>7</td><td>Patient 1 (part 2): the seizure</td><td>30–33</td><td>8</td></tr>
+    <tr><td>8</td><td>Seizure: terms, classification and phases</td><td>34–37</td><td>9</td></tr>
+    <tr><td>9</td><td>Patient 3: memory loss and its localization</td><td>39–42</td><td>10</td></tr>
+    <tr><td>10</td><td>Etiology and probable Alzheimer disease</td><td>43–46</td><td>11</td></tr>
+    <tr><td>11</td><td>Amyloid and tau pathology</td><td>47–50</td><td>12</td></tr>
+    <tr><td>12</td><td>Natural history and biomarkers of AD</td><td>51–54</td><td>13</td></tr>
+    <tr><td>13</td><td>Why prove AD, and how it is treated</td><td>55–58</td><td>14</td></tr>
+    <tr><td></td><td>Summary: approach, stroke and seizure</td><td>3–37</td><td>15</td></tr>
+    <tr><td></td><td>Summary: Alzheimer's disease</td><td>39–58</td><td>16</td></tr>
+    
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 1 of 13</span><span><b>Pages 3–5</b> · p. 2</span></div>
+  <h1>Patient 1: history and examination</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Presentation <small>p3</small></h2><ul><li>64-year-old Thai housewife with weakness of the right arm and leg for 1 hour before arrival</li><li>Found on the floor with both eyes <span class="k">deviated to the left</span></li><li>Answered only with sounds; saliva drooled from the right corner of the mouth</li><li>Past illness: ischemic heart disease, type 2 diabetes, hypertension, dyslipidemia</li></ul><h2>Examination <small>p4–5</small></h2><ul><li>Heart rate 110/min, <span class="k">totally irregular</span>; BP <span class="k">190/100</span> mmHg</li><li>Speech: impaired fluency, comprehension and repetition</li><li>Cranial nerves:<ul><li>Suspected right homonymous hemianopia by visual threat</li><li>Fixed deviation of both eyes to the left</li><li>Right facial weakness, <span class="k">UMN type</span></li></ul></li><li>Right arm and leg flaccid; power right 0, 0, 2, 3 (proximal and distal arm, proximal and distal leg), left 5 throughout</li><li>Right reflexes all 0; left 2+ except brachioradialis 1+ and ankle 0</li><li>Ankle clonus negative; proprioception and cerebellar signs not evaluable</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which three aspects of speech were impaired in Patient 1? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Fluency, comprehension and repetition (p4).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 2 of 13</span><span><b>Pages 7–10</b> · p. 3</span></div>
+  <h1>Problem list and anatomical localization</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Step 1: problem list <small>p7, p9</small></h2><ul><li>Sudden onset of neurological deficits:<ul><li>Speech abnormality: <span class="k">global aphasia</span></li><li>Right hemiparesis, arm weaker than leg</li><li>Eyes deviation to left</li><li>Right homonymous hemianopia</li></ul></li><li>Irregular heart rate → suspected <span class="k">A.Fib</span></li><li>Very high BP</li><li>Underlying IHD, T2DM, HT, DLP</li></ul><h2>Step 2: anatomical localization <small>p9–10</small></h2><ul><li>Lesion in the <span class="k">left hemisphere</span>, involving the cerebral cortex</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>An alert female patient presented with a sudden onset of right hemiparesis and a fixed eye deviation to the left. Further investigation revealed global aphasia and right homonymous hemianopia. Her doctor suspected an ischemic stroke in the cortico-subcortical area of the left hemisphere. Which signs best support the idea that the lesion involves the cortical area? <span class="src">AC77</span>
+        <div class="opts"><span>A. Right hemiparesis</span><span>B. Fixed eye deviation to the left</span><span>C. Global aphasia</span><span>D. Right homonymous hemianopia</span><span>E. None of them</span></div></li>
+      <li>The patient collapsed in the bathroom. Which of the following symptoms should be paid attention first for localizing the lesion in the brain cortex? <span class="src">AC77</span>
+        <div class="opts"><span>A. Both eyes were drooping to the left</span><span>B. Salivation was observed in the right corner of the mouth</span><span>C. The right arm had dropped down to the side</span><span>D. Incomprehensible and unable to listen to commands</span><span>E. Irregular HR and Very high BP</span></div></li>
+      <li>A 56-year-old female with a history of atrial fibrillation presents with right hemiparesis and global aphasia. What would be the sign associated with her condition? <span class="src">AC80</span>
+        <div class="opts"><span>A. Eyeballs deviation to the right</span><span>B. Eyeballs deviation to the left</span><span>C. Internuclear Ophthalmoplegia</span><span>D. Upwards gaze of eyeballs</span><span>E. Downward gaze of eyeballs</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Aphasia is the cortical sign of a left hemisphere cortex lesion; weakness, gaze deviation and hemianopia can also be subcortical (not in the handout).</p>
+    <p><b>2. A</b> Key says A. Fixed leftward gaze is a listed deficit that points to the left hemisphere; the other options localize less specifically.</p>
+    <p><b>3. B</b> Left hemisphere stroke with global aphasia, as in Patient 1, gives eyes deviation to the left, not right, up or down.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 3 of 13</span><span><b>Pages 12–14</b> · p. 4</span></div>
+  <h1>Etiology of the lesion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Potential etiologies <small>p12</small></h2><ul><li><span class="k">Traumatic</span>, <span class="k">vascular</span>, infectious, inflammatory, demyelinating, neoplastic, degenerative, congenital, metabolic, toxic / drug, psychogenic, idiopathic</li></ul><h2>Reasoning in clinical practice <small>p13–14</small></h2><ul><li>Likely <span class="k">vascular</span> or <span class="k">traumatic</span> cause, due to the sudden onset</li><li>The next question is ischemic stroke versus hemorrhagic stroke</li><li>Risk factors of embolism and atherosclerosis:<ul><li><span class="k">A.fib</span> for embolism</li><li>IHD, DM, HT for atherosclerosis</li></ul></li><li>Risk factor of hemorrhagic stroke: HT</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which one risk factor of Patient 1 is listed for both atherosclerosis and hemorrhagic stroke? <span class="src">Check</span></li>
+      <li>Which risk factor of Patient 1 points to embolism? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Hypertension (HT).</p>
+    <p><b>2.</b> A.fib, the irregular heart rate.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 4 of 13</span><span><b>Pages 16–19</b> · p. 5</span></div>
+  <h1>Provisional diagnosis and brain imaging</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Step 4: initial investigation <small>p16–18</small></h2><ul><li>Axial brain imaging slices, labelled Rt and Lt</li><li>Lesion localized to the <span class="k">cortico-subcortical</span> area of the left hemisphere</li><li>The lesion outline sits over the left hemisphere</li></ul><h2>Arterial territories <small>p19</small></h2><ul><li>Four arteries, each with its own territory:<ul><li>Anterior cerebral artery (ACA)</li><li>Middle cerebral artery (<span class="k">MCA</span>)</li><li>Posterior cerebral artery (PCA)</li><li>Anterior choroidal artery (AChA)</li></ul></li><li>The MCA territory covers the broad lateral hemisphere</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the four arteries whose territories are mapped on the brain sections. <span class="src">Check</span></li>
+      <li>To which area of the left hemisphere was the lesion localized? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ACA, MCA, PCA and the anterior choroidal artery (AChA).</p>
+    <p><b>2.</b> The cortico-subcortical area.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 5 of 13</span><span><b>Pages 20–24</b> · p. 6</span></div>
+  <h1>Diagnosis, discordant findings and stroke types</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Step 5: make a diagnosis <small>p20</small></h2><ul><li>Ischemic stroke, <span class="k">Lt. MCA</span></li></ul><h2>Step 6: verify discordant information <small>p22</small></h2><ul><li>Very high BP?</li><li><span class="k">Right-sided</span> absence of DTR?</li><li>Absence of DTR of the <span class="k">left ankle</span>?</li></ul><h2>Stroke types <small>p23–24</small></h2><ul><li>Stroke is acute cerebrovascular disease</li><li>Two types: ischemic and hemorrhagic</li><li>Ischemic subtypes:<ul><li><span class="k">Cardioembolic</span></li><li>Atherosclerotic</li><li><span class="k">Lacunar stroke</span></li><li>Others</li></ul></li><li>Hemorrhagic type: intracerebral hemorrhage (ICH)</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which three subtypes of ischemic stroke does the lecture name besides others? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S4E5 “Fault” (stroke): Shaun demands a full report once Asher and Olivia finish taking symptoms, and recognizes that patient Toni is having a stroke without feeling it.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Cardioembolic, atherosclerotic and lacunar stroke.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 6 of 13</span><span><b>Pages 25–28</b> · p. 7</span></div>
+  <h1>Time is brain: rescue treatment</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Time is brain <small>p25</small></h2><ul><li>1 minute = death of <span class="k">1.9 million</span> neurons</li></ul><h2>Rescue for early arrivals <small>p26</small></h2><ul><li>Thrombolytic drug within <span class="k">4.5</span> hours from the onset</li><li><span class="k">Mechanical thrombectomy</span> within <span class="k">6–24</span> hours from the onset</li></ul><h2>Late presentation <small>p27</small></h2><ul><li>Large area of infarction: <span class="k">no possible rescue treatment</span></li></ul><h2>Stroke subtypes, expanded <small>p28</small></h2><ul><li>Ischemic: cardioembolic, atherosclerotic, lacunar, others</li><li>Hemorrhagic (intracerebral hemorrhage, ICH): <span class="k">hypertensive</span> or others</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Within how many hours from onset is a thrombolytic drug given? <span class="src">Check</span></li>
+      <li>Which rescue treatment is given 6–24 hours from onset? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Within 4.5 hours.</p>
+    <p><b>2.</b> Mechanical thrombectomy.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 7 of 13</span><span><b>Pages 30–33</b> · p. 8</span></div>
+  <h1>Patient 1 (part 2): the seizure</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Recovery before discharge <small>p30</small></h2><ul><li>7 days in hospital, then home</li><li>Speech: occasional wrong words, mostly understandable</li><li>Right arm and hand power 4, right leg power 5</li><li>Right reflexes slightly brisker than left; ankle jerk absent on both sides</li></ul><h2>Seizure 3 months later <small>p30, p33</small></h2><ul><li>Right hand tonic suddenly, eyes deviated to the right, consciousness lost</li><li>Then <span class="k">tonic-clonic</span> movements of the whole body for 1 minute</li><li>About 5 minutes later could not communicate and right limbs did not move</li><li>About 10 minutes later speech and right limb power back to baseline</li></ul><h2>Problem list <small>p31–33</small></h2><ul><li>Transient loss of consciousness with abnormal motor activity</li><li>History of <span class="k">Lt MCA stroke</span></li><li>Lesion area unchanged: cortico-subcortical, left hemisphere</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>In Patient 1's seizure, which side did the eyes deviate to? <span class="src">Check</span></li>
+      <li>What was her history that is listed with the seizure on the problem list? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> To the right.</p>
+    <p><b>2.</b> A history of left MCA stroke.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 8 of 13</span><span><b>Pages 34–37</b> · p. 9</span></div>
+  <h1>Seizure: terms, classification and phases</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Terminology <small>p34</small></h2><ul><li>Seizure (อาการชัก): a single seizure, one particular episode</li><li>Epilepsy (โรคลมชัก): the disease of <span class="k">recurrent seizures</span> with many subtypes, each with its own features</li></ul><h2>Classification <small>p35</small></h2><ul><li><span class="k">Generalized onset</span>: neurons fire together across the whole brain</li><li><span class="k">Focal onset</span>: a lesion on the cerebral cortex; firing starts at the lesioned area</li></ul><h2>Phases <small>p36</small></h2><ul><li>Pre-ictal phase (aura) → ictal phase → post-ictal phase</li><li>Post-ictal deficits, due to <span class="k">neuronal exhaustion</span>:<ul><li><span class="k">Todd's paralysis</span> (post-ictal hemiparesis)</li><li>Post-ictal aphasia</li><li>Post-ictal confusion</li><li>Post-ictal psychosis</li></ul></li></ul><h2>Absence seizure <small>p37</small></h2><ul><li>Shown as a picture of a young child</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ชายเกิดอาการชักหลังมี head injury จากอุบัติเหตุ เริ่มเกิดอาการจาก tingle(?) movement in left side of face, progress to left arm and bilateral all limbs ถามว่า primary focus จากอะไร <span class="gloss">(A man had a seizure after a head injury; it began with tingling or movement of the left face, spread to the left arm, then to all limbs. Where is the primary focus?)</span> <span class="src">AC75</span>
+        <div class="opts"><span>A. Right thalamus</span><span>B. Left parietal</span><span>C. Right frontal</span><span>D. Left hippocampus</span><span>E. Left occipital</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S5E3 “Measure of Intelligence” (seizures): the patient says she had a device put in her brain that stops her seizures but expresses that she wants the implant removed.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Key C. Focal onset starts at a cortical lesion; left face and arm point to the right frontal motor cortex (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 9 of 13</span><span><b>Pages 39–42</b> · p. 10</span></div>
+  <h1>Patient 3: memory loss and its localization</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>History <small>p39</small></h2><ul><li>80-year-old Thai woman, retired teacher</li><li>Forgetting for 2 years, first of events of the same or previous day</li><li>Slowly worsening over 2 years</li><li>Gets lost in familiar places; old memories and recognition of acquaintances normal</li></ul><h2>Problem list <small>p40, p42</small></h2><ul><li>Chronic progressive cognitive decline:<ul><li><span class="k">Episodic memory</span></li><li><span class="k">Visuospatial perception</span></li></ul></li></ul><h2>Localization <small>p40–42</small></h2><ul><li>Lesion areas:<ul><li><span class="k">Mesial temporal area</span></li><li><span class="k">Parietal area</span></li></ul></li><li>Memory flows from sensory memory to working memory by attention, then to long-term memory by encoding</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two cognitive functions were impaired in Patient 3? <span class="src">Check</span></li>
+      <li>Which two brain areas were proposed as the lesion? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Episodic memory and visuospatial perception.</p>
+    <p><b>2.</b> The mesial temporal area and the parietal area.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 10 of 13</span><span><b>Pages 43–46</b> · p. 11</span></div>
+  <h1>Etiology and probable Alzheimer disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="43"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Etiology <small>p43</small></h2><ul><li>Same twelve categories as for Patient 1</li><li><span class="k">Neoplastic</span> and <span class="k">degenerative</span> are the categories boxed for Patient 3</li></ul><h2>Provisional diagnosis <small>p44</small></h2><ul><li>Probable <span class="k">Alzheimer's disease</span> (AD)</li><li>Hippocampus of the patient is compared with a normal hippocampus</li></ul><h2>Typical patterns <small>p45–46</small></h2><ul><li>Pattern of cortical <span class="k">atrophy</span> in typical AD</li><li>Pattern of cortical <span class="k">hypometabolism</span> in typical AD</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two etiology categories were boxed for Patient 3? <span class="src">Check</span></li>
+      <li>What is the provisional diagnosis of Patient 3? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S7E13 “Don't Deceive Me (Please Don't Go)” (Alzheimer's disease): Derek starts his Alzheimer's clinical trial with Meredith as his assistant.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Neoplastic and degenerative.</p>
+    <p><b>2.</b> Probable Alzheimer's disease (AD).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 11 of 13</span><span><b>Pages 47–50</b> · p. 12</span></div>
+  <h1>Amyloid and tau pathology</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>β-amyloid deposition <small>p47–48</small></h2><ul><li>Deposition occurs in the <span class="k">extracellular</span> space</li><li>Cleavage of the membrane precursor by ⟨β-secretase⟩ and ⟨γ-secretase⟩ releases Aβ peptide, which forms oligomer aggregates</li><li>Mutations of <span class="k">APP</span> ↑ ⟨β-secretase⟩ cleavage</li><li>Mutations of <span class="k">PSEN1/PSEN2</span> ↑ ⟨γ-secretase⟩ activity</li></ul><h2>Neurofibrillary tangles <small>p49–50</small></h2><ul><li>Tangles are made of abnormal <span class="k">tau protein</span>, which is <span class="k">intracellular</span></li><li>Aβ-induced toxicity accompanies rising dendritic <span class="k">phosphorylated tau</span> above endogenous tau</li><li>Tau levels shift from high in the axon to high in the dendrites and cell body</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the pathophysiology of Alzheimer? <span class="src">AC75</span>
+        <div class="opts"><span>A. Intracellular, extracellular accumulation of tau protein</span><span>B. Intracellular accumulation of amyloid beta</span><span>C. Extracellular accumulation of amyloid beta</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Aβ deposits are extracellular; tau tangles are intracellular. A and B give the wrong location or protein. Recall note: only three options were recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 12 of 13</span><span><b>Pages 51–54</b> · p. 13</span></div>
+  <h1>Natural history and biomarkers of AD</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Natural history <small>p51</small></h2><ul><li>Stages run from no symptom to MCI to dementia</li><li>Order in which each marker turns abnormal:<ul><li><span class="k">Amyloid-beta</span> first</li><li>Abnormal tau</li><li>Brain structural change</li><li>Cognitive dysfunction</li><li><span class="k">Behaviors, ADL</span> last</li></ul></li></ul><h2>Proof of Alzheimer's disease <small>p52–53</small></h2><ul><li>Two kinds of proof: brain tissue pathology and biomarkers</li><li>PET scan with an amyloid-specific compound: <span class="k">Pittsburgh compound B (PIB)</span>, florbetaben, florbetapir, flutemetamol</li></ul><h2>Body fluid biomarkers <small>p54</small></h2><ul><li>CSF:<ul><li>Low Aβ-42 from <span class="k">decreased Aβ clearance</span></li><li>High total tau from {neurodegeneration}</li><li>High phosphorylated tau from <span class="k">tangle formation</span></li></ul></li><li>Blood: <span class="k">P-tau217</span>, P-tau181</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What biomarker is best in diagnosis of Alzheimer’s disease? <span class="src">AC75–79</span>
+        <div class="opts"><span>A. Beta-amyloid in CSF</span><span>B. Beta-amyloid in blood</span><span>C. Tau protein in CSF</span><span>D. Tau protein in blood</span><span>E. Clinical criteria</span></div></li>
+      <li>Which of the following laboratory findings supports the diagnosis of Alzheimer’s disease? <span class="src">AC79 · AC80</span>
+        <div class="opts"><span>A. Beta Amyloid positive in PET scan</span><span>B. High Beta amyloid in CSF</span><span>C. Low tau in CSF</span><span>D. Biopsy found low intracellular tau</span><span>E. Tau positive in PET scan</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Key says CSF tau (high total and phosphorylated tau). Aβ in CSF is also a marker, but it is low.</p>
+    <p><b>2. A</b> Amyloid PET supports AD. CSF Aβ-42 is low and CSF tau high, so B and C are reversed. The AC79 variant had three options.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Topic 13 of 13</span><span><b>Pages 55–58</b> · p. 14</span></div>
+  <h1>Why prove AD, and how it is treated</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="35-case-discussion-cortical-disorders-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Proof of Alzheimer's disease <small>p55</small></h2><ul><li>Biomarkers include neuroimaging (PET) and body fluids: CSF, blood, saliva?</li><li>Why proving is needed is posed as an open question</li></ul><h2>Disease modification <small>p56</small></h2><ul><li>Anti-amyloid-beta <span class="k">monoclonal antibodies</span>: lecanemab, donanemab</li><li>Dementia is an umbrella term; Alzheimer's is <span class="k">50–75%</span> of cases</li></ul><h2>Symptomatic therapy <small>p57</small></h2><ul><li>Consider ⟨AChE⟩ inhibitors to improve memory function, always weighing their cons</li><li><span class="k">Avoid anticholinergic agents</span> in dementia patients</li><li>Cholinergic projections serve cognitive integration, learning and memory</li><li>Basal forebrain system includes the <span class="k">nucleus basalis of Meynert</span></li></ul><h2>Non-pharmacological treatment <small>p58</small></h2><ul><li><span class="k">Counseling</span> of patient, family and caregivers</li><li>Physical activity, outside environment exposure, music, games and puzzles</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the two anti-amyloid-beta monoclonal antibodies on the lecture. <span class="src">Check</span></li>
+      <li>Which class of drug should be avoided in a dementia patient? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Lecanemab and donanemab.</p>
+    <p><b>2.</b> Anticholinergic agents.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Summary 1 of 2</span><span><b>Pages 3–37</b> · p. 15</span></div>
+  <h1>Summary: approach, stroke and seizure</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Six steps of the clinical approach <small>p6–22</small></h2><ul><li>Step 1: <span class="k">problem list</span></li><li>Step 2: <span class="k">anatomical localization</span> (where is the lesion?)</li><li>Step 3: <span class="k">etiology</span> (what is the cause of the lesion?)</li><li>Step 4: provisional Dx and proper initial investigation</li><li>Step 5: make a diagnosis</li><li>Step 6: verify <span class="k">discordant</span> clinical information, if any</li></ul><h2>Patient 1 and stroke <small>p7–28</small></h2><ul><li>Global aphasia, right hemiparesis, eyes deviated to the left and right homonymous hemianopia → left hemisphere cortex</li><li>Diagnosis: ischemic stroke of the Lt. MCA</li><li>Thrombolytic drug within 4.5 hours; mechanical thrombectomy within 6–24 hours</li></ul><h2>Seizure <small>p30–37</small></h2><ul><li>Seizure is one episode; epilepsy is recurrent seizures</li><li>Generalized onset fires across the whole brain; <span class="k">focal onset</span> starts at a cortical lesion</li><li>Post-ictal deficits include Todd's paralysis</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which treatment is given 6–24 hours from onset? <span class="src">Check</span></li>
+      <li>Think: Why does a focal onset seizure fit Patient 1's history of left MCA stroke? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Mechanical thrombectomy.</p>
+    <p><b>2.</b> Focal onset comes from a lesion on the cerebral cortex, and her stroke left a cortico-subcortical lesion of the left hemisphere.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Case discussion: cortical disorders · Summary 2 of 2</span><span><b>Pages 39–58</b> · p. 16</span></div>
+  <h1>Summary: Alzheimer's disease</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Patient 3 <small>p39–46</small></h2><ul><li>Chronic progressive decline in episodic memory and visuospatial perception → mesial temporal and parietal lesion</li><li>Degenerative etiology → probable Alzheimer's disease</li></ul><h2>Pathology and markers <small>p47–54</small></h2><ul><li>Aβ deposits are extracellular; tau tangles are intracellular</li><li>Amyloid-beta turns abnormal <span class="k">first</span> in the natural history</li><li>CSF: low Aβ-42, high total and phosphorylated tau; amyloid PET</li></ul><h2>Treatment <small>p55–58</small></h2><ul><li>Anti-amyloid-beta <span class="k">monoclonal antibodies</span>: lecanemab, donanemab</li><li>Symptomatic: AChE inhibitors; avoid anticholinergic agents</li><li>Non-pharmacological: counseling, exercise, music, games</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which marker turns abnormal first in the natural history of AD? <span class="src">Check</span></li>
+      <li>Think: Why does the lecture pair AChE inhibitors with avoiding anticholinergic agents? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Amyloid-beta.</p>
+    <p><b>2.</b> Cholinergic projections serve learning and memory; AChE inhibitors support memory, so anticholinergic agents work against it.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

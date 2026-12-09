@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Olfactory and gustatory systems · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Olfactory and gustatory systems</h1>
+  <p class="meta">ศาสตราจารย์แพทย์หญิงวิไล ชินธเนศ (Vilai Chentanez), ภาควิชากายวิภาคศาสตร์ คณะแพทยศาสตร์ จุฬาลงกรณมหาวิทยาลัย</p>
+  <p class="meta">Source: 2026APR08 Olfactory and gustatory systems.pdf (36 pages, PDF page numbering used)</p>
+  <p class="meta">14 topics · 33 past-paper items (20 multiple-choice, 13 spot stations) from AC67–AC81 · 2 summary pages · 2 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/25-olfactory-and-gustatory-systems-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h1m1 0h1m2 0h2m3 0h2m1 0h2m4 0h2m1 0h2m1 0h7m-41 1h1m5 0h1m2 0h3m2 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m4 0h1m2 0h2m2 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h2m4 0h3m4 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m4 0h1m1 0h1m1 0h3m1 0h3m2 0h5m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m8 0h1m2 0h2m1 0h7m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h3m1 0h1m3 0h4m1 0h2m3 0h1m3 0h1m-33 1h1m1 0h5m2 0h3m1 0h1m1 0h3m7 0h2m2 0h1m1 0h1m2 0h5m-38 1h1m3 0h1m2 0h1m1 0h3m2 0h1m3 0h3m1 0h1m4 0h9m1 0h3m-40 1h2m1 0h4m1 0h1m2 0h1m2 0h1m2 0h1m2 0h2m3 0h3m1 0h1m1 0h1m2 0h2m-37 1h1m1 0h2m1 0h1m4 0h1m2 0h1m2 0h1m3 0h3m1 0h1m1 0h3m1 0h3m3 0h2m-37 1h2m1 0h1m1 0h5m5 0h2m5 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m-40 1h3m1 0h1m4 0h1m5 0h1m2 0h1m1 0h1m3 0h4m2 0h2m2 0h3m1 0h1m1 0h1m-41 1h3m1 0h4m1 0h2m1 0h3m2 0h3m1 0h1m3 0h3m4 0h2m3 0h1m-37 1h3m4 0h3m1 0h2m5 0h4m1 0h1m1 0h3m3 0h1m1 0h2m1 0h1m2 0h1m-35 1h1m1 0h4m1 0h1m3 0h3m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-41 1h2m2 0h2m2 0h3m2 0h1m1 0h1m1 0h7m1 0h2m1 0h2m1 0h2m1 0h3m2 0h2m-39 1h3m1 0h1m3 0h1m1 0h3m2 0h1m2 0h2m3 0h4m1 0h1m1 0h2m2 0h1m1 0h1m-39 1h4m7 0h2m2 0h4m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-41 1h4m2 0h1m1 0h1m2 0h1m1 0h4m4 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-39 1h2m1 0h1m1 0h1m1 0h4m2 0h1m2 0h3m1 0h4m2 0h1m2 0h1m1 0h8m-38 1h9m2 0h1m1 0h1m5 0h1m2 0h3m2 0h1m3 0h2m2 0h1m-39 1h3m1 0h1m3 0h1m2 0h2m1 0h2m4 0h2m1 0h1m3 0h2m2 0h1m1 0h3m1 0h1m-38 1h1m3 0h1m1 0h3m5 0h1m2 0h1m1 0h2m1 0h8m8 0h1m1 0h1m-38 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h3m2 0h1m4 0h1m1 0h2m1 0h5m1 0h2m-41 1h1m1 0h1m1 0h1m1 0h3m2 0h3m1 0h1m1 0h2m1 0h3m3 0h2m2 0h1m1 0h1m2 0h2m-37 1h1m2 0h3m1 0h2m1 0h1m1 0h4m5 0h3m3 0h1m3 0h3m1 0h1m1 0h1m1 0h1m-40 1h2m3 0h3m1 0h1m3 0h5m1 0h2m1 0h1m1 0h4m1 0h1m1 0h1m5 0h4m-41 1h6m1 0h1m2 0h2m4 0h2m3 0h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h6m-41 1h1m1 0h5m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m2 0h3m1 0h4m2 0h3m1 0h2m-39 1h1m1 0h1m2 0h1m3 0h5m1 0h2m4 0h3m3 0h2m4 0h3m3 0h1m-40 1h1m2 0h4m1 0h1m1 0h1m6 0h1m4 0h5m2 0h1m2 0h5m1 0h1m-31 1h1m1 0h2m2 0h1m3 0h3m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m1 0h3m-41 1h7m2 0h1m1 0h6m1 0h1m3 0h1m4 0h1m3 0h2m1 0h1m1 0h2m1 0h1m-40 1h1m5 0h1m1 0h1m1 0h1m4 0h1m4 0h1m3 0h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h1m1 0h1m2 0h4m2 0h1m1 0h1m2 0h5m1 0h2m-40 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m4 0h3m1 0h2m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m-38 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h3m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h4m-37 1h1m5 0h1m2 0h1m1 0h2m3 0h2m1 0h6m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h4m2 0h4m1 0h1m2 0h1m2 0h2m1 0h2m5 0h2m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Two olfactory systems and the features of smell</td><td>2–3</td><td>2</td></tr>
+    <tr><td>2</td><td>Olfactory epithelium and the receptor cell</td><td>4–5</td><td>3</td></tr>
+    <tr><td>3</td><td>Olfactory bulb, tract and anterior olfactory nucleus</td><td>6–9</td><td>4</td></tr>
+    <tr><td>4</td><td>Primary olfactory area and the relay to association cortex</td><td>10–11</td><td>5</td></tr>
+    <tr><td>5</td><td>Association area on the ventral view and its linking fibres</td><td>12–13</td><td>6</td></tr>
+    <tr><td>6</td><td>Medial olfactory stria, substantia innominata and entorhinal projections</td><td>14–16</td><td>7</td></tr>
+    <tr><td>7</td><td>Septal area projections: medial forebrain bundle and stria medullaris</td><td>17–19</td><td>8</td></tr>
+    <tr><td>8</td><td>Olfactory clinical considerations</td><td>20–21</td><td>9</td></tr>
+    <tr><td>9</td><td>Taste receptor cells and taste buds</td><td>23–25</td><td>10</td></tr>
+    <tr><td>10</td><td>Tongue innervation and first-order gustatory neurons</td><td>26–28</td><td>11</td></tr>
+    <tr><td>11</td><td>Second- and third-order gustatory neurons</td><td>29–30</td><td>12</td></tr>
+    <tr><td>12</td><td>Gustatory pathway in brainstem and cortex sections</td><td>31–32</td><td>13</td></tr>
+    <tr><td>13</td><td>Gustatory cortex projections and the whole pathway</td><td>33–34</td><td>14</td></tr>
+    <tr><td>14</td><td>Clinical considerations: ageusia</td><td>35</td><td>15</td></tr>
+    <tr><td></td><td>Summary 1: the olfactory system</td><td>2–21</td><td>16</td></tr>
+    <tr><td></td><td>Summary 2: the gustatory system</td><td>23–35</td><td>17</td></tr>
+    <tr><td></td><td>Spot review</td><td>9–32</td><td>18</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 1 of 14</span><span><b>Pages 2–3</b> · p. 2</span></div>
+  <h1>Two olfactory systems and the features of smell</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Two olfactory systems <small>p2</small></h2>
+<ul><li><span class="k">Main olfactory system</span> detects volatile, airborne substances</li><li><span class="k">Accessory olfactory system</span> detects liquid stimuli: pheromones for sexual attraction and territory marking</li><li>Accessory system occurs in vertebrates other than humans</li></ul><h2>Features of the system <small>p3</small></h2>
+<ul><li>Carries the special visceral afferent (SVA) modality of smell via the olfactory nerve (CN I)</li><li>Only sensory system with <span class="k">no precortical relay</span> in the thalamus</li><li>Projects to the thalamus, hypothalamus, amygdala and hippocampal formation</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which sensory system has no precortical relay in the thalamus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> The olfactory system (p3).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 2 of 14</span><span><b>Pages 4–5</b> · p. 3</span></div>
+  <h1>Olfactory epithelium and the receptor cell</h1>
+  <div class="slides">
+    <figure class="slide" data-page="4"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Parts of the system <small>p4</small></h2>
+<ul><li>Peripheral part: olfactory epithelium and olfactory nerve</li><li>Central part: olfactory bulb, tract and area</li></ul><h2>Olfactory receptor cell <small>p5</small></h2>
+<ul><li>Chemoreceptors, 25 million on each side, found in the nasal mucosa</li><li><span class="k">Replaced throughout life</span></li><li>First-order neurons are <span class="k">bipolar neurons</span> whose central processes form CN I</li><li>Axons enter the bulb and synapse in glomeruli with <span class="k">mitral and tufted cells</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Cell ใดใน olfactory system ที่สามารถ regenerate ได้ <span class="gloss">(Which cell of the olfactory system can regenerate?)</span> <span class="src">AC67–71 · AC69</span><div class="opts"><span>A. SA cell</span><span>B. Tuff cell</span><span>C. Mitral cell</span><span>D. Olfactory epithelium</span><span>E. Pyramidal cell in olfactory cortex</span></div></li>
+<li>Which is correct regarding the olfactory pathway? <span class="src">AC80</span><div class="opts"><span>A. It projects fibers directly to the thalamus</span><span>B. Olfactory bulb can regenerate itself</span><span>C. It doesn’t have connection to limbic system</span><span>D. It doesn’t have bilateral projection through anterior commissure</span><span>E. It has one receptor in each olfactory nerve for each odor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. D</b> Receptor cells of the olfactory epithelium are replaced throughout life (p5); the other cells are not described as regenerating.</p>
+<p><b>2. B</b> Receptor cells are replaced throughout life (p5); A is false, as smell has no thalamic relay (p3). Recall note: the lecture says receptor cells, not the bulb.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 3 of 14</span><span><b>Pages 6–9</b> · p. 4</span></div>
+  <h1>Olfactory bulb, tract and anterior olfactory nucleus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Olfactory bulb <small>p6–7</small></h2>
+<ul><li>Layers: nerve fiber, glomeruli, external plexiform, mitral cell, granule cell</li><li>Lies on the <span class="k">cribriform plate</span> of the ethmoid bone and receives the olfactory nerve</li><li>Mitral and tufted cells are second-order neurons projecting via the tract and lateral stria to the primary olfactory cortex and amygdala</li></ul><h2>Olfactory tract <small>p7–8</small></h2>
+<ul><li><span class="k">Mitral cell axons</span> form it</li><li>Parts: olfactory trigone and olfactory stria (medial, lateral, intermediate)</li><li>Lateral stria projects to the primary olfactory cortex and amygdala</li></ul><h2>Anterior olfactory nucleus (AON) <small>p9</small></h2>
+<ul><li>Lies caudal to the bulb and receives collaterals of mitral cell axons</li><li>Its axons reach the AON and bulb of the opposite side through the <span class="k">anterior commissure</span></li><li>Thought to relate to smell sensitivity and disregard of some odours</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which cell gives rise to most fibers of olfactory tract? <span class="src">AC67–71 · AC70</span><div class="opts"><span>A. Mitral cell</span><span>B. Pyramidal cell</span><span>C. Granule cell</span><span>D. AON</span></div></li>
+<li>Which commissure carries AON axons to the opposite olfactory bulb? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> The olfactory tract is the axons of mitral cells (p7); the AON is a separate nucleus caudal to the bulb (p9).</p>
+<p><b>2.</b> Anterior commissure (p9).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 4 of 14</span><span><b>Pages 10–11</b> · p. 5</span></div>
+  <h1>Primary olfactory area and the relay to association cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Primary olfactory area <small>p10</small></h2>
+<ul><li>Lateral olfactory stria ends in the lateral olfactory area, which counts as the primary olfactory area</li><li>It consists of:<ul><li><span class="k">Uncus</span></li><li><span class="k">Entorhinal area</span></li><li><span class="k">Limen insulae</span> (junction of insula and frontal lobe)</li><li>Corticomedial amygdaloid nucleus</li></ul></li></ul><h2>Route to the association area <small>p11</small></h2>
+<ul><li>From the <span class="k">uncus</span> signals go to the <span class="k">medial dorsal nucleus</span> of the thalamus</li><li>Then they pass to the olfactory association area</li><li>This is the <span class="k">posterolateral</span> part of the orbitofrontal cortex</li><li>It is the site of conscious perception of smell</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of the following is not the primary olfactory area? <span class="src">AC75</span><div class="opts"><span>A. Entorhinal area</span><span>B. Uncus</span><span>C. Septal area</span><span>D. Amygdala</span><span>E. Limen insulae</span></div></li>
+<li>Which of the following primary olfactory areas projects to the dorsal medial of the thalamus? (4 choices) <span class="src">AC79</span><div class="opts"><span>A. Entorhinal area</span><span>B. Uncus</span><span>C. Limen insulae</span><span>D. Amygdala</span></div></li>
+<li>The olfactory association area is located in which part of the brain? <span class="src">AC67–74 · AC75 · AC76</span><div class="opts"><span>A. Parietal operculum</span><span>B. Septal area</span><span>C. Posterolateral orbitofrontal area</span><span>D. Limen insulae</span><span>E. Pyriform cortex</span></div></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac75-s24.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 24 · also AC71 · AC77</span></li>
+<li class="spotq">B. Tell its function? <span class="src">AC75 · Spot 24 · also AC71 · AC77</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> Primary area: uncus, entorhinal area, limen insulae, corticomedial amygdaloid nucleus (p10). Recall note: a compilation marks E; the AC75 key gives C.</p>
+<p><b>2. B</b> Signals from the uncus go to the medial dorsal nucleus of the thalamus (p11).</p>
+<p><b>3. C</b> Posterolateral orbitofrontal cortex (p11); the parietal operculum is taste. Later years offered uncus, entorhinal area, amygdala or hippocampus as distractors.</p>
+<p><b>4.</b> Uncus (p10).</p>
+<p><b>5.</b> Primary olfactory area (p10).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 5 of 14</span><span><b>Pages 12–13</b> · p. 6</span></div>
+  <h1>Association area on the ventral view and its linking fibres</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Ventral view of the pathway <small>p12</small></h2>
+<ul><li>Shows the pathway from olfactory bulb, tract and trigone through the medial and lateral striae to the primary olfactory cortex at the uncus and entorhinal area</li><li>Olfactory association area lies on the orbital surface, with the orbitofrontal cortex labelled over the orbital gyri</li></ul><h2>Linking the two areas <small>p13</small></h2>
+<ul><li>Some textbooks write that the <span class="k">uncinate fasciculus</span> connects the primary to the secondary olfactory area</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>อะไรเป็น pathway ระหว่าง 1° olfactory cortex กับ olfactory association cortex <span class="gloss">(What is the pathway between the primary olfactory cortex and the olfactory association cortex?)</span> <span class="src">AC67–71 · AC69 · AC73</span><div class="opts"><span>A. Fornix</span><span>B. Stria terminalis</span><span>C. Stria medullaris</span><span>D. Arcuate fasciculus</span><span>E. Uncinated fasciculus</span></div></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac78-s11.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC78 · Spot 11</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC78 · Spot 11</span></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac77-s37.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A (white pin) <span class="src">AC77 · Spot 37</span></li>
+<li class="spotq">B. Identify structure B (green pin) <span class="src">AC77 · Spot 37</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> Uncinate fasciculus (p13). Recall note: the AC73 recall omitted option E; its key writes “Uncinate fasciculus”.</p>
+<p><b>2.</b> Uncus (p10).</p>
+<p><b>3.</b> Posterolateral part of the orbital gyrus, the olfactory association cortex (p11–12).</p>
+<p><b>4.</b> Entorhinal area (p10).</p>
+<p><b>5.</b> Secondary olfactory (association) area (p11).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 6 of 14</span><span><b>Pages 14–16</b> · p. 7</span></div>
+  <h1>Medial olfactory stria, substantia innominata and entorhinal projections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Medial olfactory stria <small>p14</small></h2>
+<ul><li>Most fibres come from the AON, so they usually cross to the opposite side through the <span class="k">anterior commissure</span></li><li>The rest enter the anterior perforated substance</li></ul><h2>Substantia innominata <small>p15</small></h2>
+<ul><li>Lies deep to the anterior perforated substance</li><li><span class="k">Ventral pallidum</span>: dopaminergic neurons</li><li>Basal forebrain nuclei: cholinergic neurons, including the <span class="k">nucleus basalis of Meynert</span></li></ul><h2>Projection from the olfactory area <small>p16</small></h2>
+<ul><li>Entorhinal efferents go to the hippocampal formation for memory of smell and emotional and visceral response</li><li>The hippocampus relays through the <span class="k">fornix</span> to the septal area</li><li>The septal area does not receive smell; it takes part in the response to smell</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which tract carries hippocampal output to the septal area? <span class="src">Check</span></li>
+<li>Which neuron type fills the basal forebrain nuclei of the substantia innominata? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Fornix (p16).</p>
+<p><b>2.</b> Cholinergic neurons (p15).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 7 of 14</span><span><b>Pages 17–19</b> · p. 8</span></div>
+  <h1>Septal area projections: medial forebrain bundle and stria medullaris</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Medial forebrain bundle (MFB) <small>p17</small></h2>
+<ul><li>Septal area projects through the MFB:<ul><li>To the <span class="k">lateral hypothalamus</span></li><li>To the <span class="k">mesencephalic reticular formation</span></li><li>Then to autonomic nuclei in the brainstem and spinal cord</li><li>Result: visceral response, such as <span class="k">salivation</span></li></ul></li></ul><h2>Stria medullaris thalami <small>p18–19</small></h2>
+<ul><li>Septal area projects through the stria medullaris thalami:<ul><li>To the <span class="k">habenular nucleus</span></li><li>Then through the <span class="k">habenulointerpeduncular tract</span> to the interpeduncular nucleus</li><li>Then to autonomic nuclei in the brainstem and spinal cord</li><li>Result: visceral responses</li></ul></li><li>The specimen labels the habenula, stria medullaris thalami and septal area</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which bundle carries septal fibres to the lateral hypothalamus? <span class="src">Check</span></li>
+<li>Which tract links the habenular nucleus to the interpeduncular nucleus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Medial forebrain bundle (p17).</p>
+<p><b>2.</b> Habenulointerpeduncular tract (p18).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 8 of 14</span><span><b>Pages 20–21</b> · p. 9</span></div>
+  <h1>Olfactory clinical considerations</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Fracture and meningioma <small>p20–21</small></h2>
+<ul><li>Fracture of the floor of the anterior cranial fossa through the cribriform plate damages the olfactory nerve</li><li>This causes loss of smell (<span class="k">anosmia</span>)</li><li>It also risks <span class="k">CSF rhinorrhea</span> and infection</li><li>Meningioma at the anterior fossa floor can press on the olfactory bulb or tract and cause anosmia</li><li>Test <span class="k">each nostril</span> separately, because the loss is one-sided</li></ul><h2>Cortical lesions <small>p21</small></h2>
+<ul><li>Destruction of the orbitofrontal cortex (olfactory association cortex) loses the ability to discriminate odours</li><li>Irritation of the uncus (primary olfactory area) causes <span class="k">olfactory hallucination</span></li><li>In temporal lobe epilepsy it is often the aura before the seizure, called the <span class="k">uncinate fit</span></li><li>The patient seems to smell a disliked food, with tongue and lip movements and other temporal lobe signs</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>epileptic discharge พบไร? <span class="gloss">(What is found with an epileptic discharge?)</span> <span class="src">AC74</span><div class="opts"><span>A. anosmia</span><span>B. phantosmia</span><span>C. parageusia</span><span>D. hypogeusia</span></div></li>
+<li>Which nerve does a fracture through the cribriform plate damage, and what is lost? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> Olfactory hallucination is the aura of temporal lobe epilepsy, the uncinate fit (p21). Phantosmia is the term for it (term not in the handout).</p>
+<p><b>2.</b> Olfactory nerve; smell (anosmia) (p20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 9 of 14</span><span><b>Pages 23–25</b> · p. 10</span></div>
+  <h1>Taste receptor cells and taste buds</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Gustation <small>p23</small></h2>
+<ul><li>Carries the SVA modality of taste</li><li>Gustation, like smell, is a chemical sense</li></ul><h2>Taste receptor cells <small>p24</small></h2>
+<ul><li>Chemoreceptors activated by sweet, salty, bitter and sour, and by umami (monosodium glutamate)</li><li><span class="k">Modified epithelial cells</span>, not neurons, with a life span of about 2 weeks</li><li>Continuously regenerate from <span class="k">basal stem cells</span></li></ul><h2>Taste buds <small>p25</small></h2>
+<ul><li>Taste buds sit in the foliate, fungiform and vallate papillae of the tongue</li><li>Each bud opens at a taste pore with microvilli</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Are taste receptor cells neurons, and how long do they live? <span class="src">Check</span></li>
+<li>Name the five tastes that activate taste receptor cells. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> No, they are modified epithelial cells living about 2 weeks (p24).</p>
+<p><b>2.</b> Sweet, salty, bitter, sour and umami (p24).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 10 of 14</span><span><b>Pages 26–28</b> · p. 11</span></div>
+  <h1>Tongue innervation and first-order gustatory neurons</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Innervation of the tongue (taste) <small>p26</small></h2>
+<ul><li>Anterior 2/3 of the tongue: <span class="k">facial nerve</span> (CN VII)</li><li>Posterior 1/3: <span class="k">glossopharyngeal nerve</span> (CN IX)</li><li>Root of tongue and epiglottic region: <span class="k">vagus nerve</span> (CN X)</li></ul><h2>First-order neurons <small>p28</small></h2>
+<ul><li>Pseudounipolar cells located in:<ul><li><span class="k">Geniculate ganglion</span> of CN VII</li><li><span class="k">Petrosal ganglion</span> of CN IX</li><li><span class="k">Nodose ganglion</span> of CN X</li></ul></li><li>They project centrally, through the solitary tract, to the solitary nucleus</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>ganglion ใดรับรสจาก root of tongue และ epiglottic region? <span class="gloss">(Which ganglion receives taste from the root of the tongue and epiglottic region?)</span> <span class="src">AC67–74</span><div class="opts"><span>A. Nodose ganglion</span><span>B. Petrosal ganglion</span><span>C. Geniculate ganglion</span><span>D. Trigeminal ganglion</span></div></li>
+<li>Which of the following is the first order neuron of gustatory pathway? <span class="src">AC71 · AC72</span><div class="opts"><span>A. Facial nucleus</span><span>B. Solitary nucleus</span><span>C. Taste receptor cell</span><span>D. Pseudounipolar neuron in semilunar ganglion</span><span>E. Pseudounipolar neuron in geniculate ganglion</span></div></li>
+<li>Which nerve innervates the anterior 2/3 of the tongue? <span class="src">AC77 · AC78 · AC79</span><div class="opts"><span>A. Trigeminal nerve</span><span>B. Vagus nerve</span><span>C. Facial nerve</span><span>D. Hypoglossal nerve</span><span>E. Glossopharyngeal nerve</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> Root of tongue and epiglottis are vagus (CN X) territory, whose ganglion is the nodose ganglion (p26, p28).</p>
+<p><b>2. E</b> First-order neurons are pseudounipolar cells of the geniculate, petrosal and nodose ganglia (p28); the solitary nucleus is second order. AC71 recalled one option only.</p>
+<p><b>3. C</b> Facial nerve (CN VII) (p26). AC77 and AC78 offered chorda tympani, its taste branch, as the keyed option.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 11 of 14</span><span><b>Pages 29–30</b> · p. 12</span></div>
+  <h1>Second- and third-order gustatory neurons</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Second-order neurons <small>p29</small></h2>
+<ul><li>Located in the <span class="k">solitary nucleus</span></li><li>Fibres cross to the opposite side in the secondary gustatory tract, near the medial lemniscus and central tegmental tract</li><li>The tract ends in the ventral posteromedial nucleus of the thalamus</li><li>Collaterals on the way reach the <span class="k">parabrachial nucleus</span> of the pons, which goes on to the hypothalamus and amygdala</li></ul><h2>Third-order neurons <small>p30</small></h2>
+<ul><li><span class="k">VPM</span> projects to the primary gustatory cortex of the <span class="k">parietal operculum</span> (area 43) and the parainsular cortex</li><li>These project to the secondary gustatory cortex in the insula, where <span class="k">taste discrimination</span> occurs</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Secondary gustatory tract เข้าสู่ thalamus ส่วนใด <span class="gloss">(Which part of the thalamus does the secondary gustatory tract enter?)</span> <span class="src">AC67–74 · AC72</span><div class="opts"><span>A. Medial thalamic nuclei</span><span>B. Lateral thalamic nuclei</span><span>C. Anterior thalamic nuclei</span><span>D. VPM</span><span>E. VPL</span></div></li>
+<li>Where is the third order neuron of gustatory system? <span class="src">AC67–71 · AC70 · AC74</span><div class="opts"><span>A. Solitary nucleus</span><span>B. Nucleus ambiguous</span><span>C. Hypoglossal nucleus</span><span>D. Vagal motor nucleus</span><span>E. Ventral posteromedial nucleus</span></div></li>
+<li>Which of the following is the secondary gustatory nucleus? <span class="src">AC77 · AC78 · AC81</span><div class="opts"><span>A. Spinal trigeminal nucleus</span><span>B. Solitary nucleus</span><span>C. Superior olivary nucleus</span><span>D. Ventral posteromedial nucleus</span><span>E. Ventral posterolateral nucleus</span></div></li>
+<li>Which part of the brain is responsible for interpreting perception of taste? <span class="src">AC71 · AC75 · AC80 · AC81</span><div class="opts"><span>A. Basal forebrain</span><span>B. Thalamus</span><span>C. Amygdala</span><span>D. Hypothalamus</span><span>E. Insula</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. D</b> The secondary gustatory tract runs to the ventral posteromedial nucleus (VPM) (p29). The AC72 wording asked what receives the tract; same answer.</p>
+<p><b>2. E</b> Third-order neurons are in VPM (p30); the solitary nucleus holds the second-order neurons (p29).</p>
+<p><b>3. B</b> Second-order gustatory neurons are in the solitary nucleus (p29); VPM is third order (p30).</p>
+<p><b>4. E</b> Taste discrimination occurs in the secondary gustatory cortex in the insula (p30). Other years offered entorhinal cortex or angular gyrus instead.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 12 of 14</span><span><b>Pages 31–32</b> · p. 13</span></div>
+  <h1>Gustatory pathway in brainstem and cortex sections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Medulla and pons <small>p31</small></h2>
+<ul><li>Caudal and rostral medulla: <span class="k">solitary tract and nucleus</span></li><li>Pontomedullary junction: central tegmental tract and secondary gustatory tract, beside the medial lemniscus</li><li>Caudal pons and mid pons: central tegmental tract and secondary gustatory tract</li></ul><h2>Rostral pons to cortex <small>p32</small></h2>
+<ul><li>Rostral pons: the same tracts, with the parabrachial nucleus</li><li>Midbrain at the inferior colliculus: central tegmental tract and secondary gustatory tract</li><li>Thalamus: <span class="k">VPM</span></li><li>Cortex: parainsular cortex and insular cortex, seen in coronal section, and the insular lobe on the lateral surface</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>At which brainstem levels are the solitary tract and nucleus seen? <span class="src">Check</span></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac80-s13.jpg" alt="Spot"><b>Spot</b></span>25. Identify structure A <span class="src">AC80 · Spot 13 · also AC69 · AC70 · AC77 · AC78</span><div class="opts"><span>a. Insula lobe</span><span>b. Parainsular</span><span>c. Limen insulae</span><span>d. Inferior parietal lobule</span><span>e. Superior temporal gyrus</span></div></li>
+<li class="spotq">26. What sends efferent fiber to structure A <span class="src">AC80 · Spot 13 · also AC69 · AC70 · AC77 · AC78</span><div class="opts"><span>a. VPM</span><span>b. VPL</span><span>c. Solitary nucleus</span><span>d. Parabrachium nucleus</span><span>e. Central tegmental area</span></div></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac80-s12.jpg" alt="Spot"><b>Spot</b></span>23. Which of the following is secondary gustatory tract? <span class="src">AC80 · Spot 12 · also AC78</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+<li class="spotq">24. Which of the following projects fiber to secondary gustatory tract? <span class="src">AC80 · Spot 12 · also AC78</span><div class="opts"><span>a. VPM</span><span>b. VPL</span><span>c. Solitary nucleus</span><span>d. Parabranchium n.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Caudal and rostral medulla (p31).</p>
+<p><b>2. b</b> Parainsular (cortex) (p30, p32).</p>
+<p><b>3. a</b> VPM (p30).</p>
+<p><b>4. c</b> C, the central tegmental tract with the secondary gustatory tract (p31–32).</p>
+<p><b>5. c</b> Solitary nucleus (p29).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 13 of 14</span><span><b>Pages 33–34</b> · p. 14</span></div>
+  <h1>Gustatory cortex projections and the whole pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Projections of the gustatory cortex <small>p33</small></h2>
+<ul><li>Through the <span class="k">entorhinal cortex</span> (area 28) to the hippocampal formation</li><li>To the lateral posterior orbital gyri, where they overlap with the olfactory system and are associated with flavor</li><li>To the <span class="k">amygdala</span>, eliciting appetite and other behavioral responses to taste</li></ul><h2>Pathway from tongue to cortex <small>p34</small></h2>
+<ul><li>Taste buds of the anterior two-thirds (CN VII, geniculate ganglion), posterior one-third (CN IX, petrosal ganglion) and epiglottis with palate (CN X, nodose ganglion) feed the solitary tract</li><li>Solitary nucleus in the medulla → central tegmental tract → VPM of the thalamus</li><li>VPM → posterior limb of the <span class="k">internal capsule</span> → parietal operculum and parainsular cortex</li><li>Parabrachial nucleus in the pons sends fibres to the hypothalamus and <span class="k">amygdala</span></li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>What projects gustatory sensation to hippocampal formation? <span class="src">AC71</span><div class="opts"><span>A. VPM</span><span>B. Entorhinal area</span><span>C. Solitary nucleus</span><span>D. Parainsular cortex</span><span>E. Parabrachial nucleus</span></div></li>
+<li>Which is not part of the gustatory pathway? <span class="src">AC79</span><div class="opts"><span>A. Solitary tract</span><span>B. Entorhinal area</span><span>C. Central tegmental tract</span><span>D. Insular cortex</span><span>E. Ventral posteromedial nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> The gustatory cortex projects through the entorhinal cortex to the hippocampal formation (p33).</p>
+<p><b>2. B</b> The others relay taste upward (p34); the entorhinal cortex lies beyond the gustatory cortex, passing its output to the hippocampal formation (p33). Recall note: the lecture does not call it part of the ascending pathway.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Topic 14 of 14</span><span><b>Pages 35</b> · p. 15</span></div>
+  <h1>Clinical considerations: ageusia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Ageusia <small>p35</small></h2>
+<ul><li>Ageusia (gustatory anesthesia) is the lack of the sense of taste</li><li>Most commonly caused by <span class="k">heavy smoking</span></li><li>Most frequently associated with peripheral lesions of CN VII (<span class="k">Bell’s palsy</span>), disease of the middle ear (chorda tympani) and CN IX</li><li>Damage of the VPM or gustatory cortex causes loss of taste on the <span class="k">contralateral</span> side of the tongue</li></ul>
+      <div class="aid">
+<p>x.) Central lesions (VPM or cortex) give taste loss on the opposite side, whereas a peripheral CN VII lesion affects the same side as the lesion.</p>
+<p>[USMLE] Peripheral facial palsy classically gives ipsilateral facial weakness with loss of taste over the anterior two-thirds of the tongue.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of the following peripheral nerve condition is most frequently associated with ageusia? <span class="src">AC79</span><div class="opts"><span>A. Bell's palsy</span><span>B. Disease of inner ear</span><span>C. Trigeminal neuralgia</span><span>D. Injury of extra parotid section of facial nerve</span><span>E. Acoustic neurilemoma</span></div></li>
+<li>In patients presented with Bell’s palsy, taste in which area of the tongue is most affected? <span class="src">AC80</span><div class="opts"><span>A. posterior ⅓ of tongue</span><span>B. anterior ⅔ of tongue</span><span>C. lateral margin of tongue</span><span>D. epiglottic region of tongue</span><span>E. pharynx region of tongue</span></div></li>
+<li>A 60-year-old woman has right facial palsy. Which part of the tongue that is likely to lack sensation? <span class="src">AC67–71</span><div class="opts"><span>A. The whole tongue</span><span>B. Left anterior 2/3</span><span>C. Left posterior 1/3</span><span>D. Right anterior 2/3</span><span>E. Right posterior 1/3</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> Ageusia is most frequently associated with peripheral CN VII lesions such as Bell’s palsy (p35).</p>
+<p><b>2. B</b> CN VII carries taste from the anterior 2/3 of the tongue (p26, p35).</p>
+<p><b>3. D</b> A peripheral CN VII lesion affects taste of the anterior 2/3 on the same side (p26, p35). Recall note: the stem says sensation; the lecture teaches taste.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Summary</span><span><b>Pages 2–21</b> · p. 16</span></div>
+  <h1>Summary 1: the olfactory system</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Pathway <small>p5–18</small></h2>
+<ul><li>Bipolar receptor cells (CN I) synapse in glomeruli with <span class="k">mitral and tufted cells</span></li><li>Their axons form the olfactory tract and the lateral stria, ending in the primary olfactory area (uncus, entorhinal area, limen insulae, corticomedial amygdaloid nucleus)</li><li>Uncus → medial dorsal nucleus of the thalamus → <span class="k">posterolateral orbitofrontal cortex</span>, the site of conscious perception</li><li>Entorhinal area → hippocampal formation → <span class="k">fornix</span> → septal area</li><li>Septal area → MFB or stria medullaris thalami → visceral responses</li></ul><h2>Special features <small>p3, p14</small></h2>
+<ul><li>Only sensory system with <span class="k">no thalamic relay</span> before the cortex</li><li>Medial stria fibres mostly come from the AON and cross in the anterior commissure</li></ul><h2>Clinical <small>p20–21</small></h2>
+<ul><li>Fracture through the cribriform plate: anosmia, CSF rhinorrhea, infection</li><li>Irritation of the uncus: <span class="k">uncinate fit</span> aura in temporal lobe epilepsy</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: Which structure lies between the primary olfactory area and the association cortex in the thalamic route? <span class="src">Check</span></li>
+<li>Think: Why can a fracture of the anterior cranial fossa floor cause anosmia, CSF rhinorrhea and infection? <span class="src">Check</span></li>
+<li>Think: A man smells a disliked food with lip movements before a seizure. Which area is irritated? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Medial dorsal nucleus of the thalamus (p11).</p>
+<p><b>2.</b> It breaks the cribriform plate, damaging olfactory nerve fibres and opening the cranial cavity to the nose (p20).</p>
+<p><b>3.</b> The uncus, giving an uncinate fit (p21).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Olfactory and gustatory systems · Summary</span><span><b>Pages 23–35</b> · p. 17</span></div>
+  <h1>Summary 2: the gustatory system</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Pathway <small>p26–34</small></h2>
+<ul><li>Taste: CN VII anterior 2/3, CN IX posterior 1/3, CN X root of tongue and epiglottic region</li><li>First-order neurons in the geniculate, petrosal and nodose ganglia reach the solitary nucleus through the solitary tract</li><li>Solitary nucleus → <span class="k">secondary gustatory tract</span> (crossed) → VPM → parietal operculum and parainsular cortex → insula</li><li>Parabrachial nucleus → hypothalamus and amygdala</li></ul><h2>Receptor cells <small>p24</small></h2>
+<ul><li><span class="k">Modified epithelial cells</span> that regenerate from basal stem cells</li></ul><h2>Clinical <small>p35</small></h2>
+<ul><li>Ageusia: CN VII lesion (<span class="k">Bell’s palsy</span>), middle ear disease, CN IX</li><li>VPM or cortex lesion: contralateral loss of taste</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: Which ganglion holds first-order taste neurons of CN IX? <span class="src">Check</span></li>
+<li>Think: A patient with right Bell’s palsy loses taste. Which part of the tongue and on which side? <span class="src">Check</span></li>
+<li>Think: A thalamic lesion in VPM affects taste on which side? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Petrosal ganglion (p28).</p>
+<p><b>2.</b> The anterior 2/3 on the right, since CN VII carries it (p26, p35).</p>
+<p><b>3.</b> The contralateral side of the tongue (p35).</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Olfactory and gustatory systems · Spot review</span><span><b>Pages 9–32</b> · p. 18</span></div>
+  <h1>Spot review 1 of 2</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Asked in more than one year <small>p9–32</small></h2>
+<ul><li>Solitary tract: AC75, AC76, AC77. Revise p. 28, p. 31.</li><li>Parainsular (primary gustatory) cortex and its VPM input: AC69, AC70, AC77, AC78, AC80. Revise p. 30, p. 32.</li><li>Solitary nucleus and secondary gustatory tract: AC78, AC80. Revise p. 29, p. 31–32.</li><li>Uncus and the primary olfactory area: AC71, AC75, AC76, AC77, AC78, AC80, AC81. Revise p. 10–11.</li><li>Entorhinal area: AC76, AC77. Revise p. 10, p. 16.</li><li>Olfactory association area: AC77, AC78, AC80. Revise p. 11–12.</li><li>Substantia innominata: AC75, AC76, AC78. Revise p. 15.</li><li>Anterior commissure: AC75, AC78. Revise p. 9, p. 14.</li></ul><h2>Stations that did not fit on their topic page <small>p10–32</small></h2>
+
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac76-s09.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 9 · also AC75</span></li>
+<li class="spotq">B. Name all cranial nerves that are found in structure A <span class="src">AC76 · Spot 9 · also AC75</span></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac75-s25.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 25 · also AC78</span></li>
+<li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot 25 · also AC78</span></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac76-s23.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 23</span></li>
+<li class="spotq">B. Tell type of neuron found in structure A <span class="src">AC76 · Spot 23</span></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac77-s36.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 36</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC77 · Spot 36</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Solitary tract. Revise p. 28.</p>
+<p><b>2.</b> CN VII, IX and X. Revise p. 28. Recall note: AC75 asked where it terminates, but its key lists these nerves; the tract ends in the solitary nucleus.</p>
+<p><b>3.</b> Substantia innominata. Revise p. 15.</p>
+<p><b>4.</b> Anterior commissure. Revise p. 9, p. 14.</p>
+<p><b>5.</b> Substantia innominata. Revise p. 15.</p>
+<p><b>6.</b> Cholinergic neurons, as in the nucleus basalis of Meynert. Revise p. 15.</p>
+<p><b>7.</b> Solitary tract. Revise p. 28, p. 31.</p>
+<p><b>8.</b> Central tegmental tract (with the secondary gustatory tract). Revise p. 29, p. 31–32.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Olfactory and gustatory systems · Spot review</span><span><b>Pages 9–32</b> · p. 19</span></div>
+  <h1>Spot review 2 of 2</h1>
+  <div class="body">
+    <div class="concept">
+
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac75-s22.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 22</span></li>
+<li class="spotq">B. tell its function? <span class="src">AC75 · Spot 22</span></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac76-s42.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 42</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 42</span></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac80-s14.jpg" alt="Spot"><b>Spot</b></span>27. Which of the following is primary olfactory area? <span class="src">AC80 · Spot 14</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+<li class="spotq">28. Which of the following is olfactory association area? <span class="src">AC80 · Spot 14</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+<li class="spotq first"><span class="spot"><img src="25-olfactory-and-gustatory-systems-handoutPM-slides/spot-ac81-s09.jpg" alt="Spot"><b>Spot</b></span>17. Which structure is primary olfactory area <span class="src">AC81 · Spot 9</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Parietal operculum. Revise p. 30.</p>
+<p><b>2.</b> Primary gustatory cortex. Revise p. 30.</p>
+<p><b>3.</b> Entorhinal area. Revise p. 10, p. 16.</p>
+<p><b>4.</b> Uncus. Revise p. 10.</p>
+<p><b>5. a</b> A, the primary olfactory area (uncus or entorhinal area). Revise p. 10.</p>
+<p><b>6. b</b> B, the posterolateral orbitofrontal cortex. Revise p. 11.</p>
+<p><b>7. a</b> A, a primary olfactory area structure. Revise p. 10.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

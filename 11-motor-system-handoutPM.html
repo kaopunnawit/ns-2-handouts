@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anatomy of motor system · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Anatomy of motor system</h1>
+  <p class="meta">Sithiporn Agthong, Department of Anatomy</p>
+  <p class="meta">Source: 2026MAR26 Motor system-slide.pdf (68 pages, PDF page numbering used)</p>
+  <p class="meta">20 topics · 59 past-paper items from AC67–AC81 · 2 summary pages · 2 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/11-motor-system-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m1 0h1m1 0h1m1 0h6m1 0h1m1 0h1m1 0h2m3 0h7m-37 1h1m5 0h1m1 0h1m3 0h4m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m1 0h1m3 0h5m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m6 0h1m1 0h4m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m4 0h1m3 0h1m4 0h2m1 0h2m-29 1h1m2 0h6m1 0h7m1 0h1m2 0h1m1 0h1m4 0h2m2 0h1m1 0h3m-37 1h2m2 0h2m1 0h2m3 0h1m4 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h2m1 0h2m-35 1h1m4 0h1m1 0h1m1 0h4m3 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m-30 1h1m4 0h4m1 0h1m4 0h2m2 0h1m4 0h2m1 0h3m-37 1h1m3 0h4m1 0h1m1 0h1m2 0h1m4 0h2m1 0h3m2 0h2m1 0h2m4 0h1m-37 1h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m2 0h3m3 0h2m1 0h1m-36 1h8m1 0h2m2 0h3m1 0h1m1 0h3m2 0h5m1 0h1m1 0h3m1 0h1m-37 1h2m1 0h1m4 0h2m2 0h2m3 0h4m6 0h1m3 0h1m1 0h3m-33 1h1m1 0h2m1 0h2m2 0h1m1 0h4m2 0h1m2 0h1m1 0h1m2 0h3m3 0h1m-33 1h1m1 0h2m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-33 1h1m2 0h2m1 0h1m1 0h1m1 0h4m1 0h4m2 0h1m1 0h3m1 0h4m1 0h1m1 0h1m-36 1h2m2 0h1m2 0h2m8 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m-36 1h2m2 0h4m3 0h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h8m-33 1h1m6 0h2m1 0h1m1 0h3m2 0h2m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m-35 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h6m1 0h1m1 0h2m2 0h3m2 0h1m1 0h1m1 0h2m-37 1h1m2 0h3m1 0h2m2 0h1m3 0h1m1 0h1m1 0h2m1 0h3m5 0h5m-35 1h1m1 0h1m2 0h4m1 0h2m4 0h3m1 0h1m3 0h1m2 0h1m2 0h1m4 0h2m-37 1h1m2 0h1m3 0h1m1 0h2m1 0h3m1 0h1m4 0h1m1 0h1m1 0h5m2 0h3m-35 1h2m1 0h5m4 0h1m3 0h1m1 0h5m1 0h4m1 0h1m2 0h1m1 0h3m-37 1h1m1 0h3m6 0h1m1 0h1m1 0h1m10 0h1m1 0h2m1 0h1m1 0h2m-35 1h1m2 0h1m2 0h2m1 0h2m3 0h1m4 0h2m1 0h5m1 0h8m-28 1h2m1 0h1m2 0h2m2 0h5m4 0h2m3 0h1m1 0h1m-35 1h7m1 0h1m1 0h1m3 0h3m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h3m4 0h1m1 0h1m1 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h4m8 0h1m1 0h7m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m4 0h2m3 0h1m1 0h4m1 0h1m4 0h1m3 0h1m-37 1h1m5 0h1m2 0h1m2 0h3m1 0h3m1 0h1m6 0h1m1 0h2m1 0h5m-37 1h7m1 0h1m3 0h1m1 0h3m2 0h2m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Pyramidal system and the cortical motor areas</td><td>3–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Visually guided movement and the pyramidal tract</td><td>7–10</td><td>3</td></tr>
+    <tr><td>3</td><td>Basal ganglia: functions and components</td><td>11–14</td><td>4</td></tr>
+    <tr><td>4</td><td>Substantia nigra and the basal ganglia circuits</td><td>15–17</td><td>5</td></tr>
+    <tr><td>5</td><td>Non-pyramidal motor pathways</td><td>18–21</td><td>6</td></tr>
+    <tr><td>6</td><td>Cerebellar anatomy and cortical organization</td><td>23–26</td><td>7</td></tr>
+    <tr><td>7</td><td>Cerebellar circuits, deep nuclei and peduncles</td><td>27–30</td><td>8</td></tr>
+    <tr><td>8</td><td>Vestibulocerebellum and spinocerebellum</td><td>31–34</td><td>9</td></tr>
+    <tr><td>9</td><td>Postural balance and the cerebrocerebellum</td><td>35–38</td><td>10</td></tr>
+    <tr><td>10</td><td>Cerebellar connections and the motor system in brief</td><td>39–40</td><td>11</td></tr>
+    <tr><td>11</td><td>Abnormalities of the motor system and spinal cord levels</td><td>42–45</td><td>12</td></tr>
+    <tr><td>12</td><td>Facial palsy and muscle power grading</td><td>46–48</td><td>13</td></tr>
+    <tr><td>13</td><td>UMN and LMN lesion signs</td><td>49–52</td><td>14</td></tr>
+    <tr><td>14</td><td>UMN versus LMN weakness</td><td>53–55</td><td>15</td></tr>
+    <tr><td>15</td><td>Abnormal posturing: decorticate and decerebrate rigidity</td><td>56–58</td><td>16</td></tr>
+    <tr><td>16</td><td>Spinal shock</td><td>59</td><td>17</td></tr>
+    <tr><td>17</td><td>Motor neuron disease</td><td>60</td><td>18</td></tr>
+    <tr><td>18</td><td>Basal ganglia disease and Parkinson's disease</td><td>61–64</td><td>19</td></tr>
+    <tr><td>19</td><td>Hyperkinetic disorders and surgical treatment</td><td>65–67</td><td>20</td></tr>
+    <tr><td>20</td><td>Cerebellar dysfunction</td><td>68</td><td>21</td></tr>
+    <tr><td></td><td>Summary 1: structures and pathways</td><td>3–40</td><td>22</td></tr>
+    <tr><td></td><td>Summary 2: lesions and diseases</td><td>42–68</td><td>23</td></tr>
+    <tr><td></td><td>Spot review</td><td>4–65</td><td>24–25</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 1 of 20</span><span><b>Pages 3–6</b> · p. 2</span></div>
+  <h1>Pyramidal system and the cortical motor areas</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="11-motor-system-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="11-motor-system-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="11-motor-system-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="11-motor-system-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pyramidal system <small>p3</small></h2>
+      <ul><li>Pyramidal system → <span class="k">voluntary movement</span>.</li><li>Upper motor neuron (UMN):<ul><li>Cortical motor areas</li><li>Primary sensory area</li></ul></li><li>Lower motor neuron (LMN):<ul><li>Brain stem CN nuclei</li><li>Ventral horn of the spinal cord</li></ul></li></ul>
+<h2>Primary motor area <small>p4</small></h2>
+      <ul><li><span class="k">Simple fine movement</span>, especially of the hand.</li><li>Anterior paracentral lobule = motor area of the leg.</li><li>Body parts lie in a <span class="k">motor homunculus</span> along the strip.</li></ul>
+<h2>Premotor and supplementary motor areas <small>p5</small></h2>
+      <ul><li>Programming of <span class="k">complex movement</span>.</li><li>Supplementary motor area (SMA): bimanual movement.</li><li>Control of axial and proximal limb muscle tone, to adjust posture and stabilize the limb before movement.</li></ul>
+<h2>Frontal eye field and cingulate motor area <small>p6</small></h2>
+      <ul><li>Frontal eye field: <span class="k">saccadic</span> eye movement to the opposite side.</li><li>Anterior cingulate motor area: <span class="k">goal-directed</span> or emotion-driven movement.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which part of the motor cortices shows the clearest pattern of topographic organization? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Premotor cortex</span><span>B. Prefrontal cortex</span><span>C. Primary motor cortex</span><span>D. Supplementary motor area</span><span>E. Higher-ordered motor cortex</span></div></li>
+<li>หากเกิดความผิดปกติที่ anterior paracentral lobule น่าจะเกิดความผิดปกติกับร่างกายส่วนใดมากที่สุด <span class="gloss">(A lesion of the anterior paracentral lobule affects which body part most?)</span> <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Face</span><span>B. Neck</span><span>C. Trunk</span><span>D. Upper extremity</span><span>E. Lower extremity</span></div></li>
+<li>ถ้าผู้ป่วยรายหนึ่งขยับ right upper extremity ไม่ได้ แต่ส่วนอย่างอื่นปกติ ถามว่าส่วนไหนของ cerebral cortex เสีย <span class="gloss">(A patient cannot move the right upper extremity, everything else normal; which part of the cerebral cortex is damaged?)</span> <span class="src">AC67–71 · AC70</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The primary motor area carries the body map (homunculus); premotor and supplementary areas program complex movement.</p>
+<p><b>2. E</b> The anterior paracentral lobule is the motor area of the leg.</p>
+<p><b>3.</b> The arm area of the primary motor area (precentral gyrus) on the left side, which controls the right hand.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 2 of 20</span><span><b>Pages 7–10</b> · p. 3</span></div>
+  <h1>Visually guided movement and the pyramidal tract</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="11-motor-system-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="11-motor-system-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="11-motor-system-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="11-motor-system-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Visually guided movement <small>p7</small></h2>
+      <ul><li><span class="k">Posterior parietal cortex</span> gives spatial information about the object and the limb.</li><li>It passes this to the prefrontal cortex (goal-directed behavior).</li><li>It also passes it to the premotor cortex for motor planning.</li></ul>
+<h2>Pyramidal tract <small>p8–9</small></h2>
+      <ul><li>Two parts:<ul><li><span class="k">Corticobulbar tract</span> to the cranial nerve nuclei</li><li>Corticospinal tract to the anterior horn cell</li></ul></li><li><span class="k">90%</span> cross at the motor decussation → lateral corticospinal tract → limb muscles.</li><li>10% form the ventral corticospinal tract → trunk muscles.</li></ul>
+<h2>Course <small>p10</small></h2>
+      <ul><li>Motor cortex to spinal cord:<ul><li>Corona radiata (cerebral white matter)</li><li>Posterior limb of the <span class="k">internal capsule</span></li><li><span class="k">Cerebral peduncle</span> (midbrain)</li><li>Longitudinal pontine bundle</li><li>Pyramid (medulla)</li><li>Lateral column (spinal cord)</li></ul></li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Damage of which structure causes spastic paralysis? <span class="src">AC72 · AC75</span>
+        <div class="opts"><span>A. Dorsal horn</span><span>B. Ventral horn</span><span>C. Lateral horn</span><span>D. Dorsal column</span><span>E. Lateral column</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The pyramidal tract runs in the lateral column; its damage is a UMN lesion, hence spastic. Ventral horn damage is an LMN lesion, flaccid. Recall note: AC75 lists the same options in a different order.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 3 of 20</span><span><b>Pages 11–14</b> · p. 4</span></div>
+  <h1>Basal ganglia: functions and components</h1>
+  <div class="slides">
+    <figure class="slide" data-page="11"><img src="11-motor-system-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="11-motor-system-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="11-motor-system-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="11-motor-system-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Functions <small>p11</small></h2>
+      <ul><li>The basal ganglia influence the motor cortex.</li><li>Motor functions:<ul><li><span class="k">Initiation</span> of voluntary movement</li><li>Automatic movement, e.g. <span class="k">arm swinging</span></li><li>Emotional motor expression, e.g. smiling</li><li>Resting muscle tone</li></ul></li><li>Also cognitive and learning functions.</li></ul>
+<h2>Components <small>p12–14</small></h2>
+      <ul><li>Caudate nucleus.</li><li>Lenticular nucleus:<ul><li>Putamen</li><li>Globus pallidus (GPi and GPe)</li></ul></li><li>Caudate nucleus + putamen = <span class="k">striatum</span> (neostriatum).</li><li>Subthalamic nucleus and substantia nigra.</li><li>Thalamus is the <span class="k">relay station</span> between basal ganglia and motor areas (ventral anterior, ventral lateral).</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which two nuclei together form the striatum? <span class="src">Check</span></li>
+<li>Which thalamic nuclei relay between the basal ganglia and the motor areas? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The caudate nucleus and the putamen (the neostriatum).</p>
+<p><b>2.</b> The ventral anterior (VA) and ventral lateral (VL) nuclei.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 4 of 20</span><span><b>Pages 15–17</b> · p. 5</span></div>
+  <h1>Substantia nigra and the basal ganglia circuits</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="11-motor-system-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="11-motor-system-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="11-motor-system-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Substantia nigra <small>p15</small></h2>
+      <ul><li>Lies between the <span class="k">red nucleus</span> and the cerebral peduncle in the midbrain.</li><li>Two zones:<ul><li>Pars compacta: <span class="k">dopaminergic</span> neurons</li><li>Pars reticularis</li></ul></li><li>Degeneration of the pars compacta → Parkinson's disease.</li></ul>
+<h2>Circuit <small>p16</small></h2>
+      <ul><li>Striatum is the input center.</li><li><span class="k">GPi</span> is the output center.</li><li>Pars compacta gives + to D1 and − to D2 neurons of the striatum.</li><li>Ansa lenticularis and lenticular fasciculus link GPi and thalamus.</li><li>Subthalamic fasciculus links the subthalamic nucleus with GPi and GPe.</li></ul>
+<h2>Three pathways <small>p16–17</small></h2>
+      <ul><li><span class="k">Direct pathway</span> → excitatory to motor areas (disinhibition → selected motor program).</li><li>Indirect pathway → inhibition of thalamus and motor cortex.</li><li>Hyperdirect pathway → inhibition of thalamus and motor cortex.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 70 years old woman presented with bradykinesia and steady resting tremor in both hands. The patient is increased in muscle tone and hunched posture. When ask a patient to walk, the patient's gait was disturbed. What neuron in particular involve to this disease? <span class="src">AC71 · AC77</span>
+        <div class="opts"><span>A. GABAergic neuron in internal globus pallidus</span><span>B. Glutamatergic neuron in subthalamic nucleus</span><span>C. GABAergic neuron in caudate nucleus and putamen</span><span>D. Dopaminergic neuron in substantia nigra pars compacta</span><span>E. Purkinje cell in left and right part of cerebellar hemisphere</span></div></li>
+<li>Which structure is the output center of the basal ganglia circuit? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Parkinson's disease: the pars compacta holds the dopaminergic neurons that degenerate. AC77 gives a long vignette with the same answer, pars compacta.</p>
+<p><b>2.</b> The internal globus pallidus (GPi).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 5 of 20</span><span><b>Pages 18–21</b> · p. 6</span></div>
+  <h1>Non-pyramidal motor pathways</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="11-motor-system-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="11-motor-system-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="11-motor-system-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="11-motor-system-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origins <small>p18</small></h2>
+      <ul><li>Involuntary, parallel control of the LMN.</li><li>Three origins:<ul><li>Red nucleus → rubrospinal tract</li><li>Reticular formation → reticulospinal tracts</li><li>Vestibular nuclei → vestibulospinal tracts</li></ul></li></ul>
+<h2>Rubrospinal and reticulospinal <small>p19–20</small></h2>
+      <ul><li>Rubrospinal tract (red nucleus): + LMN to <span class="k">flexor</span> muscles, especially of the upper extremity.</li><li>Medial reticulospinal tract (pontine RF): + LMN to extensor muscles of upper and lower extremities.</li><li>Lateral reticulospinal tract (medullary RF): inhibits <span class="k">gamma motor neurons</span> and reduces muscle tone.</li></ul>
+<h2>Vestibulospinal <small>p21</small></h2>
+      <ul><li>Lateral vestibulospinal tract (lateral vestibular nucleus): maintains posture by + LMN to extensor muscles of upper and lower extremities.</li><li>Medial vestibulospinal tract (medial vestibular nucleus): contracts <span class="k">neck muscles</span> to adjust head and neck position.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tract is associated with neck posture? <span class="src">AC70 · AC74</span>
+        <div class="opts"><span>A. Lateral reticulospinal tract</span><span>B. Lateral vestibulospinal tract</span><span>C. Medial vestibulospinal tract</span><span>D. Medial reticulospinal tract</span><span>E. Rubrospinal tract</span></div></li>
+<li>Which tract facilitates extensor muscle? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Rubrospinal tract</span><span>B. Reticulospinal tract</span><span>C. Lateral vestibulospinal tract</span><span>D. Medial vestibulospinal tract</span><span>E. MLF</span></div></li>
+<li>Which tract is responsible for upper limb flexion in patients presented with a decorticate injury? <span class="src">AC77 · AC80</span>
+        <div class="opts"><span>A. Medial reticulospinal</span><span>B. Lateral reticulospinal</span><span>C. Rubrospinal</span><span>D. Medial vestibulospinal</span><span>E. Lateral vestibulospinal</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The medial vestibulospinal tract contracts neck muscles; the lateral one acts on extensors of the limbs.</p>
+<p><b>2. C</b> The lateral vestibulospinal tract drives extensors for posture; the reticulospinal option is not specific. Recall note: the slides also list the medial reticulospinal tract as exciting extensors, so the recalled key rests on the lateral vestibulospinal tract.</p>
+<p><b>3. C</b> The rubrospinal tract excites flexors of the upper extremity; the reticulospinal and vestibulospinal tracts act on extensors or tone.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 6 of 20</span><span><b>Pages 23–26</b> · p. 7</span></div>
+  <h1>Cerebellar anatomy and cortical organization</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="11-motor-system-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="11-motor-system-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="11-motor-system-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="11-motor-system-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Position <small>p23</small></h2>
+      <ul><li>Lies in the <span class="k">posterior cranial fossa</span>.</li><li>Above the 4th ventricle (dorsal to pons and medulla).</li><li>Has numerous folia and several fissures.</li></ul>
+<h2>Layers <small>p24–25</small></h2>
+      <ul><li>Outer cerebellar cortex:<ul><li>Molecular layer</li><li>Purkinje cell layer</li><li>Granule cell layer</li></ul></li><li>Inner: white matter with nerve fibers and deep cerebellar nuclei.</li><li>Purkinje cell axons synapse with the deep cerebellar nuclei; the <span class="k">only output tract</span> of the cerebellar cortex.</li></ul>
+<h2>Afferent fibers <small>p26</small></h2>
+      <ul><li><span class="k">Mossy fiber</span>: the main afferent; from spinocerebellar tract, vestibular nuclei, pontine nuclei and reticular nuclei.</li><li>Climbing fiber: from the <span class="k">inferior olivary nucleus</span>, which receives fibers from the motor cortex via the red nucleus.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cell is the only output of the cerebellar cortex? <span class="src">Check</span></li>
+<li>Climbing fibers arise from which nucleus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The Purkinje cell; its axon ends on the deep cerebellar nuclei.</p>
+<p><b>2.</b> The inferior olivary nucleus, which receives fibers from the motor cortex via the red nucleus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 7 of 20</span><span><b>Pages 27–30</b> · p. 8</span></div>
+  <h1>Cerebellar circuits, deep nuclei and peduncles</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="11-motor-system-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="11-motor-system-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="11-motor-system-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="11-motor-system-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Circuit <small>p27</small></h2>
+      <ul><li>Mossy and climbing fibers give + to the deep cerebellar nuclei, which are the OUTPUT.</li><li>The Purkinje cell gives − to the deep cerebellar nuclei.</li><li>Interneurons: Golgi, stellate and basket cells.</li></ul>
+<h2>Deep cerebellar nuclei <small>p28</small></h2>
+      <ul><li>Four pairs, lateral to medial:<ul><li>Dentate nucleus</li><li>Emboliform nucleus</li><li>Globose nucleus</li><li>Fastigial nucleus</li></ul></li><li>Emboliform and globose nuclei = <span class="k">interposed nuclei</span>.</li><li>They give the efferent fibers of the cerebellum.</li></ul>
+<h2>Cerebellar peduncles <small>p29–30</small></h2>
+      <ul><li>Connect the cerebellum with the brain stem.</li><li>Superior (brachium conjunctivum): with the midbrain.</li><li>Middle (brachium pontis): with the <span class="k">pons</span>.</li><li>Inferior (restiform body + juxtarestiform body): with the medulla.</li></ul>
+      <div class="aid">
+        <p>m.) DEGF — Dentate, Emboliform, Globose, Fastigial, from lateral to medial (coined)</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is fiber in the middle cerebellar peduncle? <span class="src">AC81</span>
+        <div class="opts"><span>A. Pontocerebellar fiber</span><span>B. Mossy fiber</span><span>C. Climbing fiber</span><span>D. Dorsal spinocerebellar fiber</span><span>E. Cuneocerebellar fiber</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Pontocerebellar fibers enter via the middle peduncle (brachium pontis); the other options are mossy or other afferents.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 8 of 20</span><span><b>Pages 31–34</b> · p. 9</span></div>
+  <h1>Vestibulocerebellum and spinocerebellum</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="11-motor-system-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="11-motor-system-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="11-motor-system-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="11-motor-system-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Flocculonodular lobe <small>p31–32</small></h2>
+      <ul><li>Also called the vestibulocerebellum.</li><li>Controls <span class="k">vestibulo-ocular</span> and vestibulospinal reflexes.</li><li>Medial vestibulospinal tract: adjusts head and neck positions.</li><li>Lateral vestibulospinal tract: tone of extensor muscles.</li></ul>
+<h2>Vermis <small>p33–34</small></h2>
+      <ul><li>Also called the spinocerebellum.</li><li>Controls <span class="k">muscle tone</span> and postural control.</li><li>Receives spinocerebellar tracts and the cuneocerebellar tract.</li><li>Output through the fastigial nucleus → reticular formation → reticulospinal tract.</li><li>Two-way link with the vestibular nuclei → vestibulospinal tract.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following pathways integrates information from motor system to coordinate movement of leg? <span class="src">AC71</span>
+        <div class="opts"><span>A. Corticospinal tract</span><span>B. Corticobulbar tract</span><span>C. Reticulospinal tract</span><span>D. Vestibulospinal tract</span><span>E. Spinocerebellar tract</span></div></li>
+<li>Which two reflexes does the flocculonodular lobe control? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Spinocerebellar tracts carry limb position information to the cerebellum for coordination. Recall note: the stem is recalled loosely; the slides tie spinocerebellar tracts to the vermis.</p>
+<p><b>2.</b> The vestibulo-ocular reflex and the vestibulospinal reflexes.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 9 of 20</span><span><b>Pages 35–38</b> · p. 10</span></div>
+  <h1>Postural balance and the cerebrocerebellum</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="11-motor-system-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="11-motor-system-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+    <figure class="slide" data-page="37"><img src="11-motor-system-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="11-motor-system-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Postural balance <small>p35</small></h2>
+      <ul><li>Equilibrium depends on the vestibulocerebellum and spinocerebellum.</li><li>Inputs: vestibular nuclei and <span class="k">spinocerebellar tracts</span>.</li><li>Outputs: vestibulospinal tract and reticulospinal tract.</li></ul>
+<h2>Cerebellar hemisphere <small>p36–37</small></h2>
+      <ul><li>Also called the cerebro- or pontocerebellum.</li><li>Muscle co-ordination for <span class="k">skillful movements</span>.</li><li>Cortical motor areas → pontine nuclei → pontocerebellar fibers via contralateral middle peduncles → cerebellar hemisphere.</li><li>Hemisphere → dentate nucleus → thalamus (VL) → cortical motor areas.</li><li>Dentate nucleus also → red nucleus → inferior olivary nucleus → cerebellar hemisphere; red nucleus → rubrospinal tract.</li></ul>
+<h2>Co-ordination of movement <small>p38</small></h2>
+      <ul><li>The cerebellum receives a copy of the pyramidal system's command and <span class="k">unconscious proprioception</span> from the moving limb.</li><li>It feeds back to the pyramidal system.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which group of the fiber is the main fiber to cerebellum from cortical motor area? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Olivocerebellar tract</span><span>B. Spinocerebellar tract</span><span>C. Cuneocerebellar tract</span><span>D. Pontocerebellar tract</span><span>E. Vestibulocerebellar tract</span></div></li>
+<li>Through which peduncle do pontocerebellar fibers enter the cerebellum? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Cortical motor areas relay in the pontine nuclei, then pontocerebellar fibers enter the cerebellum.</p>
+<p><b>2.</b> The middle cerebellar peduncle, on the side opposite the pontine nucleus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 10 of 20</span><span><b>Pages 39–40</b> · p. 11</span></div>
+  <h1>Cerebellar connections and the motor system in brief</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="11-motor-system-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="11-motor-system-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Afferents and efferents <small>p39</small></h2>
+      <ul><li>Zones map to nuclei: vermis → fastigial nucleus; paravermal (intermediate) zone → interposed nucleus; hemisphere → dentate nucleus.</li><li>Dentate and interposed nuclei send fibers to the <span class="k">thalamus and red nucleus</span>.</li><li>Fastigial nucleus sends fibers to the vestibular nuclei.</li><li>Afferents: climbing fibers from the inferior olive, pontine mossy fibers, and proprioceptive mossy fibers from the spinocerebellar tract.</li></ul>
+<h2>Lecturer's summary <small>p40</small></h2>
+      <ul><li>Cortical motor areas (UMN) → <span class="k">pyramidal tract</span> → LMN: voluntary movement.</li><li><span class="k">Extrapyramidal system</span>: initiation of movement.</li><li><span class="k">Cerebellum</span>: balance and muscle co-ordination.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which system does the lecturer's summary link with initiation of movement? <span class="src">Check</span></li>
+<li>What two roles does the summary give the cerebellum? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The extrapyramidal system (basal ganglia).</p>
+<p><b>2.</b> Balance and muscle co-ordination.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 11 of 20</span><span><b>Pages 42–45</b> · p. 12</span></div>
+  <h1>Abnormalities of the motor system and spinal cord levels</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="11-motor-system-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="11-motor-system-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="11-motor-system-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="11-motor-system-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three groups of abnormality <small>p42</small></h2>
+      <ul><li>UMN, pyramidal tract, LMN, N-M junction and muscle → <span class="k">paralysis</span> (plegia) or weakness (paresis).</li><li>Extrapyramidal system → abnormal muscle tone and movement.</li><li>Cerebellum → loss of <span class="k">equilibrium</span> and muscle co-ordination.</li></ul>
+<h2>Cortical lesions <small>p43</small></h2>
+      <ul><li>Primary motor area → weakness of the contralateral body part.</li><li>Posterior parietal cortex → <span class="k">apraxia</span>: cannot perform learned movements despite no weakness.</li><li>Anterior cingulate motor area → abulia, akinetic mutism.</li></ul>
+<h2>Pyramidal lesions <small>p44–45</small></h2>
+      <ul><li>Motor cortex, cerebral peduncle or pyramid lesion → contralateral hemiplegia.</li><li>Spinal cord lesion → <span class="k">ipsilateral</span> weakness.</li><li>Unilateral cord lesion:<ul><li>Lumbar level → monoplegia</li><li>Cervical level → hemiplegia</li></ul></li><li>Bilateral cord lesion:<ul><li>Lumbar level → paraplegia</li><li>Cervical level → quadriplegia</li></ul></li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Female patient suffered from stroke, several days later she loss ability to perform learned and complex task <span class="src">AC70</span>
+        <div class="opts"><span>A. Precentral gyrus</span><span>B. Postcentral gyrus</span><span>C. Premotor area</span></div></li>
+<li>Lesion in which part/structure can cause ipsilateral weakness? <span class="src">AC74 · AC78 · AC79</span>
+        <div class="opts"><span>A. Spinal cord</span><span>B. Motor cortex</span><span>C. Cerebral peduncle</span><span>D. Pyramid of medulla</span><span>E. Posterior limb of internal capsule</span></div></li>
+<li>หญิงอายุ 60 ปี เป็น left hemiparesis รอยโรคไม่น่าจะอยู่ในตำแหน่งใด <span class="gloss">(A 60-year-old woman has left hemiparesis; where is the lesion unlikely to be?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Right internal capsule</span><span>B. Right cerebral peduncle</span><span>C. Right medullary pyramid</span><span>D. Right primary motor cortex</span><span>E. Right lateral corticospinal tract</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Apraxia arises from posterior parietal damage with or without premotor and supplementary motor areas; the premotor area programs complex movement.</p>
+<p><b>2. A</b> A cord lesion below the decussation gives ipsilateral weakness; the other sites are above it, so weakness is contralateral. Recall note: AC74 asks for ipsilateral hemiparesis and keys cervical spinal cord.</p>
+<p><b>3. E</b> Left hemiparesis needs a right lesion above the decussation; a right-sided cord tract lesion gives right weakness.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 12 of 20</span><span><b>Pages 46–48</b> · p. 13</span></div>
+  <h1>Facial palsy and muscle power grading</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="11-motor-system-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="11-motor-system-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="11-motor-system-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lesions above the motor decussation <small>p46</small></h2>
+      <ul><li>Corticospinal tract → contralateral hemiplegia.</li><li>Corticobulbar tract: not apparent if unilateral.</li><li>Exception: the corticobulbar tract to the <span class="k">facial nucleus</span> (CN VII) → paralysis of the contralateral lower half of the face.</li></ul>
+<h2>Facial weakness <small>p47</small></h2>
+      <ul><li>Lesion A, of the corticobulbar tract: <span class="k">UMN</span> facial palsy.</li><li>Lesion B, of the facial nerve: LMN facial palsy.</li></ul>
+<h2>Muscle power grades <small>p48</small></h2>
+      <ul><li>5: <span class="k">normal power</span>.</li><li>4: reduced power against resistance.</li><li>3: against gravity but not resistance.</li><li>2: cannot move against gravity.</li><li>1: <span class="k">trace of contraction</span>.</li><li>0: no contraction.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>อาการชาที่ใบหน้าซ้าย มุมปากตก หลับตาได้ปกติ น่าจะมีพยาธิสภาพที่ใด <span class="gloss">(Numbness of the left face, drooping corner of the mouth, eyes close normally; where is the lesion?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Right facial nerve</span><span>B. Right facial nucleus</span><span>C. Left facial nucleus</span><span>D. Right corticobulbar tract</span><span>E. Left corticobulbar tract</span></div></li>
+<li>What does muscle power grade 3 mean? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Drooping of the left lower face is contralateral UMN palsy from a right corticobulbar lesion; a facial nerve or nucleus lesion is LMN.</p>
+<p><b>2.</b> The muscle moves against gravity but not against resistance.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 13 of 20</span><span><b>Pages 49–52</b> · p. 14</span></div>
+  <h1>UMN and LMN lesion signs</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="11-motor-system-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="11-motor-system-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="11-motor-system-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="11-motor-system-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>UMN lesion <small>p49–51</small></h2>
+      <ul><li>Damage of the pyramidal tract:<ul><li>Weakness or paralysis</li><li>Atrophy of disuse</li><li>Positive, sustained <span class="k">clonus</span></li><li><span class="k">Extensor Babinski's sign</span></li></ul></li><li>Damage of non-pyramidal tracts (especially lateral RST):<ul><li>Spasticity (muscle tone ↑)</li><li>Hyperreflexia</li></ul></li><li>Atrophy of disuse, spasticity and hyperreflexia develop gradually.</li></ul>
+<h2>LMN lesion <small>p52</small></h2>
+      <ul><li>Signs:<ul><li><span class="k">Flaccid paralysis</span></li><li>Hyporeflexia</li><li>Severe muscular atrophy</li><li><span class="k">Muscle fasciculation</span></li><li>Clonus negative</li><li>Flexor Babinski's sign</li></ul></li><li>Diseases of the anterior horn cell cause pure motor dysfunction, e.g. <span class="k">poliomyelitis</span> and spinal muscular atrophy.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดไม่ใช่ UMN lesion <span class="gloss">(Which is not a UMN lesion sign?)</span> <span class="src">AC67–71 · AC70 · AC76</span>
+        <div class="opts"><span>A. Hyperreflexia</span><span>B. Spastic paralysis</span><span>C. Muscle fasciculation</span><span>D. Sustained clonus ankle</span><span>E. Extensor response of Babinski</span></div></li>
+<li>Which of the following symptoms is not found in an anterior horn cell lesion? <span class="src">AC72 · AC75 · AC77 · AC79</span>
+        <div class="opts"><span>A. Spastic paralysis</span><span>B. Muscle fasciculation</span><span>C. Hyporeflexia</span><span>D. Flexor Babinski's reflex</span><span>E. Clonus test negative</span></div></li>
+<li>Damage of which structure causes flaccid paralysis <span class="src">AC71 · AC74 · AC80</span>
+        <div class="opts"><span>A. Ventral horn</span><span>B. Dorsal column</span><span>C. Dorsal horn</span><span>D. Lateral column</span><span>E. Ventral column</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S6E15 “The Time Warp” (polio): in a flashback, Callie treats Sunder Atluri, who has had a club foot since childhood polio, a disease of the anterior horn cell.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Fasciculation is an LMN sign. Recall note: the AC76 recall asks which can be found, yet its key B (fasciculation) only fits a 'not found' stem.</p>
+<p><b>2. A</b> Anterior horn cell lesions are LMN lesions: flaccid, not spastic. Recall note: AC79 reworded the options, so 'increased DTR' was the answer there.</p>
+<p><b>3. A</b> The ventral horn holds the LMN cell bodies; their damage gives flaccid paralysis with severe atrophy. Recall note: AC74 and AC80 reword the stem.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 14 of 20</span><span><b>Pages 53–55</b> · p. 15</span></div>
+  <h1>UMN versus LMN weakness</h1>
+  <div class="slides">
+    <figure class="slide" data-page="53"><img src="11-motor-system-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="11-motor-system-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="11-motor-system-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Comparison table <small>p53</small></h2>
+      <ul><li>UMN weakness: <span class="k">hypertonia</span> (spastic), hyperreflexia, extensor Babinski's sign (dorsiflexion), positive or sustained clonus, atrophy of disuse.</li><li>LMN weakness: hypotonia (flaccid), hyporeflexia, flexor Babinski's sign (plantar flexion), negative clonus, severe atrophy and fasciculation.</li></ul>
+<h2>Lesion sites <small>p54–55</small></h2>
+      <ul><li>Alpha motor neuron supplies the extrafusal fiber.</li><li><span class="k">Gamma motor neuron</span> supplies the muscle spindle.</li><li>Lesion types: UMN lesion, LMN lesion, and combined UMN and LMN lesion.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ถ้า pyramidal tract โดนตัดจะเกิดอะไร <span class="gloss">(What happens if the pyramidal tract is cut?)</span> <span class="src">AC73</span>
+        <div class="opts"><span>A. Spastic paralysis</span><span>B. Muscle fasciculation</span><span>C. Severe muscle atrophy</span><span>D. Flexion in Babinski's test</span></div></li>
+<li>Which motor abnormality is present in the lesion of cerebral peduncle? <span class="src">AC78</span>
+        <div class="opts"><span>A. Flaccid paralysis</span><span>B. Muscle fasciculation</span><span>C. Severe muscle atrophy</span><span>D. Increased deep tendon reflex</span><span>E. Flexor response of Babinski's sign</span></div></li>
+<li>A 48-year-old man suffers a brainstem stroke that results in a UMN syndrome, with loss of voluntary movement of the limbs, hyperreflexia, and hypertonia. With respect to hyperreflexia and hypertonia, which of the following explanations can best explain these symptoms? <span class="src">AC77</span>
+        <div class="opts"><span>A. Abnormal stimulation of unmyelinated C fibers</span><span>B. Sequential excitation and inhibition of 1A fibers</span><span>C. Abnormal stimulation of gamma motor neurons</span><span>D. Sequential excitation and inhibition of alpha motor neurons</span><span>E. Abnormal stimulation of general visceral efferent fibers</span></div></li>
+<li>ถ้าเกิด lesion ที่ brainstem ตรง pyramidal tract อาการใดต่อไปนี้จะไม่พบใน contralateral of body <span class="gloss">(With a lesion of the pyramidal tract in the brainstem, which sign is not found on the contralateral body?)</span> <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Hyporeflexia</span><span>B. Spasticity</span><span>C. Hemiparesis</span><span>D. Sustained ankle clonus</span><span>E. Positive Babinski's sign</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> A pyramidal tract lesion is a UMN lesion: spastic, extensor Babinski's sign. Fasciculation, severe atrophy and flexor Babinski's sign are LMN.</p>
+<p><b>2. D</b> The cerebral peduncle carries the pyramidal tract, so a lesion is UMN: hyperreflexia. The flaccid, atrophic options are LMN.</p>
+<p><b>3. C</b> Loss of lateral reticulospinal inhibition leaves gamma motor neurons overactive: hypertonia and hyperreflexia (UMN). Recall note: the key is from the handout's gamma motor neuron diagram, not stated outright.</p>
+<p><b>4. A</b> A UMN lesion gives hyperreflexia, spasticity, clonus and an extensor Babinski's sign; hyporeflexia is LMN.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 15 of 20</span><span><b>Pages 56–58</b> · p. 16</span></div>
+  <h1>Abnormal posturing: decorticate and decerebrate rigidity</h1>
+  <div class="slides">
+    <figure class="slide" data-page="56"><img src="11-motor-system-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="11-motor-system-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="11-motor-system-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Decorticate rigidity <small>p56–57</small></h2>
+      <ul><li>Lesion above the midbrain: the pyramidal tract is cut, and so is the inhibitory input from above to the red nucleus and reticular formation.</li><li><span class="k">Rubrospinal</span> drive to flexors and reticulospinal drive to extensors stay active.</li><li>Right hemiplegia resembles unilateral decorticate rigidity.</li></ul>
+<h2>Decerebrate rigidity <small>p58</small></h2>
+      <ul><li>Lesion between the midbrain and the pons: pyramidal and <span class="k">rubrospinal</span> tracts cut.</li><li>Reticulospinal drive to extensor motor neurons remains: <span class="k">extension</span> of the limbs.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 50-year-old female suffered a car accident. At the emergency room, she is unconscious. When pain is induced, upper extremities flex while lower extremities extend. Where does the lesion likely be? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. Pons</span><span>B. Medulla</span><span>C. Midbrain</span><span>D. Cerebrum</span><span>E. Spinal cord</span></div></li>
+<li>ผู้ป่วยคนหนึ่งมาพบแพทย์ ตรวจพบลักษณะความผิดปกติ decorticate rigidity ความผิดปกติเกิดขึ้นบริเวณใด <span class="gloss">(A patient has decorticate rigidity; where is the lesion?)</span> <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Rostral pons</span><span>B. Caudal pons</span><span>C. Medulla</span><span>D. Cerebral cortex</span><span>E. Mesencephalon</span></div></li>
+<li>ผู้หญิง 50 ปี ประสบอุบัติเหตุ หมดสติ เกิด decerebrate rigidity เสียที่สมองส่วนใด <span class="gloss">(A 50-year-old woman is unconscious after an accident with decerebrate rigidity; which part of the brain is damaged?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Pons</span><span>B. Medulla</span><span>C. Anterior limb of internal capsule</span><span>D. Cerebral cortex</span><span>E. Deep cerebral white matter</span><span>F. Midbrain</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Arms flexed and legs extended is decorticate posturing, from a lesion above the red nucleus (cerebrum).</p>
+<p><b>2. D</b> Decorticate rigidity follows a lesion above the red nucleus. The AC69 key says E, mesencephalon. Recall note: the AC69 key says E, but the lecture's diagram puts the block above the red nucleus, so D fits; the AC67–71 key says D.</p>
+<p><b>3. F</b> The block lies at the midbrain-pons level, cutting the rubrospinal tract. Another AC67–71 recall keys Pons with different options. Recall note: the two recalls give F and Pons; the diagram places the block between the midbrain and the pons.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 16 of 20</span><span><b>Pages 59</b> · p. 17</span></div>
+  <h1>Spinal shock</h1>
+  <div class="slides">
+    <figure class="slide" data-page="59"><img src="11-motor-system-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Spinal shock <small>p59</small></h2>
+      <ul><li>“Shut down of the cord” after a sudden and severe injury to the spinal cord.</li><li>Loss of all sensory and motor functions from the level of injury downward.</li><li>Spinal reflexes are lost too, especially the <span class="k">bulbocavernosus reflex</span> (S2–3).</li><li>Lasts usually hours to days, ending when that reflex <span class="k">reappears</span>.</li></ul>
+<h2>Injury without shock <small>p59</small></h2>
+      <ul><li>Some functions may be spared.</li><li>Local spinal reflexes are preserved.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผญ.เกิด car accident, loss all sensory + paraplegia + bulbocavernosus reflex เสีย + loss Deep tendon reflex both lower extremity เกิดจากอะไร <span class="gloss">(A woman has a car accident: loss of all sensation, paraplegia, absent bulbocavernosus reflex and no deep tendon reflexes in both legs; what is the cause?)</span> <span class="src">AC71 · AC72</span>
+        <div class="opts"><span>A. Central cord syndrome</span><span>B. Hemicord</span><span>C. Spinal shock</span><span>D. Complete cord transection</span><span>E. Anterior cord syndrome</span></div></li>
+<li>What clinical sign indicates spinal shock? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Flaccid paralysis in muscles both over and under the lesion at spinal cord</span><span>B. Flaccid paralysis in muscles over and spastic paralysis under the lesion at spinal cord</span><span>C. Spastic paralysis in muscles over and flaccid paralysis under the lesion at spinal cord</span><span>D. Spastic paralysis in muscles both over and under the lesion at spinal cord</span></div></li>
+<li>Which of the following is the strongest evidence supporting spinal shock? <span class="src">AC76 · AC78 · AC79 · AC80</span>
+        <div class="opts"><span>A. Hyperreflexia</span><span>B. Spastic paralysis</span><span>C. Autonomic dysfunction</span><span>D. Absent bulbocavernosus reflex</span><span>E. Flexor response of Babinski sign</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Absent bulbocavernosus reflex with loss of all function and reflexes below the injury is spinal shock. Recall note: AC72 recalls the same case in a 20-year-old motorcyclist, with spinal shock as option A.</p>
+<p><b>2. A</b> Spinal shock abolishes reflexes, so paralysis is flaccid from the level of injury downward. Recall note: the slide says 'from the level of injury downward', not 'over and under the lesion'.</p>
+<p><b>3. D</b> Loss of the bulbocavernosus reflex marks spinal shock; its return ends the shock. Hyperreflexia and spasticity are UMN signs.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 17 of 20</span><span><b>Pages 60</b> · p. 18</span></div>
+  <h1>Motor neuron disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="60"><img src="11-motor-system-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition <small>p60</small></h2>
+      <ul><li>Loss of UMN and/or LMN.</li><li><span class="k">No sensory loss</span>.</li><li>Varieties follow the clinical presentation.</li></ul>
+<h2>Varieties <small>p60</small></h2>
+      <ul><li>Bulbar and pseudobulbar palsies.</li><li>Progressive spinal muscular atrophy.</li><li>Primary lateral sclerosis.</li><li><span class="k">Amyotrophic lateral sclerosis</span> (ALS).</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Progressive weakness of upper and lower extremity. Muscle atrophy and fasciculation. However, spasticity is also found. There is no sensory loss. What is the likely diagnosis of this patient? <span class="src">AC74</span></li>
+<li>Which of the following symptoms is not found in a patient with amyotrophic lateral sclerosis? <span class="src">AC77</span>
+        <div class="opts"><span>A. Flaccid paralysis</span><span>B. Loss of pain sensation</span><span>C. Muscle fasciculation</span><span>D. Increased deep tendon reflex</span><span>E. Babinski's sign: dorsiflex</span></div></li>
+<li>A 47-year-old man presents with dysarthria and progressive muscle weakness of the bilateral upper and lower extremities in the absence of any history of neurologic disease or recent illness, weight loss, or trauma. Physical examination is notable for muscle atrophy and weakness in all extremities. Deep tendon reflexes are absent in the upper extremities but are 3+ in the lower extremities; some fasciculations are present. Babinski’s sign is up-going bilaterally, and cranial nerves are intact. Laboratory and imaging studies are all within normal limits. Which of the following would be expected on microscopic examination of the central nervous system? <span class="src">AC69</span>
+        <div class="opts"><span>A. Demyelination of axons in the dorsal columns and spinocerebellar tracts in the spinal cord</span><span>B. Demyelination of axons in the posterior limb of the internal capsule in the cerebrum</span><span>C. Neuronal loss in the region of the anterior horn cells and corticospinal tracts in the spinal cord</span><span>D. Neuronal loss in the region of the anterior horn cells and posterior columns in the spinal cord</span><span>E. Neuronal loss only in the region of the anterior horn cells in the spinal cord</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> ALS: LMN signs (atrophy, fasciculation) with UMN signs (spasticity) and no sensory loss. Only one option was recalled.</p>
+<p><b>2. B</b> ALS spares sensation; it gives LMN signs (flaccid paralysis, fasciculation) and UMN signs (increased reflexes, extensor Babinski's sign).</p>
+<p><b>3. C</b> Atrophy and fasciculation (LMN) plus 3+ reflexes and up-going Babinski's sign (UMN), sensation spared: ALS loses anterior horn cells and corticospinal tracts. Recall note: the AC69 key circles nothing but writes 'ALS' and 'anterior horn cell'.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 18 of 20</span><span><b>Pages 61–64</b> · p. 19</span></div>
+  <h1>Basal ganglia disease and Parkinson's disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="61"><img src="11-motor-system-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="11-motor-system-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="11-motor-system-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="11-motor-system-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Basal ganglia disease <small>p61</small></h2>
+      <ul><li>No paralysis or weakness.</li><li>Abnormal muscle tone (rigidity).</li><li>Less movement: hypokinesia, akinesia, bradykinesia.</li><li>Abnormal involuntary movement: hyperkinesia, dyskinesia.</li></ul>
+<h2>Parkinson's disease <small>p62–63</small></h2>
+      <ul><li>Idiopathic cause of parkinsonism (excluding drugs, toxins).</li><li>Degeneration of dopaminergic neurons in the substantia nigra (pars compacta).</li><li>Dopamine depleted in the <span class="k">nigrostriatal</span> system.</li><li><span class="k">Lewy body</span> (α-synuclein) inclusions in neurons.</li><li>Circuit: ↓ direct pathway → ↓ excitation of motor areas; ↑ indirect and hyperdirect pathways → ↑ inhibition.</li></ul>
+<h2>Motor abnormalities <small>p64</small></h2>
+      <ul><li>Akinesia, hypokinesia and bradykinesia, e.g. masked face.</li><li><span class="k">Resting tremor</span> (pill-rolling in the hand).</li><li><span class="k">Cogwheel rigidity</span>.</li><li>Abnormal gait and posture: stooped, difficulty initiating gait, shuffling and festinating gait, decreased arm swing.</li></ul>
+      <div class="aid">
+        <p>[USMLE] Classic vignette: resting pill-rolling tremor, bradykinesia and shuffling gait with a 'cogwheel' stiffness, and Lewy bodies on pathology.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pathway is directly related to abnormal movement in Parkinson's disease? <span class="src">AC71 · AC72 · AC74 · AC76</span>
+        <div class="opts"><span>A. Mesolimbic pathway</span><span>B. Nigrostriatal pathway</span><span>C. Mesocortical pathway</span><span>D. Corticostriatal pathway</span><span>E. Tuberomammillary pathway</span></div></li>
+<li>Which abnormality is not present in Parkinson's disease? <span class="src">AC73</span>
+        <div class="opts"><span>A. Spasticity</span><span>B. Masked face</span><span>C. Bradykinesia</span><span>D. Resting tremor</span><span>E. Cogwheel rigidity</span></div></li>
+<li>Which abnormality is not found in a patient with degeneration of substantia nigra pars compacta? <span class="src">AC78 · AC80 · AC81</span>
+        <div class="opts"><span>A. Masked face</span><span>B. Bradykinesia</span><span>C. Action tremor</span><span>D. Shuffling gait</span><span>E. Cogwheel rigidity</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Dopamine is depleted in the nigrostriatal system. The mesolimbic, mesocortical and tuberomammillary pathways are not named in the slides.</p>
+<p><b>2. A</b> Parkinson's disease gives rigidity (cogwheel), not spasticity, which is a UMN pyramidal sign.</p>
+<p><b>3. C</b> The tremor is a resting tremor, not an action tremor. Recall note: AC81 is a Thai-worded recall of the same item.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 19 of 20</span><span><b>Pages 65–67</b> · p. 20</span></div>
+  <h1>Hyperkinetic disorders and surgical treatment</h1>
+  <div class="slides">
+    <figure class="slide" data-page="65"><img src="11-motor-system-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+    <figure class="slide" data-page="66"><img src="11-motor-system-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="11-motor-system-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hemiballismus <small>p65</small></h2>
+      <ul><li>Violent movement of proximal limb muscles.</li><li>Vascular cause in the <span class="k">contralateral</span> subthalamic nucleus.</li></ul>
+<h2>Huntington's disease <small>p65</small></h2>
+      <ul><li><span class="k">Chorea</span> (Gr. = dance).</li><li>Degeneration of striatal neurons, especially of the indirect pathway.</li><li>Less inhibition by the indirect pathway → abnormal movement.</li></ul>
+<h2>Clinical applications <small>p66–67</small></h2>
+      <ul><li>Destruction by radiofrequency thermocoagulation or focused ultrasound, e.g. <span class="k">pallidotomy</span> and thalamotomy, for hyperkinesia.</li><li>Stimulation: <span class="k">deep brain stimulation</span> (DBS) via an electrode in GPi or subthalamic nucleus.</li><li>DBS applications: hyperkinesia, advanced Parkinson's disease.</li></ul>
+      
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Lesion at which structure causes hemiballism? <span class="src">AC72 · AC74</span>
+        <div class="opts"><span>A. Putamen</span><span>B. Globus pallidus</span><span>C. Substantia nigra</span><span>D. Caudate nucleus</span><span>E. Subthalamic nucleus</span></div></li>
+<li>A 20-year-old man with Huntington’s disease displays severe generalized chorea and gait impairment. ....... Which of the followings explains the changes in this case. <span class="src">AC74</span>
+        <div class="opts"><span>A. Excessive increase of muscle tone and movement</span><span>B. Excessive decrease of muscle tone and movement</span></div></li>
+<li>Which one doesn't indicate lesion in basal ganglion? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. Ataxia</span><span>B. Chorea</span><span>C. Hemiballism</span><span>D. Athetosis</span><span>E. Rigidity</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> A vascular lesion of the contralateral subthalamic nucleus causes hemiballismus.</p>
+<p><b>2. A</b> The key circles A; the slides give only hyperkinetic chorea. Recall note: the same AC74 item elsewhere carries the answer 'decreased tone, increased movement'; answer uncertain.</p>
+<p><b>3. A</b> Ataxia is cerebellar; chorea, hemiballism, athetosis and rigidity are basal ganglia signs.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Topic 20 of 20</span><span><b>Pages 68</b> · p. 21</span></div>
+  <h1>Cerebellar dysfunction</h1>
+  <div class="slides">
+    <figure class="slide" data-page="68"><img src="11-motor-system-handoutPM-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Vermis and flocculonodular lesions <small>p68</small></h2>
+      <ul><li><span class="k">Trunkal ataxia</span>.</li><li><span class="k">Wide-base gait</span>.</li><li>Nystagmus (damage of vestibulo-ocular pathways).</li></ul>
+<h2>Hemisphere lesions: limb ataxia <small>p68</small></h2>
+      <ul><li>Inaccuracy and poor co-ordination of movement.</li><li><span class="k">Dysdiadochokinesia</span>: loss of rapid alternating movement.</li><li><span class="k">Dysmetria</span>: impaired finger-to-nose and heel-to-knee tests.</li><li>Intention (action) tremor.</li><li>Rebound phenomenon.</li><li>Dysarthria: slurring or scanning speech.</li></ul>
+      <div class="aid">
+        <p>x.) not Parkinson's resting tremor: the cerebellar tremor is an intention (action) tremor.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which abnormalities can be found in the lesion of cerebellar vermis? <span class="src">AC73 · AC74</span>
+        <div class="opts"><span>A. Dysmetria</span><span>B. Action tremor</span><span>C. Wide-base gait</span><span>D. Adiadochokinesia</span></div></li>
+<li>Which of the following signs and symptoms should not be found in patients with lesions at the cerebellar hemisphere? <span class="src">AC67–71 · AC70 · AC81</span>
+        <div class="opts"><span>A. Dysmetria</span><span>B. Dysdiadochokinesia</span><span>C. Dysarthria</span><span>D. Wide-base gait</span><span>E. Action tremor</span></div></li>
+<li>A patient presents with dysmetria and loss of rapid-alternating movement on the right side of the body with no muscle weakness. Where is the lesion likely located? <span class="src">AC78</span>
+        <div class="opts"><span>A. Cerebellar vermis</span><span>B. Left pyramidal tract</span><span>C. Right pyramidal tract</span><span>D. Left cerebellar hemisphere</span><span>E. Right cerebellar hemisphere</span></div></li>
+<li>Lesion in which of the following areas would cause ipsilateral motor deficit? <span class="src">AC80</span>
+        <div class="opts"><span>A. Cerebellar hemisphere</span><span>B. Substantia nigra</span><span>C. Cerebral peduncle</span><span>D. Primary motor cortex</span><span>E. Premotor cortex</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The vermis gives trunkal ataxia and wide-base gait; dysmetria, adiadochokinesia and action tremor are hemisphere signs.</p>
+<p><b>2. D</b> Wide-base gait belongs to the vermis. Other recalls ask truncal ataxia or rigidity, which are also not hemisphere signs.</p>
+<p><b>3. E</b> Dysmetria and dysdiadochokinesia are hemisphere signs, and the cerebellum acts on the same side (not in the handout); no weakness excludes the pyramidal tract.</p>
+<p><b>4. A</b> Cerebellar lesions give ipsilateral deficits (not in the handout); the other sites give contralateral deficits.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Summary 1</span><span><b>Pages 3–40</b> · p. 22</span></div>
+  <h1>Summary: motor tracts, basal ganglia and cerebellum</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Pyramidal system <small>p3–10</small></h2>
+      <ul><li>Cortical motor areas (UMN) → <span class="k">pyramidal tract</span> → LMN → voluntary movement.</li><li>Primary motor area: simple fine movement; premotor and supplementary areas: complex movement.</li><li><span class="k">90%</span> of corticospinal fibers cross at the motor decussation.</li><li>Corticobulbar fibers end on the cranial nerve nuclei.</li></ul>
+      <h2>Basal ganglia and non-pyramidal tracts <small>p11–21</small></h2>
+      <ul><li>Striatum = caudate nucleus + putamen; GPi is the <span class="k">output center</span>.</li><li>Direct pathway excites and indirect and hyperdirect pathways inhibit the motor areas.</li><li>Non-pyramidal tracts come from the red nucleus, reticular formation and vestibular nuclei: involuntary, parallel control of the LMN.</li><li>Rubrospinal tract: upper-limb flexors; medial vestibulospinal tract: neck muscles.</li></ul>
+      <h2>Cerebellum <small>p23–40</small></h2>
+      <ul><li>Purkinje cell: the only output of the cerebellar cortex.</li><li><span class="k">Flocculonodular</span> lobe: vestibulo-ocular and vestibulospinal reflexes; vermis: tone and posture; hemisphere: skilled movement.</li><li>Pontocerebellar fibers use the middle peduncle.</li><li>Deep nuclei, lateral to medial: dentate, emboliform, globose, fastigial.</li><li>Climbing fibers come from the inferior olivary nucleus; mossy fibers are the main afferents.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which part of the cerebellum controls muscle tone and postural control? <span class="src">Check</span></li>
+      <li>Quiz: What percentage of corticospinal fibers cross at the motor decussation? <span class="src">Check</span></li>
+      <li>Think: Why does the direct pathway of the basal ganglia excite the motor areas although its striatal output is inhibitory? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The vermis (spinocerebellum).</p>
+    <p><b>2.</b> About 90%, forming the lateral corticospinal tract.</p>
+    <p><b>3.</b> Two inhibitory steps in a row make a disinhibition of the thalamus, which then excites the motor cortex.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Anatomy of motor system · Summary 2</span><span><b>Pages 42–68</b> · p. 23</span></div>
+  <h1>Summary: lesions and motor diseases</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>UMN versus LMN <small>p49–60</small></h2>
+      <ul><li>UMN: <span class="k">spasticity</span>, hyperreflexia, extensor Babinski's sign, positive clonus, atrophy of disuse.</li><li>LMN: <span class="k">flaccid paralysis</span>, hyporeflexia, flexor Babinski's sign, negative clonus, severe atrophy and fasciculation.</li><li>Spinal shock: all functions and reflexes lost below the injury until the bulbocavernosus reflex returns.</li><li>Motor neuron disease: loss of UMN and/or LMN with no sensory loss; ALS is one variety.</li></ul>
+      <h2>Posturing and cord levels <small>p43–58</small></h2>
+      <ul><li>Decorticate rigidity: lesion above the red nucleus; decerebrate rigidity: lesion between midbrain and pons.</li><li>Unilateral cervical cord lesion → ipsilateral hemiplegia.</li><li>Primary motor area lesion: contralateral weakness; posterior parietal lesion: apraxia; anterior cingulate lesion: abulia.</li><li>Corticobulbar lesion to the facial nucleus: contralateral lower facial paralysis.</li></ul>
+      <h2>Basal ganglia and cerebellar disease <small>p61–68</small></h2>
+      <ul><li>Parkinson's disease: <span class="k">nigrostriatal</span> dopamine loss with resting tremor and cogwheel rigidity.</li><li>Hemiballismus: contralateral subthalamic nucleus; Huntington's disease: chorea.</li><li>Basal ganglia surgery for hyperkinesia: pallidotomy, thalamotomy, deep brain stimulation.</li><li>Cerebellar hemisphere: dysmetria and intention tremor; vermis: wide-base gait.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which sign separates an LMN from a UMN lesion: Babinski's sign flexor or extensor? <span class="src">Check</span></li>
+      <li>Think: Why does a lesion of the right corticobulbar tract droop the left lower face? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Flexor in an LMN lesion, extensor in a UMN lesion.</p>
+    <p><b>2.</b> Corticobulbar fibers to the facial nucleus act on the contralateral lower face, so a unilateral lesion paralyzes the opposite lower half.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Anatomy of motor system · Spot review 1 of 2</span><span><b>Pages 4–65</b> · p. 24</span></div>
+  <h1>Spot review 1 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Asked in more than one year <small>p4–p65</small></h2><ul><li>Anterior paracentral lobule and what it controls (the contralateral leg): AC75, AC77 and AC79; revise p4.</li><li>Caudate nucleus and putamen (or lenticular nucleus): AC69, AC70, AC77 and AC78; revise p12–13.</li><li>Substantia nigra, with the red nucleus or Parkinson's disease: AC77 and AC78 on the same photo; revise p15 and p62.</li><li>Pyramidal tract and middle cerebellar peduncle (brachium pontis) in the pons: AC75, AC77 and AC78; revise p10 and p29–30.</li><li>Subthalamic nucleus and contralateral hemiballismus: AC73 and AC75; revise p14 and p65.</li></ul><h2>Stations that did not fit on their topic page <small>9 stations</small></h2><ul><li>Each key line ends with the lecture pages to revise.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="11-motor-system-handoutPM-slides/spot-ac77-s22.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A (pin). <span class="src">AC75 · AC77 · AC79 · Spot 22</span></li>
+<li class="spotq">B. Which part of the body that this structure control? (please specific contralateral or ipsilateral) <span class="src">AC75 · AC77 · AC79 · Spot 22</span></li>
+<li class="spotq first"><span class="spot"><img src="11-motor-system-handoutPM-slides/spot-ac76-s01.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A. <span class="src">AC76 · Spot 1</span></li>
+<li class="spotq">B. Identify structure B. <span class="src">AC76 · Spot 1</span></li>
+<li class="spotq first"><span class="spot"><img src="11-motor-system-handoutPM-slides/spot-ac77-s23.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A. <span class="src">AC69 · AC70 · AC77 · Spot 23 · also AC78</span></li>
+<li class="spotq">B. Identify structure B. <span class="src">AC69 · AC70 · AC77 · Spot 23 · also AC78</span></li>
+<li class="spotq first"><span class="spot"><img src="11-motor-system-handoutPM-slides/spot-ac78-s22.jpg" alt="Spot"><b>Spot</b></span>A. What is structure A? <span class="src">AC78 · Spot 22</span></li>
+<li class="spotq">B. What is structure B? <span class="src">AC78 · Spot 22</span></li>
+<li class="spotq first"><span class="spot"><img src="11-motor-system-handoutPM-slides/spot-ac77-s21.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A. <span class="src">AC75 · AC77 · AC78 · Spot 21</span></li>
+<li class="spotq">B. Identify structure B. <span class="src">AC75 · AC77 · AC78 · Spot 21</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A. Anterior paracentral lobule</b> It is the medial extension of the motor strip. Revise: p4.</p>
+<p><b>2. B. The contralateral leg</b> Cortical motor areas control the opposite side; this lobule is the leg area. Revise: p4.</p>
+<p><b>3. A. Inferior olivary nucleus</b> The folded nucleus in the medulla section. Revise: p10.</p>
+<p><b>4. B. Pyramid</b> The pyramidal tract passes through the pyramid of the medulla. Revise: p10.</p>
+<p><b>5. A. Caudate nucleus</b> The photo carries handwritten labels; the key gives the caudate nucleus. Revise: p12–13.</p>
+<p><b>6. B. Putamen</b> AC78 shows a different section and keys caudate nucleus and lenticular nucleus, which includes the putamen. Revise: p12–13.</p>
+<p><b>7. A. Substantia nigra</b> The pale band beside the cerebral peduncle. Revise: p15, p62.</p>
+<p><b>8. B. Red nucleus</b> The round nucleus medial to the substantia nigra in the midbrain. Revise: p15, p62.</p>
+<p><b>9. A. Pyramidal tract</b> The arrowed bundle in the base of the pons (AC75 lists brachium pontis and pyramidal tract). Revise: p10, p29–30.</p>
+<p><b>10. B. Middle cerebellar peduncle</b> The lateral arm of the pons section is the middle cerebellar peduncle (brachium pontis). Revise: p10, p29–30.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Anatomy of motor system · Spot review 2 of 2</span><span><b>Pages 4–65</b> · p. 25</span></div>
+  <h1>Spot review 2 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Stations that did not fit on their topic page, continued <small>4 stations</small></h2><ul><li>Each key line ends with the lecture pages to revise.</li></ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="11-motor-system-handoutPM-slides/spot-ac77-s24.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A. <span class="src">AC77 · Spot 24</span></li>
+<li class="spotq">B. Identify structure B. <span class="src">AC77 · Spot 24</span></li>
+<li class="spotq first"><span class="spot"><img src="11-motor-system-handoutPM-slides/spot-ac79-s21.jpg" alt="Spot"><b>Spot</b></span>21.1 Which of the following structure receives vestibular signals? <span class="src">AC79 · Spot 21</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span></div></li>
+<li class="spotq">21.2 Which of the following structure associated with muscle co-ordination? <span class="src">AC79 · Spot 21</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span></div></li>
+<li class="spotq first"><span class="spot"><img src="11-motor-system-handoutPM-slides/spot-ac77-s06.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A. <span class="src">AC77 · Spot 6</span></li>
+<li class="spotq">B. If this structure is abnormal, which disease will occur? <span class="src">AC77 · Spot 6</span></li>
+<li class="spotq first"><span class="spot"><img src="11-motor-system-handoutPM-slides/spot-ac75-s36.jpg" alt="Spot"><b>Spot</b></span>A. Identify this nucleus. <span class="src">AC73 · AC75 · Spot 36</span></li>
+<li class="spotq">B. Motor abnormality? <span class="src">AC73 · AC75 · Spot 36</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A. Inferior cerebellar peduncle</b> In the medulla section it joins the medulla to the cerebellum. Revise: p26, p29–30.</p>
+<p><b>2. B. Inferior olivary nucleus</b> The folded nucleus in the medulla. Revise: p26, p29–30.</p>
+<p><b>3. A</b> The key gives the letter only; the flocculonodular lobe (vestibulocerebellum) receives vestibular signals, implied by the question. Revise: p31, p36.</p>
+<p><b>4. B</b> The key gives the letter only; the cerebellar hemisphere co-ordinates skilled movement, implied by the question. Revise: p31, p36.</p>
+<p><b>5. A. Substantia nigra</b> The arrowed band beside the cerebral peduncle. Revise: p15, p62.</p>
+<p><b>6. B. Parkinson's disease</b> Degeneration of the pars compacta depletes dopamine in the nigrostriatal system. Revise: p15, p62.</p>
+<p><b>7. A. Subthalamic nucleus</b> The arrowed nucleus in the thalamic section (AC73 also asked it). Revise: p14, p65.</p>
+<p><b>8. B. Contralateral hemiballismus</b> A lesion of the subthalamic nucleus causes violent proximal movement on the opposite side. Revise: p14, p65.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neuronal survival and differentiation · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Neuronal survival and differentiation</h1>
+  <p class="meta">Source: 2026MAR23 Neuronal survival - differentiation.pdf (103 pages, PDF page numbering)</p>
+  <p class="meta">29 topics · 24 past-paper items and 1 spot station (2 items) from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/03-neuronal-survival-and-differentiation-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m3 0h1m1 0h4m3 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h7m-41 1h1m5 0h1m2 0h3m2 0h3m1 0h1m2 0h2m1 0h1m1 0h2m6 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m2 0h4m3 0h1m2 0h2m4 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h4m1 0h3m1 0h3m2 0h5m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h1m1 0h3m3 0h1m1 0h3m1 0h7m1 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h3m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m3 0h1m3 0h1m-33 1h1m1 0h5m2 0h1m1 0h1m2 0h2m1 0h1m7 0h2m2 0h1m1 0h1m2 0h5m-39 1h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m3 0h3m1 0h1m4 0h5m1 0h3m1 0h3m-40 1h4m1 0h5m4 0h4m7 0h3m1 0h1m1 0h1m1 0h3m-37 1h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h3m1 0h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h3m1 0h1m-39 1h6m3 0h2m2 0h4m5 0h5m1 0h1m1 0h1m3 0h1m1 0h2m-38 1h1m1 0h2m3 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h7m1 0h3m-39 1h5m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m2 0h1m3 0h2m2 0h1m2 0h1m3 0h1m-38 1h1m1 0h4m1 0h1m2 0h2m3 0h2m1 0h4m5 0h1m3 0h2m1 0h2m1 0h1m-37 1h4m1 0h1m1 0h2m2 0h3m1 0h2m1 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h1m2 0h2m-40 1h2m1 0h1m1 0h1m4 0h2m1 0h1m1 0h7m1 0h1m1 0h1m2 0h5m1 0h7m-39 1h2m2 0h1m8 0h3m2 0h2m3 0h5m2 0h2m2 0h1m-32 1h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m2 0h1m2 0h1m6 0h1m1 0h1m2 0h2m-35 1h3m1 0h2m2 0h1m5 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m-40 1h2m1 0h2m1 0h1m2 0h2m1 0h1m4 0h3m2 0h3m2 0h1m2 0h1m1 0h2m1 0h1m1 0h3m-40 1h3m2 0h4m3 0h3m4 0h1m1 0h1m2 0h3m2 0h1m2 0h1m3 0h1m-36 1h4m4 0h1m1 0h4m4 0h2m1 0h1m3 0h2m2 0h1m1 0h3m1 0h1m2 0h1m-41 1h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h8m5 0h1m2 0h2m-40 1h2m2 0h1m2 0h1m2 0h1m4 0h1m1 0h4m2 0h1m4 0h1m1 0h2m2 0h4m2 0h1m-41 1h1m1 0h2m1 0h5m1 0h2m2 0h1m1 0h1m2 0h3m3 0h2m2 0h1m1 0h4m-36 1h3m2 0h1m1 0h2m12 0h3m3 0h1m3 0h3m2 0h2m-35 1h2m1 0h4m1 0h5m1 0h1m1 0h2m1 0h1m1 0h6m1 0h1m5 0h3m-40 1h2m1 0h1m3 0h1m4 0h7m2 0h1m1 0h1m1 0h16m-41 1h1m1 0h2m1 0h5m1 0h5m2 0h1m1 0h3m1 0h1m1 0h2m4 0h4m1 0h2m-39 1h1m6 0h2m1 0h4m7 0h2m3 0h3m1 0h1m2 0h3m3 0h2m-41 1h1m2 0h6m1 0h1m6 0h1m4 0h1m1 0h4m1 0h2m1 0h5m1 0h1m1 0h1m-33 1h4m1 0h1m4 0h3m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m3 0h5m-41 1h7m3 0h3m5 0h1m3 0h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m7 0h2m2 0h2m3 0h2m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h7m3 0h1m2 0h2m1 0h3m2 0h1m2 0h8m-40 1h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m2 0h3m1 0h2m1 0h1m1 0h2m2 0h2m1 0h1m1 0h4m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m5 0h1m4 0h1m1 0h1m1 0h1m1 0h6m-39 1h1m5 0h1m2 0h4m2 0h1m3 0h6m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h2m5 0h2m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Nervous system cells, their origins and the stages of development</td><td>2–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Proliferation and migration of neurons</td><td>5–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Layer formation and the polarity of the neuron</td><td>9–11</td><td>4</td></tr>
+    <tr><td>4</td><td>Growth cone and axon pathfinding</td><td>12–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Wiring, survival signals, synapses and circuits</td><td>16–19</td><td>6</td></tr>
+    <tr><td>6</td><td>The mature neuron: cell body, pigments and cytoskeleton</td><td>20–22</td><td>7</td></tr>
+    <tr><td>7</td><td>Dendrites, the chemical synapse and axonal transport</td><td>23–25</td><td>8</td></tr>
+    <tr><td>8</td><td>Response to injury and necrotic cell death</td><td>26–28</td><td>9</td></tr>
+    <tr><td>9</td><td>Programmed neuronal death: hallmarks and pathways</td><td>29–32</td><td>10</td></tr>
+    <tr><td>10</td><td>Trophic support, axon reaction and nerve regeneration</td><td>33–35</td><td>11</td></tr>
+    <tr><td>11</td><td>The neurotrophin family and its signaling</td><td>37–38</td><td>12</td></tr>
+    <tr><td>12</td><td>Adult neural stem cells and fate determinants</td><td>40–43</td><td>13</td></tr>
+    <tr><td>13</td><td>Neocortex formation and the fate of CNS glia</td><td>44–47</td><td>14</td></tr>
+    <tr><td>14</td><td>Fate of PNS cells from the neural crest</td><td>48–50</td><td>15</td></tr>
+    <tr><td>15</td><td>Classes of glial cells</td><td>52–53</td><td>16</td></tr>
+    <tr><td>16</td><td>Astrocytes: support and metabolic coupling</td><td>54–57</td><td>17</td></tr>
+    <tr><td>17</td><td>Astrocytoma, oligodendrocytes and Schwann cells</td><td>58–60</td><td>18</td></tr>
+    <tr><td>18</td><td>Peripheral nerve histology and multiple sclerosis</td><td>61–63</td><td>19</td></tr>
+    <tr><td>19</td><td>Microglia</td><td>64–66</td><td>20</td></tr>
+    <tr><td>20</td><td>Ependymal cells and the lineage from radial glia</td><td>67–68</td><td>21</td></tr>
+    <tr><td>21</td><td>Cerebrum: hemispheres, fissures and insula</td><td>70–73</td><td>22</td></tr>
+    <tr><td>22</td><td>Lobes, sulci and gyri of the lateral surface</td><td>74–77</td><td>23</td></tr>
+    <tr><td>23</td><td>Gyri and sulci of the inferior and medial surfaces</td><td>78–81</td><td>24</td></tr>
+    <tr><td>24</td><td>Inferior-medial view and the limbic lobe</td><td>82–84</td><td>25</td></tr>
+    <tr><td>25</td><td>Cortical classification and Brodmann areas</td><td>85–87</td><td>26</td></tr>
+    <tr><td>26</td><td>Primary motor and somatosensory cortex</td><td>88–91</td><td>27</td></tr>
+    <tr><td>27</td><td>Visual and auditory cortex and the functional map</td><td>92–95</td><td>28</td></tr>
+    <tr><td>28</td><td>Heteromodal cortex and the corpus callosum</td><td>96–99</td><td>29</td></tr>
+    <tr><td>29</td><td>Commissures, association fibres and projection fibres</td><td>100–103</td><td>30</td></tr>
+    <tr><td></td><td>Summary (two pages: development, neurons and glia; the cerebrum)</td><td>2–103</td><td>31</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 1 of 29</span><span><b>Pages 2–4</b> · p. 2</span></div>
+  <h1>Nervous system cells, their origins and the stages of development</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="3"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cells of the nervous system <small>p2</small></h2>
+      <ul>
+        <li>In the CNS, neurons are about 10% of cells and glia about 90%.</li>
+        <li>Neurons <span class="k">process and transmit information</span>.</li>
+        <li>Neuroglia <span class="k">support neuronal function and survival</span>.</li>
+      </ul>
+      <h2>Embryonic origins <small>p3</small></h2>
+      <ul>
+        <li>Neural tube:<ul><li>CNS neurons and <span class="k">presynaptic autonomic</span> neurons</li><li>CNS glia: astrocytes, oligodendrocytes, ependymal cells</li></ul></li>
+        <li>Neural crest:<ul><li>Sensory neurons in the PNS and <span class="k">postsynaptic autonomic</span> neurons</li><li>Meninges: arachnoid and pia, whereas the <span class="k">dura</span> is mesoderm</li><li>PNS glia: Schwann cells and satellite cells</li></ul></li>
+      </ul>
+      <h2>Stages of CNS development <small>p4</small></h2>
+      <ul>
+        <li>{proliferation} → {migration} → {differentiation} → {connection}.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which layer of the meninges is mesodermal rather than neural crest in origin? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Dura</b> The dura is mesoderm; arachnoid and pia come from the neural crest.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 2 of 29</span><span><b>Pages 5–8</b> · p. 3</span></div>
+  <h1>Proliferation and migration of neurons</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Proliferation <small>p5–6</small></h2>
+      <ul>
+        <li>Neural progenitors (NP): single layer, <span class="k">pseudostratified columnar</span>.</li>
+        <li>Processes: <span class="k">symmetrical cell division</span> and {interkinetic nuclear migration}; the pool expands and the wall thickens.</li>
+        <li>Vertical cleavage: symmetric fates; horizontal: asymmetric.</li>
+        <li>Zones: preplate (PP), intermediate (IZ), ventricular (VZ).</li>
+      </ul>
+      <h2>Migration <small>p7–8</small></h2>
+      <ul>
+        <li>Radial: neurons climb the <span class="k">radial glial</span> process toward the pial surface.</li>
+        <li>Non-radial: distributes <span class="k">inhibitory GABAergic</span> neurons and forms the brain stem nuclei.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Disruption of which of the following processes will result in a failure of neuronal positioning during the corticogenesis period? <span class="src">AC67–71 · AC69 · AC70</span>
+        <div class="opts"><span>A. radial migration</span><span>B. neovascularization</span><span>C. generation of astrocytes</span><span>D. interkinetic nuclear migration</span><span>E. generation of oligodendrocyte progenitor cells</span></div></li>
+      <li>Name the two processes listed for proliferation of the neural progenitors. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Neurons reach their layers by climbing radial glia. Interkinetic nuclear migration (D) belongs to progenitor proliferation, the tempting distractor.</p>
+    <p><b>2. Symmetrical cell division; interkinetic nuclear migration</b> Both are listed under Processes on the proliferation slide.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 3 of 29</span><span><b>Pages 9–11</b> · p. 4</span></div>
+  <h1>Layer formation and the polarity of the neuron</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Layers of the neural tube wall <small>p9–10</small></h2>
+      <ul>
+        <li>Preplate (PP) contains the marginal zone (MZ), <span class="k">cortical layer I</span>, and the cortical plate (CP), cortical layers II–VI.</li>
+        <li>The subplate (SP) also belongs to the preplate.</li>
+        <li>The <span class="k">intermediate zone</span> (IZ) becomes white matter.</li>
+      </ul>
+      <h2>Ventricular and subventricular zones <small>p10</small></h2>
+      <ul>
+        <li>The ventricular zone (VZ) is the <span class="k">primary germinal zone</span> of the telencephalon.</li>
+        <li>It holds progenitors giving rise to neurons, radial glia and astrocytes.</li>
+        <li>The subventricular zone (SVZ) holds progenitors derived from the VZ.</li>
+      </ul>
+      <h2>Differentiation of dendrite and axon <small>p11</small></h2>
+      <ul>
+        <li>Cells in the marginal zone release <span class="k">semaphorin 3A</span>.</li>
+        <li>Dendrites go up: dendrite attraction toward the pial surface.</li>
+        <li>The axon goes down: <span class="k">axon repulsion</span> toward subcortical white matter.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which zone of the neural tube wall becomes the white matter? <span class="src">Check</span></li>
+      <li>Which cortical layer corresponds to the marginal zone? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Intermediate zone (IZ)</b> The slide pairs the intermediate zone with white matter.</p>
+    <p><b>2. Layer I</b> Marginal zone is cortical layer I; the cortical plate forms layers II–VI.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 4 of 29</span><span><b>Pages 12–15</b> · p. 5</span></div>
+  <h1>Growth cone and axon pathfinding</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Growth cone <small>p12–13</small></h2>
+      <ul>
+        <li>The growth cone (<span class="k">filopodia</span>, lamellipodium) at the axon tip wires up the neuronal circuit.</li>
+      </ul>
+      <h2>Long- and short-range cues <small>p14</small></h2>
+      <ul>
+        <li>Long-range: chemoattraction (e.g. <span class="k">netrins</span>) and chemorepulsion (e.g. semaphorins).</li>
+        <li>Short-range: contact attraction (e.g. cadherins) and contact repulsion (e.g. <span class="k">ephrins</span>).</li>
+      </ul>
+      <h2>Substrate-bound and diffusible cues <small>p15</small></h2>
+      <ul>
+        <li>Adhesive cues (roadway): CAMs and extracellular matrix.</li>
+        <li>Repellent cues: <span class="k">slits and ephrins</span> and chondroitin sulphate proteoglycans.</li>
+        <li>Diffusible cues (road signs): guidance molecules, morphogens, growth factors, neurotransmitters.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which one of the followings is repellant substrate bound cue for growth cone? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Ephrin</span><span>B. Cadherin</span><span>C. Laminin</span><span>D. BMP</span><span>E. BDNT</span></div></li>
+      <li>Which of the following is not associated with axon molecular guidance? <span class="src">AC76 · AC77 · AC78 · AC80</span>
+        <div class="opts"><span>A. Ephrins</span><span>B. Neuregulin</span><span>C. Cadherins</span><span>D. Semaphorins</span><span>E. Netrins</span></div></li>
+      <li>Normally, axons can sense chemicals at growth cones. Therefore, they can reposition based on chemical gradients. Which signal of impairment will affect the above situation? <span class="src">AC81</span>
+        <div class="opts"><span>A. Semaphorin</span><span>B. Netrin signaling</span><span>C. Notch signaling</span><span>D. Cadherin signaling</span><span>E. Neuregulin</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Slits and ephrins are the repellent substrate-bound cues; cadherins and laminin are adhesive.</p>
+    <p><b>2. B</b> Neuregulin appears under neuronal migration and glial fate; the others are guidance cues. AC80 asked the LEAST associated.</p>
+    <p><b>3. A</b> Key says A. Recall note: netrins are also long-range chemical cues on the slide, so B is arguable.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 5 of 29</span><span><b>Pages 16–19</b> · p. 6</span></div>
+  <h1>Wiring, survival signals, synapses and circuits</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Wiring and trophic competition <small>p16–17</small></h2>
+      <ul>
+        <li>The embryo makes <span class="k">more neurons</span> than it needs, then eliminates the excess.</li>
+        <li>Axons temporarily connect with many targets; activity-reinforced connections stay, the rest <span class="k">atrophy</span>.</li>
+        <li>Limited trophic factors from target cells → <span class="k">programmed cell death</span>, which controls neuron number.</li>
+      </ul>
+      <h2>Synapses <small>p18</small></h2>
+      <ul>
+        <li>Contact types: <span class="k">axosomatic</span>, axodendritic and axoaxonic.</li>
+        <li>A chemical synapse has a presynaptic axon with vesicles and neurotransmitter, and postsynaptic receptors.</li>
+      </ul>
+      <h2>Circuits <small>p19</small></h2>
+      <ul>
+        <li>Divergent: one presynaptic neuron <span class="k">branches</span> to many postsynaptic neurons.</li>
+        <li>Convergent: many presynaptic neurons <span class="k">converge</span> on fewer postsynaptic neurons.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which factor, released by target cells, keeps nerve cells alive during development? <span class="src">Check</span></li>
+      <li>Which kind of pathway lets one presynaptic neuron influence many postsynaptic neurons? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Survival (trophic) factor</b> Target cells release a limited supply; neurons lacking enough undergo programmed cell death.</p>
+    <p><b>2. Divergent</b> In a divergent pathway one presynaptic neuron branches to reach more postsynaptic neurons.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 6 of 29</span><span><b>Pages 20–22</b> · p. 7</span></div>
+  <h1>The mature neuron: cell body, pigments and cytoskeleton</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Mature neurons <small>p20</small></h2>
+      <ul>
+        <li>Mature neurons are <span class="k">post-mitotic</span>.</li>
+      </ul>
+      <h2>Cell body (perikaryon) <small>p21</small></h2>
+      <ul>
+        <li>Contains RER and free polyribosomes, seen by light microscopy as <span class="k">Nissl substance</span>.</li>
+        <li>Intracellular pigments:<ul><li><span class="k">Lipofuscin</span> in DRG, sympathetic ganglion and pyramidal neurons</li><li><span class="k">Neuromelanin</span> in the substantia nigra</li></ul></li>
+      </ul>
+      <h2>Cytoskeleton <small>p21–22</small></h2>
+      <ul>
+        <li>Neurofilaments and <span class="k">microtubules</span>.</li>
+        <li>Midbrain neurons show dark pigment granules; neurofilaments form a network around the nucleus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pigment is found in neurons of the substantia nigra? <span class="src">Check</span></li>
+      <li>What do the RER and free polyribosomes of the cell body appear as by light microscopy? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Neuromelanin</b> Lipofuscin sits in DRG, sympathetic ganglion and pyramidal neurons; neuromelanin in the substantia nigra.</p>
+    <p><b>2. Nissl substance</b> The slide equates LM Nissl substance with RER plus free polyribosomes.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 7 of 29</span><span><b>Pages 23–25</b> · p. 8</span></div>
+  <h1>Dendrites, the chemical synapse and axonal transport</h1>
+  <div class="slides">
+    <figure class="slide" data-page="23"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Dendrites and synapse <small>p23–24</small></h2>
+      <ul>
+        <li>Pyramidal neurons carry <span class="k">dendritic spines</span>.</li>
+        <li>Presynaptic element: axon terminal with active zone; vesicle docking <span class="k">triggered by Ca<sup>2+</sup></span>.</li>
+        <li>Postsynaptic element: dendrites or cell body with receptors.</li>
+      </ul>
+      <h2>Axonal transport <small>p25</small></h2>
+      <ul>
+        <li>Anterograde, cell body to terminal:<ul><li>Motor protein <span class="k">kinesin</span> on microtubules</li><li>Slow (1–5 mm/day): cytoskeletal proteins</li><li>Fast (50–400 mm/day): vesicles, organelles</li></ul></li>
+        <li>Retrograde, terminal to cell body:<ul><li>Motor protein <span class="k">dynein</span></li><li>Carries neurotrophic factors (NGF) and rabies virus</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which motor protein drives retrograde axonal transport? <span class="src">Check</span></li>
+      <li>What is the speed range of fast axonal transport, and what does it carry? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Dynein</b> Dynein runs toward the cell body; kinesin runs anterograde on microtubules.</p>
+    <p><b>2. 50–400 mm/day; vesicles and membrane-bound organelles</b> Slow transport (1–5 mm/day) moves cytoskeletal proteins instead.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 8 of 29</span><span><b>Pages 26–28</b> · p. 9</span></div>
+  <h1>Response to injury and necrotic cell death</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Responses to injury <small>p26</small></h2>
+      <ul>
+        <li>Cell death (necrosis, apoptosis) and axon reaction (chromatolysis, Wallerian degeneration).</li>
+      </ul>
+      <h2>Stroke and necrosis <small>p27</small></h2>
+      <ul>
+        <li>Stroke ↓ blood supply and O<sub>2</sub> → no <span class="k">ATP</span> → pumps disabled (Na<sup>+</sup>/K<sup>+</sup> and Ca<sup>2+</sup>/H<sup>+</sup>).</li>
+        <li>Na<sup>+</sup>, Ca<sup>2+</sup> and H<sub>2</sub>O influx → <span class="k">cell swelling</span>; membranes degrade → cell death.</li>
+      </ul>
+      <h2>Necrotic pathways <small>p28</small></h2>
+      <ul>
+        <li><span class="k">Excessive Ca<sup>2+</sup> entry</span> → ATP loss, more NO from ⟨NOS⟩, superoxide, lytic enzymes (calpains).</li>
+        <li>NO plus superoxide make <span class="k">peroxynitrite</span> → neuronal death.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the mechanism behind neuronal death following a stroke? <span class="src">AC73 · AC74 · AC78</span>
+        <div class="opts"><span>A. Sudden reduce of extracellular chloride</span><span>B. Massive influx of calcium into cell</span><span>C. Serotonin accumulation in synapse</span><span>D. Dopamine accumulation in extracellular fluid</span><span>E. Hyposensitivity of presynaptic neuron to GABA</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S6E14 “Hard Heart” (stroke): When a 3-year-old arrives at the ER, the team immediately recognizes he is having a stroke.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Failed pumps let Na+, H2O and especially Ca2+ flood in. AC73 and AC74 asked the same point in Thai and shorter wording.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 9 of 29</span><span><b>Pages 29–32</b> · p. 10</span></div>
+  <h1>Programmed neuronal death: hallmarks and pathways</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Hallmarks <small>p29</small></h2>
+      <ul>
+        <li><span class="k">Chromatin condensation</span>, caspase activation, DNA fragmentation, apoptotic bodies cleared by neighbouring cells.</li>
+      </ul>
+      <h2>Intrinsic pathway <small>p30–31</small></h2>
+      <ul>
+        <li>Ca<sup>2+</sup> and free radical damage → <span class="k">cytochrome c</span> release.</li>
+        <li>It binds Apaf-1 and ⟨procaspase-9⟩ → caspase-9 → caspase cascade.</li>
+        <li>One active caspase activates many, cleaving cytosolic protein and nuclear lamin.</li>
+      </ul>
+      <h2>Extrinsic pathway <small>p32</small></h2>
+      <ul>
+        <li><span class="k">Fas ligand</span> on a killer lymphocyte binds Fas on the target cell.</li>
+        <li>Adaptor protein aggregates ⟨procaspase-8⟩ → caspase-8 → cascade.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following mechanism play an important role in extrinsic apoptosis pathway? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. FAS ligand</span><span>B. CytC</span><span>C. caspase3</span><span>D. Apaf1</span><span>E. apoptosome</span></div></li>
+      <li>Which of the following molecules plays a LEAST significant role in neuronal cell death by apoptosis? <span class="src">AC79</span>
+        <div class="opts"><span>A. Fas ligand</span><span>B. Glutamate</span><span>C. Netrins</span><span>D. Calcium</span><span>E. Tumor necrosis factor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Fas ligand activates death receptors. Cytochrome c, Apaf-1 and the apoptosome (B, D, E) belong to the intrinsic pathway.</p>
+    <p><b>2. C</b> Netrins are guidance cues; Fas ligand and Ca2+ drive apoptosis. Recall note: glutamate and TNF are not on these slides.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 10 of 29</span><span><b>Pages 33–35</b> · p. 11</span></div>
+  <h1>Trophic support, axon reaction and nerve regeneration</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Anti-apoptotic action of trophic factors <small>p33</small></h2>
+      <ul>
+        <li>Trophic factors protect by:<ul><li>Suppressing stress-activated kinase ⟨JNK⟩ activity</li><li>Suppressing <span class="k">free radical</span> production</li><li>Controlling intracellular <span class="k">Ca<sup>2+</sup></span></li></ul></li>
+      </ul>
+      <h2>Axon reaction <small>p34</small></h2>
+      <ul>
+        <li>Proximal (retrograde): {chromatolysis} with dispersed Nissl substance, nuclear eccentricity, cell swelling.</li>
+        <li>Distal (anterograde): {Wallerian degeneration} of the distal axon and myelin sheath, with <span class="k">Schwann cell proliferation</span>.</li>
+      </ul>
+      <h2>Nerve regeneration <small>p35</small></h2>
+      <ul>
+        <li>Macrophages and Schwann cells phagocytose the debris.</li>
+        <li>Cells multiply in the <span class="k">endoneurial tube</span>; regenerating axons grow.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following process would not happen following nerve injury? <span class="src">AC73 · AC76</span>
+        <div class="opts"><span>A. Gliosis</span><span>B. Axon regeneration</span><span>C. Chromatolysis</span><span>D. Eccentric nucleus</span><span>E. Wallerian degeneration</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Chromatolysis, eccentric nucleus, Wallerian degeneration and regrowth follow injury on the slides; gliosis is not listed. AC73 option B carried a doubt note.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 11 of 29</span><span><b>Pages 37–38</b> · p. 12</span></div>
+  <h1>The neurotrophin family and its signaling</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Family and receptors <small>p37</small></h2>
+      <ul>
+        <li>Signaling pathways lead to neuronal survival, axonal growth and differentiation.</li>
+        <li>Members: NGF, BDNF, NT-3 and NT-4/5; they act on regeneration of spinal cord and nerves.</li>
+        <li>Receptors are tyrosine kinases: trkA, trkB and trkC.</li>
+        <li><span class="k">NGF binds trkA</span>; NT-4 and BDNF bind trkB; NT-3 binds trkC (and trkB).</li>
+        <li>trkA signaling supports <span class="k">cholinergic forebrain neurons</span>.</li>
+      </ul>
+      <h2>NGF signaling <small>p38</small></h2>
+      <ul>
+        <li>Binding to trkA turns on ⟨Ras-MAP kinase⟩, ⟨phospholipase C⟩ and ⟨PI3K⟩.</li>
+        <li>These activate <span class="k">NFκB</span> and cAMP response element binding protein → gene expression.</li>
+        <li>Outcomes: cell survival, axonal and dendritic growth, neuronal differentiation.</li>
+        <li><span class="k">Endosome</span> signaling propagates NGF signaling during retrograde transport to the cell body.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is a survival factor of nucleus basalis of Meynert? <span class="src">AC71 · AC72 · AC77</span>
+        <div class="opts"><span>A. Acetylcholine</span><span>B. Glucocorticoids</span><span>C. Nerve growth factor</span><span>D. GABA</span><span>E. PDGF</span></div></li>
+      <li>Which of the following will indicate survival of neurons by inhibiting apoptosis, using a retrograde pathway from astrocytes? <span class="src">AC81</span>
+        <div class="opts"><span>A. BFGF</span><span>B. BMP</span><span>C. NGF</span><span>D. Calcium</span><span>E. PDGF</span></div></li>
+      <li>สารใดที่หลั่งจาก postsynaptic cell แล้วทำให้ presynaptic cell คงอยู่ได้ <span class="gloss">(Which substance released from the postsynaptic cell keeps the presynaptic cell alive?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Nitric oxide</span><span>B. NGF</span><span>C. GFAP</span><span>D. BMP-2</span><span>E. Glucocorticoid</span></div></li>
+      <li>Which receptor plays significant roles in survival of cholinergic neurons in basal nucleus basalis of Meynert? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Neuregulin receptor</span><span>B. Tyrosine kinase receptor A</span><span>C. Tyrosine kinase receptor B</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> NGF acts through trkA on cholinergic forebrain neurons. AC77 reworded it as development of cholinergic forebrain neurons, with BDNF and NT-3 as distractors.</p>
+    <p><b>2. C</b> NGF signals through trkA and its endosome travels retrogradely to the cell body, supporting survival.</p>
+    <p><b>3. B</b> NGF is the target-derived survival factor; GFAP is an astrocyte marker, BMP-2 and glucocorticoid act in crest-cell fate.</p>
+    <p><b>4. B</b> NGF binds trkA, the tyrosine kinase receptor A tied to cholinergic forebrain neurons. Only three options were recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 12 of 29</span><span><b>Pages 40–43</b> · p. 13</span></div>
+  <h1>Adult neural stem cells and fate determinants</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Adult stem cells <small>p40–42</small></h2>
+      <ul>
+        <li>Neural stem cell renews itself; neural progenitor cells have <span class="k">limited self-renewal</span>.</li>
+        <li>Lineage-specific progenitors give neurons, oligodendrocytes and astrocytes.</li>
+        <li>Niches: <span class="k">subgranular zone</span> of the dentate gyrus, and the SVZ of the lateral ventricles.</li>
+        <li>SVZ stem cells give neurons, myelin-forming cells and supporting cells.</li>
+      </ul>
+      <h2>Fate-controlling determinants <small>p43</small></h2>
+      <ul>
+        <li>Intrinsic: <span class="k">mRNA</span> and intracellular proteins; asymmetrical cell division.</li>
+        <li>Extrinsic: secreted proteins such as hormones and growth factors.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the followings is the site of Neurogenesis of the adult brain? <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Molecular layer of the neocortex</span><span>B. Molecular layer of the dentate gyrus</span><span>C. Deep layers of the superior colliculus</span><span>D. Subventricular zone of the lateral ventricle</span><span>E. Subgranular layer of the parahippocampal gyrus</span></div></li>
+      <li>Where can adult neural stem cells that can differentiate into neurons and glia be found? <span class="src">AC75 · AC77 · AC78 · AC79</span>
+        <div class="opts"><span>A. Fourth ventricle</span><span>B. Dentate gyrus</span><span>C. Cingulate gyrus</span><span>D. Septal area</span><span>E. Hippocampus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> SVZ of the lateral ventricles is a niche. B and E tempt: the dentate site is the subgranular zone. AC69 recalled only this option.</p>
+    <p><b>2. B</b> The subgranular zone of the dentate gyrus holds adult stem cells; the hippocampus (E) is the wider region, not the labelled niche.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 13 of 29</span><span><b>Pages 44–47</b> · p. 14</span></div>
+  <h1>Neocortex formation and the fate of CNS glia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="44"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Six-layered neocortex <small>p44–45</small></h2>
+      <ul>
+        <li>Symmetrical division expands the NP pool; asymmetrical division gives radial glia and neurons.</li>
+        <li>Neurogenesis precedes gliogenesis; layers form <span class="k">inside-out</span>.</li>
+        <li>Birth order: SP E11, L6 E12, L5 E13, L4 E14, L3 E15, L2 E16.</li>
+        <li>Extrinsic signals bind <span class="k">cell surface receptors</span> → transduction → transcription → phenotype.</li>
+      </ul>
+      <h2>Glial lineage <small>p46–47</small></h2>
+      <ul>
+        <li>Glial progenitors give astrocytes and oligodendrocytes; activation of <span class="k">Notch</span> signaling → astrocytes.</li>
+        <li>Astrocytes release <span class="k">PDGF</span> and NT-3 → OPC proliferation, until cell cycle inhibitor p27Kip1 stops it.</li>
+        <li>OPCs then differentiate into oligodendrocytes that form the myelin sheath.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is the location where first neuron of the neocortex born? <span class="src">AC76</span>
+        <div class="opts"><span>A. LII layer</span><span>B. LIII layer</span><span>C. LIV layer</span><span>D. LV layer</span><span>E. LVI layer</span></div></li>
+      <li>Which of the following molecules play a major part in lateral inhibitor? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. Wnt</span><span>B. Notch</span><span>C. Bmp</span><span>D. Noggin</span><span>E. Retinoic acid</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Inside-out: the earliest-born neurons (after the subplate, E12) take layer VI; layer II neurons are born last, at E16.</p>
+    <p><b>2. B</b> Notch is the membrane signaling protein on the glial-fate slide. Lateral inhibition itself is not named on the slides (not in the handout).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 14 of 29</span><span><b>Pages 48–50</b> · p. 15</span></div>
+  <h1>Fate of PNS cells from the neural crest</h1>
+  <div class="slides">
+    <figure class="slide" data-page="48"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neural crest derivatives <small>p48</small></h2>
+      <ul>
+        <li>Multipotent crest cells plus extrinsic factors give <span class="k">NGM progenitors</span> (neuron, glia, melanocyte) or other derivatives.</li>
+        <li>Derivatives: melanocytes, connective and skeletal tissue, sensory and autonomic neurons, peripheral glia, adrenal medulla.</li>
+      </ul>
+      <h2>Sympathoadrenal (SA) progenitor <small>p49</small></h2>
+      <ul>
+        <li>BMP2 from the aorta turns on proneural genes → SA progenitor.</li>
+        <li>Adrenal gland plus <span class="k">glucocorticoids</span> inhibit neural genes → chromaffin cells.</li>
+        <li>bFGF induces NGF receptors; NGF then gives <span class="k">sympathetic neurons</span>.</li>
+      </ul>
+      <h2>Fate choice <small>p50</small></h2>
+      <ul>
+        <li><span class="k">Delta activates Notch</span> → glia; neuregulin/GGF2 binding its receptor gives the same glial fate.</li>
+        <li><span class="k">BMP2 turns on proneural genes</span>, giving neurons.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ไม่ได้มาจาก neural crest <span class="gloss">(Which is NOT derived from the neural crest?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Retinal glia</span><span>B. Facial cartilage</span><span>C. Schwann cells</span><span>D. Adrenal medulla</span><span>E. Melanocytes</span></div></li>
+      <li>Which of the following molecule is less significance during differentiation of sympathetic neuron? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Glucocorticoid</span><span>B. Neural growth factor</span><span>C. Platelet derived growth factor</span><span>D. Basic fibroblast growth factor</span><span>E. Bone morphogenic protein</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Schwann cells, adrenal medulla, melanocytes and skeletal tissue come from the crest. Retinal glia are CNS glia (retina not on slides).</p>
+    <p><b>2. A</b> Key says A: glucocorticoids steer cells to chromaffin fate. Recall note: PDGF (C) is on no sympathetic slide, so answer uncertain between A and C.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 15 of 29</span><span><b>Pages 52–53</b> · p. 16</span></div>
+  <h1>Classes of glial cells</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Glia of the CNS and PNS <small>p52</small></h2>
+      <ul>
+        <li>In the CNS neurons are about 10% and glia 90%; glia split into <span class="k">macroglia</span> (~80%) and microglia (~20%).</li>
+        <li>Its members: <span class="k">astrocytes (~80%)</span>, oligodendrocytes and ependymal cells.</li>
+        <li>PNS: Schwann cells and satellite cells.</li>
+      </ul>
+      <h2>Roles of each class <small>p53</small></h2>
+      <ul>
+        <li>Satellite cells support cell bodies.</li>
+        <li>Schwann cells and oligodendrocytes form <span class="k">myelin sheaths</span>.</li>
+        <li>Astrocytes support the CNS, help form the blood-brain barrier, secrete neurotrophic factors and take up K<sup>+</sup> and neurotransmitters.</li>
+        <li>Microglia are modified immune cells that act as <span class="k">scavengers</span>; ependymal cells create barriers between compartments.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which glial cell forms CNS myelin, and which forms PNS myelin? <span class="src">Check</span></li>
+      <li>Which glial class are the modified immune cells that act as scavengers? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Oligodendrocyte; Schwann cell</b> Both are listed as forming myelin sheaths.</p>
+    <p><b>2. Microglia</b> The flowchart lists microglia as modified immune cells acting as scavengers.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 16 of 29</span><span><b>Pages 54–57</b> · p. 17</span></div>
+  <h1>Astrocytes: support and metabolic coupling</h1>
+  <div class="slides">
+    <figure class="slide" data-page="54"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Features and roles <small>p54</small></h2>
+      <ul>
+        <li>Star-like cells that express <span class="k">GFAP</span>.</li>
+        <li>Scaffold; form <span class="k">glial scars</span>; induce the blood-brain barrier; make neurotrophic factors.</li>
+        <li>K<sup>+</sup> buffering; glutamate uptake, returned to neurons as glutamine; store glycogen.</li>
+      </ul>
+      <h2>Glucose handling <small>p55–57</small></h2>
+      <ul>
+        <li>Astrocytes express <span class="k">GLUT1/2</span>; neurons GLUT3, endothelium GLUT1, microglia GLUT5.</li>
+        <li>Glutamate-stimulated glucose uptake follows ↑ synaptic activity.</li>
+        <li>Glutamate and Na<sup>+</sup> uptake induce {glycolysis} by activating ⟨Na<sup>+</sup>/K<sup>+</sup> ATPase⟩.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What cell is responsible for scar formation when having spinal cord injury? <span class="src">AC75</span>
+        <div class="opts"><span>A. Ependymal cell</span><span>B. Oligodendrocyte</span><span>C. Lipofuscin storing cell</span><span>D. GFAP expressing cell</span></div></li>
+      <li>Which of the following cell type of the nervous systems is this if this cell plays role in glutamate metabolism by converting glutamate to glutamine and glucose metabolism by receiving glucose from blood vessel via GLUT-1 and converting to lactate? (modified question but same concept) <span class="src">AC79</span>
+        <div class="opts"><span>A. Neuron</span><span>B. Oligodendrocyte</span><span>C. Schwann cell</span><span>D. Astrocyte</span><span>E. Microglia</span></div></li>
+      <li>Which of the followings couples the neural activity of glucose utilization? <span class="src">AC67–71 · AC74</span>
+        <div class="opts"><span>A. Microglia</span><span>B. Astrocyte</span><span>C. Ependymal cells</span><span>D. Endothelial cells</span><span>E. Oligodendrocytes</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Astrocytes express GFAP and form glial scars; ependymal cells and oligodendrocytes do not.</p>
+    <p><b>2. D</b> Astrocyte end feet take up glucose and glutamate-driven glycolysis feeds neurons; neurons use GLUT3.</p>
+    <p><b>3. B</b> Glutamate from active synapses stimulates astrocytic glucose uptake. AC74 asked metabolic support to neuron, with Schwann cell as an option.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 17 of 29</span><span><b>Pages 58–60</b> · p. 18</span></div>
+  <h1>Astrocytoma, oligodendrocytes and Schwann cells</h1>
+  <div class="slides">
+    <figure class="slide" data-page="58"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Astrocytic tumors <small>p58</small></h2>
+      <ul>
+        <li>Astrocytoma is the <span class="k">most frequent</span> glioma.</li>
+        <li>It stains positive on GFAP immunostain.</li>
+      </ul>
+      <h2>Oligodendrocytes <small>p59</small></h2>
+      <ul>
+        <li>Myelin-producing cells of the CNS.</li>
+        <li>One cell serves about <span class="k">60 different axons</span> (internodes).</li>
+      </ul>
+      <h2>Schwann cells <small>p60</small></h2>
+      <ul>
+        <li>Neural crest origin, the same as skin <span class="k">melanocytes</span>.</li>
+        <li>Myelin-producing cells of the PNS: one cell serves <span class="k">one axon</span> (one internode).</li>
+        <li>Myelinating and non-myelinating Schwann cells both occur.</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not Schwann cells for CNS myelin: a Schwann cell serves a single axon, whereas one oligodendrocyte serves about 60.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tumor is the most frequent glioma? <span class="src">Check</span></li>
+      <li>How many axons does one oligodendrocyte myelinate, versus one Schwann cell? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · Grey's Anatomy S8E6 “Poker Face” (astrocytoma): Lexie persuades Derek to take on a butterfly tumor.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Astrocytoma</b> The slide states astrocytic tumors (astrocytoma) are the most frequent gliomas.</p>
+    <p><b>2. About 60; one</b> Oligodendrocyte 1 cell : 60 axons; Schwann cell 1 cell : 1 axon.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 18 of 29</span><span><b>Pages 61–63</b> · p. 19</span></div>
+  <h1>Peripheral nerve histology and multiple sclerosis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="61"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+    <figure class="slide" data-page="62"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Peripheral nerve <small>p61</small></h2>
+      <ul>
+        <li>Schwann cells wrap the nerve fibres of motor and sensory neurons.</li>
+        <li>Fibre bundles are wrapped by <span class="k">perineurium</span>, the whole nerve by <span class="k">epineurium</span>.</li>
+      </ul>
+      <h2>Multiple sclerosis <small>p62–63</small></h2>
+      <ul>
+        <li><span class="k">Autoimmune</span> etiology; plaques scar spinal cord myelin; no cure.</li>
+        <li><span class="k">Interferon beta</span> slows progression and improves blood-brain barrier integrity.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/spot-ac76-s32.jpg" alt="Spot 32"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 32 · also AC73 · AC75</span></li>
+      <li class="spotq">B. Identify structure B (whole circle) <span class="src">AC76 · Spot 32 · also AC73 · AC75</span></li>
+      <li>The multiple sclerosis plaque indicates damage to which of the following cell type <span class="src">AC71 · AC73</span>
+        <div class="opts"><span>A. Ependymocyte</span><span>B. Oligodendrocyte</span><span>C. bFGF-expressing cell</span><span>D. Vascular epithelial cell</span><span>E. Lipofusin-containing cell</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · House M.D. S7E8 “Small Sacrifices” (Marburg multiple sclerosis; malnutrition): House treats Ramon Silva, who falls ill after crucifying himself in a bargain with God and then refuses treatment.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Perineurium</b> Perineurium wraps each fibre bundle. AC73 and AC75 swapped A and B.</p>
+    <p><b>2. Nerve fascicle</b> The bundle wrapped by perineurium is a fascicle (term not printed). Revise: p61.</p>
+    <p><b>3. B</b> Oligodendrocytes make CNS myelin and MS plaques damage them. AC71 asked a 30-year-old man with MS.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 19 of 29</span><span><b>Pages 64–66</b> · p. 20</span></div>
+  <h1>Microglia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="64"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+    <figure class="slide" data-page="66"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/066.jpg" alt=""><figcaption>p. 66</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Features <small>p64</small></h2>
+      <ul>
+        <li><span class="k">Mesodermal</span> origin.</li>
+        <li>First line of defense against pathogens; phagocytes.</li>
+        <li>Produce growth factors but can show <span class="k">neurotoxicity</span>.</li>
+        <li>Resting microglia become activated, then fully activated, around a motor neuron in ALS.</li>
+      </ul>
+      <h2>Microglia in disease <small>p65–66</small></h2>
+      <ul>
+        <li>PET: mild microglial activation in the thalamus of healthy controls, raised in the <span class="k">midbrain and striata</span> of Parkinson disease.</li>
+        <li>RAP310 targets the <span class="k">CCR5</span> receptor and blocks release of proinflammatory cytokines TNF-α and IL-1.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which cells are known as brain macrophage? <span class="src">AC69–74</span>
+        <div class="opts"><span>A. Microglia</span><span>B. Radial glia</span><span>C. Schwann’s cell</span><span>D. Astrocyte</span><span>E. Oligodendrocyte</span></div></li>
+      <li>Which glial cell is of mesodermal origin? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Microglia are the phagocytic first line of defense of the brain, mesodermal in origin.</p>
+    <p><b>2. Microglia</b> Neural tube and crest give the other glia; microglia are mesodermal.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 20 of 29</span><span><b>Pages 67–68</b> · p. 21</span></div>
+  <h1>Ependymal cells and the lineage from radial glia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="67"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/067.jpg" alt=""><figcaption>p. 67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/068.jpg" alt=""><figcaption>p. 68</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ependymal cells <small>p67</small></h2>
+      <ul>
+        <li>Ciliated cuboidal epithelial cells joined by <span class="k">gap junctions</span>.</li>
+        <li>A single layer lining the ventricles and central canal.</li>
+        <li>Help <span class="k">CSF circulation</span>; take up K<sup>+</sup> and glutamate and shunt them to the ventricle.</li>
+      </ul>
+      <h2>Lineage from radial glia <small>p68</small></h2>
+      <ul>
+        <li>Radial glia give astrocytes, ependymal cells and GFAP+ cells in the SVZ.</li>
+        <li>GFAP+ cells in the SVZ give <span class="k">neuroblasts</span> and glioblasts.</li>
+        <li>Glioblasts give astrocytes and oligodendrocytes during development or following injury.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of following cells help CSF circulation? <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Ependymal cell</span><span>B. Endothelial cell</span><span>C. Oligodendrocyte</span><span>D. Microglia</span><span>E. Adult neural cell</span></div></li>
+      <li>Which cells give neuroblasts and glioblasts? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Ciliated ependymal cells line the ventricles and central canal and help CSF circulation.</p>
+    <p><b>2. GFAP+ cells in the SVZ</b> They arise from radial glia and then branch to neuroblasts and glioblasts.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 21 of 29</span><span><b>Pages 70–73</b> · p. 22</span></div>
+  <h1>Cerebrum: hemispheres, fissures and insula</h1>
+  <div class="slides">
+    <figure class="slide" data-page="70"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/070.jpg" alt=""><figcaption>p. 70</figcaption></figure>
+    <figure class="slide" data-page="71"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/071.jpg" alt=""><figcaption>p. 71</figcaption></figure>
+    <figure class="slide" data-page="72"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/072.jpg" alt=""><figcaption>p. 72</figcaption></figure>
+    <figure class="slide" data-page="73"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/073.jpg" alt=""><figcaption>p. 73</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cerebral anatomy <small>p70–71</small></h2>
+      <ul>
+        <li>Labelled folds: gyrus, sulcus and fissure.</li>
+        <li>Labelled layers: cerebral cortex and <span class="k">cerebral white matter</span>.</li>
+        <li>Frontal section shows head of caudate nucleus, lentiform nucleus (putamen and globus pallidus), claustrum, insula, internal capsule and amygdaloid body.</li>
+      </ul>
+      <h2>Hemispheres and fissures <small>p72</small></h2>
+      <ul>
+        <li>Two hemispheres, split by the longitudinal (<span class="k">interhemispheric</span>) fissure.</li>
+        <li>The lateral (<span class="k">Sylvian</span>) fissure runs along the side of each hemisphere.</li>
+      </ul>
+      <h2>Insula <small>p73</small></h2>
+      <ul>
+        <li>Labelled in the dissection: insula, the opercular part of the <span class="k">frontal lobe</span> and the superior temporal gyrus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which fissure separates the two cerebral hemispheres? <span class="src">Check</span></li>
+      <li>Which structures overlie the insula? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Longitudinal (interhemispheric) fissure</b> The lateral (Sylvian) fissure is the groove along each hemisphere's side.</p>
+    <p><b>2. Opercular part of the frontal lobe; superior temporal gyrus</b> The insula cortex is exposed by retracting these two parts.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 22 of 29</span><span><b>Pages 74–77</b> · p. 23</span></div>
+  <h1>Lobes, sulci and gyri of the lateral surface</h1>
+  <div class="slides">
+    <figure class="slide" data-page="74"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/074.jpg" alt=""><figcaption>p. 74</figcaption></figure>
+    <figure class="slide" data-page="75"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/075.jpg" alt=""><figcaption>p. 75</figcaption></figure>
+    <figure class="slide" data-page="76"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/076.jpg" alt=""><figcaption>p. 76</figcaption></figure>
+    <figure class="slide" data-page="77"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/077.jpg" alt=""><figcaption>p. 77</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lobes <small>p74</small></h2>
+      <ul>
+        <li><span class="k">Frontal, parietal, occipital and temporal</span> lobes.</li>
+      </ul>
+      <h2>Sulci <small>p75–76</small></h2>
+      <ul>
+        <li><span class="k">Precentral, central and postcentral</span> sulci.</li>
+        <li>Frontal sulci (superior, inferior) and temporal sulci (superior, inferior).</li>
+        <li>The <span class="k">intraparietal</span> sulcus and the Sylvian fissure.</li>
+      </ul>
+      <h2>Gyri <small>p77</small></h2>
+      <ul>
+        <li>Frontal: superior, middle and inferior frontal gyri.</li>
+        <li>Precentral and postcentral gyri flank the central sulcus.</li>
+        <li>Parietal: superior parietal lobule; inferior parietal lobule = <span class="k">supramarginal</span> plus angular gyri.</li>
+        <li>Temporal: superior, middle and inferior temporal gyri; lateral occipital gyri behind.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which gyri make up the inferior parietal lobule? <span class="src">Check</span></li>
+      <li>Which sulcus lies between the precentral and postcentral sulci? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Supramarginal gyrus and angular gyrus</b> The slide labels the inferior parietal lobule as supramarginal plus angular gyrus.</p>
+    <p><b>2. Central sulcus</b> The slide lists precentral, central, postcentral in order.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 23 of 29</span><span><b>Pages 78–81</b> · p. 24</span></div>
+  <h1>Gyri and sulci of the inferior and medial surfaces</h1>
+  <div class="slides">
+    <figure class="slide" data-page="78"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/078.jpg" alt=""><figcaption>p. 78</figcaption></figure>
+    <figure class="slide" data-page="79"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/079.jpg" alt=""><figcaption>p. 79</figcaption></figure>
+    <figure class="slide" data-page="80"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/080.jpg" alt=""><figcaption>p. 80</figcaption></figure>
+    <figure class="slide" data-page="81"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/081.jpg" alt=""><figcaption>p. 81</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Orbital surface <small>p78</small></h2>
+      <ul>
+        <li>Olfactory bulb, tract and sulcus; <span class="k">gyrus rectus</span>; orbital frontal gyri.</li>
+        <li>Medial and lateral olfactory stria; anterior perforated substance.</li>
+      </ul>
+      <h2>Temporal base <small>p79</small></h2>
+      <ul>
+        <li>Uncus of the <span class="k">parahippocampal gyrus</span>, then the occipitotemporal gyrus and inferior temporal gyrus.</li>
+      </ul>
+      <h2>Medial surface <small>p80–81</small></h2>
+      <ul>
+        <li>Sulci: callosal, cingulate, central, <span class="k">parieto-occipital</span> and the calcarine fissure.</li>
+        <li>Gyri: cingulate, superior frontal, precuneus, cuneus and lingual.</li>
+        <li>Paracentral lobule; subcallosal area and subcallosal gyrus.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the two occipital landmarks labelled on the medial surface. <span class="src">Check</span></li>
+      <li>The uncus belongs to which gyrus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Parieto-occipital sulcus and calcarine fissure</b> Both are labelled at the occipital end of the medial view.</p>
+    <p><b>2. Parahippocampal gyrus</b> The slide labels it uncus of the parahippocampal gyrus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 24 of 29</span><span><b>Pages 82–84</b> · p. 25</span></div>
+  <h1>Inferior-medial view and the limbic lobe</h1>
+  <div class="slides">
+    <figure class="slide" data-page="82"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/082.jpg" alt=""><figcaption>p. 82</figcaption></figure>
+    <figure class="slide" data-page="83"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/083.jpg" alt=""><figcaption>p. 83</figcaption></figure>
+    <figure class="slide" data-page="84"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/084.jpg" alt=""><figcaption>p. 84</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Inferior-medial view <small>p82</small></h2>
+      <ul>
+        <li>Splenium of the corpus callosum.</li>
+        <li><span class="k">Occipitotemporal</span> gyrus (fusiform gyrus), parahippocampal gyrus and uncus.</li>
+      </ul>
+      <h2>Limbic structures <small>p83–84</small></h2>
+      <ul>
+        <li><span class="k">Cingulate gyrus</span>, orbital and medial prefrontal cortex, temporal lobe, parahippocampal gyrus.</li>
+        <li>Also orbital frontal gyri, subcallosal gyrus, uncus, amygdala and hippocampal formation.</li>
+        <li>Also hypothalamus, anterior temporal lobe and insular cortex.</li>
+      </ul>
+      <h2>Limbic function <small>p84</small></h2>
+      <ul>
+        <li>Homeostasis, olfaction, memory and emotion.</li>
+      </ul>
+      <div class="aid">
+        <p>m.) HOME — Homeostasis, Olfaction, Memory, Emotion (device printed in the lecture).</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which gyrus is also called the fusiform gyrus? <span class="src">Check</span></li>
+      <li>List the four limbic functions printed on the slide. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Occipitotemporal gyrus</b> The slide labels the occipitotemporal gyrus with fusiform gyrus in brackets.</p>
+    <p><b>2. Homeostasis, olfaction, memory, emotion</b> They are the letters H, O, M, E of the slide's device.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 25 of 29</span><span><b>Pages 85–87</b> · p. 26</span></div>
+  <h1>Cortical classification and Brodmann areas</h1>
+  <div class="slides">
+    <figure class="slide" data-page="85"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/085.jpg" alt=""><figcaption>p. 85</figcaption></figure>
+    <figure class="slide" data-page="86"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/086.jpg" alt=""><figcaption>p. 86</figcaption></figure>
+    <figure class="slide" data-page="87"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/087.jpg" alt=""><figcaption>p. 87</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Classification <small>p85</small></h2>
+      <ul>
+        <li><span class="k">Primary sensory</span> cortex: somatosensory, visual, auditory; and primary motor cortex.</li>
+        <li>Unimodal association cortex: somatosensory, visual, auditory, premotor, supplementary motor area.</li>
+        <li><span class="k">Heteromodal</span> association cortex (higher order): prefrontal and parietal and temporal.</li>
+      </ul>
+      <h2>Arrangement <small>p86</small></h2>
+      <ul>
+        <li>Primary regions serve vision, taste, olfaction, hearing and touch.</li>
+        <li>Unimodal sensory association cortex processes sensory inputs; the motor one formulates programs for complex multi-joint movements.</li>
+        <li>This higher-order cortex integrates sensory, motor, emotion and motivation inputs, and links to the limbic system.</li>
+      </ul>
+      <h2>Brodmann <small>p87</small></h2>
+      <ul>
+        <li>Cytoarchitecture by light microscopy gives <span class="k">52 Brodmann areas</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Name the three primary sensory cortices listed under classification. <span class="src">Check</span></li>
+      <li>Which cortex integrates sensory, motor, emotion and motivation inputs? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Somatosensory, visual, auditory</b> The slide lists these under primary sensory cortex, with primary motor cortex separate.</p>
+    <p><b>2. Heteromodal association cortex</b> The arrangement slide ties it to higher mental functions and the limbic system.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 26 of 29</span><span><b>Pages 88–91</b> · p. 27</span></div>
+  <h1>Primary motor and somatosensory cortex</h1>
+  <div class="slides">
+    <figure class="slide" data-page="88"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/088.jpg" alt=""><figcaption>p. 88</figcaption></figure>
+    <figure class="slide" data-page="89"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/089.jpg" alt=""><figcaption>p. 89</figcaption></figure>
+    <figure class="slide" data-page="90"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/090.jpg" alt=""><figcaption>p. 90</figcaption></figure>
+    <figure class="slide" data-page="91"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/091.jpg" alt=""><figcaption>p. 91</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Motor areas <small>p88–89</small></h2>
+      <ul>
+        <li>Primary motor area <span class="k">BA4</span>: precentral gyrus; simple movement of the contralateral side.</li>
+        <li>Premotor area <span class="k">BA6</span>: just rostral to BA4; stores motor programs for complex multi-joint tasks.</li>
+        <li>Connects to BA4, basal ganglia, cerebellum and spinal cord.</li>
+      </ul>
+      <h2>Somatosensory areas <small>p90</small></h2>
+      <ul>
+        <li>Primary somatosensory areas: <span class="k">BA3, 1, 2</span>, on the postcentral gyrus and posterior paracentral lobule.</li>
+      </ul>
+      <h2>Body representation <small>p91</small></h2>
+      <ul>
+        <li><span class="k">Motor homunculus</span>: precentral gyrus and anterior paracentral lobule.</li>
+        <li><span class="k">Sensory homunculus</span>: postcentral gyrus and posterior paracentral lobule.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which Brodmann areas make up the primary somatosensory cortex? <span class="src">Check</span></li>
+      <li>Which area lies immediately rostral to BA4 and plans complex motor tasks? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. BA3, 1, 2</b> They lie on the postcentral gyrus and posterior paracentral lobule.</p>
+    <p><b>2. Premotor area BA6</b> BA6 stores motor programs for tasks involving more joints.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 27 of 29</span><span><b>Pages 92–95</b> · p. 28</span></div>
+  <h1>Visual and auditory cortex and the functional map</h1>
+  <div class="slides">
+    <figure class="slide" data-page="92"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/092.jpg" alt=""><figcaption>p. 92</figcaption></figure>
+    <figure class="slide" data-page="93"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/093.jpg" alt=""><figcaption>p. 93</figcaption></figure>
+    <figure class="slide" data-page="94"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/094.jpg" alt=""><figcaption>p. 94</figcaption></figure>
+    <figure class="slide" data-page="95"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/095.jpg" alt=""><figcaption>p. 95</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Visual cortex <small>p92–93</small></h2>
+      <ul>
+        <li>Pathway: eye, optic nerve, optic chiasm, optic tract, lateral geniculate nucleus, optic radiation, primary visual cortex.</li>
+        <li>Primary visual cortex is <span class="k">BA17</span>; visual association area is BA18 and 19.</li>
+      </ul>
+      <h2>Auditory cortex <small>p94</small></h2>
+      <ul>
+        <li>Transverse temporal gyri of <span class="k">Heschl</span> on the superior temporal plane, within the lateral fissure.</li>
+        <li>Primary auditory cortex is BA41 and 42.</li>
+      </ul>
+      <h2>Functional map <small>p95</small></h2>
+      <ul>
+        <li>Wernicke area, BA22: recognizes <span class="k">spoken and written language</span>.</li>
+        <li>Broca area: generates the motor program for the muscles of speech.</li>
+        <li>BA5 and 7 are somesthetic association; the prefrontal cortex plans and executes appropriate behavior.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which Brodmann area is the primary visual cortex? <span class="src">Check</span></li>
+      <li>Where is the primary auditory cortex, and which BA numbers? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. BA17</b> BA17 is primary visual; BA18 and 19 are visual association.</p>
+    <p><b>2. Transverse temporal gyri of Heschl; BA41, 42</b> It sits within the lateral fissure on the superior temporal plane.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 28 of 29</span><span><b>Pages 96–99</b> · p. 29</span></div>
+  <h1>Heteromodal cortex and the corpus callosum</h1>
+  <div class="slides">
+    <figure class="slide" data-page="96"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/096.jpg" alt=""><figcaption>p. 96</figcaption></figure>
+    <figure class="slide" data-page="97"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/097.jpg" alt=""><figcaption>p. 97</figcaption></figure>
+    <figure class="slide" data-page="98"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/098.jpg" alt=""><figcaption>p. 98</figcaption></figure>
+    <figure class="slide" data-page="99"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/099.jpg" alt=""><figcaption>p. 99</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Higher-order association cortex <small>p96</small></h2>
+      <ul>
+        <li><span class="k">Prefrontal</span> cortex, with attention, emotional responses, and behavior and judgment.</li>
+        <li>Parietal and temporal heteromodal association cortex.</li>
+      </ul>
+      <h2>Cortical fibres <small>p97</small></h2>
+      <ul>
+        <li>By course and connection: <span class="k">commissural</span>, association and projection fibres.</li>
+      </ul>
+      <h2>Commissural fibres <small>p98–99</small></h2>
+      <ul>
+        <li>Connect the two hemispheres to share information.</li>
+        <li>Examples: corpus callosum, anterior commissure and posterior commissure.</li>
+        <li>Corpus callosum parts: rostrum, <span class="k">genu</span>, body and splenium.</li>
+        <li>Forceps minor (anterior) and forceps major (posterior).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Into which three groups are cortical fibres divided? <span class="src">Check</span></li>
+      <li>Which part of the corpus callosum lies most posteriorly, and which forceps does it feed? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Commissural, association, projection</b> The slide categorizes them by course and connection.</p>
+    <p><b>2. Splenium; forceps major</b> Genu and forceps minor are anterior; splenium and forceps major posterior.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Topic 29 of 29</span><span><b>Pages 100–103</b> · p. 30</span></div>
+  <h1>Commissures, association fibres and projection fibres</h1>
+  <div class="slides">
+    <figure class="slide" data-page="100"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/100.jpg" alt=""><figcaption>p. 100</figcaption></figure>
+    <figure class="slide" data-page="101"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/101.jpg" alt=""><figcaption>p. 101</figcaption></figure>
+    <figure class="slide" data-page="102"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/102.jpg" alt=""><figcaption>p. 102</figcaption></figure>
+    <figure class="slide" data-page="103"><img src="03-neuronal-survival-and-differentiation-handoutPM-slides/103.jpg" alt=""><figcaption>p. 103</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Anterior and posterior commissures <small>p100</small></h2>
+      <ul>
+        <li>Anterior commissure: in front of the fornix columns; interconnects the <span class="k">temporal lobes</span>; memory, emotion, pain, smell.</li>
+        <li>Posterior commissure: border between midbrain and diencephalon; interconnects the pretectal nuclei.</li>
+        <li>It serves the <span class="k">consensual pupillary light reflex</span>.</li>
+      </ul>
+      <h2>Association fibres <small>p101–102</small></h2>
+      <ul>
+        <li>Intrahemispheric (ipsilateral) connections.</li>
+        <li>Short (U) fibres lie between gyri.</li>
+        <li><span class="k">Arcuate fasciculus</span>: Broca to Wernicke.</li>
+        <li><span class="k">Uncinate fasciculus</span>: anterior temporal lobe to basal frontal lobe; cingulum: subcallosal area to hippocampal formation.</li>
+      </ul>
+      <h2>Projection fibres <small>p103</small></h2>
+      <ul>
+        <li>Exit the cortex to the thalamus, basal ganglia, brainstem and spinal cord.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which commissure serves the consensual pupillary light reflex? <span class="src">Check</span></li>
+      <li>Which association fasciculus links Broca and Wernicke areas? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. Posterior commissure</b> It lies at the midbrain/diencephalon border and interconnects the pretectal nuclei.</p>
+    <p><b>2. Arcuate fasciculus</b> The uncinate links anterior temporal and basal frontal lobes instead.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Summary</span><span><b>Pages 2–68</b> · p. 31</span></div>
+  <h1>Summary: development, neurons and glia</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Development <small>p4–19</small></h2>
+      <ul>
+        <li>Stages: proliferation, migration, differentiation, <span class="k">connection</span>.</li>
+        <li>Neurons climb radial glia; cortical layers form <span class="k">inside-out</span>.</li>
+        <li>Axons follow cues; limited target-derived trophic factors control neuron number.</li>
+      </ul>
+      <h2>Injury and death <small>p26–35</small></h2>
+      <ul>
+        <li>Stroke necrosis: ATP loss, pump failure, <span class="k">Ca<sup>2+</sup> influx</span>.</li>
+        <li>Apoptosis: intrinsic via cytochrome c and ⟨caspase-9⟩; extrinsic via Fas ligand and ⟨caspase-8⟩.</li>
+        <li>Proximal chromatolysis; distal Wallerian degeneration.</li>
+      </ul>
+      <h2>Survival and glia <small>p37–68</small></h2>
+      <ul>
+        <li>NGF acts on <span class="k">trkA</span>, supporting cholinergic forebrain neurons.</li>
+        <li>Adult stem cell niches: SVZ and dentate subgranular zone.</li>
+        <li>Astrocytes: GFAP, glial scars, glucose coupling; oligodendrocytes myelinate about 60 axons; Schwann cells one; microglia are mesodermal phagocytes.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which receptor does NGF bind, and which neurons does it support? <span class="src">Check</span></li>
+      <li>Think: Why does an ischemic stroke kill a neuron by necrosis rather than a controlled program? <span class="src">Check</span></li>
+      <li>Think: A nerve is cut. Which changes occur in the cell body and in the distal axon? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. trkA; cholinergic forebrain neurons</b> p37 pairs NGF with trkA and trkA with cholinergic forebrain neurons.</p>
+    <p><b>2. ATP fails, ion pumps stop, Ca2+, Na+ and water flood in, swelling and membrane breakdown follow</b> p27 chain: no ATP, pumps disabled, influx, swelling, membrane degradation, cell death.</p>
+    <p><b>3. Chromatolysis proximally; Wallerian degeneration distally</b> p34: dispersed Nissl substance, eccentric nucleus, swelling proximally; distal axon and myelin degenerate.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Neuronal survival and differentiation · Summary</span><span><b>Pages 70–103</b> · p. 32</span></div>
+  <h1>Summary: the cerebrum</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Surface anatomy <small>p70–82</small></h2>
+      <ul>
+        <li>Longitudinal fissure divides the hemispheres; the <span class="k">central sulcus</span> lies between the precentral and postcentral sulci.</li>
+        <li>Inferior parietal lobule = supramarginal plus angular gyri.</li>
+      </ul>
+      <h2>Cortical areas <small>p85–95</small></h2>
+      <ul>
+        <li>Primary motor BA4; premotor BA6; somatosensory <span class="k">BA3, 1, 2</span>.</li>
+        <li>Visual BA17, association BA18 and 19; auditory BA41 and 42.</li>
+        <li>Heteromodal cortex: prefrontal and parietal-temporal.</li>
+      </ul>
+      <h2>Fibres <small>p96–103</small></h2>
+      <ul>
+        <li>Commissural: corpus callosum, anterior and posterior commissures.</li>
+        <li>Association: U fibres, <span class="k">arcuate</span>, uncinate, cingulum.</li>
+        <li>Projection fibres run to thalamus, basal ganglia, brainstem and spinal cord.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which Brodmann areas are the primary motor, the premotor and the primary visual cortex? <span class="src">Check</span></li>
+      <li>Think: A lesion cuts the posterior commissure. Which reflex pathway is interrupted? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. BA4, BA6, BA17</b> p89 and p93 give BA4, BA6 and BA17.</p>
+    <p><b>2. The consensual pupillary light reflex</b> p100: the posterior commissure interconnects the pretectal nuclei.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

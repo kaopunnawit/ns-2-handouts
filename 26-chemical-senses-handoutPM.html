@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Chemical Senses · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Pharmacology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>The Chemical Senses</h1>
+  <p class="meta">Nipan Israsena MD.Ph.D.</p>
+  <p class="meta">Department of Pharmacology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026APR09 The Chemical Senses.pdf (65 pages, PDF page numbering used)</p>
+  <p class="meta">19 topics · 18 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/26-chemical-senses-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h1m3 0h1m2 0h1m1 0h2m2 0h2m2 0h2m2 0h7m-37 1h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m3 0h1m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h3m5 0h1m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m6 0h2m1 0h2m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m4 0h1m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m3 0h4m2 0h2m1 0h1m-24 1h1m2 0h1m1 0h2m1 0h2m2 0h1m4 0h3m1 0h1m2 0h6m1 0h1m-32 1h1m1 0h2m3 0h2m1 0h2m3 0h1m4 0h3m1 0h3m1 0h3m2 0h1m2 0h1m-36 1h1m2 0h3m1 0h1m5 0h1m1 0h1m2 0h3m2 0h1m3 0h1m3 0h1m1 0h3m-37 1h1m2 0h1m1 0h1m1 0h1m4 0h2m1 0h1m2 0h2m1 0h1m1 0h3m3 0h2m2 0h1m-33 1h3m2 0h3m2 0h1m1 0h1m3 0h1m2 0h6m2 0h3m2 0h1m1 0h2m-37 1h1m1 0h4m4 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m4 0h3m2 0h1m1 0h1m-37 1h1m1 0h1m2 0h4m1 0h2m1 0h1m3 0h2m1 0h1m2 0h3m2 0h2m1 0h2m1 0h3m-37 1h1m3 0h2m1 0h7m1 0h3m3 0h6m1 0h1m3 0h1m3 0h1m-36 1h1m2 0h4m1 0h4m1 0h1m3 0h2m1 0h2m1 0h1m2 0h5m1 0h3m-34 1h1m4 0h1m1 0h2m2 0h1m1 0h3m4 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-37 1h2m2 0h6m3 0h4m1 0h1m1 0h2m4 0h1m3 0h3m2 0h2m-35 1h2m3 0h1m2 0h5m2 0h1m3 0h3m2 0h2m3 0h1m1 0h3m-36 1h2m2 0h3m1 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1m-36 1h2m7 0h3m1 0h1m2 0h1m3 0h2m2 0h3m1 0h4m1 0h1m1 0h2m-37 1h1m2 0h1m1 0h2m2 0h4m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-35 1h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h2m3 0h1m3 0h1m1 0h4m4 0h2m-36 1h1m3 0h2m3 0h1m3 0h2m3 0h2m2 0h3m2 0h3m2 0h1m2 0h1m-33 1h2m3 0h1m3 0h1m1 0h3m1 0h2m3 0h1m1 0h1m1 0h4m3 0h2m-37 1h1m2 0h1m1 0h2m1 0h1m1 0h5m2 0h2m3 0h3m1 0h1m1 0h1m4 0h2m1 0h1m-36 1h1m3 0h1m1 0h1m3 0h1m1 0h3m1 0h2m1 0h4m1 0h1m1 0h2m1 0h3m-33 1h4m2 0h1m3 0h5m2 0h1m2 0h5m1 0h7m1 0h2m-28 1h3m1 0h1m3 0h1m4 0h1m1 0h4m1 0h1m3 0h2m1 0h2m-37 1h7m2 0h4m1 0h1m1 0h1m1 0h1m3 0h1m2 0h4m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m1 0h4m1 0h3m1 0h6m1 0h1m1 0h1m1 0h1m3 0h4m-36 1h1m1 0h3m1 0h1m2 0h5m2 0h4m3 0h3m2 0h6m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h6m1 0h1m5 0h1m2 0h1m3 0h3m1 0h1m-36 1h1m1 0h3m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h2m6 0h1m1 0h6m-37 1h1m5 0h1m2 0h1m2 0h1m3 0h1m2 0h1m1 0h2m1 0h5m2 0h1m-32 1h7m1 0h1m1 0h1m2 0h5m1 0h7m1 0h4m4 0h2"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>The olfactory epithelium and its neurons</td><td>2, 4–6</td><td>2</td></tr>
+    <tr><td>2</td><td>Mucus layer and the range of odors</td><td>7–9</td><td>3</td></tr>
+    <tr><td>3</td><td>Odorant receptors: discovery and the G protein</td><td>10–13</td><td>4</td></tr>
+    <tr><td>4</td><td>One neuron, one receptor and combinatorial codes</td><td>14–17</td><td>5</td></tr>
+    <tr><td>5</td><td>TAARs and species differences</td><td>18–19</td><td>6</td></tr>
+    <tr><td>6</td><td>Olfactory transduction and the glomerular map</td><td>20–23</td><td>7</td></tr>
+    <tr><td>7</td><td>Contrast enhancement and adult neurogenesis</td><td>24–26</td><td>8</td></tr>
+    <tr><td>8</td><td>Central olfactory pathways and perception</td><td>27–30</td><td>9</td></tr>
+    <tr><td>9</td><td>Olfactory dysfunction and COVID-19</td><td>31–34</td><td>10</td></tr>
+    <tr><td>10</td><td>Pheromones and artificial olfactory sensors</td><td>35–36</td><td>11</td></tr>
+    <tr><td>11</td><td>Flavor, taste stimuli and taste buds</td><td>38–41</td><td>12</td></tr>
+    <tr><td>12</td><td>Taste innervation and tongue papillae</td><td>42–45</td><td>13</td></tr>
+    <tr><td>13</td><td>Taste bud cells and the five basic tastes</td><td>46–49</td><td>14</td></tr>
+    <tr><td>14</td><td>Salt and sour transduction; the T1R receptors</td><td>50–51</td><td>15</td></tr>
+    <tr><td>15</td><td>Sweet and umami transduction</td><td>52–53</td><td>16</td></tr>
+    <tr><td>16</td><td>Bitter taste and receptor knockouts</td><td>54–57</td><td>17</td></tr>
+    <tr><td>17</td><td>The taste pathway</td><td>58</td><td>18</td></tr>
+    <tr><td>18</td><td>Gustatory disorders</td><td>59–61</td><td>19</td></tr>
+    <tr><td>19</td><td>COVID-19 and taste, flavor integration and comparison</td><td>62–65</td><td>20</td></tr>
+    <tr><td></td><td>Summary: olfaction</td><td>2–36</td><td>21</td></tr>
+    <tr><td></td><td>Summary: taste</td><td>38–65</td><td>22</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 1 of 19</span><span><b>Pages 2, 4–6</b> · p. 2</span></div>
+  <h1>The olfactory epithelium and its neurons</h1>
+  <div class="slides">
+    <figure class="slide" data-page="2"><img src="26-chemical-senses-handoutPM-slides/002.jpg" alt=""><figcaption>p. 2</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="26-chemical-senses-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="26-chemical-senses-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="26-chemical-senses-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Chemical senses <small>p2</small></h2>
+      <ul>
+        <li>The chemical senses are <span class="k">olfaction</span> and taste.</li>
+        <li>Smell and taste inform us about the external world.</li>
+        <li>They also inform about internal needs and their satisfaction: <span class="k">hunger, thirst, sex</span>.</li>
+      </ul>
+      <h2>Where odors are detected <small>p4–5</small></h2>
+      <ul>
+        <li>Olfactory sensory neurons sit in specialized epithelium in the <span class="k">dorsal posterior recess</span> of the nasal cavity.</li>
+        <li>Their axons reach the olfactory bulb through the <span class="k">cribriform plate</span>.</li>
+      </ul>
+      <h2>Cells of the epithelium <small>p6</small></h2>
+      <ul>
+        <li><span class="k">Support cells</span> surround each sensory neuron.</li>
+        <li><span class="k">Neuronal stem cells</span> beneath generate new olfactory neurons during life.</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Head trauma can shear olfactory axons and cause anosmia.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Olfactory receptors are most concentrated in which area? <span class="src">AC69–74</span>
+        <div class="opts"><span>A. Middle ridge of nasopharynx</span><span>B. Throughout the nasal cavity</span><span>C. From vestibule to pharynx</span><span>D. Inferior portion of nasal cavity</span><span>E. Superior portion of nasal cavity</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The receptor neurons sit in the dorsal posterior (superior) recess of the nasal cavity, not throughout it.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 2 of 19</span><span><b>Pages 7–9</b> · p. 3</span></div>
+  <h1>Mucus layer and the range of odors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="26-chemical-senses-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="26-chemical-senses-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+    <figure class="slide" data-page="9"><img src="26-chemical-senses-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Reaching the receptor <small>p7</small></h2>
+      <ul>
+        <li>Odorants are first <span class="k">absorbed into the mucus</span> overlying the receptor cell.</li>
+        <li>Olfactory binding protein:<ul><li>is secreted at the tip of the nasal cavity</li><li>is soluble</li><li>binds a wide variety of structurally diverse odorants</li></ul></li>
+      </ul>
+      <h2>How much smell can do <small>p8–9</small></h2>
+      <ul>
+        <li>Experts can distinguish over 5000 odorants.</li>
+        <li>Smell detects signal molecules that mediate <span class="k">instinctive behavior</span>.</li>
+        <li>Smell detects and discriminates <span class="k">novel odors</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What causes the reduction of the sense of smell during cold winter? <span class="src">AC67–71 · AC70 · AC77 · AC78</span>
+        <div class="opts"><span>A. Hormonal effect on the amygdala</span><span>B. Direct injury to olfactory epithelium</span><span>C. Disturbance of the vomeronasal system</span><span>D. Reduction of the olfactory neuron turnover rate</span><span>E. Reduction of the mucous layer overlying the receptor cells</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Odorants must first be absorbed into the mucus over the receptor cell, so less mucus means less smell. AC77–78 say "winter season".</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 3 of 19</span><span><b>Pages 10–13</b> · p. 4</span></div>
+  <h1>Odorant receptors: discovery and the G protein</h1>
+  <div class="slides">
+    <figure class="slide" data-page="10"><img src="26-chemical-senses-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="26-chemical-senses-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+    <figure class="slide" data-page="12"><img src="26-chemical-senses-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="26-chemical-senses-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Discovery <small>p10</small></h2>
+      <ul>
+        <li>Odorants vary in structure, so a <span class="k">multigene family</span> of related receptors is expected.</li>
+        <li>The receptors should be related to <span class="k">G-protein</span> receptors.</li>
+        <li>They should be expressed in the olfactory epithelium.</li>
+      </ul>
+      <h2>Receptor features <small>p11–12</small></h2>
+      <ul>
+        <li>Mammals have up to 1000 odorant receptors on the <span class="k">cilial membrane</span>.</li>
+        <li>Receptors differ only in some <span class="k">amino acid residues</span>, so different odorants trigger different receptors.</li>
+      </ul>
+      <h2>G protein <small>p13</small></h2>
+      <ul>
+        <li>G<sub>olf</sub> is the <span class="k">olfactory-specific GTP-binding protein</span>.</li>
+        <li>It acts on ⟨adenylyl cyclase III⟩:<ul><li>ATP → cAMP</li><li>cAMP opens the CNG channel</li><li>Na<sup>+</sup> and Ca<sup>2+</sup> enter</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which G protein carries the odorant signal in the cilia, and which messenger does ⟨adenylyl cyclase III⟩ make? <span class="src">Check</span></li>
+      <li>Think: Odorants vary widely in structure. What did this predict about their receptors? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> G<sub>olf</sub>, the olfactory-specific GTP-binding protein; ⟨adenylyl cyclase III⟩ makes cAMP from ATP, which opens the CNG channel.</p>
+    <p><b>2.</b> A multigene family of related receptors, related to G-protein receptors and expressed in the epithelium where the sensory neurons lie.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 4 of 19</span><span><b>Pages 14–17</b> · p. 5</span></div>
+  <h1>One neuron, one receptor and combinatorial codes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="14"><img src="26-chemical-senses-handoutPM-slides/014.jpg" alt=""><figcaption>p. 14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="26-chemical-senses-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="26-chemical-senses-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="26-chemical-senses-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>One neuron, one receptor <small>p14</small></h2>
+      <ul>
+        <li>Each olfactory receptor cell expresses <span class="k">only one type</span> of odorant receptor.</li>
+        <li>Each receptor detects a limited number of odorants.</li>
+        <li>Receptor genes are around three per cent of mammalian genes.</li>
+      </ul>
+      <h2>Combinatorial codes <small>p15–17</small></h2>
+      <ul>
+        <li>Receptors are used in a <span class="k">combinatorial manner</span> to encode odorant identities.</li>
+        <li>Each odorant has its own <span class="k">receptor code</span>.</li>
+        <li>The brain translates the codes into diverse odour perceptions.</li>
+        <li>One odorant activates several receptors, and one receptor responds to several odorants.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ข้อใดถูกต้องเกี่ยวกับการรับกลิ่น <span class="gloss">(Which statement about smell is correct?)</span> <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. One olfactory neuron expresses one type of olfactory receptor</span><span>B. One olfactory glomerulus receives fibers from many olfactory neurons that express different types of olfactory receptors.</span><span>C. There are more than 10,000 genes for olfactory receptors</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Each neuron expresses one receptor type. A glomerulus gets one receptor type only (B wrong); genes number up to 1000, not 10,000 (C wrong). Recall note: the AC70 copy had no key.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 5 of 19</span><span><b>Pages 18–19</b> · p. 6</span></div>
+  <h1>TAARs and species differences</h1>
+  <div class="slides">
+    <figure class="slide" data-page="18"><img src="26-chemical-senses-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+    <figure class="slide" data-page="19"><img src="26-chemical-senses-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Trace amine-associated receptors (TAARs) <small>p18</small></h2>
+      <ul>
+        <li>TAARs are a small family of 14 members.</li>
+        <li>They are <span class="k">chemosensory receptors</span> expressed in the olfactory epithelium.</li>
+        <li>Their protein sequence is unrelated to that of odorant receptors.</li>
+        <li>They recognize <span class="k">volatile amines</span> found in urine.</li>
+      </ul>
+      <h2>Species differences <small>p19</small></h2>
+      <ul>
+        <li>The olfactory epithelium of dogs is some <span class="k">forty times</span> larger than in humans.</li>
+        <li>Mice, the species Axel and Buck studied, have about one thousand odorant receptor types.</li>
+        <li>Humans have fewer receptor types than mice because some genes were <span class="k">lost during evolution</span>.</li>
+        <li>Humans still have several millions of olfactory receptor cells.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the primary signaling mechanism for Trace Amine-Associated Receptors (TAARs) in the olfactory system? <span class="src">AC81</span>
+        <div class="opts"><span>A. cAMP</span><span>B. DAG-IP3</span><span>C. Na+ influx</span><span>D. cGMP</span></div></li>
+      <li>Quiz: How many members does the TAAR family have, and how much larger is the dog olfactory epithelium than the human one? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> TAARs are G-protein-coupled receptors and signal through G protein and cAMP like odorant receptors (not in the handout). Recall note: only options A to D were recalled.</p>
+    <p><b>2.</b> 14 members; about forty times larger.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 6 of 19</span><span><b>Pages 20–23</b> · p. 7</span></div>
+  <h1>Olfactory transduction and the glomerular map</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="26-chemical-senses-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="26-chemical-senses-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+    <figure class="slide" data-page="22"><img src="26-chemical-senses-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="26-chemical-senses-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Transduction in the cilium <small>p20</small></h2>
+      <ul>
+        <li>{Olfactory signal transduction}:<ul><li>odorant binds its receptor and activates G<sub>olf</sub></li><li>ATP → <span class="k">cAMP</span></li><li>channels open, Na<sup>+</sup> and Ca<sup>2+</sup> enter, the cell depolarizes</li><li>↑ Ca<sup>2+</sup> opens Cl<sup>−</sup> channels for <span class="k">further depolarization</span></li></ul></li>
+        <li>The cilia generate a graded <span class="k">receptor potential</span>.</li>
+      </ul>
+      <h2>Convergence in the bulb <small>p21–23</small></h2>
+      <ul>
+        <li>Neurons with different receptors converge at different points, giving a highly <span class="k">stereotyped map</span>.</li>
+        <li>Glomeruli, specialized synaptic areas of the bulb, receive input from <span class="k">only one type</span> of receptor.</li>
+        <li>In rabbits:<ul><li>26,000 neurons converge onto 200 glomeruli</li><li>glomeruli converge 25:1 onto each <span class="k">mitral cell</span></li><li>total convergence is about 1000:1</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following is true regarding olfaction? <span class="src">AC78 · AC79 · AC80 · AC81</span>
+        <div class="opts"><span>A. An odorant binds only to one type of receptor.</span><span>B. A glomerulus receives fibers from olfactory neurons with only one type of receptor.</span><span>C. Humans have more than 5000 olfactory receptor genes in their genome.</span><span>D. One type of receptor can be stimulated by only one type of odorant.</span><span>E. A glomerulus may receive fibers from olfactory neurons with different types of receptors.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Each glomerulus takes input from one receptor type. Odorants bind several receptors, and receptor genes number up to 1000, not over 5000. Recall note: AC80 reordered the options; its keyed statement is this one.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 7 of 19</span><span><b>Pages 24–26</b> · p. 8</span></div>
+  <h1>Contrast enhancement and adult neurogenesis</h1>
+  <div class="slides">
+    <figure class="slide" data-page="24"><img src="26-chemical-senses-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="26-chemical-senses-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="26-chemical-senses-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Contrast enhancement in the bulb <small>p24</small></h2>
+      <ul>
+        <li>Activated M/T (mitral and tufted) cells mediate <span class="k">feedback inhibition</span> on themselves.</li>
+        <li>They also mediate <span class="k">lateral inhibition</span> on their neighbors.</li>
+        <li><span class="k">Granule cell interneurons</span> provide negative feedback circuits.</li>
+      </ul>
+      <h2>Adult neurogenesis <small>p25</small></h2>
+      <ul>
+        <li>New neurons travel from the <span class="k">subventricular zone</span> (SVZ) along the rostral migratory stream (RMS) to the olfactory bulb.</li>
+        <li>The bulb contains periglomerular cells, mitral cells and granule cells.</li>
+      </ul>
+      <h2>Bulb circuit <small>p26</small></h2>
+      <ul>
+        <li>Mitral cell lateral dendrites release glutamate onto granule cell spines.</li>
+        <li>Granule cell spines release GABA back onto them.</li>
+        <li>Neuromodulatory inputs and excitatory top-down inputs reach the bulb.</li>
+        <li>Output goes to the olfactory cortex.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which bulb interneurons provide negative feedback circuits? <span class="src">Check</span></li>
+      <li>Think: Where do new neurons of the adult olfactory bulb come from, and by which route? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Granule cell interneurons. Activated M/T cells give feedback inhibition on themselves and lateral inhibition on neighbors.</p>
+    <p><b>2.</b> The subventricular zone, travelling along the rostral migratory stream to the olfactory bulb.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 8 of 19</span><span><b>Pages 27–30</b> · p. 9</span></div>
+  <h1>Central olfactory pathways and perception</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="26-chemical-senses-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="26-chemical-senses-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="26-chemical-senses-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="26-chemical-senses-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Cortical processing <small>p27</small></h2>
+      <ul>
+        <li>Pathways through the thalamus to the <span class="k">orbitofrontal cortex</span> give perception and discrimination of odors.</li>
+        <li>Pathways to the <span class="k">amygdala and hypothalamus</span> mediate emotion and motivation.</li>
+      </ul>
+      <h2>Variation and other tissues <small>p28–29</small></h2>
+      <ul>
+        <li>Human olfactory perception differs enormously between individuals in <span class="k">intensity and pleasantness</span>.</li>
+        <li>Chemosensory GPCRs in other tissues suggest a role in monitoring <span class="k">internal environments</span>.</li>
+      </ul>
+      <h2>Steps <small>p30</small></h2>
+      <ul>
+        <li>Receptor cells are activated and send electric signals.</li>
+        <li>Signals are <span class="k">relayed in glomeruli</span>.</li>
+        <li>Mitral cells transmit them to higher brain regions.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following brain region is involve interpreting emotional aspect of smell? <span class="src">AC67–74</span>
+        <div class="opts"><span>A. Thalamus</span><span>B. Insula</span><span>C. Amygdala</span><span>D. Hippocampus</span><span>E. Basal forebrain</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Pathways to the amygdala and hypothalamus mediate emotion and motivation; the thalamus route serves perception. Recall note: the AC67–71 key says D, hippocampus, but the lecture supports C.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 9 of 19</span><span><b>Pages 31–34</b> · p. 10</span></div>
+  <h1>Olfactory dysfunction and COVID-19</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="26-chemical-senses-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="26-chemical-senses-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+    <figure class="slide" data-page="33"><img src="26-chemical-senses-handoutPM-slides/033.jpg" alt=""><figcaption>p. 33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="26-chemical-senses-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Terms <small>p31</small></h2>
+      <ul>
+        <li>Dysosmia is quantitative or qualitative:<ul><li>Quantitative: <span class="k">anosmia</span>, hyposmia</li><li>Qualitative: parosmia, phantosmia (olfactory hallucination), <span class="k">olfactory intolerance</span></li></ul></li>
+      </ul>
+      <h2>Causes <small>p32</small></h2>
+      <ul>
+        <li>Transport losses: allergic rhinitis, surgery.</li>
+        <li>Sensory losses: radiation, drugs, neoplasm.</li>
+        <li>Neural losses: PD, Alzheimer's, hypothyroid, AIDS.</li>
+      </ul>
+      <h2>COVID-19 <small>p33</small></h2>
+      <ul>
+        <li>Possible pathogenesis:<ul><li>1. <span class="k">Death of supporting cells</span></li><li>2. Pericyte infection</li><li>3. Inflammation, cytokine release</li></ul></li>
+      </ul>
+      <div class="aid">
+        <p>x.) not phantosmia, which is smelling an odor with no source; parosmia distorts an odor that is really present.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is a possible pathogenesis of olfactory disorders in COVID-19? <span class="src">AC77</span>
+        <div class="opts"><span>A. Cytokine reduction</span><span>B. Mucus reduction</span><span>C. Indirect nerve damage</span><span>D. G-protein receptors downregulation</span><span>E. Supporting and basal cell death</span></div></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S6E18 “A Blip” (COVID): when a patient comes in with persistent and lingering COVID symptoms, the team discovers she may be dealing with something harder to treat.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Infection and death of supporting cells is step 1 of the olfactory scheme; indirect nerve damage belongs to the taste scheme. Recall note: the AC77 key lists C or E; the olfactory scheme supports E.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 10 of 19</span><span><b>Pages 35–36</b> · p. 11</span></div>
+  <h1>Pheromones and artificial olfactory sensors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="26-chemical-senses-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="26-chemical-senses-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pheromone <small>p35</small></h2>
+      <ul>
+        <li>The <span class="k">accessory olfactory system</span> is also called the vomeronasal system.</li>
+        <li>Pheromones are species-specific chemical messengers.</li>
+        <li>They use different types of receptor from ordinary odorants.</li>
+        <li>This system is <span class="k">not found</span> in human.</li>
+      </ul>
+      <h2>Artificial olfactory-based bioelectronic sensors <small>p36</small></h2>
+      <ul>
+        <li>Protein-based sensors:<ul><li>odorant receptor (OR) proteins</li><li>odorant receptor peptides</li><li>odorant binding proteins (OBPs)</li></ul></li>
+        <li>Cell-based sensors:<ul><li>whole tissue</li><li>dissociated olfactory sensory neurons</li><li>cultured cells</li></ul></li>
+        <li>Whole tissue preserves the native cellular environment but has <span class="k">limited stability</span> once removed from the host animal.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Name three features of the accessory olfactory system. <span class="src">Check</span></li>
+      <li>Quiz: Name one drawback of whole-tissue olfactory sensors. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Also called vomeronasal; species-specific chemical messengers; uses different receptor types; not found in human.</p>
+    <p><b>2.</b> Limited stability once removed from the host animal, and tissue is difficult to standardize.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 11 of 19</span><span><b>Pages 38–41</b> · p. 12</span></div>
+  <h1>Flavor, taste stimuli and taste buds</h1>
+  <div class="slides">
+    <figure class="slide" data-page="38"><img src="26-chemical-senses-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="26-chemical-senses-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="26-chemical-senses-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="26-chemical-senses-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Flavor <small>p38</small></h2>
+      <ul>
+        <li>Flavor mixes taste (gustation), smell (olfaction) and the <span class="k">tactile sensation</span> of food.</li>
+      </ul>
+      <h2>Stimuli <small>p39</small></h2>
+      <ul>
+        <li>Unlike odorants, taste stimuli are <span class="k">water-soluble, nonvolatile</span> compounds at relatively high concentration.</li>
+        <li><span class="k">Von Ebner's gland protein</span> may deliver molecules to gustatory receptors.</li>
+      </ul>
+      <h2>Buds <small>p40–41</small></h2>
+      <ul>
+        <li>Taste cells are clustered in taste buds.</li>
+        <li>Buds sit in foliate, circumvallate and fungiform papillae.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Name the three components of flavor. <span class="src">Check</span></li>
+      <li>Quiz: How do taste stimuli differ from odorants, and which protein may deliver them to gustatory receptors? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Taste (gustation), smell (olfaction) and the tactile sensation of food as it is munched.</p>
+    <p><b>2.</b> Taste stimuli are water-soluble, nonvolatile and at high concentration; Von Ebner's gland protein may deliver them.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 12 of 19</span><span><b>Pages 42–45</b> · p. 13</span></div>
+  <h1>Taste innervation and tongue papillae</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="26-chemical-senses-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="26-chemical-senses-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+    <figure class="slide" data-page="44"><img src="26-chemical-senses-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="26-chemical-senses-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Nerves <small>p42–43</small></h2>
+      <ul>
+        <li>Anterior 2/3 of the tongue: <span class="k">chorda tympani</span> branch of the facial nerve.</li>
+        <li>Posterior third: lingual branch of the <span class="k">glossopharyngeal nerve</span>.</li>
+        <li>Special visceral afferents for taste end in the rostral part of the <span class="k">solitary nucleus</span>.</li>
+      </ul>
+      <h2>Papillae <small>p44</small></h2>
+      <ul>
+        <li>Fungiform:<ul><li>anterior; sweet; facial nerve (CN VII)</li></ul></li>
+        <li>Foliate:<ul><li>anterior to the circumvallate line; sour; CN IX</li></ul></li>
+        <li>Circumvallate:<ul><li>circumvallate line and behind; bitter; CN IX</li></ul></li>
+      </ul>
+      <h2>Taste map <small>p45</small></h2>
+      <ul>
+        <li>The tongue map is outdated, based on a misread 19th-century study.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of following taste is the least likely affected by Bell's palsy? <span class="src">AC67–74 · AC70 · AC76</span>
+        <div class="opts"><span>A. Salt</span><span>B. Sour</span><span>C. Bitter</span><span>D. Sweet</span><span>E. Umami</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Bell's palsy hits the facial nerve (chorda tympani, anterior tongue, sweet). Bitter is posterior via CN IX, so least affected. Recall note: AC76 reorders the options.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 13 of 19</span><span><b>Pages 46–49</b> · p. 14</span></div>
+  <h1>Taste bud cells and the five basic tastes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="46"><img src="26-chemical-senses-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+    <figure class="slide" data-page="47"><img src="26-chemical-senses-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="26-chemical-senses-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="26-chemical-senses-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Taste bud <small>p46–47</small></h2>
+      <ul>
+        <li>Each taste bud contains <span class="k">50–150 receptor cells</span>.</li>
+        <li>It has two other cell types: <span class="k">basal cells</span> and supporting cells.</li>
+      </ul>
+      <h2>Models of taste coding <small>p48</small></h2>
+      <ul>
+        <li>In the labelled-line model, each taste quality has its own cell type and its own fiber.</li>
+        <li>In the across-fibre models, fibers respond to several taste qualities.</li>
+      </ul>
+      <h2>Five basic tastes <small>p49</small></h2>
+      <ul>
+        <li>Salt, sour, bitter, sweet and <span class="k">umami</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: How many receptor cells does a taste bud contain, and which two other cell types? <span class="src">Check</span></li>
+      <li>Quiz: List the five basic tastes. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> 50–150 receptor cells; basal cells and supporting cells.</p>
+    <p><b>2.</b> Salt, sour, bitter, sweet and umami.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 14 of 19</span><span><b>Pages 50–51</b> · p. 15</span></div>
+  <h1>Salt and sour transduction; the T1R receptors</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="26-chemical-senses-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="26-chemical-senses-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Salt and sour <small>p50</small></h2>
+      <ul>
+        <li>{Gustatory transduction} of salt:<ul><li>Na<sup>+</sup> enters through <span class="k">ENaC</span></li><li>membrane depolarization</li><li>voltage-gated Ca<sup>2+</sup> channel opens → transmitter release</li></ul></li>
+        <li>Sour:<ul><li>H<sup>+</sup> enters through <span class="k">ENaC</span> and blocks a <span class="k">K<sup>+</sup> channel</span></li><li>membrane depolarization follows</li></ul></li>
+      </ul>
+      <h2>Sweet and umami receptors <small>p51</small></h2>
+      <ul>
+        <li>The attractive modalities, sweet and umami, use a small family of three G-protein-coupled receptors (GPCRs).</li>
+        <li>The three receptors are T1R1, T1R2 and T1R3.</li>
+        <li>T1Rs are expressed in subsets of taste receptor cells (TRCs), defining three cell types.</li>
+        <li>The three cell types:<ul><li><span class="k">T1R1+3 cells</span></li><li>T1R2+3 cells</li><li>cells with T1R3 alone</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>อะไรเกี่ยวข้องกับ percept sour <span class="gloss">(What is involved in perceiving sour?)</span> <span class="src">AC73</span>
+        <div class="opts"><span>A. Proton receptor</span><span>B. Potassium channel</span><span>C. T1R1 receptor</span><span>D. T1R3 receptor</span><span>E. T2Rs receptor</span></div></li>
+      <li>Which of the following sensory modalities utilizes a G-protein coupled receptor? <span class="src">AC81</span>
+        <div class="opts"><span>A. Sweet</span><span>B. Sour</span><span>C. Salty</span><span>D. None of the above</span><span>E. All of the above</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> H<sup>+</sup> enters via ENaC and blocks a K<sup>+</sup> channel, depolarizing the cell. ENaC is a channel, not a receptor, so A fails.</p>
+    <p><b>2. A</b> Sweet uses T1R GPCRs. Salt and sour act through ion channels (ENaC, K<sup>+</sup> channel), so not all modalities use GPCRs.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 15 of 19</span><span><b>Pages 52–53</b> · p. 16</span></div>
+  <h1>Sweet and umami transduction</h1>
+  <div class="slides">
+    <figure class="slide" data-page="52"><img src="26-chemical-senses-handoutPM-slides/052.jpg" alt=""><figcaption>p. 52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="26-chemical-senses-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Sweet <small>p52</small></h2>
+      <ul>
+        <li>The candidate sweet receptor gene is called <span class="k">T1r2+3</span>.</li>
+        <li>Glucose pathway:<ul><li>receptor activates a G protein and ⟨adenylyl cyclase⟩</li><li>ATP → cAMP</li><li><span class="k">PKA</span> blocks a K<sup>+</sup> channel</li><li>membrane depolarization → voltage-gated Ca<sup>2+</sup> channel opens</li></ul></li>
+      </ul>
+      <h2>Umami <small>p53</small></h2>
+      <ul>
+        <li>The metabotropic glutamate receptor (<span class="k">mGluR4</span>) mediates umami taste.</li>
+        <li>Binding activates a G protein, which may raise intracellular Ca<sup>2+</sup>.</li>
+        <li>T1R1+3-expressing cells are candidate umami-sensing cells.</li>
+        <li>Monosodium glutamate (MSG) may stimulate the umami receptors.</li>
+        <li>MSG is added to many foods and is the main ingredient of soy sauce.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Gene receptor ใดเสีย จะเสีย umami <span class="gloss">(Loss of which receptor gene abolishes umami?)</span> <span class="src">AC67–74</span>
+        <div class="opts"><span>A. T1R1</span><span>B. T1R2</span><span>C. T2R1</span><span>D. T2R2</span><span>E. AMPAR</span></div></li>
+      <li>Which of the following taste receptor pairs is most familiar? <span class="src">AC72</span>
+        <div class="opts"><span>A. Sweet and sour</span><span>B. Sweet and salty</span><span>C. Salty and umami</span><span>D. Umami and sour</span><span>E. Umami and sweet</span></div></li>
+      <li>Which receptor senses Aspartame, an artificial sweetener? <span class="src">AC79</span>
+        <div class="opts"><span>A. S1T1</span><span>B. T1R1</span><span>C. T1R2</span><span>D. T2R1</span><span>E. T2R5</span></div></li>
+      <li>Which of the following tastes will be most influenced in T1R2 mutant? <span class="src">AC78</span>
+        <div class="opts"><span>A. Salty</span><span>B. Sour</span><span>C. Sweet</span><span>D. Bitter</span><span>E. Umami</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Umami cells carry T1R1+T1R3. T1R2 pairs with T1R3 for sweet, T2Rs are bitter, and AMPAR is not a taste receptor.</p>
+    <p><b>2. E</b> Umami (T1R1+3) and sweet (T1R2+3) both use T1R GPCRs sharing T1R3; salt and sour use channels. Recall note: the stem wording is garbled.</p>
+    <p><b>3. C</b> Sweet taste uses T1R2+T1R3, so T1R2 detects a sweetener such as aspartame (aspartame is not in the handout).</p>
+    <p><b>4. C</b> T1R2+T1R3 forms the sweet receptor; T1r2 knockout abolishes only the sweet response.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 16 of 19</span><span><b>Pages 54–57</b> · p. 17</span></div>
+  <h1>Bitter taste and receptor knockouts</h1>
+  <div class="slides">
+    <figure class="slide" data-page="54"><img src="26-chemical-senses-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="26-chemical-senses-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="26-chemical-senses-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="26-chemical-senses-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Bitter transduction <small>p54</small></h2>
+      <ul>
+        <li>Bitter is mediated by about 30 highly divergent GPCRs, the <span class="k">T2Rs</span>.</li>
+        <li>Pathway:<ul><li>gustducin and ⟨PDE⟩ lower cAMP</li><li>⟨PLC⟩ → PIP<sub>2</sub> → IP<sub>3</sub> and DAG</li><li>IP<sub>3</sub> frees Ca<sup>2+</sup> from <span class="k">intracellular stores</span></li></ul></li>
+      </ul>
+      <h2>Knockouts <small>p55</small></h2>
+      <ul>
+        <li>Each knockout loses one response:<ul><li>T1r1: umami</li><li>T1r2: sweet</li><li>T1r3: <span class="k">umami and sweet</span></li><li>T2r5: bitter</li></ul></li>
+      </ul>
+      <h2>Receptor classes <small>p56–57</small></h2>
+      <ul>
+        <li>Class A chemo-GPCRs: about 400 ORs, 6 TAARs, 25 TAS2Rs (bitter).</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>นำหนูตัวหนึ่งมาทำการ knockout T2R3 จะพบว่า หนูตัวนั้นสูญเสียรสอะไรไป <span class="gloss">(A mouse with T2R3 knocked out loses which taste?)</span> <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Sweet</span><span>B. Umami</span><span>C. All bitter</span><span>D. Specific bitter</span><span>E. Umami & sweet</span></div></li>
+      <li>Which of the following is the pathway for bitterness? <span class="src">AC80</span>
+        <div class="opts"><span>A. T1R1</span><span>B. T1R2</span><span>C. H+ receptor</span><span>D. T2Rs</span><span>E. ENaC</span></div></li>
+      <li>Which receptor is the most similar to bitter receptor? <span class="src">AC77 · AC80</span>
+        <div class="opts"><span>A. T1R1</span><span>B. Trace amine - associated receptor</span><span>C. Salty receptor</span><span>D. Sour receptor</span><span>E. Sweet receptor</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> About 30 different T2Rs mediate bitter, so one T2R knockout removes only specific bitter responses; other tastes stay intact.</p>
+    <p><b>2. D</b> Bitter uses the T2R family of GPCRs. T1Rs serve sweet and umami; ENaC and the K<sup>+</sup> channel serve salt and sour.</p>
+    <p><b>3. E</b> Answer uncertain. Official key marks E with A noted, yet p. 57 groups bitter T2Rs with TAARs (class A) and sweet in class C. Recall note: AC80 lists TAAR as E and scored it free.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 17 of 19</span><span><b>Pages 58</b> · p. 18</span></div>
+  <h1>The taste pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="58"><img src="26-chemical-senses-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Ascending pathway <small>p58</small></h2>
+      <ul>
+        <li><span class="k">First-order neurons</span> run from taste buds via the geniculate, petrosal and nodose ganglia to the solitary nucleus.</li>
+        <li>Second-order neurons start in the solitary nucleus and ascend to the thalamus.</li>
+        <li>Third-order neurons project to insula, frontal operculum and postcentral gyrus.</li>
+        <li>At least some fibers <span class="k">bypass the thalamus</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which is the second order neuron of the taste pathway? <span class="src">AC67–74</span>
+        <div class="opts"><span>A. Solitary nucleus</span><span>B. Hypoglossal nucleus</span><span>C. Inferior olivary nucleus</span><span>D. Superior olivary nucleus</span><span>E. Spinal trigeminal nucleus</span></div></li>
+      <li>Think: Do all taste fibers reach the cortex by way of the thalamus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> First-order taste neurons end in the solitary nucleus, where second-order neurons begin and project to the thalamus. The other nuclei serve other systems.</p>
+    <p><b>2.</b> No. At least some fibers bypass the thalamus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 18 of 19</span><span><b>Pages 59–61</b> · p. 19</span></div>
+  <h1>Gustatory disorders</h1>
+  <div class="slides">
+    <figure class="slide" data-page="59"><img src="26-chemical-senses-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="26-chemical-senses-handoutPM-slides/060.jpg" alt=""><figcaption>p. 60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="26-chemical-senses-handoutPM-slides/061.jpg" alt=""><figcaption>p. 61</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>Classification <small>p59</small></h2>
+      <ul>
+        <li>Quantitative:<ul><li><span class="k">hypogeusia</span>: decreased taste</li><li>ageusia: taste loss</li></ul></li>
+        <li>Qualitative:<ul><li>parageusia: triggered distortion</li><li>phantogeusia: permanent distortion</li></ul></li>
+      </ul>
+      <h2>Causes of loss <small>p60–61</small></h2>
+      <ul>
+        <li>Transport: drugs, heavy metal, Sjogren.</li>
+        <li>Sensory: aging, candidiasis, radiation.</li>
+        <li>Neural: DM, hypothyroid, stroke, trauma.</li>
+        <li>Deficiencies: <span class="k">zinc</span>, vitamins B, iron, copper.</li>
+        <li>Also systemic disease, drug side effects and post-infectious causes.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Define hypogeusia, ageusia, parageusia and phantogeusia. <span class="src">Check</span></li>
+      <li>Think: Under which loss group does the lecture place drugs, heavy metal and Sjogren? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Hypogeusia, decreased taste function; ageusia, taste loss; parageusia, triggered taste distortion; phantogeusia, permanent taste distortion.</p>
+    <p><b>2.</b> Transport losses. Sensory losses are aging, candidiasis, radiation; neural losses are DM, hypothyroid, stroke, trauma.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Topic 19 of 19</span><span><b>Pages 62–65</b> · p. 20</span></div>
+  <h1>COVID-19 and taste, flavor integration and comparison</h1>
+  <div class="slides">
+    <figure class="slide" data-page="62"><img src="26-chemical-senses-handoutPM-slides/062.jpg" alt=""><figcaption>p. 62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="26-chemical-senses-handoutPM-slides/063.jpg" alt=""><figcaption>p. 63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="26-chemical-senses-handoutPM-slides/064.jpg" alt=""><figcaption>p. 64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="26-chemical-senses-handoutPM-slides/065.jpg" alt=""><figcaption>p. 65</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+      <h2>COVID-19 and taste <small>p62</small></h2>
+      <ul>
+        <li>SARS-CoV-2 can directly infect the <span class="k">taste buds</span>.</li>
+        <li>Cytokine storm causes <span class="k">indirect nerve damage</span> to CN IX, VII and X.</li>
+      </ul>
+      <h2>Flavor integration <small>p63–64</small></h2>
+      <ul>
+        <li>Smell, taste, texture, vision and motor pathways feed flavour perception.</li>
+        <li>Inputs converge on the <span class="k">primate neocortex</span> for conscious flavour perception.</li>
+      </ul>
+      <h2>Compared <small>p65</small></h2>
+      <ul>
+        <li>Both receptor types undergo <span class="k">turnover and replacement</span>.</li>
+        <li>Both respond to many chemicals and use GPCRs.</li>
+        <li>Taste receptors are modified epithelial cells, whereas olfactory receptors are <span class="k">neurons</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Quiz: Which cranial nerves suffer indirect damage from cytokines in COVID-19 taste loss, and what infects the taste buds directly? <span class="src">Check</span></li>
+      <li>Quiz: Name two similarities and one difference between taste and olfactory receptors. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> CN IX, CN VII and CN X; SARS-CoV-2 infects the taste buds directly.</p>
+    <p><b>2.</b> Both turn over through life, respond to many chemicals and use GPCRs; taste receptors are modified epithelial cells, olfactory receptors are neurons.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Summary 1 of 2</span><span><b>Pages 2–36</b> · p. 21</span></div>
+  <h1>Summary: olfaction</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Detection <small>p4–7</small></h2>
+      <ul>
+        <li>Olfactory neurons lie in the <span class="k">dorsal posterior recess</span> of the nasal cavity and send axons to the bulb.</li>
+        <li>Odorants are first absorbed into the mucus layer and bound by olfactory binding protein.</li>
+        <li>Neuronal stem cells generate new olfactory neurons during life.</li>
+      </ul>
+      <h2>Receptors and transduction <small>p10–23</small></h2>
+      <ul>
+        <li>Up to 1000 odorant receptors are GPCRs, and each neuron expresses <span class="k">one receptor</span> type.</li>
+        <li>Odorants are coded by receptor combinations, and G<sub>olf</sub> raises cAMP to depolarize the cell.</li>
+        <li>A glomerulus takes input from a single receptor type, with about 1000:1 convergence in rabbits.</li>
+      </ul>
+      <h2>Pathways and disorders <small>p24–33</small></h2>
+      <ul>
+        <li>M/T cells and granule cells give {contrast enhancement} by lateral inhibition.</li>
+        <li>The thalamus to orbitofrontal route gives perception, and the amygdala and hypothalamus route gives emotion.</li>
+        <li>Dysosmia is quantitative (anosmia, hyposmia) or qualitative (parosmia, phantosmia, intolerance).</li>
+        <li>In COVID-19, the first step is death of <span class="k">supporting cells</span>.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Trace the odorant signal from receptor to depolarization in the cilium. <span class="src">Check</span></li>
+      <li>Think: Each neuron has one receptor type, so how can odorants give different smells? <span class="src">Check</span></li>
+      <li>Think: List the three steps of the proposed COVID-19 olfactory pathogenesis. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Receptor activates G<sub>olf</sub>, ATP → cAMP, channels open and Na<sup>+</sup> and Ca<sup>2+</sup> enter, then Cl<sup>−</sup> channels add further depolarization.</p>
+    <p><b>2.</b> Each odorant activates a different combination of receptors; the brain reads each receptor code as a distinct odour.</p>
+    <p><b>3.</b> 1 infection and death of supporting cells; 2 pericyte infection and vascular damage; 3 inflammation with cytokine release; all cause neuronal dysfunction.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>The Chemical Senses · Summary 2 of 2</span><span><b>Pages 38–65</b> · p. 22</span></div>
+  <h1>Summary: taste</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Anatomy <small>p42–47</small></h2>
+      <ul>
+        <li>The anterior 2/3 of the tongue is served by the <span class="k">chorda tympani</span>, the posterior third by CN IX.</li>
+        <li>Taste fibers end in the rostral solitary nucleus.</li>
+        <li>Fungiform papillae carry sweet, foliate sour, circumvallate bitter.</li>
+        <li>Each taste bud holds 50–150 receptor cells.</li>
+      </ul>
+      <h2>Receptors <small>p49–57</small></h2>
+      <ul>
+        <li>The five basic tastes are salt, sour, bitter, sweet and umami.</li>
+        <li>Salt and sour act through ion channels such as ENaC.</li>
+        <li>Sweet is T1R2+3, umami is T1R1+3, and bitter is <span class="k">about 30 T2Rs</span>.</li>
+      </ul>
+      <h2>Pathway and disorders <small>p58–62</small></h2>
+      <ul>
+        <li>Second-order neurons start in the solitary nucleus and ascend to the thalamus.</li>
+        <li>Taste loss is quantitative (hypogeusia, ageusia) or qualitative (parageusia, phantogeusia).</li>
+        <li>In COVID-19, cytokines damage CN VII, IX and X.</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which nerve supplies taste to the anterior two-thirds of the tongue, and which to the posterior third? <span class="src">Check</span></li>
+      <li>Quiz: Which receptors mediate sweet, umami and bitter? <span class="src">Check</span></li>
+      <li>Think: Which papillae lose input if the chorda tympani is cut? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The chorda tympani branch of the facial nerve (CN VII); the lingual branch of the glossopharyngeal nerve (CN IX).</p>
+    <p><b>2.</b> Sweet, T1R2+T1R3; umami, T1R1+T1R3; bitter, about 30 T2Rs.</p>
+    <p><b>3.</b> Fungiform papillae (anterior, sweet), supplied by CN VII; foliate and circumvallate papillae go through CN IX.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

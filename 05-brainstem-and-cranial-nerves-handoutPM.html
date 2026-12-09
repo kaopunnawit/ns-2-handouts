@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brainstem and Cranial Nerves · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Brainstem and Cranial Nerves</h1>
+  <p class="meta">Kritsada Leungchavaphongse, MD, Ph.D, Meechai Srisai MD., Ph.D., Tanat Tabtieang, MD., Preechapon Udomchaisakul, MD., Pol Chewcharat, MD.</p>
+  <p class="meta">Department of Anatomy, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026MAR24 Brainstem and cranial nerve PPT 2026.pdf (95 pages)</p>
+  <p class="meta">26 topics · 82 past-paper items from AC67–AC81 · 2 summary pages · 4 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/05-brainstem-and-cranial-nerves-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h2m2 0h4m4 0h7m-41 1h1m5 0h1m6 0h1m2 0h2m1 0h2m3 0h1m3 0h1m2 0h1m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m3 0h1m6 0h1m3 0h1m1 0h5m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h3m1 0h4m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h5m1 0h2m1 0h2m3 0h3m1 0h5m3 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h1m4 0h1m2 0h2m2 0h1m1 0h1m3 0h4m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m4 0h5m3 0h3m5 0h2m1 0h1m-33 1h1m3 0h1m1 0h4m6 0h2m1 0h3m5 0h1m1 0h1m2 0h6m2 0h1m-41 1h2m2 0h1m3 0h1m1 0h1m1 0h1m4 0h1m5 0h1m1 0h6m3 0h4m1 0h2m-41 1h2m2 0h1m1 0h2m1 0h1m3 0h1m2 0h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m7 0h1m-41 1h2m1 0h3m2 0h1m5 0h1m1 0h3m1 0h2m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m-34 1h3m3 0h4m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m2 0h1m3 0h2m-40 1h4m2 0h3m5 0h1m2 0h3m9 0h1m3 0h4m2 0h1m-40 1h2m1 0h3m2 0h7m1 0h1m2 0h1m5 0h2m5 0h5m2 0h1m-40 1h1m3 0h1m4 0h1m2 0h3m1 0h2m2 0h2m1 0h1m2 0h3m2 0h1m3 0h2m1 0h2m-39 1h1m1 0h3m1 0h2m2 0h2m2 0h2m1 0h5m2 0h1m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m-40 1h3m1 0h2m3 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m1 0h6m2 0h4m1 0h1m1 0h1m-37 1h3m1 0h2m2 0h1m2 0h3m2 0h1m2 0h2m2 0h1m1 0h2m1 0h4m1 0h1m2 0h1m-40 1h3m1 0h1m2 0h5m2 0h1m1 0h2m1 0h1m1 0h3m1 0h4m2 0h1m2 0h1m1 0h1m1 0h1m-40 1h1m2 0h1m2 0h4m4 0h1m3 0h1m1 0h1m1 0h1m2 0h3m2 0h1m1 0h1m3 0h2m1 0h2m-38 1h3m1 0h2m2 0h1m1 0h4m4 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-41 1h3m3 0h1m1 0h2m4 0h2m1 0h2m4 0h7m5 0h1m1 0h1m2 0h1m-37 1h2m6 0h2m3 0h3m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m-39 1h1m1 0h5m5 0h3m1 0h1m1 0h1m1 0h4m3 0h2m1 0h3m6 0h1m-40 1h1m2 0h1m5 0h2m1 0h2m2 0h2m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-40 1h6m1 0h2m2 0h5m1 0h1m1 0h2m1 0h2m1 0h4m2 0h1m7 0h1m-41 1h2m12 0h2m1 0h1m3 0h1m2 0h1m2 0h7m2 0h2m1 0h2m-39 1h2m2 0h1m1 0h1m2 0h1m5 0h1m2 0h3m6 0h1m3 0h1m5 0h1m-40 1h3m5 0h2m1 0h2m3 0h2m1 0h1m4 0h1m3 0h1m1 0h1m3 0h3m2 0h2m-38 1h1m2 0h1m3 0h4m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m2 0h3m1 0h1m-39 1h1m2 0h1m2 0h2m2 0h2m1 0h3m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m2 0h1m-37 1h3m2 0h2m2 0h1m7 0h1m2 0h3m1 0h1m2 0h1m1 0h1m2 0h6m-30 1h1m4 0h2m2 0h2m1 0h1m1 0h2m2 0h3m1 0h3m3 0h1m3 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h5m1 0h2m1 0h1m1 0h2m1 0h2m-41 1h1m5 0h1m4 0h1m4 0h1m2 0h1m1 0h1m2 0h2m3 0h1m2 0h1m3 0h1m2 0h1m-40 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m3 0h1m3 0h3m1 0h1m2 0h8m-38 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m2 0h1m3 0h11m2 0h1m2 0h2m-40 1h1m1 0h3m1 0h1m2 0h2m1 0h1m3 0h3m4 0h2m2 0h2m1 0h2m1 0h1m6 0h1m-41 1h1m5 0h1m2 0h2m3 0h1m3 0h2m1 0h1m4 0h1m2 0h4m2 0h1m1 0h1m1 0h2m-41 1h7m1 0h3m1 0h4m1 0h6m4 0h3m1 0h3m1 0h2m1 0h2"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Slides</th><th>Page</th></tr>
+    <tr><td>1</td><td>Brainstem: parts, limits and orientation</td><td>3–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Ventral and lateral surfaces of the brainstem</td><td>6–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Dorsal surface and the floor of the fourth ventricle</td><td>9–11</td><td>4</td></tr>
+    <tr><td>4</td><td>Brainstem systems and cross-sections</td><td>12–15</td><td>5</td></tr>
+    <tr><td>5</td><td>Cranial nerve nuclei: sensory and motor columns</td><td>16–18</td><td>6</td></tr>
+    <tr><td>6</td><td>Midbrain: limits and surface features</td><td>19–21</td><td>7</td></tr>
+    <tr><td>7</td><td>Midbrain contents, tracts and the oculomotor and trochlear nerves</td><td>22–25</td><td>8</td></tr>
+    <tr><td>8</td><td>Midbrain sections from rostral to caudal</td><td>26–29</td><td>9</td></tr>
+    <tr><td>9</td><td>Pons: limits and surface features</td><td>30–32</td><td>10</td></tr>
+    <tr><td>10</td><td>Pons contents; trigeminal and abducens nuclei</td><td>33–36</td><td>11</td></tr>
+    <tr><td>11</td><td>Facial and vestibulocochlear nuclei; rostral pons section</td><td>37–40</td><td>12</td></tr>
+    <tr><td>12</td><td>Midpons and caudal pons sections</td><td>41–43</td><td>13</td></tr>
+    <tr><td>13</td><td>Medulla: limits and surface features</td><td>44–46</td><td>14</td></tr>
+    <tr><td>14</td><td>Medulla contents; glossopharyngeal and vagus nerves</td><td>47–50</td><td>15</td></tr>
+    <tr><td>15</td><td>Accessory and hypoglossal nerves; rostral medulla sections</td><td>51–54</td><td>16</td></tr>
+    <tr><td>16</td><td>Midmedulla and caudal medulla: the decussations</td><td>55–58</td><td>17</td></tr>
+    <tr><td>17</td><td>Cranial nerves and the foramina of the skull base</td><td>59–61</td><td>18</td></tr>
+    <tr><td>18</td><td>Ocular motor nerves: origins, muscles and course</td><td>62–65</td><td>19</td></tr>
+    <tr><td>19</td><td>Ocular motor palsies; trigeminal divisions and nuclei</td><td>66–69</td><td>20</td></tr>
+    <tr><td>20</td><td>Trigeminal sensory map and pathway</td><td>70–72</td><td>21</td></tr>
+    <tr><td>21</td><td>Facial nerve: nervus intermedius and extracranial branches</td><td>73–75</td><td>22</td></tr>
+    <tr><td>22</td><td>Facial palsy; auditory and vestibular pathways</td><td>76–79</td><td>23</td></tr>
+    <tr><td>23</td><td>Glossopharyngeal nerve and the lower four cranial nerves</td><td>80–82</td><td>24</td></tr>
+    <tr><td>24</td><td>Jugular foramen syndrome, accessory nerve and solitary nucleus</td><td>83–86</td><td>25</td></tr>
+    <tr><td>25</td><td>Vagus, accessory and hypoglossal lesions; levels of brainstem lesion</td><td>87–89</td><td>26</td></tr>
+    <tr><td>26</td><td>Quiz: localizing medullary lesions</td><td>90–93</td><td>27</td></tr>
+    <tr><td></td><td>Summary</td><td>3–93</td><td>28–29</td></tr>
+    <tr><td></td><td>Spot review</td><td>7–58</td><td>30–33</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 1 of 26</span><span><b>Slides 3–5</b> · p. 2</span></div>
+  <h1>Brainstem: parts, limits and orientation</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/003.jpg" alt=""><figcaption>s3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/004.jpg" alt=""><figcaption>s4</figcaption></figure>
+    <figure class="slide" data-page="5"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/005.jpg" alt=""><figcaption>s5</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Parts and limits <small>s3</small></h2>
+<ul>
+<li>Three parts: midbrain (mesencephalon), pons, medulla</li>
+<li>From the <span class="k">motor decussation</span> (level of the roots of C1) up to the <span class="k">posterior commissure</span></li>
+<li>Gives off <span class="k">CN III–XII</span></li>
+</ul>
+<h2>Orientation and midline view <small>s4–5</small></h2>
+<ul>
+<li>Axes named: rostral–caudal, dorsal–ventral, superior–inferior, anterior–posterior</li>
+<li>Labelled in the median section: colliculi, <span class="k">cerebral aqueduct</span>, 4th ventricle, median and lateral apertures, basilar artery</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which two landmarks give the caudal and the rostral limit of the brainstem? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Motor decussation (level of the roots of C1) caudally; posterior commissure rostrally. Revise: s3.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 2 of 26</span><span><b>Slides 6–8</b> · p. 3</span></div>
+  <h1>Ventral and lateral surfaces of the brainstem</h1>
+  <div class="slides">
+    <figure class="slide" data-page="6"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/006.jpg" alt=""><figcaption>s6</figcaption></figure>
+    <figure class="slide" data-page="7"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/007.jpg" alt=""><figcaption>s7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/008.jpg" alt=""><figcaption>s8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Ventral surface <small>s6–7</small></h2>
+<ul>
+<li>Midbrain: <span class="k">cerebral peduncle</span> (cerebral crus) and <span class="k">interpeduncular fossa</span>
+<ul>
+<li>CN III and CN IV are circled with the midbrain, CN V–VIII with the pons</li>
+</ul></li>
+<li>Pons: <span class="k">basal pons</span> between the superior and inferior pontine sulci, with brachium pontis laterally</li>
+<li>Medulla: <span class="k">pyramid</span> beside the ventromedian sulcus, <span class="k">olive</span> lateral to it, motor decussation caudally</li>
+</ul>
+<h2>Lateral surface <small>s8</small></h2>
+<ul>
+<li>Midbrain: peduncle, superior colliculus and inferior colliculus</li>
+<li><span class="k">Tuberculum cinereum</span> lies on the lateral medulla</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which two longitudinal elevations lie on the ventral medulla, and which one is more medial? <span class="src">Check</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac75-s44.jpg" alt="Spot"><b>Spot</b></span>A. Identify this space? <span class="src">AC75 · Spot 44 · also AC77 · AC78</span></li>
+<li class="spotq">B. Which cranial nerve pass through this space? <span class="src">AC75 · Spot 44 · also AC77 · AC78</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Pyramid (medial) and olive (lateral). The pyramid lies beside the ventromedian sulcus. Revise: s7.</p>
+<p><b>2. Interpeduncular fossa</b> The fossa between the cerebral peduncles on the ventral midbrain. Revise: s7, s20.</p>
+<p><b>3. CN III</b> The oculomotor nerve attaches at the interpeduncular fossa. Revise: s20.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 3 of 26</span><span><b>Slides 9–11</b> · p. 4</span></div>
+  <h1>Dorsal surface and the floor of the fourth ventricle</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/009.jpg" alt=""><figcaption>s9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/010.jpg" alt=""><figcaption>s10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/011.jpg" alt=""><figcaption>s11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Dorsal surface <small>s9</small></h2>
+<ul>
+<li>Three cerebellar peduncles
+<ul>
+<li>Superior (brachium conjunctivum) joins the cerebellum to the <span class="k">midbrain</span></li>
+<li>Middle (brachium pontis) joins the cerebellum to the <span class="k">pons</span></li>
+<li>Inferior (restiform body) joins the cerebellum to the <span class="k">medulla</span></li>
+</ul></li>
+<li>Superior and inferior colliculi, with the brachium of the inferior colliculus leading to the medial geniculate body</li>
+<li>Gracile tubercle (clava) and cuneate tubercle lie caudally, with the <span class="k">obex</span></li>
+<li>Medullary surface from lateral to medial: tuberculum cinereum, olive, pyramid</li>
+</ul>
+<h2>Floor landmarks <small>s10–11</small></h2>
+<ul>
+<li>Median sulcus, medial eminence, <span class="k">facial colliculus</span>, <span class="k">vestibular area</span>, stria medullares, <span class="k">hypoglossal trigone</span>, <span class="k">vagal trigone</span>, area postrema</li>
+<li>Sulcus limitans separates motor (medial) from sensory (lateral)</li>
+</ul>
+<div class="aid">
+<p>x.) the stria medullares of the 4th ventricle (part of CN VIII) are not the stria medullaris of the thalamus.</p>
+</div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>ข้อใดไม่อยู่ใน floor of 4th ventricle <span class="gloss">(Which is not in the floor of the 4th ventricle?)</span> <span class="src">AC67–71 · AC70 · AC71 · AC77</span>
+<div class="opts"><span>A. hypoglossal trigone</span><span>B. facial colliculus</span><span>C. area postrema</span><span>D. tuberculum cinereum</span><span>E. vagal trigone</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. D</b> D. Tuberculum cinereum lies on the lateral medulla; the other four are floor landmarks. AC77 reworded the options with the same answer.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 4 of 26</span><span><b>Slides 12–15</b> · p. 5</span></div>
+  <h1>Brainstem systems and cross-sections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/012.jpg" alt=""><figcaption>s12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/013.jpg" alt=""><figcaption>s13</figcaption></figure>
+    <figure class="slide" data-page="14"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/014.jpg" alt=""><figcaption>s14</figcaption></figure>
+    <figure class="slide" data-page="15"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/015.jpg" alt=""><figcaption>s15</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Systems <small>s13–14</small></h2>
+<ul>
+<li><span class="k">Pain and temperature</span>: lateral spinothalamic tract from the opposite arm, leg and trunk
+<ul>
+<li>Trigeminothalamic tract from the opposite face</li>
+</ul></li>
+<li>Proprioception and vibration from the opposite arm and leg</li>
+<li>Motor: <span class="k">pyramidal system</span> (precentral gyrus) and extrapyramidal system</li>
+<li>Also: cranial nerve nuclei, consciousness and autonomic cell groups, special systems (eye movement, hearing, balance), cerebellar system</li>
+</ul>
+<h2>Cross-sections <small>s15</small></h2>
+<ul>
+<li>Midbrain: spinothalamic tracts, medial lemniscus, <span class="k">CN III</span></li>
+<li>Pons: pyramidal tract, CN VI</li>
+<li>Medulla: lateral spinothalamic tract, pyramid, hypoglossal nucleus, <span class="k">CN XII</span></li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>In course of the corticospinal tract through brainstem, which group of the cranial nerves is closely related to it? <span class="src">AC71 · AC72</span>
+<div class="opts"><span>A. CN III, IV, V</span><span>B. CN III, V, VI</span><span>C. CN III, VI, VII</span><span>D. CN III, V, XII</span><span>E. CN III, VI, XII</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> E. The section shows CN III, CN VI and CN XII beside the pyramidal tract. Recall note: AC72&#x27;s key marks the same set as D.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 5 of 26</span><span><b>Slides 16–18</b> · p. 6</span></div>
+  <h1>Cranial nerve nuclei: sensory and motor columns</h1>
+  <div class="slides">
+    <figure class="slide" data-page="16"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/016.jpg" alt=""><figcaption>s16</figcaption></figure>
+    <figure class="slide" data-page="17"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/017.jpg" alt=""><figcaption>s17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/018.jpg" alt=""><figcaption>s18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Sensory nuclei <small>s16</small></h2>
+<ul>
+<li>Trigeminal nuclei carry somatic sensation
+<ul>
+<li><span class="k">Mesencephalic</span>: proprioception</li>
+<li><span class="k">Chief</span>: touch</li>
+<li>Spinal: <span class="k">pain and temperature</span></li>
+</ul></li>
+<li>Solitary nucleus (tractus solitarius): taste and baroreceptors</li>
+<li>Vestibular and cochlear nuclei: hearing and balance</li>
+</ul>
+<h2>Motor nuclei <small>s16–18</small></h2>
+<ul>
+<li>Somatic: III, IV, VI and XII</li>
+<li><span class="k">Parasympathetic</span>: Edinger-Westphal, superior and inferior salivary, dorsal motor nucleus of X</li>
+<li><span class="k">Branchiomotor</span>: trigeminal motor, facial, nucleus ambiguus</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which group of brainstem neurons does not belong to ANS? <span class="src">AC67–71 · AC70</span>
+<div class="opts"><span>A. Sup. Salivatorynuc.</span><span>B. E-W nuc.</span><span>C. Inf. Salivatorynuc.</span><span>D. Tractussolitariusnuc.</span><span>E. Dorsal motor of vagusnuc.</span></div></li>
+<li>ข้อใดไม่ใช่ autonomic ของ brain stem <span class="gloss">(Which is not an autonomic nucleus of the brainstem?)</span> <span class="src">AC72</span>
+<div class="opts"><span>A. nucleus ambiguous</span><span>B. inferior salivatory nucleus</span><span>C. superior salivatory nucleus</span><span>D. EW nucleus</span></div></li>
+<li>Nucleus ใดเกี่ยวกับ facial touch sensation <span class="gloss">(Which nucleus serves facial touch?)</span> <span class="src">AC72</span>
+<div class="opts"><span>A. chief sensory nucleus</span><span>B. facial nucleus</span><span>C. spinal nucleus of CNV</span><span>D. Inferior olivary nucleus</span><span>E. Solitary nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. D</b> D. The solitary nucleus is sensory (taste, baroreceptors); salivatory, Edinger-Westphal and dorsal motor nuclei are parasympathetic.</p>
+<p><b>2. A</b> A. Nucleus ambiguus is branchiomotor; the salivatory and Edinger-Westphal nuclei are parasympathetic.</p>
+<p><b>3. A</b> A. The chief sensory nucleus serves touch; the spinal nucleus serves pain and temperature.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 6 of 26</span><span><b>Slides 19–21</b> · p. 7</span></div>
+  <h1>Midbrain: limits and surface features</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/019.jpg" alt=""><figcaption>s19</figcaption></figure>
+    <figure class="slide" data-page="20"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/020.jpg" alt=""><figcaption>s20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/021.jpg" alt=""><figcaption>s21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Limits and connections <small>s19</small></h2>
+<ul>
+<li>From the <span class="k">superior medullary velum</span> to the posterior commissure</li>
+<li>Gives off the oculomotor and trochlear nerves</li>
+<li>Joined to the cerebellum by the <span class="k">superior cerebellar peduncles</span> (brachium conjunctivum)</li>
+</ul>
+<h2>Surfaces and parts <small>s20–21</small></h2>
+<ul>
+<li>Ventral: cerebral peduncle (crus cerebri), interpeduncular fossa, <span class="k">CN III</span></li>
+<li>Dorsal: superior colliculus, inferior colliculus, <span class="k">CN IV</span></li>
+<li>Lateral: brachia of the superior and inferior colliculi</li>
+<li>Dorsal to ventral in a section: <span class="k">tectum</span>, tegmentum (red nucleus, medial lemniscus), cerebral peduncle</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which cranial nerve exits from the dorsal part of brainstem? <span class="src">AC74</span>
+<div class="opts"><span>A. Oculomotor</span><span>B. Trochlear</span><span>C. Abducens</span><span>D. Vagus</span><span>E. Hypoglossal</span></div></li>
+<li>Which of the following structure lies in tectum area of midbrain? (modified question but same concept) <span class="src">AC79</span>
+<div class="opts"><span>A. Superior colliculus</span><span>B. Abducens nucleus</span><span>C. Trochlear nucleus</span><span>D. Vestibular nucleus</span><span>E. Nucleus ambiguous</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> B. s20 lists CN IV on the dorsal midbrain surface and CN III on the ventral surface.</p>
+<p><b>2. A</b> A. The superior colliculus forms the tectum; the trochlear nucleus lies ventral to the aqueduct, the others in the pons or medulla.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 7 of 26</span><span><b>Slides 22–25</b> · p. 8</span></div>
+  <h1>Midbrain contents, tracts and the oculomotor and trochlear nerves</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/022.jpg" alt=""><figcaption>s22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/023.jpg" alt=""><figcaption>s23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/024.jpg" alt=""><figcaption>s24</figcaption></figure>
+    <figure class="slide" data-page="25"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/025.jpg" alt=""><figcaption>s25</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Nuclei and systems <small>s22</small></h2>
+<ul>
+<li>Extrapyramidal: <span class="k">red nucleus</span> and <span class="k">substantia nigra</span></li>
+<li>Superior colliculus level: oculomotor and Edinger-Westphal nuclei; inferior colliculus level: trochlear nucleus</li>
+<li>Light reflex: pretectal nuclei and posterior commissure</li>
+<li>Tectum of the superior colliculi: <span class="k">upward gaze</span>; nucleus of Perlia: <span class="k">convergence</span> center</li>
+<li>Auditory: tectum of the inferior colliculus, then its peduncle to the medial geniculate body</li>
+</ul>
+<h2>Tracts <small>s23</small></h2>
+<ul>
+<li>Medial lemniscus: fine proprioception; lateral lemniscus: auditory</li>
+<li>Spinothalamic and trigeminothalamic tracts: pain and temperature</li>
+<li>Corticospinal tract (body) and corticobulbar tract (head and neck)</li>
+</ul>
+<h2>CN III and CN IV <small>s24–25</small></h2>
+<ul>
+<li>CN III: superior, medial and inferior rectus, inferior oblique, levator palpebrae superioris</li>
+<li>CN IV: <span class="k">superior oblique</span></li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which midbrain structure is the convergence center? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Nucleus of Perlia. It sits with the oculomotor system. Revise: s22.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 8 of 26</span><span><b>Slides 26–29</b> · p. 9</span></div>
+  <h1>Midbrain sections from rostral to caudal</h1>
+  <div class="slides">
+    <figure class="slide" data-page="26"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/026.jpg" alt=""><figcaption>s26</figcaption></figure>
+    <figure class="slide" data-page="27"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/027.jpg" alt=""><figcaption>s27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/028.jpg" alt=""><figcaption>s28</figcaption></figure>
+    <figure class="slide" data-page="29"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/029.jpg" alt=""><figcaption>s29</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Rostral midbrain <small>s26–27</small></h2>
+<ul>
+<li>Nuclei: <span class="k">oculomotor nucleus</span>, <span class="k">Edinger-Westphal nucleus</span>, pretectal nucleus, periaqueductal gray</li>
+<li>Also labelled: red nucleus, substantia nigra, interpeduncular nucleus, pineal body, pulvinar</li>
+<li>Sensory pathways: medial lemniscus, spinothalamic tracts</li>
+<li>Motor pathways: corticospinal and corticobulbar tracts in the cerebral peduncle, with fronto-pontine and temporoparieto-occipito-pontine fibres</li>
+</ul>
+<h2>Caudal midbrain <small>s28–29</small></h2>
+<ul>
+<li><span class="k">Trochlear nucleus</span> at the level of the inferior colliculus</li>
+<li>Decussation of the brachia conjunctiva and the reticular formation</li>
+<li>Medial longitudinal fasciculus (MLF) and central tegmental bundle</li>
+<li><span class="k">Lateral lemniscus</span> appears at the pontomesencephalic junction beside N.IV</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Giving a gross specimen. 35.2 Which of the following in the Tegmentum of midbrain? <span class="src">AC79</span>
+<div class="opts"><span>A. Edinger-Westphal nucleus</span><span>B. Corticospinal tract</span><span>C. Trapezoid body</span><span>D. Abducens nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> A. Edinger-Westphal nucleus lies in the tegmentum; corticospinal fibres run in the cerebral peduncle, trapezoid body and abducens nucleus in the pons.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 9 of 26</span><span><b>Slides 30–32</b> · p. 10</span></div>
+  <h1>Pons: limits and surface features</h1>
+  <div class="slides">
+    <figure class="slide" data-page="30"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/030.jpg" alt=""><figcaption>s30</figcaption></figure>
+    <figure class="slide" data-page="31"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/031.jpg" alt=""><figcaption>s31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/032.jpg" alt=""><figcaption>s32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Limits and connections <small>s30</small></h2>
+<ul>
+<li>From the inferior pontine sulcus to the superior pontine sulcus</li>
+<li>Joined to the cerebellum by the <span class="k">middle cerebellar peduncles</span> (brachium pontis)</li>
+</ul>
+<h2>Surfaces and section <small>s31–32</small></h2>
+<ul>
+<li>Ventral: <span class="k">basal pons</span> with CN V–VIII</li>
+<li>Dorsal: median eminence, <span class="k">facial colliculus</span>, vestibular area, striae medullares</li>
+<li>Section: tegmentum holds the medial lemniscus; basal portion holds the corticospinal tract</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which cranial nerves attach to the pons? <span class="src">Check</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac78-s23.jpg" alt="Spot"><b>Spot</b></span>A. What is CN A? <span class="src">AC78 · Spot 23</span></li>
+<li class="spotq">B. What is structure B? <span class="src">AC78 · Spot 23</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> CN V, VI, VII and VIII. The pons gives off CN V–VIII. Revise: s30–31.</p>
+<p><b>2. CN V (trigeminal nerve)</b> Attaches to the basal pons. Revise: s31.</p>
+<p><b>3. Basal pons (basis pontis)</b> The ventral bulge of the pons. Revise: s7, s31.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 10 of 26</span><span><b>Slides 33–36</b> · p. 11</span></div>
+  <h1>Pons contents; trigeminal and abducens nuclei</h1>
+  <div class="slides">
+    <figure class="slide" data-page="33"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/033.jpg" alt=""><figcaption>s33</figcaption></figure>
+    <figure class="slide" data-page="34"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/034.jpg" alt=""><figcaption>s34</figcaption></figure>
+    <figure class="slide" data-page="35"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/035.jpg" alt=""><figcaption>s35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/036.jpg" alt=""><figcaption>s36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Nuclei by level <small>s33–34</small></h2>
+<ul>
+<li>Rostral pons: mesencephalic root of CN V, <span class="k">parabrachial nucleus</span></li>
+<li>Midpons: motor nucleus and chief sensory nucleus of CN V</li>
+<li>Caudal pons: abducens, facial, lacrimal and superior salivatory, vestibular and cochlear nuclei</li>
+<li>Consciousness system: pontine reticular formation, raphe nuclei and <span class="k">locus coeruleus</span></li>
+<li>Parabducens nucleus (PPRF): <span class="k">lateral gaze</span> center</li>
+<li>MLF: conjugate eye movement</li>
+</ul>
+<h2>CN V and CN VI <small>s35–36</small></h2>
+<ul>
+<li>CN V: trigeminal motor, mesencephalic, main sensory and spinal trigeminal nuclei</li>
+<li>CN VI: abducens nucleus supplies the <span class="k">lateral rectus</span></li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which pontine group is the lateral gaze center, and which muscle does CN VI supply? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Parabducens nucleus (PPRF); lateral rectus. The MLF serves conjugate eye movement. Revise: s33, s36.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 11 of 26</span><span><b>Slides 37–40</b> · p. 12</span></div>
+  <h1>Facial and vestibulocochlear nuclei; rostral pons section</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/037.jpg" alt=""><figcaption>s37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/038.jpg" alt=""><figcaption>s38</figcaption></figure>
+    <figure class="slide" data-page="39"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/039.jpg" alt=""><figcaption>s39</figcaption></figure>
+    <figure class="slide" data-page="40"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/040.jpg" alt=""><figcaption>s40</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>CN VII <small>s37</small></h2>
+<ul>
+<li>Motor: muscles of facial expression, posterior belly of digastric, stylohyoid and <span class="k">stapedius</span></li>
+<li>Parasympathetic: lacrimal, parotid, submandibular and sublingual glands</li>
+<li>Sensory: skin of the posterior external auditory canal, mastoid and lateral pinna</li>
+<li>Taste: <span class="k">anterior two thirds</span> of the tongue</li>
+<li>Nuclei: facial nucleus, superior salivary nucleus, spinal trigeminal nucleus and solitary nucleus</li>
+</ul>
+<h2>CN VIII <small>s38</small></h2>
+<ul>
+<li><span class="k">Cochlear nuclei</span> and <span class="k">vestibular nuclei</span> receive the vestibulocochlear nerve</li>
+</ul>
+<h2>Nuclei <small>s39–40</small></h2>
+<ul>
+<li>Mesencephalic root of N.V, <span class="k">locus ceruleus</span>, <span class="k">parabrachial nucleus</span> and raphe' nucleus</li>
+<li>Nucleus of the lateral lemniscus lies with the lateral lemniscus</li>
+</ul>
+<h2>Pathways <small>s39–40</small></h2>
+<ul>
+<li>Sensory (magenta): <span class="k">medial lemniscus</span>, spinothalamic tracts (spinal lemniscus), lateral lemniscus</li>
+<li>Motor (green): <span class="k">pyramidal tract</span> among the pontine nuclei</li>
+<li>Pontine nuclei and pontocerebellar fibres feed the brachium pontis</li>
+<li>Brachium conjunctivum, ventral spinocerebellar tract, MLF and central tegmental bundle are also labelled</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which nerve supplies the stapedius muscle? <span class="src">AC74</span>
+<div class="opts"><span>A. Facial nerve</span><span>B. Vagus nerve</span><span>C. Cochlear nerve</span><span>D. Abducens nerve</span><span>E. Glossopharyngeal nerve</span></div></li>
+<li>A 60 year-old woman has right facial palsy. Which part of the tongue that is likely to lack sensation? <span class="src">AC70</span>
+<div class="opts"><span>A. The whole tongue</span><span>B. Left anterior 2/3</span><span>C. Left posterior 1/3</span><span>D. Right anterior 2/3</span><span>E. Right posterior 1/3</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> A. Stapedius is listed among the motor targets of CN VII.</p>
+<p><b>2. D</b> D. Taste from the anterior two thirds of the tongue travels in CN VII, on the lesion side. Recall note: &#x27;sensation&#x27; here means taste.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 12 of 26</span><span><b>Slides 41–43</b> · p. 13</span></div>
+  <h1>Midpons and caudal pons sections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="41"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/041.jpg" alt=""><figcaption>s41</figcaption></figure>
+    <figure class="slide" data-page="42"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/042.jpg" alt=""><figcaption>s42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/043.jpg" alt=""><figcaption>s43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Midpons <small>s41</small></h2>
+<ul>
+<li>Trigeminal nuclei: <span class="k">motor nucleus</span>, <span class="k">chief sensory nucleus</span> and mesencephalic nucleus of N.V</li>
+<li>Lateral lemniscus, trapezoid body and superior olivary nucleus</li>
+</ul>
+<h2>Caudal pons <small>s42–43</small></h2>
+<ul>
+<li><span class="k">Facial colliculus</span> is labelled with the genu of N.VII and the <span class="k">abducens nucleus</span></li>
+<li>Parabducens nucleus, facial nerve nucleus, N.VI, N.VII and N.VIII</li>
+<li>Vestibular nuclei: superior, lateral and medial; ventral cochlear nucleus</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of the following nucleus lies just under the facial colliculus? <span class="src">AC78</span>
+<div class="opts"><span>A. Oculomotor</span><span>B. Trochlear</span><span>C. Abducens</span><span>D. Facial</span><span>E. Vestibular</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac80-s35.jpg" alt="Spot"><b>Spot</b></span>69. Identify structure A <span class="src">AC80 · Spot 35 · also AC75 · AC79</span><div class="opts"><span>a. Facial nucleus</span><span>b. Abducens nucleus</span><span>c. Facial nerve</span><span>d. Hypoglossal nucleus</span></div></li>
+<li class="spotq">70. Lesions affecting this structure will result in which of the following? <span class="src">AC80 · Spot 35 · also AC75 · AC79</span><div class="opts"><span>a. Neurosensory hearing loss</span><span>b. Facial palsy</span><span>c. Diplopia</span><span>d. Facial hemianesthesia</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> C. The abducens nucleus is labelled with the genu of N.VII at the facial colliculus; oculomotor and trochlear nuclei lie in the midbrain.</p>
+<p><b>2. b. Abducens nucleus</b> Lies under the facial colliculus in the caudal pons. Revise: s42.</p>
+<p><b>3. b. Facial palsy</b> The genu of N.VII loops over the abducens nucleus, so a lesion also palsies the face. Revise: s42.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 13 of 26</span><span><b>Slides 44–46</b> · p. 14</span></div>
+  <h1>Medulla: limits and surface features</h1>
+  <div class="slides">
+    <figure class="slide" data-page="44"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/044.jpg" alt=""><figcaption>s44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/045.jpg" alt=""><figcaption>s45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/046.jpg" alt=""><figcaption>s46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Limits and connections <small>s44</small></h2>
+<ul>
+<li>Extends from the roots of C1 (motor decussation) to the inferior pontine sulcus</li>
+<li>Gives off <span class="k">CN IX–XII</span></li>
+<li>Joined to the cerebellum by the <span class="k">inferior cerebellar peduncles</span> (restiform body)</li>
+</ul>
+<h2>Surfaces <small>s45</small></h2>
+<ul>
+<li>Ventral: pyramid, olive, CN IX, X, XI and XII</li>
+<li>Dorsal: gracile tubercle, cuneate tubercle and the rhomboid fossa
+<ul>
+<li>Rhomboid fossa: striae medullares, <span class="k">hypoglossal trigone</span>, vagal trigone, sulcus limitans, area postrema, obex</li>
+</ul></li>
+<li>Lateral: restiform body and <span class="k">tuberculum cinereum</span></li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which peduncle joins the medulla to the cerebellum, and what is its other name? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Inferior cerebellar peduncle (restiform body). Superior links the midbrain and middle the pons. Revise: s44.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 14 of 26</span><span><b>Slides 47–50</b> · p. 15</span></div>
+  <h1>Medulla contents; glossopharyngeal and vagus nerves</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/047.jpg" alt=""><figcaption>s47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/048.jpg" alt=""><figcaption>s48</figcaption></figure>
+    <figure class="slide" data-page="49"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/049.jpg" alt=""><figcaption>s49</figcaption></figure>
+    <figure class="slide" data-page="50"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/050.jpg" alt=""><figcaption>s50</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Nuclei and centers <small>s47</small></h2>
+<ul>
+<li>Hypoglossal (XII), <span class="k">nucleus ambiguus</span> (IX, X, XI), dorsal motor (X) and inferior salivatory (IX) nuclei</li>
+<li>Solitary nucleus: visceral sense and taste of VII, IX, X</li>
+<li>Autonomic: <span class="k">respiratory centers</span>, <span class="k">cardiovascular centers</span> and the vomiting center (area postrema)</li>
+<li>Vestibular: inferior and medial nuclei; cerebellar: inferior olivary nucleus</li>
+</ul>
+<h2>CN IX <small>s49</small></h2>
+<ul>
+<li>Parasympathetic: parotid gland; motor: stylopharyngeus</li>
+<li>Sensation from the pharynx, epiglottis, external ear and tympanic membrane</li>
+<li>Taste and visceral sensation: posterior third of the tongue, <span class="k">carotid sinus</span> and carotid body</li>
+</ul>
+<h2>CN X <small>s50</small></h2>
+<ul>
+<li>Motor: pharynx and larynx muscles</li>
+<li>Sensory: external acoustic meatus and meninges</li>
+<li>Parasympathetic: viscera from the neck to the transverse colon</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which part of the brain contains both respiratory and cardiovascular center? <span class="src">AC74</span>
+<div class="opts"><span>A. pons</span><span>B. medulla</span><span>C. midbrain</span><span>D. diencephalon</span><span>E. cerebral cortex</span></div></li>
+<li>เส้นประสาทที่ไปเลี้ยงกล้ามเนื้อกล่องเสียงมีต้นกำเนิดมาจากที่ใด <span class="gloss">(Origin of the nerve to the laryngeal muscles)</span> <span class="src">AC67–71</span>
+<div class="opts"><span>A. Nucleus ambiguous</span><span>B. Solitary nucleus</span><span>C. Accessorynucleus</span><span>D. Dorsal motor nucleus of CN X</span><span>E. Inferior olivary nucleus</span></div></li>
+<li>In the presence of a medullary tumor, which of these is least likely to be affected? <span class="src">AC80</span>
+<div class="opts"><span>A. Nucleus Ambiguus</span><span>B. Nucleus Solitarius</span><span>C. Superior salivatory nuclei</span><span>D. Hypoglossal nuclei</span><span>E. Dorsal motor nucleus of CNX</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. B</b> B. s47 lists respiratory and cardiovascular centers under the medulla.</p>
+<p><b>2. A</b> A. Nucleus ambiguus supplies the muscles of the larynx through the vagus.</p>
+<p><b>3. C</b> C. The superior salivatory nucleus lies in the pons; the other four are medullary nuclei.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 15 of 26</span><span><b>Slides 51–54</b> · p. 16</span></div>
+  <h1>Accessory and hypoglossal nerves; rostral medulla sections</h1>
+  <div class="slides">
+    <figure class="slide" data-page="51"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/051.jpg" alt=""><figcaption>s51</figcaption></figure>
+    <figure class="slide" data-page="52"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/052.jpg" alt=""><figcaption>s52</figcaption></figure>
+    <figure class="slide" data-page="53"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/053.jpg" alt=""><figcaption>s53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/054.jpg" alt=""><figcaption>s54</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Accessory and hypoglossal nuclei <small>s51–52</small></h2>
+<ul>
+<li>Cranial accessory nerve arises from the <span class="k">nucleus ambiguus</span></li>
+<li>Spinal accessory nerve arises from <span class="k">ventral horn cells</span></li>
+<li>Hypoglossal nucleus supplies the tongue
+<ul>
+<li>Intrinsic muscles (4 of 4)</li>
+<li>Extrinsic muscles (3 of 4): genioglossus, hyoglossus, styloglossus</li>
+</ul></li>
+</ul>
+<h2>Rostral medulla sections <small>s53–54</small></h2>
+<ul>
+<li>Nuclei: inferior salivatory, <span class="k">solitary nucleus</span> with the tractus solitarius, dorsal motor nucleus of N.X, medial and inferior vestibular nuclei, nucleus prepositus</li>
+<li>Sensory (magenta): medial lemniscus, spinothalamic tracts, spinal tract of N.V</li>
+<li>Motor (green): <span class="k">pyramid</span></li>
+<li>Cerebellar: restiform body, olivocerebellar fibres and the <span class="k">inferior olivary nucleus</span></li>
+<li>Medial longitudinal fasciculus lies near the midline</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which structure gives rise to the spinal accessory nerve? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Ventral horn cells. The cranial part comes from the nucleus ambiguus. Revise: s51.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 16 of 26</span><span><b>Slides 55–58</b> · p. 17</span></div>
+  <h1>Midmedulla and caudal medulla: the decussations</h1>
+  <div class="slides">
+    <figure class="slide" data-page="55"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/055.jpg" alt=""><figcaption>s55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/056.jpg" alt=""><figcaption>s56</figcaption></figure>
+    <figure class="slide" data-page="57"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/057.jpg" alt=""><figcaption>s57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/058.jpg" alt=""><figcaption>s58</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Midmedulla <small>s55</small></h2>
+<ul>
+<li>Nuclei: <span class="k">hypoglossal nucleus</span> with N.XII, dorsal motor nucleus of N.X, solitary nucleus with tractus solitarius</li>
+<li>Also labelled: inferior olivary, lateral cuneate, lateral reticular nuclei and the nucleus of Roller</li>
+<li>Sensory: medial lemniscus, lateral spinothalamic tract (anterolateral system); motor: pyramid, rubrospinal tract</li>
+</ul>
+<h2>Caudal medulla, upper level <small>s56</small></h2>
+<ul>
+<li>Fasciculi gracilis and cuneatus end in their nuclei</li>
+<li><span class="k">Internal arcuate fibers</span> form the <span class="k">sensory decussation</span></li>
+</ul>
+<h2>Caudal medulla, lower level <small>s57–58</small></h2>
+<ul>
+<li><span class="k">Motor decussation</span> of the pyramids gives the lateral corticospinal tract</li>
+<li>Anterior horn cells, ventral spinocerebellar tract and central canal appear here</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which nuclei do the fasciculus gracilis and fasciculus cuneatus end in? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Nucleus gracilis and nucleus cuneatus. Their internal arcuate fibres then cross. Revise: s56.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 17 of 26</span><span><b>Slides 59–61</b> · p. 18</span></div>
+  <h1>Cranial nerves and the foramina of the skull base</h1>
+  <div class="slides">
+    <figure class="slide" data-page="59"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/059.jpg" alt=""><figcaption>s59</figcaption></figure>
+    <figure class="slide" data-page="60"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/060.jpg" alt=""><figcaption>s60</figcaption></figure>
+    <figure class="slide" data-page="61"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/061.jpg" alt=""><figcaption>s61</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>The twelve nerves <small>s59</small></h2>
+<ul>
+<li>I olfactory, II optic, III oculomotor, IV trochlear, V trigeminal, VI <span class="k">abducens</span>, VII facial, VIII vestibulocochlear, IX glossopharyngeal, X vagus, XI accessory, XII hypoglossal</li>
+</ul>
+<h2>Anterior and middle fossa <small>s60</small></h2>
+<ul>
+<li>Cribriform plate: CN I; optic canal: CN II</li>
+<li><span class="k">Superior orbital fissure</span>: CN III, IV, V1 and VI</li>
+<li>Foramen rotundum: CN V2</li>
+<li><span class="k">Foramen ovale</span>: CN V3</li>
+</ul>
+<h2>Posterior fossa <small>s61</small></h2>
+<ul>
+<li>Internal acoustic meatus: CN VII and VIII</li>
+<li><span class="k">Jugular foramen</span>: CN IX, X and XI</li>
+<li>Hypoglossal canal: CN XII</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>A man has motorcycle accident เกิด right facial laceration, right dilated pupil, and absent of most of the eye movement ถามว่า fracture ไปโดนอะไร <span class="gloss">(A fracture involves which structure?)</span> <span class="src">AC67–71 · AC70</span>
+<div class="opts"><span>A. Foramen ovale</span><span>B. Foramen rotundum</span><span>C. Foramen lacerum</span><span>D. Infraorbital fissure</span><span>E. Superior orbital fissure</span></div></li>
+<li>A 40-year-old man was admitted to the neurology service for evaluation of persistent numbness over his left jaw and lower face. MRI reveals a mass that is compressing a cranial nerve as the nerve exits the skull. The cranial nerve involved in this case exits the skull through which of the following foramina? [First Aid Q&amp;A USMLE step 1 3rd edition] <span class="src">AC67–71 · AC69</span>
+<div class="opts"><span>A. Foramen ovale</span><span>B. Foramen rotundum</span><span>C. Foramen spinosum</span><span>D. Jugular foramen</span><span>E. Superior orbital fissure</span></div></li>
+<li>A patient has hoarseness of voice, dysphagia, and absent gag reflex. Which cranial fossa is most likely to be compressed by tumor? <span class="src">AC76 · AC77 · AC80</span>
+<div class="opts"><span>A. Superior orbital fissure</span><span>B. Internal acoustic meatus</span><span>C. Interpeduncular fossa</span><span>D. Jugular foramen</span><span>E. Hypoglossal canal</span></div></li>
+<li>Which of the following cranial nerves pass through jugular foramen? <span class="src">AC78 · AC79</span>
+<div class="opts"><span>A. CN III, IV</span><span>B. CN V</span><span>C. CN VII, VIII</span><span>D. CN IX, X, XI</span><span>E. CN XII</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> E. Dilated pupil and absent eye movements mean CN III, IV, VI; all pass the superior orbital fissure.</p>
+<p><b>2. A</b> A. Numbness of the jaw and lower face is CN V3, which leaves through the foramen ovale.</p>
+<p><b>3. D</b> D. Hoarseness, dysphagia and absent gag point to CN IX and X, which leave through the jugular foramen.</p>
+<p><b>4. D</b> D. The jugular foramen carries CN IX, X and XI.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 18 of 26</span><span><b>Slides 62–65</b> · p. 19</span></div>
+  <h1>Ocular motor nerves: origins, muscles and course</h1>
+  <div class="slides">
+    <figure class="slide" data-page="62"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/062.jpg" alt=""><figcaption>s62</figcaption></figure>
+    <figure class="slide" data-page="63"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/063.jpg" alt=""><figcaption>s63</figcaption></figure>
+    <figure class="slide" data-page="64"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/064.jpg" alt=""><figcaption>s64</figcaption></figure>
+    <figure class="slide" data-page="65"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/065.jpg" alt=""><figcaption>s65</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Origins <small>s64</small></h2>
+<ul>
+<li>Oculomotor fibres pass the red nucleus in the upper midbrain</li>
+<li><span class="k">Trochlear</span> fibres cross dorsally in the lower midbrain</li>
+<li><span class="k">Abducens nucleus</span> lies in the lower pons, with the facial nerve looping around it</li>
+</ul>
+<h2>Muscles and course <small>s62–65</small></h2>
+<ul>
+<li>Extrinsic muscles: four recti and two obliques, plus the levator palpebrae superioris</li>
+<li>III, IV and VI pass through the <span class="k">cavernous sinus</span> beside the internal carotid artery</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which three ocular motor nerves run in the cavernous sinus? <span class="src">Check</span></li>
+<li>At which level does the trochlear nerve cross? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Oculomotor (III), trochlear (IV) and abducens (VI). Their course is labelled in the coronal section. Revise: s65.</p>
+<p><b>2.</b> Lower midbrain (dorsally). The abducens nerve arises lower, in the pons. Revise: s64.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 19 of 26</span><span><b>Slides 66–69</b> · p. 20</span></div>
+  <h1>Ocular motor palsies; trigeminal divisions and nuclei</h1>
+  <div class="slides">
+    <figure class="slide" data-page="66"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/066.jpg" alt=""><figcaption>s66</figcaption></figure>
+    <figure class="slide" data-page="67"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/067.jpg" alt=""><figcaption>s67</figcaption></figure>
+    <figure class="slide" data-page="68"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/068.jpg" alt=""><figcaption>s68</figcaption></figure>
+    <figure class="slide" data-page="69"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/069.jpg" alt=""><figcaption>s69</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Palsies and causes <small>s66–67</small></h2>
+<ul>
+<li>Left III palsy: the <span class="k">closed eyelid</span> must be raised by the examiner, and the eye rests turned outward</li>
+<li>Left VI palsy: the eye rests <span class="k">turned inward</span></li>
+<li>Third: vasculopathic, tumor, <span class="k">aneurysm</span>; fourth: vasculopathic, tumor, congenital, trauma; sixth: vasculopathic, tumor, cranial pressure</li>
+</ul>
+<h2>Trigeminal nerve <small>s68–69</small></h2>
+<ul>
+<li>Sensory divisions: <span class="k">ophthalmic</span>, <span class="k">maxillary</span> and <span class="k">mandibular</span></li>
+<li>Motor: supratrigeminal nucleus and motor nucleus proper</li>
+<li>Sensory: mesencephalic nucleus, <span class="k">principal nucleus</span> (chief sensory) and spinal nucleus</li>
+<li>Right lesion: atrophy of the right <span class="k">muscles of mastication</span> and right facial hemianesthesia</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>A 35-year-old man is experiencing burning pain in the right eye and temporal region. He is diagnosed Herpes zoster infection. Where is the lesion located? <span class="src">AC75</span>
+<div class="opts"><span>A. Optic nerve</span><span>B. Oculomotor nerve</span><span>C. Trigeminal nerve</span><span>D. Abducens nerve</span><span>E. Facial nerve</span></div></li>
+<li>A patient has a drooping closed eyelid and the eye turned outward. Which nerve is palsied? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> C. Pain in the eye and temple follows the ophthalmic division of CN V (herpes zoster itself is not in the handout).</p>
+<p><b>2.</b> Oculomotor (III). Complete III palsy closes the eyelid. Revise: s66.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 20 of 26</span><span><b>Slides 70–72</b> · p. 21</span></div>
+  <h1>Trigeminal sensory map and pathway</h1>
+  <div class="slides">
+    <figure class="slide" data-page="70"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/070.jpg" alt=""><figcaption>s70</figcaption></figure>
+    <figure class="slide" data-page="71"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/071.jpg" alt=""><figcaption>s71</figcaption></figure>
+    <figure class="slide" data-page="72"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/072.jpg" alt=""><figcaption>s72</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Map and muscles <small>s70</small></h2>
+<ul>
+<li>Sensory map reaches from the vertex to the point of the chin, with the tragus as a landmark</li>
+<li>Motor root supplies temporalis, masseter, lateral pterygoid and medial pterygoid</li>
+</ul>
+<h2>Facial map <small>s71</small></h2>
+<ul>
+<li>The face maps onto the spinal trigeminal nucleus in concentric zones 1 to 5, the <span class="k">onion pattern</span>
+<ul>
+<li>Zone 1 (nose and mouth) lies rostrally, zone 5 (near the ear) caudally</li>
+</ul></li>
+</ul>
+<h2>Afferent pathway <small>s72</small></h2>
+<ul>
+<li>First order: unipolar neurons in the V ganglion and mesencephalic nucleus</li>
+<li>Second order: principal and spinal nuclei send the <span class="k">trigeminothalamic tract</span> (trigeminal lemniscus) upward</li>
+<li>Third order: <span class="k">VPM</span> nucleus of the thalamus, then corona radiata to the postcentral gyrus</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which four muscles does the trigeminal motor root supply? <span class="src">Check</span></li>
+<li>Which thalamic nucleus receives the trigeminothalamic fibres? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Temporalis, masseter, lateral pterygoid and medial pterygoid. These are the muscles of mastication. Revise: s70.</p>
+<p><b>2.</b> Ventral posterior medial (VPM) nucleus. It projects to the postcentral gyrus. Revise: s72.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 21 of 26</span><span><b>Slides 73–75</b> · p. 22</span></div>
+  <h1>Facial nerve: nervus intermedius and extracranial branches</h1>
+  <div class="slides">
+    <figure class="slide" data-page="73"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/073.jpg" alt=""><figcaption>s73</figcaption></figure>
+    <figure class="slide" data-page="74"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/074.jpg" alt=""><figcaption>s74</figcaption></figure>
+    <figure class="slide" data-page="75"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/075.jpg" alt=""><figcaption>s75</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Nervus intermedius <small>s73, s75</small></h2>
+<ul>
+<li>Carries <span class="k">secretomotor</span> fibres to glands of the eye, nose and mouth</li>
+<li>Carries taste fibres from the tongue and palate</li>
+<li>Pathways
+<ul>
+<li><span class="k">Greater petrosal nerve</span> to the pterygopalatine ganglion, then the lacrimal gland and nasal mucous glands</li>
+<li><span class="k">Chorda tympani</span> to the submandibular ganglion, then the submandibular and sublingual glands</li>
+</ul></li>
+<li>Origins: superior salivatory nucleus (secretion) and the geniculate ganglion with the gustatory nucleus (taste)</li>
+</ul>
+<h2>Extracranial branches <small>s74</small></h2>
+<ul>
+<li>Temporal, zygomatic, buccal, mandibular marginal and cervical</li>
+<li>Muscles labelled: frontalis, orbicularis oculi, buccinator, orbicularis oris</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which of the following is not the function of nervus intermedius? <span class="src">AC79</span>
+<div class="opts"><span>A. Receive sensation from anterior 2/3 of tongue</span><span>B. Cause tear production</span><span>C. Stimulate sublingual gland</span><span>D. Carry sensation from nasal cavity</span><span>E. Help closing eyelids</span></div></li>
+<li>Which branch of the nervus intermedius reaches the submandibular ganglion? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. E</b> E. Closing the eyelid is a motor job of the main facial nerve; nervus intermedius carries secretion and taste.</p>
+<p><b>2.</b> Chorda tympani. The greater petrosal nerve goes to the pterygopalatine ganglion. Revise: s75.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 22 of 26</span><span><b>Slides 76–79</b> · p. 23</span></div>
+  <h1>Facial palsy; auditory and vestibular pathways</h1>
+  <div class="slides">
+    <figure class="slide" data-page="76"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/076.jpg" alt=""><figcaption>s76</figcaption></figure>
+    <figure class="slide" data-page="77"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/077.jpg" alt=""><figcaption>s77</figcaption></figure>
+    <figure class="slide" data-page="78"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/078.jpg" alt=""><figcaption>s78</figcaption></figure>
+    <figure class="slide" data-page="79"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/079.jpg" alt=""><figcaption>s79</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Facial palsy <small>s76–77</small></h2>
+<ul>
+<li>Lower motor neuron lesion: whole ipsilateral face weak (<span class="k">facial asymmetry</span>), at or beyond the <span class="k">stylomastoid foramen</span></li>
+<li>Paralysed side: lower eyelid droops (orbicularis oculi); frontalis, buccinator and platysma fail</li>
+<li>Upper motor neuron lesion of the <span class="k">corticobulbar tract</span>: contralateral lower face loses voluntary control</li>
+<li>Forehead spared: upper-face motor neurons get cortical input from both hemispheres</li>
+</ul>
+<h2>Auditory and vestibular pathways <small>s78–79</small></h2>
+<ul>
+<li>Cochlear nucleus, then superior olivary nucleus through the trapezoid body</li>
+<li><span class="k">Lateral lemniscus</span> to the inferior colliculus; the <span class="k">collicular commissure</span> links the two colliculi</li>
+<li>Inferior brachium to the medial geniculate body, then primary auditory cortex</li>
+<li>Head rotation moves endolymph; VIII reaches the <span class="k">medial vestibular nucleus</span></li>
+<li>Paramedian pontine reticular formation reaches the abducens nucleus (left lateral rectus); an internuclear neuron reaches the oculomotor nucleus (right medial rectus)</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>A man presented with left side weakness of his face, his left forehead is also affected. What is the cause of his clinical presentation? <span class="src">AC80</span>
+<div class="opts"><span>A. Left side lesion affecting facial nerve</span><span>B. Right side lesion affecting facial nerve</span><span>C. Left side stroke affecting precentral gyrus</span><span>D. Left side stroke affecting postcentral gyrus</span><span>E. Right side stroke affecting Midbrain</span></div></li>
+<li>Why is the forehead spared in an upper motor neuron facial palsy? <span class="src">Check</span></li>
+<li>What is the afferent fiber to the inferior colliculus? <span class="src">AC74</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. A</b> A. Forehead involvement means a lower motor neuron lesion of the left facial nerve; a cortical stroke would spare the forehead.</p>
+<p><b>2.</b> Only the lower face loses voluntary control; the upper face keeps cortical input from both sides. The shaded area covers the lower face only. Revise: s77.</p>
+<p><b>3.</b> Lateral lemniscus. The lateral lemniscus ends in the inferior colliculus. Recall note: only option A was recalled. Revise: s78.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 23 of 26</span><span><b>Slides 80–82</b> · p. 24</span></div>
+  <h1>Glossopharyngeal nerve and the lower four cranial nerves</h1>
+  <div class="slides">
+    <figure class="slide" data-page="80"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/080.jpg" alt=""><figcaption>s80</figcaption></figure>
+    <figure class="slide" data-page="81"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/081.jpg" alt=""><figcaption>s81</figcaption></figure>
+    <figure class="slide" data-page="82"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/082.jpg" alt=""><figcaption>s82</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>CN IX <small>s80</small></h2>
+<ul>
+<li>Otic ganglion supplies the parotid gland</li>
+<li>Taste fibres to the posterior third of the tongue</li>
+<li>Sensory fibres to the posterior oral cavity, plus the carotid bulb and sinus</li>
+<li>Motor to stylopharyngeus</li>
+<li>Right IX lesion: right <span class="k">posterior ageusia</span> and <span class="k">dysphagia</span></li>
+</ul>
+<h2>Lower four nerves <small>s81–82</small></h2>
+<ul>
+<li>Sensory and motor nuclei serve IX–XII</li>
+<li>Special visceral efferent column contributes to IX and forms the <span class="k">cranial accessory nerve</span></li>
+<li>General visceral efferent column contributes to IX and X</li>
+<li>Somatic efferent column gives rise to XII</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Which two signs follow a right glossopharyngeal lesion? <span class="src">Check</span></li>
+<li>Which muscle is the motor target of CN IX? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Right posterior ageusia and dysphagia. Taste from the posterior third of the tongue is lost. Revise: s80.</p>
+<p><b>2.</b> Stylopharyngeus. It is the only muscle listed for IX. Revise: s80.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 24 of 26</span><span><b>Slides 83–86</b> · p. 25</span></div>
+  <h1>Jugular foramen syndrome, accessory nerve and solitary nucleus</h1>
+  <div class="slides">
+    <figure class="slide" data-page="83"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/083.jpg" alt=""><figcaption>s83</figcaption></figure>
+    <figure class="slide" data-page="84"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/084.jpg" alt=""><figcaption>s84</figcaption></figure>
+    <figure class="slide" data-page="85"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/085.jpg" alt=""><figcaption>s85</figcaption></figure>
+    <figure class="slide" data-page="86"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/086.jpg" alt=""><figcaption>s86</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Jugular foramen syndrome <small>s83</small></h2>
+<ul>
+<li>Left-sided signs: drooping of the soft palate and anesthesia of the oropharynx</li>
+<li>Wasting of the tongue and <span class="k">inability to adduct</span> the vocal fold</li>
+</ul>
+<h2>Accessory nerve <small>s84–85</small></h2>
+<ul>
+<li>Right spinal XI paralysis: <span class="k">scalloping</span> of the neck and drooping of the shoulder</li>
+<li>Special visceral efferent fibres from the nucleus ambiguus run with IX, X and XI</li>
+<li>Branches shown: pharyngeal, superior laryngeal, recurrent laryngeal; XI to sternomastoid and trapezius</li>
+</ul>
+<h2>Solitary nucleus <small>s86</small></h2>
+<ul>
+<li>Parts: gustatory, dorsal respiratory, baroreceptor and <span class="k">commissural</span> nuclei</li>
+<li>Receives the sensory ganglia of VII (geniculate), IX and X</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>What of the following signs/symptoms is least likely to happen when the vagus nerve is compressed after just passing through jugular foramen ? <span class="src">AC81</span>
+<div class="opts"><span>A. loss of gag reflex</span><span>B. Numbness of external acoustic meatus</span><span>C. Tongue atrophy</span><span>D. Uvula deviation</span><span>E. Hoarseness</span></div></li>
+<li>Which pair of nerves receive from the carotid body to regulate respiration? <span class="src">AC67–71</span>
+<div class="opts"><span>A. 5 &amp; 7</span><span>B. 7 &amp; 9</span><span>C. 9 &amp; 10</span><span>D. 5 &amp; 9</span><span>E. 7 &amp; 10</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. C</b> C. Tongue wasting belongs to CN XII; vagus injury gives gag loss, palate and uvula change, hoarseness and ear-canal numbness.</p>
+<p><b>2. C</b> C. CN IX and X both carry baroreceptor and respiratory fibres to the solitary nucleus. Recall note: the carotid body is named only with IX.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 25 of 26</span><span><b>Slides 87–89</b> · p. 26</span></div>
+  <h1>Vagus, accessory and hypoglossal lesions; levels of brainstem lesion</h1>
+  <div class="slides">
+    <figure class="slide" data-page="87"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/087.jpg" alt=""><figcaption>s87</figcaption></figure>
+    <figure class="slide" data-page="88"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/088.jpg" alt=""><figcaption>s88</figcaption></figure>
+    <figure class="slide" data-page="89"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/089.jpg" alt=""><figcaption>s89</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Vagus nerve <small>s87</small></h2>
+<ul>
+<li>Supplies pharyngeal constrictors, vocal muscles, sensory fibres to epiglottis, pharynx and larynx, and thoracic and abdominal viscera</li>
+<li>Right lesion: hemianesthesia of pharynx, larynx and external auditory canal, sagging palatal arch and <span class="k">uvula</span> deviation</li>
+</ul>
+<h2>Accessory and hypoglossal <small>s88</small></h2>
+<ul>
+<li>Right spinal accessory palsy: weak head turning to the left (<span class="k">sternomastoid</span>) and weak shrugging of the right shoulder (<span class="k">trapezius</span>)</li>
+<li>Right hypoglossal palsy affects the tongue</li>
+</ul>
+<h2>Brainstem lesion <small>s89</small></h2>
+<ul>
+<li><span class="k">Alternating hemiplegias</span> pair a cranial nerve palsy with spastic paresis of the limbs
+<ul>
+<li>Midbrain: oculomotor; pons: abducens; medulla: hypoglossal</li>
+</ul></li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Right spinal accessory palsy weakens which two movements? <span class="src">Check</span></li>
+<li>Which cranial nerve palsy goes with a lesion at the midbrain, pons and medulla in alternating hemiplegia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Turning the head to the left and shrugging the right shoulder. Sternomastoid and trapezius are affected. Revise: s88.</p>
+<p><b>2.</b> Oculomotor, abducens and hypoglossal. Superior, middle and inferior levels. Revise: s89.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Topic 26 of 26</span><span><b>Slides 90–93</b> · p. 27</span></div>
+  <h1>Quiz: localizing medullary lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="90"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/090.jpg" alt=""><figcaption>s90</figcaption></figure>
+    <figure class="slide" data-page="91"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/091.jpg" alt=""><figcaption>s91</figcaption></figure>
+    <figure class="slide" data-page="92"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/092.jpg" alt=""><figcaption>s92</figcaption></figure>
+    <figure class="slide" data-page="93"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/093.jpg" alt=""><figcaption>s93</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Pain and temperature loss <small>s90–91</small></h2>
+<ul>
+<li>Loss of pain and temperature in the left upper and lower limbs asks for a site in the medulla</li>
+<li>Candidate: the <span class="k">lateral spinothalamic tract</span> (anterolateral system), labelled in the midmedulla</li>
+</ul>
+<h2>Weakness with tongue deviation <small>s92–93</small></h2>
+<ul>
+<li>Right arm and leg weakness with an <span class="k">extensor plantar reflex</span> points to the pyramid</li>
+<li>Left tongue atrophy with deviation to the left points to the <span class="k">hypoglossal nucleus</span> or N.XII</li>
+</ul>
+<div class="aid">
+<p>[USMLE] A lower motor neuron hypoglossal lesion makes the tongue deviate toward the side of the lesion.</p>
+</div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li>Left-sided loss of pain and temperature in both limbs: which medullary tract is damaged? <span class="src">Check</span></li>
+<li>Right limb weakness with an extensor plantar reflex and left tongue atrophy: which two medullary structures are damaged? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Lateral spinothalamic tract, on the right. Its fibres come from the opposite side. Revise: s13, s91.</p>
+<p><b>2.</b> Left pyramid and left hypoglossal nucleus or nerve. Corticospinal fibres cross below at the motor decussation. Revise: s92–93.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Summary 1 of 2</span><span><b>Slides 3–58</b> · p. 28</span></div>
+  <h1>Summary: brainstem anatomy</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Surface anatomy <small>s3–11</small></h2>
+<ul>
+<li>Parts from rostral to caudal: midbrain, pons, medulla</li>
+<li>Superior cerebellar peduncle (<span class="k">brachium conjunctivum</span>) joins the cerebellum to the midbrain</li>
+<li>Middle peduncle (<span class="k">brachium pontis</span>) joins it to the pons</li>
+<li>Inferior peduncle (<span class="k">restiform body</span>) joins it to the medulla</li>
+<li>Floor of the 4th ventricle: facial colliculus, hypoglossal trigone, vagal trigone, <span class="k">vestibular area</span>, area postrema</li>
+</ul>
+<h2>Nuclei and levels <small>s16–58</small></h2>
+<ul>
+<li>Motor columns: somatic III, IV, VI and XII; parasympathetic Edinger-Westphal, salivatory and dorsal motor X; branchiomotor V, VII and nucleus ambiguus</li>
+<li>Oculomotor and Edinger-Westphal nuclei at the superior colliculus; <span class="k">trochlear</span> nucleus at the inferior colliculus</li>
+<li>Abducens and facial nuclei in the caudal pons; hypoglossal nucleus and nucleus ambiguus in the medulla</li>
+<li>The <span class="k">sensory decussation</span> (internal arcuate fibres) lies above the <span class="k">motor decussation</span> (pyramids)</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: Which cerebellar peduncle joins the pons to the cerebellum? <span class="src">Check</span></li>
+<li>Think: Why can one lesion at the facial colliculus disturb both abducens and facial function? <span class="src">Check</span></li>
+<li>Quiz: Which decussation lies more rostrally, sensory or motor? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> Middle cerebellar peduncle (brachium pontis). Superior joins the midbrain and inferior joins the medulla. Revise: s9.</p>
+<p><b>2.</b> The abducens nucleus lies under the colliculus with the genu of N.VII looping over it. Revise: s42.</p>
+<p><b>3.</b> Sensory decussation, above the motor decussation of the pyramids. Revise: s56–58.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Brainstem and Cranial Nerves · Summary 2 of 2</span><span><b>Slides 59–93</b> · p. 29</span></div>
+  <h1>Summary: cranial nerves</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Skull base <small>s60–61</small></h2>
+<ul>
+<li><span class="k">Superior orbital fissure</span>: CN III, IV, V1 and VI</li>
+<li><span class="k">Jugular foramen</span>: CN IX, X and XI</li>
+<li>Foramen ovale: CN V3; internal acoustic meatus: CN VII and VIII</li>
+</ul>
+<h2>Eye and face <small>s62–77</small></h2>
+<ul>
+<li><span class="k">Trochlear</span> fibres cross dorsally at the lower midbrain; III, IV and VI run in the cavernous sinus</li>
+<li>Aneurysm is a listed cause of III palsy; trauma and congenital causes of IV; cranial pressure of VI</li>
+<li>Trigeminal motor root supplies four muscles of mastication</li>
+<li>Whole-face weakness means a lower motor neuron lesion; an upper motor neuron lesion spares the <span class="k">forehead</span></li>
+</ul>
+<h2>Lower nerves <small>s80–89</small></h2>
+<ul>
+<li>Right IX lesion: posterior ageusia and dysphagia</li>
+<li>Spinal XI lesion: weak head turning and shrugging</li>
+<li>Left-sided syndrome: drooping palate and inability to adduct the vocal fold</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+<li>Quiz: Which cranial nerves pass through the jugular foramen? <span class="src">Check</span></li>
+<li>Think: Why does a left jugular foramen lesion affect palate, oropharynx and vocal fold together? <span class="src">Check</span></li>
+<li>Think: Why is the forehead spared in an upper motor neuron facial palsy? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1.</b> CN IX, X and XI. Revise: s61.</p>
+<p><b>2.</b> IX, X and XI leave through the same foramen. Revise: s61, s83.</p>
+<p><b>3.</b> The upper face keeps cortical input from both sides. Revise: s77.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Brainstem and Cranial Nerves · Spot review 1 of 4</span><span><b>Slides 7–58</b> · p. 30</span></div>
+  <h1>Spot review 1 of 4</h1>
+    <div class="concept">
+<h2>Asked in more than one year <small>s7–58</small></h2>
+<ul>
+<li>Facial colliculus and hypoglossal trigone: AC70, AC71, AC76, AC78. Revise s10</li>
+<li>Vestibular area, with facial colliculus or hypoglossal trigone: AC75, AC79, AC80. Revise s10</li>
+<li>Interpeduncular fossa and CN III: AC75, AC77, AC78. Revise s7, s20</li>
+<li>Substantia nigra with Edinger-Westphal nucleus or red nucleus: AC69, AC73, AC75, AC76. Revise s26–27</li>
+<li>Abducens nucleus with genu or nerve VII: AC69, AC75, AC79, AC80. Revise s42</li>
+<li>Pineal gland and periaqueductal gray: AC79, AC80. Revise s26</li>
+<li>Pyramidal tract: AC70, AC73, AC80, AC81 (with brachium pontis in AC80, AC81). Revise s39–42, s53</li>
+<li>Restiform body: AC70, AC73, AC75. Revise s9, s44, s53</li>
+</ul>
+<h2>Stations that did not fit on their topic page <small>s7–58</small></h2>
+    </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac76-s24.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 24 · also AC70 · AC71 · AC78</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 24 · also AC70 · AC71 · AC78</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac80-s34.jpg" alt="Spot"><b>Spot</b></span>67. Identify structure A <span class="src">AC80 · Spot 34</span><div class="opts"><span>a. Facial colliculus</span><span>b. Vestibular area</span><span>c. Vagal trigone</span><span>d. Hypoglossal trigone</span></div></li>
+<li class="spotq">68. Identify structure B <span class="src">AC80 · Spot 34</span><div class="opts"><span>a. Facial colliculus</span><span>b. Vestibular area</span><span>c. Vagal trigone</span><span>d. Hypoglossal trigone</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac79-s32.jpg" alt="Spot"><b>Spot</b></span>32.1 Which of the following is vestibular area? <span class="src">AC79 · Spot 32 · also AC75</span><div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+<li class="spotq">32.2 Which of the following is hypoglossal trigone? <span class="src">AC79 · Spot 32 · also AC75</span><div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac76-s43.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 43</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 43</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac77-s07.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 7</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC77 · Spot 7</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. Facial colliculus</b> A rounded elevation of the pontine floor of the 4th ventricle. Revise: s10.</p>
+<p><b>2. Hypoglossal trigone</b> Lies medial to the sulcus limitans in the medullary floor. Revise: s10.</p>
+<p><b>3. a. Facial colliculus</b> Pontine floor landmark of the 4th ventricle. Revise: s10.</p>
+<p><b>4. b. Vestibular area</b> Lateral landmark of the floor, over the vestibular nuclei. Revise: s10.</p>
+<p><b>5. A</b> Vestibular area, lateral in the floor. Revise: s10.</p>
+<p><b>6. C</b> Hypoglossal trigone, medial in the medullary floor. Revise: s10.</p>
+<p><b>7. Facial colliculus</b> Pontine floor landmark. Revise: s10.</p>
+<p><b>8. Superior colliculus</b> Dorsal midbrain elevation. Revise: s9.</p>
+<p><b>9. Hypoglossal trigone</b> Medullary floor landmark. Revise: s10.</p>
+<p><b>10. Brachium pontis / middle cerebellar peduncle</b> Joins pons and cerebellum. Revise: s9.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Brainstem and Cranial Nerves · Spot review 2 of 4</span><span><b>Slides 7–58</b> · p. 31</span></div>
+  <h1>Spot review 2 of 4</h1>
+
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac81-s33.jpg" alt="Spot"><b>Spot</b></span>65. Identify structure A <span class="src">AC81 · Spot 33</span><div class="opts"><span>a. Superior cerebellar peduncle</span><span>b. Middle cerebellar peduncle</span><span>c. Inferior cerebellar peduncle</span><span>d. Brachium of inferior colliculus</span></div></li>
+<li class="spotq">66. Identify structure B <span class="src">AC81 · Spot 33</span><div class="opts"><span>a. Vagal trigone</span><span>b. Hypoglossal trigone</span><span>c. Vestibular area</span><span>d. Area postrema</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac76-s41.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 41</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 41</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac76-s25.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 25 · also AC75</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 25 · also AC75</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac80-s33.jpg" alt="Spot"><b>Spot</b></span>65. Identify structure A <span class="src">AC80 · Spot 33 · also AC79</span><div class="opts"><span>a. Locus Ceruleus</span><span>b. Trochlear nucleus</span><span>c. MLF</span><span>d. Periaqueductal grey</span></div></li>
+<li class="spotq">66. Identify structure B? <span class="src">AC80 · Spot 33 · also AC79</span><div class="opts"><span>a. Pineal gland</span><span>b. Pituitary gland</span><span>c. Mammillary body</span><span>d. Fornix</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac80-s32.jpg" alt="Spot"><b>Spot</b></span>63. Identify structure A <span class="src">AC80 · Spot 32</span><div class="opts"><span>a. Tectum of midbrain</span><span>b. Tegmentum of midbrain</span><span>c. Cerebral peduncle</span><span>d. Superior cerebellar peduncle</span></div></li>
+<li class="spotq">64. What structure is located inside structure B? <span class="src">AC80 · Spot 32</span><div class="opts"><span>a. Edinger-Westphal nucleus</span><span>b. Oculomotor nucleus</span><span>c. Trochlear nucleus</span><span>d. Abducen nucleus</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac81-s32.jpg" alt="Spot"><b>Spot</b></span>63. Which nerve can be seen in this section? <span class="src">AC81 · Spot 32</span><div class="opts"><span>a. CN II</span><span>b. CN III</span><span>c. CN IV</span><span>d. CN VI</span></div></li>
+<li class="spotq">64. Which of the following can not be seen in this section? <span class="src">AC81 · Spot 32</span><div class="opts"><span>a. Medial lemniscus.</span><span>b. Red nucleus.</span><span>c. Lateral lemniscus.</span><span>d. Spinal lemniscus.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. a. Superior cerebellar peduncle</b> Brachium conjunctivum joins midbrain and cerebellum. Revise: s9.</p>
+<p><b>2. b. Hypoglossal trigone</b> Medullary floor landmark. Revise: s10.</p>
+<p><b>3. Brachium of inferior colliculus</b> Leads from the inferior colliculus to the medial geniculate body. Revise: s9.</p>
+<p><b>4. Medial geniculate body</b> Auditory relay of the thalamus. Revise: s9.</p>
+<p><b>5. Substantia nigra</b> Extrapyramidal nucleus of the rostral midbrain. Revise: s26–27.</p>
+<p><b>6. Edinger-Westphal nucleus</b> Parasympathetic nucleus beside the oculomotor nucleus. Revise: s26–27.</p>
+<p><b>7. d. Periaqueductal grey</b> Gray matter around the cerebral aqueduct. Revise: s26.</p>
+<p><b>8. a. Pineal gland</b> Pineal body lies at the dorsal midbrain. Revise: s26.</p>
+<p><b>9. a. Tectum of midbrain</b> Dorsal to the aqueduct. Revise: s21–22.</p>
+<p><b>10. a. Edinger-Westphal nucleus</b> Parasympathetic nucleus in the tegmentum. Revise: s22, s26.</p>
+<p><b>11. b. CN III</b> A rostral midbrain section shows the oculomotor nerve. Revise: s26.</p>
+<p><b>12. c. Lateral lemniscus</b> Not labelled in the rostral midbrain; it first appears at the pontomesencephalic junction. Revise: s26, s29.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Brainstem and Cranial Nerves · Spot review 3 of 4</span><span><b>Slides 7–58</b> · p. 32</span></div>
+  <h1>Spot review 3 of 4</h1>
+
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac77-s05.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 5</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC77 · Spot 5</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac80-s21.jpg" alt="Spot"><b>Spot</b></span>41. Identify structure A <span class="src">AC80 · Spot 21</span><div class="opts"><span>a. Pyramidal tract</span><span>b. Chief sensory nucleus</span><span>c. Red nucleus</span><span>d. Medial lemniscus</span></div></li>
+<li class="spotq">42. Which tract passes through structure B? <span class="src">AC80 · Spot 21</span><div class="opts"><span>a. Pontocerebellar tract</span><span>b. Spinocerebellar tract</span><span>c. Vestibulocerebellar tract</span><span>d. Cerebrocerebellar tract</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac77-s08.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 8</span></li>
+<li class="spotq">B. Identify nerve B <span class="src">AC77 · Spot 8</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac76-s38.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 38</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 38</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac78-s34.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC78 · Spot 34 + 35</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC78 · Spot 34 + 35</span></li>
+<li class="spotq">C. Identify this mass <span class="src">AC78 · Spot 34 + 35</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac80-s01.jpg" alt="Spot"><b>Spot</b></span>1. What structure conveys concious proprioception of body <span class="src">AC80 · Spot 1</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+<li class="spotq">2. Identify trigeminal nerve <span class="src">AC80 · Spot 1</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac81-s23.jpg" alt="Spot"><b>Spot</b></span>41. Identify A <span class="src">AC81 · Spot 23</span><div class="opts"><span>a. Pyramidal tract</span><span>b. Pontocerebellar fibers</span><span>c. Mossy fibers</span><span>d. Climbing fibers</span></div></li>
+<li class="spotq">42. Which structure conveys fibers from B to cerebellum? <span class="src">AC81 · Spot 23</span><div class="opts"><span>a. Brachium conjunctivum</span><span>b. Brachium pontis</span><span>c. Restiform body</span><span>d. Juxta restiforme</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. Raphe nucleus</b> Raphe&#x27; nucleus is a pontine reticular formation nucleus. Revise: s39–40.</p>
+<p><b>2. Lateral lemniscus</b> Auditory fibres rising laterally in the pons. Revise: s39–40.</p>
+<p><b>3. a. Pyramidal tract</b> Corticospinal fibres in the basal pons. Revise: s39–41.</p>
+<p><b>4. a. Pontocerebellar tract</b> Pontocerebellar fibres run through the brachium pontis. Revise: s39–41.</p>
+<p><b>5. Olive</b> Lateral ventral medullary elevation. Revise: s7.</p>
+<p><b>6. CN V</b> Attaches to the pons. Revise: s31.</p>
+<p><b>7. Middle cerebellar peduncle (brachium pontis)</b> Joins the pons to the cerebellum. Revise: s41.</p>
+<p><b>8. Trigeminal nerve</b> Attaches to the pons laterally. Revise: s31, s35.</p>
+<p><b>9. MLF</b> Medial longitudinal fasciculus. Revise: s29, s39–41.</p>
+<p><b>10. CN V</b> Trigeminal root at the pons. Revise: s31, s35.</p>
+<p><b>11. Basal pons (basis pontis)</b> Ventral part of the pons. Revise: s31.</p>
+<p><b>12. a. A (medial lemniscus)</b> Conscious proprioception rides the medial lemniscus. Revise: s23, s41.</p>
+<p><b>13. b. B (trigeminal nerve)</b> N.V is labelled at the midpons. Revise: s41.</p>
+<p><b>14. a. Pyramidal tract</b> Corticospinal fibres of the basal pons. Revise: s39–41.</p>
+<p><b>15. b. Brachium pontis</b> Carries pontocerebellar fibres from the pontine nuclei. Revise: s39–41.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Brainstem and Cranial Nerves · Spot review 4 of 4</span><span><b>Slides 7–58</b> · p. 33</span></div>
+  <h1>Spot review 4 of 4</h1>
+
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac70-s05.jpg" alt="Spot"><b>Spot</b></span>A: Identify this structure <span class="src">AC70 · Spot 5</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac81-s34.jpg" alt="Spot"><b>Spot</b></span>67. Which of the following nucleus could be seen in this section? <span class="src">AC81 · Spot 34</span><div class="opts"><span>a. CN III,IV</span><span>b. CN V,VI</span><span>c. CN VI,VII</span><span>d. CN IX,X</span></div></li>
+<li class="spotq">68. Which of he following could not be seen in this section? <span class="src">AC81 · Spot 34</span><div class="opts"><span>a. Superior vestibular nucleus</span><span>b. Inferior olivary nucleus</span><span>c. Fibers of CN VI</span><span>d. Fiber of CN VII</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac75-s08.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 8</span></li>
+<li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot 8</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac69-s04.jpg" alt="Spot"><b>Spot</b></span>A: Identify this structure <span class="src">AC69 · Spot 4</span></li>
+<li class="spotq">B: Which symptom will occur if A is bilaterally sclerosed? <span class="src">AC69 · Spot 4</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac80-s03.jpg" alt="Spot"><b>Spot</b></span>5. What give rise to lateral corticospinal tract <span class="src">AC80 · Spot 3</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+<li class="spotq">6. Where does spinocerebellar tract enter the cerebellum? <span class="src">AC80 · Spot 3</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac76-s40.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 40</span></li>
+<li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 40</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac76-s14.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 14</span></li>
+<li class="spotq">B. Tell its origins <span class="src">AC76 · Spot 14</span></li>
+<li class="spotq first"><span class="spot"><img src="05-brainstem-and-cranial-nerves-handoutPM-slides/spot-ac81-s35.jpg" alt="Spot"><b>Spot</b></span>69. Identify motor decussation? <span class="src">AC81 · Spot 35</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+<li class="spotq">70. Identify spinal trigeminal nucleus <span class="src">AC81 · Spot 35</span><div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+<p><b>1. Pyramidal tract (basal pons)</b> Corticospinal fibres of the basal pons. Revise: s41–42.</p>
+<p><b>2. c. CN VI, VII</b> A caudal pons section holds the abducens and facial nuclei. Revise: s42–43.</p>
+<p><b>3. b. Inferior olivary nucleus</b> It belongs to the medulla, not the pons. Revise: s42–43, s53.</p>
+<p><b>4. Restiform body</b> The inferior cerebellar peduncle. Revise: s9, s44, s53.</p>
+<p><b>5. CN IX</b> Glossopharyngeal nerve attaches at the rostral medulla. Revise: s53.</p>
+<p><b>6. MLF</b> Medial longitudinal fasciculus near the midline. Revise: s53.</p>
+<p><b>7. Internuclear ophthalmoplegia on both sides</b> Bilateral MLF damage causes this (not in the handout). Revise: s53.</p>
+<p><b>8. d. D (pyramidal tract)</b> Pyramidal tract of the basal pons; it crosses at the motor decussation into the lateral corticospinal tract. Revise: s42, s58.</p>
+<p><b>9. a. A (brachium conjunctivum)</b> Pin A sits on the superior cerebellar peduncle, where the ventral spinocerebellar tract enters (not in the handout). Revise: s42.</p>
+<p><b>10. Hypoglossal nucleus</b> Near the floor of the midmedulla. Revise: s55.</p>
+<p><b>11. Sensory decussation</b> Internal arcuate fibres cross here. Revise: s56.</p>
+<p><b>12. Internal arcuate fibers</b> They form the sensory decussation. Revise: s56.</p>
+<p><b>13. Gracile and cuneate nuclei</b> Origin of the internal arcuate fibres. Revise: s56.</p>
+<p><b>14. d. D</b> The pyramids cross at the motor decussation. Revise: s57–58.</p>
+<p><b>15. c. C</b> Nucleus of the spinal tract of N.V is labelled at this level. Revise: s57–58.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

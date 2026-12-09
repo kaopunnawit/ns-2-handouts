@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diencephalon · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Anatomy</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Diencephalon</h1>
+  <p class="meta">Assoc Prof Poonlarp Cheepsunthorn, PhD, Fac/MDCU, Dept of Anatomy</p>
+  <p class="meta">Source: 2026APR07 Diencephalon.pdf (48 pages)</p>
+  <p class="meta">19 topics · 25 past-paper items and 22 spot stations from AC67–AC81 · 2 summary pages · 3 spot review pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/23-diencephalon-handoutPM.html"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m1 0h3m3 0h4m1 0h1m1 0h1m1 0h2m3 0h7m-37 1h1m5 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h1m1 0h2m3 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h3m1 0h2m2 0h3m1 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m5 0h5m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m8 0h4m1 0h1m1 0h5m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m2 0h3m3 0h1m4 0h5m-29 1h1m2 0h7m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m4 0h2m2 0h1m1 0h3m-37 1h2m1 0h3m2 0h1m5 0h1m2 0h1m2 0h1m1 0h2m2 0h2m3 0h2m1 0h2m-35 1h1m4 0h2m2 0h4m3 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m-34 1h1m3 0h1m4 0h4m1 0h1m4 0h2m2 0h1m4 0h2m1 0h3m-37 1h1m3 0h3m2 0h1m4 0h1m4 0h2m1 0h3m3 0h1m1 0h2m4 0h1m-37 1h1m3 0h1m2 0h1m3 0h1m1 0h1m1 0h4m1 0h2m1 0h1m2 0h3m3 0h2m1 0h1m-36 1h5m1 0h2m7 0h1m1 0h1m1 0h3m2 0h5m1 0h1m1 0h3m1 0h1m-34 1h1m4 0h3m1 0h1m1 0h1m2 0h4m6 0h1m1 0h1m1 0h1m1 0h3m-31 1h2m1 0h1m1 0h1m2 0h5m2 0h1m2 0h1m1 0h1m4 0h1m3 0h1m-32 1h3m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-33 1h1m2 0h2m1 0h1m1 0h1m1 0h4m1 0h4m2 0h1m1 0h3m1 0h2m1 0h1m3 0h1m-36 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m5 0h2m3 0h1m1 0h1m3 0h2m1 0h1m3 0h1m-36 1h2m2 0h2m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h8m-33 1h1m2 0h1m3 0h2m1 0h1m2 0h2m2 0h2m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m-33 1h1m2 0h2m1 0h1m2 0h1m2 0h5m1 0h1m1 0h2m2 0h3m1 0h2m1 0h1m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m5 0h5m-35 1h3m1 0h1m1 0h3m2 0h2m1 0h1m1 0h3m1 0h1m3 0h1m2 0h2m1 0h2m3 0h2m-37 1h2m1 0h1m3 0h3m3 0h1m2 0h1m4 0h1m1 0h1m1 0h5m2 0h3m-35 1h3m1 0h3m4 0h2m3 0h1m1 0h5m1 0h6m4 0h3m-37 1h1m1 0h3m2 0h2m2 0h3m1 0h1m10 0h1m1 0h2m3 0h2m-35 1h1m1 0h2m2 0h1m2 0h3m2 0h1m4 0h2m1 0h5m1 0h8m-28 1h1m2 0h1m1 0h3m2 0h5m4 0h2m3 0h1m1 0h1m-35 1h7m1 0h2m3 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h3m4 0h1m1 0h1m1 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m6 0h1m8 0h1m1 0h7m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m2 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m4 0h2m3 0h1m1 0h4m1 0h1m4 0h2m2 0h1m-37 1h1m5 0h1m2 0h1m2 0h3m1 0h3m1 0h1m8 0h2m1 0h5m-37 1h7m1 0h1m2 0h2m1 0h3m2 0h2m1 0h1m1 0h1m3 0h4m1 0h1m2 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Slides</th><th>Page</th></tr>
+    <tr><td>1</td><td>Position, borders and parts of the diencephalon</td><td>2–5</td><td>2</td></tr>
+    <tr><td>2</td><td>Thalamus: landmarks and the sensory relay role</td><td>6–8</td><td>3</td></tr>
+    <tr><td>3</td><td>Topographical divisions of the thalamus</td><td>9–12</td><td>4</td></tr>
+    <tr><td>4</td><td>Coronal sections through the mid and posterior thalamus</td><td>13–14</td><td>5</td></tr>
+    <tr><td>5</td><td>Thalamic nuclei by cortical projection</td><td>15–16</td><td>6</td></tr>
+    <tr><td>6</td><td>Association and non-specific thalamic nuclei</td><td>17–18</td><td>7</td></tr>
+    <tr><td>7</td><td>Blood supply of the thalamus and lacunar infarcts</td><td>19–21</td><td>8</td></tr>
+    <tr><td>8</td><td>Pure sensory stroke and thalamic pain syndrome</td><td>22–24</td><td>9</td></tr>
+    <tr><td>9</td><td>Korsakoff syndrome</td><td>25</td><td>10</td></tr>
+    <tr><td>10</td><td>Epithalamus and the pineal gland</td><td>26–27</td><td>11</td></tr>
+    <tr><td>11</td><td>Habenular nuclei and their connections</td><td>28–30</td><td>12</td></tr>
+    <tr><td>12</td><td>Pinealoma, Parinaud syndrome and the habenula in disease</td><td>31–32</td><td>13</td></tr>
+    <tr><td>13</td><td>Subthalamus: fiber bundles, nucleus and stroke</td><td>33–34</td><td>14</td></tr>
+    <tr><td>14</td><td>Hypothalamus: definition, landmarks and regions</td><td>35–37</td><td>15</td></tr>
+    <tr><td>15</td><td>Hypothalamic zones and nuclei</td><td>38–39</td><td>16</td></tr>
+    <tr><td>16</td><td>Hypothalamic nuclei and their functions</td><td>40</td><td>17</td></tr>
+    <tr><td>17</td><td>Hypothalamic connections and the two pituitary lobes</td><td>41–43</td><td>18</td></tr>
+    <tr><td>18</td><td>Posterior and anterior pituitary control</td><td>44–46</td><td>19</td></tr>
+    <tr><td>19</td><td>Hypothalamic blood supply and syndromes</td><td>47–48</td><td>20</td></tr>
+    <tr><td></td><td>Summary 1: thalamus, epithalamus and subthalamus</td><td>2–34</td><td>21</td></tr>
+    <tr><td></td><td>Summary 2: hypothalamus and pituitary</td><td>35–48</td><td>22</td></tr>
+    <tr><td></td><td>Spot review</td><td>2–48</td><td>23–25</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 1 of 19</span><span><b>Slides 2–5</b> · p. 2</span></div>
+  <h1>Position, borders and parts of the diencephalon</h1>
+  <div class="slides"><figure class="slide" data-page="2"><img src="23-diencephalon-handoutPM-slides/002.jpg" alt=""><figcaption>s2</figcaption></figure><figure class="slide" data-page="3"><img src="23-diencephalon-handoutPM-slides/003.jpg" alt=""><figcaption>s3</figcaption></figure><figure class="slide" data-page="4"><img src="23-diencephalon-handoutPM-slides/004.jpg" alt=""><figcaption>s4</figcaption></figure><figure class="slide" data-page="5"><img src="23-diencephalon-handoutPM-slides/005.jpg" alt=""><figcaption>s5</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Origin and position <small>s2</small></h2>
+      <ul>
+        <li>Develops from the <span class="k">prosencephalic vesicle</span></li>
+        <li>Hidden between the cerebral hemispheres</li>
+        <li>Lies <span class="k">rostral to the midbrain</span></li>
+        <li>Its cavity is the third ventricle</li>
+      </ul>
+      <h2>Borders in section <small>s3–4</small></h2>
+      <ul>
+        <li>Midsagittal borders: interventricular foramen, anterior commissure, <span class="k">lamina terminalis</span>, optic chiasm, infundibulum, mammillary body, <span class="k">posterior commissure</span></li>
+        <li>Coronal view marks the body of the lateral ventricle, body of the caudate nucleus, body of the corpus callosum and the <span class="k">posterior limb</span> of the internal capsule</li>
+      </ul>
+      <h2>Parts <small>s5</small></h2>
+      <ul>
+        <li>Includes <span class="k">four</span> parts: thalamus, epithalamus, subthalamus and hypothalamus</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following structures is not located in diencephalon? <span class="src">AC77</span>
+        <div class="opts"><span>A. Massa intermedia</span><span>B. Anterior commissure</span><span>C. Pineal gland</span><span>D. Hypothalamus</span><span>E. Habenular commissure</span></div></li>
+      <li>Station 40 (Gross specimen: median side of brain). A: Identify / B: Identify <span class="src">AC70 · Spot 40</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The anterior commissure is a border landmark (s3), not a part; the other four belong (s5–6, s26).</p>
+    <p><b>2.</b> A. Anterior commissure; B. posterior commissure or habenula. The recall gave two alternatives for B. Both are marked on the midsagittal specimen (s3, s5).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 2 of 19</span><span><b>Slides 6–8</b> · p. 3</span></div>
+  <h1>Thalamus: landmarks and the sensory relay role</h1>
+  <div class="slides"><figure class="slide" data-page="6"><img src="23-diencephalon-handoutPM-slides/006.jpg" alt=""><figcaption>s6</figcaption></figure><figure class="slide" data-page="7"><img src="23-diencephalon-handoutPM-slides/007.jpg" alt=""><figcaption>s7</figcaption></figure><figure class="slide" data-page="8"><img src="23-diencephalon-handoutPM-slides/008.jpg" alt=""><figcaption>s8</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Landmarks <small>s6</small></h2>
+      <ul>
+        <li>The <span class="k">massa intermedia</span> (interthalamic adhesion) is the midline landmark</li>
+        <li><span class="k">Hypothalamic sulcus</span> lies between thalamus and hypothalamus</li>
+        <li><span class="k">Stria medullaris thalami</span> runs from septal nuclei to habenular nuclei</li>
+      </ul>
+      <h2>Sensory relay <small>s7</small></h2>
+      <ul>
+        <li>All sensory information except <span class="k">olfaction</span> must synapse in the thalamus</li>
+        <li>It is then distributed to the <span class="k">specific cortical regions</span> that decode it</li>
+        <li>Thalamocortical fibers pass through the <span class="k">posterior limb</span> of the internal capsule</li>
+      </ul>
+      <h2>Motor circuits <small>s8</small></h2>
+      <ul>
+        <li>Cerebellum and basal ganglia circuits use <span class="k">thalamic relays</span></li>
+        <li>Roles in sensory and motor modulation</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following structures contains fibers linking septal area and habenula? <span class="src">AC78</span>
+        <div class="opts"><span>A. Stria terminalis</span><span>B. Sulcus limitans</span><span>C. Stria medullaris thalami</span><span>D. Sulcus medullaris</span><span>E. Stria vascularis</span></div></li>
+      <li>Station 7. A: Identify this structure / B: Which structure separates A from B (Hypothalamus)? <span class="src">AC69 · Spot 7</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> The stria medullaris thalami runs from septal nuclei to habenular nuclei (s6).</p>
+    <p><b>2.</b> A. Dorsal thalamus; B. hypothalamic sulcus. The hypothalamic sulcus lies between thalamus and hypothalamus (s5–6). The recall had no photo.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 3 of 19</span><span><b>Slides 9–12</b> · p. 4</span></div>
+  <h1>Topographical divisions of the thalamus</h1>
+  <div class="slides"><figure class="slide" data-page="9"><img src="23-diencephalon-handoutPM-slides/009.jpg" alt=""><figcaption>s9</figcaption></figure><figure class="slide" data-page="10"><img src="23-diencephalon-handoutPM-slides/010.jpg" alt=""><figcaption>s10</figcaption></figure><figure class="slide" data-page="11"><img src="23-diencephalon-handoutPM-slides/011.jpg" alt=""><figcaption>s11</figcaption></figure><figure class="slide" data-page="12"><img src="23-diencephalon-handoutPM-slides/012.jpg" alt=""><figcaption>s12</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Five divisions <small>s9</small></h2>
+      <ul>
+        <li>The <span class="k">internal medullary lamina</span> separates the divisions</li>
+        <li>Divisions and their nuclei:<ul><li>Anterior: anterior nucleus</li><li>Lateral: LD, LP, VA, VL, VPL, VPM, pulvinar, LGB, MGB</li><li>Medial: <span class="k">dorsomedial</span> (DM)</li><li>Intralaminar: centromedial (CM), <span class="k">parafascicular</span></li><li>Reticular: <span class="k">reticular nucleus</span>, a capsule around the lateral thalamus</li></ul></li>
+      </ul>
+      <h2>Horizontal sections <small>s10–11</small></h2>
+      <ul>
+        <li>The lamina splits the thalamus into anterior, medial and lateral divisions</li>
+        <li>The <span class="k">reticular nucleus</span> covers the lateral surface</li>
+        <li>Internal capsule: anterior limb, genu, posterior limb</li>
+        <li>Midthalamic level also shows the pineal gland and superior colliculus</li>
+      </ul>
+      <h2>Anterior coronal section <small>s12</small></h2>
+      <ul>
+        <li>Near the interventricular foramen: anterior, <span class="k">VA</span> and reticular nuclei</li>
+        <li>Hypothalamus, infundibulum, optic tract and amygdala are labelled nearby</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which nucleus forms a capsule around the lateral thalamus? <span class="src">Check</span></li>
+      <li>Name the five topographical divisions of the thalamus. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Reticular nucleus. It is the reticular division, a capsule around the thalamus laterally (s9–10).</p>
+    <p><b>2.</b> Anterior, lateral, medial, intralaminar, reticular. Divided by the internal medullary lamina (s9).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 4 of 19</span><span><b>Slides 13–14</b> · p. 5</span></div>
+  <h1>Coronal sections through the mid and posterior thalamus</h1>
+  <div class="slides"><figure class="slide" data-page="13"><img src="23-diencephalon-handoutPM-slides/013.jpg" alt=""><figcaption>s13</figcaption></figure><figure class="slide" data-page="14"><img src="23-diencephalon-handoutPM-slides/014.jpg" alt=""><figcaption>s14</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Midthalamus <small>s13</small></h2>
+      <ul>
+        <li>Labelled beside the thalamus: <span class="k">posterior limb</span> of the internal capsule, globus pallidus and putamen</li>
+        <li>Labelled below it: <span class="k">zona incerta</span>, <span class="k">subthalamic nucleus</span>, substantia nigra and cerebral peduncle</li>
+      </ul>
+      <h2>Posterior thalamus <small>s14</small></h2>
+      <ul>
+        <li>Nuclei labelled: dorsomedial (DM), lateral posterior (LP), <span class="k">centromedian</span> (CM), <span class="k">ventral posteromedial</span> (VPM), <span class="k">ventral posterolateral</span> (VPL), lateral geniculate (LG), reticular (R)</li>
+        <li><span class="k">Habenula</span> (Ha) and the habenulointerpeduncular tract (HI) are labelled</li>
+        <li>Midbrain structures labelled: red nucleus, substantia nigra, cerebral peduncle</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tract is labelled HI in the posterior coronal section? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac78-s29.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC78 · Spot 29</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC78 · Spot 29</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac80-s30.jpg" alt="Spot"><b>Spot</b></span>59. Identify structure A? <span class="src">AC80 · Spot 30</span>
+        <div class="opts"><span>a. Subthalamic nucleus</span><span>b. Zona incerta</span><span>c. H field of Forel</span><span>d. Ansa lenticularis</span><span>e. Substantia innominata</span></div></li>
+      <li class="spotq">60. Identify structure B? <span class="src">AC80 · Spot 30</span>
+        <div class="opts"><span>a. Centromedial nucleus</span><span>b. Dorsomedial nucleus</span><span>c. Ventral posterolateral nucleus</span><span>d. Ventral posteromedial nucleus</span><span>e. Ventral anterior nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Habenulointerpeduncular tract. Labelled beside the habenula (s14).</p>
+    <p><b>2.</b> Subthalamic nucleus. Labelled STh below the thalamus (s13).</p>
+    <p><b>3.</b> Dorsomedial thalamic nucleus. Labelled DM in the thalamus (s14).</p>
+    <p><b>4. b</b> Zona incerta, labelled ZI below the thalamus (s13).</p>
+    <p><b>5. b</b> Dorsomedial nucleus (s14).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 5 of 19</span><span><b>Slides 15–16</b> · p. 6</span></div>
+  <h1>Thalamic nuclei by cortical projection</h1>
+  <div class="slides"><figure class="slide" data-page="15"><img src="23-diencephalon-handoutPM-slides/015.jpg" alt=""><figcaption>s15</figcaption></figure><figure class="slide" data-page="16"><img src="23-diencephalon-handoutPM-slides/016.jpg" alt=""><figcaption>s16</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three classes <small>s15</small></h2>
+      <ul>
+        <li><span class="k">Specific relay</span> nuclei:<ul><li>Receive well-defined inputs</li><li>Project to specific functional areas of the cerebral cortex</li></ul></li>
+        <li><span class="k">Association</span> nuclei:<ul><li>Receive multimodal inputs</li><li>Project to cortical association areas</li></ul></li>
+        <li><span class="k">Non-specific</span> nuclei:<ul><li>Receive multiple inputs</li><li>Project widely: cortex, basal nuclei and thalamic nuclei</li></ul></li>
+      </ul>
+      <h2>Relay nuclei <small>s16</small></h2>
+      <ul>
+        <li>VPL: <span class="k">medial lemniscus</span> and spinal lemniscus → primary somatosensory cortex (somesthesis)</li>
+        <li>VPM: <span class="k">trigeminal lemniscus</span> and central tegmental tract (taste) → primary somatosensory cortex and insula</li>
+        <li>LGN: optic tract → primary and secondary visual cortices</li>
+        <li>MGN: <span class="k">brachium of inferior colliculus</span> → primary and association auditory cortices</li>
+        <li>VA/VL: globus pallidus, substantia nigra and cerebellum → prefrontal, primary and premotor cortices (motor planning, accuracy)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What parts of thalamus receives fiber from striatum? <span class="src">AC75</span>
+        <div class="opts"><span>A. Lateral dorsal nucleus</span><span>B. Ventral anterior nucleus</span><span>C. Dorsomedial nucleus</span><span>D. Centromedian nucleus</span><span>E. Ventral posterolateral nucleus</span></div></li>
+      <li>Nucleus ของ dorsal thalamus ข้อใดที่รับเส้นประสาทมาจาก medial lemniscus? <span class="gloss">(Which dorsal thalamic nucleus receives fibers from the medial lemniscus?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. CM</span><span>B. RTN</span><span>C. DM</span><span>D. VPL</span><span>E. VPM</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> VA/VL receive basal ganglia output from globus pallidus and substantia nigra (s16); the slide does not list the striatum itself.</p>
+    <p><b>2. D</b> VPL receives the medial lemniscus (s16); VPM receives the trigeminal lemniscus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 6 of 19</span><span><b>Slides 17–18</b> · p. 7</span></div>
+  <h1>Association and non-specific thalamic nuclei</h1>
+  <div class="slides"><figure class="slide" data-page="17"><img src="23-diencephalon-handoutPM-slides/017.jpg" alt=""><figcaption>s17</figcaption></figure><figure class="slide" data-page="18"><img src="23-diencephalon-handoutPM-slides/018.jpg" alt=""><figcaption>s18</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Association nuclei <small>s17</small></h2>
+      <ul>
+        <li>DM: amygdala and parabrachial nucleus → prefrontal cortex; function <span class="k">emotion</span> and olfaction</li>
+        <li>LP and pulvinar: superior colliculus and parietal lobe → parietal, occipital and temporal association cortex</li>
+        <li>LP and pulvinar integrate <span class="k">somatosensory and visual</span> information</li>
+        <li>Pulvinar also: appreciation of pain</li>
+        <li>Anterior nucleus: mammillary body and hippocampus → cingulate and prefrontal cortex; <span class="k">learning and memory</span></li>
+        <li>LD: olfactory cortex, amygdala and hippocampus → cingulate and other limbic cortices; emotional experience, expression, motivation</li>
+      </ul>
+      <h2>Non-specific nuclei <small>s18</small></h2>
+      <ul>
+        <li><span class="k">CM/PF complex</span>: motor cortex, premotor cortex, basal ganglia and reticular formation → cerebral cortex and striatum</li>
+        <li>CM/PF functions: motor integration, <span class="k">arousal</span>, attention, motivation</li>
+        <li>Reticular nucleus: cerebral cortex, relay nuclei and reticular formation → thalamic relay nuclei</li>
+        <li>Reticular nucleus functions: <span class="k">arousal</span> and attention</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which thalamic nucleus is involved in social behavior, emotion, initiation and judgement? <span class="src">AC67–71 · AC70 · AC77</span>
+        <div class="opts"><span>A. Pulvinar</span><span>B. Reticular</span><span>C. Ventral lateral</span><span>D. Centromedial</span><span>E. Dorsomedial</span></div></li>
+      <li>Which part of dorsal thalamic nucleus transmit information from ascending reticular to widespread cortex <span class="src">AC69 · AC73 · AC74</span>
+        <div class="opts"><span>A. Anterior thalamic nucleus</span><span>B. Reticular thalamic nucleus</span><span>C. CM</span><span>D. VA</span><span>E. VL</span></div></li>
+      <li>Station 8. A: Please identify this nucleus / B: Tell its afferent fibers. <span class="src">AC69 · AC70 · Spot 8</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> DM links amygdala and prefrontal cortex for emotion (s17). The Thai variant asked which nucleus links to prefrontal cortex.</p>
+    <p><b>2. C</b> CM/PF takes reticular formation input and projects to cortex and striatum (s18); the reticular nucleus projects only to relay nuclei.</p>
+    <p><b>3.</b> A. Centromedian (CM) nucleus; B. ascending reticular activating system. Reticular formation is its afferent (s18); ARAS is not named there.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 7 of 19</span><span><b>Slides 19–21</b> · p. 8</span></div>
+  <h1>Blood supply of the thalamus and lacunar infarcts</h1>
+  <div class="slides"><figure class="slide" data-page="19"><img src="23-diencephalon-handoutPM-slides/019.jpg" alt=""><figcaption>s19</figcaption></figure><figure class="slide" data-page="20"><img src="23-diencephalon-handoutPM-slides/020.jpg" alt=""><figcaption>s20</figcaption></figure><figure class="slide" data-page="21"><img src="23-diencephalon-handoutPM-slides/021.jpg" alt=""><figcaption>s21</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Arterial sources <small>s19</small></h2>
+      <ul>
+        <li>Posterior cerebral artery (PCA):<ul><li><span class="k">Paramedian</span> artery</li><li>Posterior choroidal artery</li><li>Inferolateral (thalamogeniculate) artery</li></ul></li>
+        <li>Posterior communicating artery (P-com): <span class="k">tuberothalamic</span> artery</li>
+        <li>Internal carotid artery (ICA): <span class="k">anterior choroidal</span> artery</li>
+      </ul>
+      <h2>Lacunar stroke <small>s20</small></h2>
+      <ul>
+        <li>A <span class="k">small penetrating branch</span> becomes occluded</li>
+        <li>Infarction of subcortical deep brain structures</li>
+      </ul>
+      <h2>Pure thalamic infarct <small>s21</small></h2>
+      <ul>
+        <li>Seen on <span class="k">diffusion-weighted MRI</span></li>
+        <li>Infarct territories match the arterial branches and their combinations</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which artery arising from the posterior communicating artery supplies the thalamus? <span class="src">Check</span></li>
+      <li>What vessel occlusion causes a lacunar infarct? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Tuberothalamic artery. P-com gives the tuberothalamic artery (s19).</p>
+    <p><b>2.</b> A small penetrating branch. It infarcts subcortical deep structures (s20).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 8 of 19</span><span><b>Slides 22–24</b> · p. 9</span></div>
+  <h1>Pure sensory stroke and thalamic pain syndrome</h1>
+  <div class="slides"><figure class="slide" data-page="22"><img src="23-diencephalon-handoutPM-slides/022.jpg" alt=""><figcaption>s22</figcaption></figure><figure class="slide" data-page="23"><img src="23-diencephalon-handoutPM-slides/023.jpg" alt=""><figcaption>s23</figcaption></figure><figure class="slide" data-page="24"><img src="23-diencephalon-handoutPM-slides/024.jpg" alt=""><figcaption>s24</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pure sensory stroke <small>s22</small></h2>
+      <ul>
+        <li>Infarct of the <span class="k">VPL</span></li>
+        <li><span class="k">Contralateral numbness</span> of face, arm and leg</li>
+        <li>No cortical signs and no motor deficit</li>
+      </ul>
+      <h2>Sensorimotor stroke <small>s23</small></h2>
+      <ul>
+        <li>Infarct of the <span class="k">VPL</span> extends to the <span class="k">posterior limb</span> of the internal capsule</li>
+        <li>Numbness and <span class="k">weakness</span> of contralateral face, arm and leg</li>
+        <li>No cortical signs</li>
+      </ul>
+      <h2>Dejerine-Roussy syndrome (thalamic pain syndrome) <small>s24</small></h2>
+      <ul>
+        <li>A type of <span class="k">central post-stroke pain</span> (CPSP)</li>
+        <li>Develops after infarction of the VPL (a larger lesion may include the internal capsule)</li>
+        <li>Numbness turns into <span class="k">burning pain</span>, allodynia and hyperalgesia</li>
+        <li>Onset is often delayed by <span class="k">one or more months</span></li>
+        <li>Most chronic, often life-long and constant</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ผู้ป่วยมีอาการชา เจ็บแบบซู่ซ่า ที่ซึกซ้ายของหน้าและลำตัว, no motor deficit, เมื่อทำ imaging พบว่ามี hemorrhage แถวๆ thalamus ถามว่าความผิดปกติอยู่ที่ไหน <span class="gloss">(Numbness and tingling of the left face and trunk, no motor deficit, hemorrhage near the thalamus: where is the lesion?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Right dorsal thalamus</span><span>B. Left dorsal thalamus</span><span>C. Right internal capsule</span><span>D. Left internal capsule</span></div></li>
+      <li>How long is the onset of pain often delayed in Dejerine-Roussy syndrome? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Contralateral numbness without motor deficit fits a VPL lesion (s22); an internal capsule lesion would add weakness (s23). Recall note: the MDCU70 file gives no key; the answer is from the lecture.</p>
+    <p><b>2.</b> One or more months. Numbness later turns into burning pain (s24).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 9 of 19</span><span><b>Slides 25</b> · p. 10</span></div>
+  <h1>Korsakoff syndrome</h1>
+  <div class="slides"><figure class="slide" data-page="25"><img src="23-diencephalon-handoutPM-slides/025.jpg" alt=""><figcaption>s25</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Lesions and cause <small>s25</small></h2>
+      <ul>
+        <li>Bilateral lesions in the <span class="k">mammillary bodies</span> and <span class="k">dorsomedial nuclei</span></li>
+        <li>Cause: prolonged <span class="k">thiamine deficiency</span></li>
+        <li>Chronic alcoholism impairs thiamine absorption</li>
+      </ul>
+      <h2>Memory deficit <small>s25</small></h2>
+      <ul>
+        <li><span class="k">Anterograde amnesia</span>: problem learning new information and forming new memory</li>
+        <li><span class="k">Retrograde amnesia</span>: long-term memory gaps</li>
+        <li>Patients tend to <span class="k">fabricate</span> to fill the missing memory</li>
+      </ul>
+      <h2>MRI <small>s25</small></h2>
+      <ul>
+        <li>Symmetric hyperintensities in medial thalamus, periaqueductal gray, <span class="k">mammillary bodies</span> and midbrain tectum</li>
+        <li>They reflect edema, loss of neurons and reactive gliosis</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] Alcohol use disorder with new-memory loss and confabulation points to Korsakoff syndrome, the chronic result of vitamin B1 lack.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>If a patient has thiamine deficiency, which thalamic nucleus is most likely to be damaged? <span class="src">AC80</span>
+        <div class="opts"><span>A. Dorsomedial thalamic nuclei</span><span>B. Ventral posterior thalamic nuclei</span><span>C. Ventral anterior thalamic nuclei</span><span>D. lateral geniculate nuclei</span><span>E. Ventral lateral thalamic nuclei</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Korsakoff syndrome from thiamine deficiency damages the dorsomedial nuclei and mammillary bodies (s25).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 10 of 19</span><span><b>Slides 26–27</b> · p. 11</span></div>
+  <h1>Epithalamus and the pineal gland</h1>
+  <div class="slides"><figure class="slide" data-page="26"><img src="23-diencephalon-handoutPM-slides/026.jpg" alt=""><figcaption>s26</figcaption></figure><figure class="slide" data-page="27"><img src="23-diencephalon-handoutPM-slides/027.jpg" alt=""><figcaption>s27</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Components <small>s26</small></h2>
+      <ul>
+        <li>Pineal gland, habenular nuclei, habenular commissure, stria medullaris thalami and the <span class="k">posterior commissure</span></li>
+        <li>It serves the consensual <span class="k">pupillary light reflex</span></li>
+      </ul>
+      <h2>Pineal gland <small>s27</small></h2>
+      <ul>
+        <li><span class="k">Pinealocytes</span> synthesize melatonin</li>
+        <li>Regulates the sleep-wake cycles ({circadian rhythm})</li>
+        <li><span class="k">Light</span> reduces its production</li>
+      </ul>
+      <h2>Neural pathway <small>s27</small></h2>
+      <ul>
+        <li>Pathway from retina to pineal gland:<ol><li>Retinohypothalamic tract (RHT)</li><li><span class="k">Suprachiasmatic nucleus</span> (SCN)</li><li><span class="k">Paraventricular nucleus</span> (PVN)</li><li>Intermediolateral cell column of the cord</li><li>Preganglionic sympathetic fibers</li><li><span class="k">Superior cervical ganglion</span> (SCG)</li><li>Postganglionic sympathetic fibers to the pineal gland</li></ol></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>30.2 Which substance produce by A (pineal gland)? <span class="src">AC79 · Spot 30</span>
+        <div class="opts"><span>A. melanin</span><span>B. melatonin</span><span>C. oxytocin</span><span>D. vasopressin</span><span>E. GH</span></div></li>
+      <li>Station 6. A: Identify / B: Function <span class="src">AC70 · Spot 6</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac77-s43.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A ( white flag ) <span class="src">AC77 · Spot 43</span></li>
+      <li class="spotq">B. Identify structure B ( yellow flag ) <span class="src">AC77 · Spot 43</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Pinealocytes synthesize melatonin (s27). The recall had no photo.</p>
+    <p><b>2.</b> A. Pineal body; B. circadian rhythm. The pineal gland regulates the sleep-wake cycle through melatonin (s27).</p>
+    <p><b>3.</b> Posterior commissure. Epithalamic commissure (s26).</p>
+    <p><b>4.</b> Habenular commissure. Joins the two habenular nuclei (s26, s28). The file spells it habenula commissure.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 11 of 19</span><span><b>Slides 28–30</b> · p. 12</span></div>
+  <h1>Habenular nuclei and their connections</h1>
+  <div class="slides"><figure class="slide" data-page="28"><img src="23-diencephalon-handoutPM-slides/028.jpg" alt=""><figcaption>s28</figcaption></figure><figure class="slide" data-page="29"><img src="23-diencephalon-handoutPM-slides/029.jpg" alt=""><figcaption>s29</figcaption></figure><figure class="slide" data-page="30"><img src="23-diencephalon-handoutPM-slides/030.jpg" alt=""><figcaption>s30</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Connections <small>s28</small></h2>
+      <ul>
+        <li>Lets basal ganglia and limbic system modulate the brainstem <span class="k">reticular formation</span></li>
+        <li>Input arrives through the <span class="k">stria medullaris thalami</span></li>
+        <li>Output leaves through the <span class="k">fasciculus retroflexus</span> (habenulo-interpeduncular tract)</li>
+        <li>Targets: interpeduncular nucleus (IPN) and monoaminergic nuclei:<ul><li>Dopamine (DA): SNpc, VTN</li><li>Serotonin (5-HT): DRN, MRN</li></ul></li>
+        <li>The two habenulae are joined by the habenular commissure (HbC)</li>
+      </ul>
+      <h2>Functions <small>s28</small></h2>
+      <ul>
+        <li><span class="k">Motivation</span> control of behaviors and reward</li>
+        <li><span class="k">Mood regulation</span> and fear memory</li>
+        <li>Sleep mechanism control</li>
+      </ul>
+      <h2>In section <small>s29–30</small></h2>
+      <ul>
+        <li>The specimen labels the habenular nucleus, habenular commissure, pineal and interpeduncular nucleus</li>
+        <li>The posterior coronal section labels the habenula (Ha) and the habenulointerpeduncular tract (HI)</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which tract carries habenular output to the interpeduncular nucleus? <span class="src">Check</span></li>
+      <li>Name the three functions listed for the habenular nuclei. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Fasciculus retroflexus. Also called the habenulo-interpeduncular tract (s28).</p>
+    <p><b>2.</b> Motivation and reward; mood and fear memory; sleep. Listed on s28.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 12 of 19</span><span><b>Slides 31–32</b> · p. 13</span></div>
+  <h1>Pinealoma, Parinaud syndrome and the habenula in disease</h1>
+  <div class="slides"><figure class="slide" data-page="31"><img src="23-diencephalon-handoutPM-slides/031.jpg" alt=""><figcaption>s31</figcaption></figure><figure class="slide" data-page="32"><img src="23-diencephalon-handoutPM-slides/032.jpg" alt=""><figcaption>s32</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Pinealoma <small>s31</small></h2>
+      <ul>
+        <li>Tumor compresses the <span class="k">pretectum and tectum</span> of the midbrain</li>
+        <li>Causes <span class="k">aqueductal stenosis</span> → hydrocephalus</li>
+      </ul>
+      <h2>Parinaud's syndrome <small>s31</small></h2>
+      <ul>
+        <li><span class="k">Upgaze palsy</span>: vertical gaze center, rostral interstitial nucleus of MLF</li>
+        <li><span class="k">Convergence-retraction nystagmus</span>: on looking up, adducting saccades cause convergence and retraction of the eyes into the orbit</li>
+        <li><span class="k">Light-near dissociation</span>: absent or sluggish light response with normal accommodation reflex</li>
+        <li>Lid retraction</li>
+        <li>Diplopia (double vision)</li>
+      </ul>
+      <h2>Habenula in disease <small>s32</small></h2>
+      <ul>
+        <li>Importance confirmed in <span class="k">schizophrenia</span>, bipolar disorder, depression and eating disorders</li>
+        <li>Neuropsychiatric symptoms: sleep disturbances, agitation and aggressive behavior</li>
+        <li>Also linked to autism spectrum disorders (ASD)</li>
+      </ul>
+      <div class="aid">
+        <p>[USMLE] A young patient with a pineal mass, impaired vertical gaze and pupils that spare accommodation has Parinaud syndrome; aqueduct compression can add obstructive hydrocephalus.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>เป็น pineal tumor ถ้าtumorโตขึ้นจะไปกดทับอะไร <span class="gloss">(A pineal tumor enlarges: what does it compress?)</span> <span class="src">AC74</span>
+        <div class="opts"><span>A. Optic nerve</span><span>B. Abducens nerve</span><span>C. Mammillary body</span><span>D. Oculomotor nerve</span><span>E. Cerebral aqueduct</span></div></li>
+      <li>ผู้ป่วยคนหนึ่งมาโรงพยาบาลด้วยอาการที่ไม่สามารถมองขึ้นด้านบนได้ น่าจะเกิดความผิดปกติขึ้นที่ใด <span class="gloss">(A patient cannot look upward: where is the lesion?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Dorsal pons tegmentum</span><span>B. Cerebral peduncle and red nucleus</span><span>C. Pretectal area and posterior commissure</span></div></li>
+      <li>Station 6. A: Identify this structure / B: What is the physical sign of tumor in this structure? <span class="src">AC69 · Spot 6</span></li>
+    </ol>
+  </section>
+  <p class="screen"><b>Netflix-based learning</b> · The Good Doctor S6E3 “A Big Sign” (hydrocephalus): Cady, first thought to be bipolar, proves to have been misdiagnosed and actually has hydrocephalus, a build-up of fluid within the brain.</p>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Pinealoma causes aqueductal stenosis and hydrocephalus (s31).</p>
+    <p><b>2. C</b> Upgaze palsy follows compression of the pretectum and tectum (s31); the posterior commissure is epithalamic (s26).</p>
+    <p><b>3.</b> A. Pineal gland; B. Parinaud's syndrome. Pinealoma gives upgaze palsy, convergence-retraction nystagmus and light-near dissociation (s31). The recall had no photo.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 13 of 19</span><span><b>Slides 33–34</b> · p. 14</span></div>
+  <h1>Subthalamus: fiber bundles, nucleus and stroke</h1>
+  <div class="slides"><figure class="slide" data-page="33"><img src="23-diencephalon-handoutPM-slides/033.jpg" alt=""><figcaption>s33</figcaption></figure><figure class="slide" data-page="34"><img src="23-diencephalon-handoutPM-slides/034.jpg" alt=""><figcaption>s34</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Position <small>s33</small></h2>
+      <ul>
+        <li><span class="k">Ventral</span> to the thalamus</li>
+        <li>Lateral to the hypothalamus</li>
+        <li>Medial to the internal capsule</li>
+      </ul>
+      <h2>Components <small>s33</small></h2>
+      <ul>
+        <li><span class="k">Zona incerta</span>: inferior extension of the thalamic reticular nucleus</li>
+        <li><span class="k">Ansa lenticularis</span>: GPi output to thalamus, looping the inferior edge of the internal capsule</li>
+        <li>Lenticular fasciculus (H2 field of Forel): GPi output to thalamus through the capsule</li>
+        <li>Prerubral field (H field of Forel): where the ansa and lenticular fasciculus merge</li>
+        <li>Subthalamic fasciculus: GPe output to the subthalamic nucleus, and its output to GPi</li>
+      </ul>
+      <h2>Subthalamic nucleus <small>s34</small></h2>
+      <ul>
+        <li>Glutamate neurons; focal stroke → ↓ inhibitory output from GPi → disinhibits VA/VL → overstimulates corticospinal and corticobulbar tracts → <span class="k">hemiballismus</span></li>
+        <li><span class="k">DBS target for PD</span></li>
+        <li>Blood supply: most from posteromedial branches of PCA, lateral portions from lenticulostriate arteries of MCA</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which structure is not in the diencephalon? <span class="src">AC78</span>
+        <div class="opts"><span>A. Cingulum</span><span>B. Ansa lenticularis</span><span>C. Zona incerta</span><span>D. Stria Medullaris Thalami</span><span>E. Posterior Commissure</span></div></li>
+      <li>Which of the following structure/cell is NOT a part of diencephalon? <span class="src">AC79</span>
+        <div class="opts"><span>A. Internal arcuate fiber</span><span>B. Pinealocyte</span><span>C. Ansa lenticularis</span><span>D. H field of Forel</span><span>E. Habenula</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac79-s29.jpg" alt="Spot"><b>Spot</b></span>29.1 Which of the following is reticular nucleus? <span class="src">AC79 · Spot 29</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+      <li class="spotq">29.2 Which of the following is zona increta? <span class="src">AC79 · Spot 29</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Ansa lenticularis and zona incerta are subthalamic (s33); stria medullaris thalami and posterior commissure epithalamic. Cingulum is not in the handout.</p>
+    <p><b>2. A</b> Pinealocytes (s27), ansa lenticularis and H field of Forel (s33) and habenula (s28) belong; internal arcuate fibers are not in the handout.</p>
+    <p><b>3. D</b> Reticular nucleus lies at the lateral thalamic edge (s9–10, s33).</p>
+    <p><b>4. A</b> Zona incerta lies below the thalamus (s13, s33).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 14 of 19</span><span><b>Slides 35–37</b> · p. 15</span></div>
+  <h1>Hypothalamus: definition, landmarks and regions</h1>
+  <div class="slides"><figure class="slide" data-page="35"><img src="23-diencephalon-handoutPM-slides/035.jpg" alt=""><figcaption>s35</figcaption></figure><figure class="slide" data-page="36"><img src="23-diencephalon-handoutPM-slides/036.jpg" alt=""><figcaption>s36</figcaption></figure><figure class="slide" data-page="37"><img src="23-diencephalon-handoutPM-slides/037.jpg" alt=""><figcaption>s37</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Definition <small>s35</small></h2>
+      <ul>
+        <li>A bilateral group of nuclei forming the lateral and inferior walls of the <span class="k">third ventricle</span></li>
+        <li>Functions: autonomic control, {neurosecretion}, <span class="k">temperature regulation</span>, food and water intake, emotion and behavior, circadian rhythms</li>
+      </ul>
+      <h2>Midsagittal landmarks <small>s36</small></h2>
+      <ul>
+        <li>Labelled: <span class="k">lamina terminalis</span>, optic chiasma, infundibulum, mammillary body, hypothalamic sulcus, posterior commissure</li>
+      </ul>
+      <h2>Regional subdivision <small>s37</small></h2>
+      <ul>
+        <li>Subdivided from front to back into <span class="k">three regions</span>:<ul><li>Anterior region (with the preoptic area)</li><li>Tuberal region</li><li>Posterior region</li></ul></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>ชายคนหนึ่งอายุ 20 ปี มีอาการ spike fever ตรวจพบ tumor ที่ frontal lobe อยากทราบว่า น่าจะพบ lesion ที่ใด <span class="gloss">(A 20-year-old man has spike fever and a frontal lobe tumor: where is the lesion?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Anterior hypothalamus</span><span>B. Dorsomedial thalamus</span><span>C. Posterior of hypothalamus</span><span>D. Amygdala</span><span>E. Mammillary body</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Anterior hypothalamic nuclei regulate temperature in response to heat (s40). Recall note: the stem links a frontal tumor to fever; the lecture supports only the anterior hypothalamus answer.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 15 of 19</span><span><b>Slides 38–39</b> · p. 16</span></div>
+  <h1>Hypothalamic zones and nuclei</h1>
+  <div class="slides"><figure class="slide" data-page="38"><img src="23-diencephalon-handoutPM-slides/038.jpg" alt=""><figcaption>s38</figcaption></figure><figure class="slide" data-page="39"><img src="23-diencephalon-handoutPM-slides/039.jpg" alt=""><figcaption>s39</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Three zones <small>s38</small></h2>
+      <ul>
+        <li>Each side divides into three zones:<ul><li><span class="k">Lateral zone</span> (lateral to the fornix)</li><li><span class="k">Medial zone</span></li><li><span class="k">Periventricular zone</span></li></ul></li>
+      </ul>
+      <h2>Nuclei by zone <small>s39</small></h2>
+      <ul>
+        <li>Periventricular: suprachiasmatic nucleus (anterior), <span class="k">arcuate nucleus</span> (tuberal)</li>
+        <li>Medial, anterior region: medial preoptic, anterior, paraventricular and supraoptic nuclei</li>
+        <li>Medial, tuberal region: <span class="k">dorsomedial</span> and ventromedial nuclei</li>
+        <li>Medial, posterior region: mammillary body and posterior nucleus</li>
+        <li>Lateral: lateral preoptic, lateral, lateral tuberal and tuberomammillary nuclei</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Into which three zones is each side of the hypothalamus divided? <span class="src">Check</span></li>
+      <li>Which nucleus lies in the periventricular zone of the tuberal region? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Lateral, medial, periventricular. The lateral zone lies lateral to the fornix (s38).</p>
+    <p><b>2.</b> Arcuate nucleus. Table of nuclei by zone (s39).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 16 of 19</span><span><b>Slides 40</b> · p. 17</span></div>
+  <h1>Hypothalamic nuclei and their functions</h1>
+  <div class="slides"><figure class="slide" data-page="40"><img src="23-diencephalon-handoutPM-slides/040.jpg" alt=""><figcaption>s40</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Neuroendocrine and autonomic <small>s40</small></h2>
+      <ul>
+        <li>Supraoptic nucleus synthesizes <span class="k">vasopressin</span> (antidiuretic hormone)</li>
+        <li>Paraventricular nucleus synthesizes <span class="k">oxytocin</span></li>
+        <li>Preoptic and anterior nuclei control the parasympathetic system</li>
+        <li>Posterior and lateral nuclei control the sympathetic system</li>
+      </ul>
+      <h2>Temperature <small>s40</small></h2>
+      <ul>
+        <li>Anterior hypothalamic nuclei: response to <span class="k">heat</span>, skin vasodilatation and sweating</li>
+        <li>Posterior hypothalamic nuclei: response to <span class="k">cold</span>, skin vasoconstriction and no sweating</li>
+      </ul>
+      <h2>Feeding, thirst and rhythm <small>s40</small></h2>
+      <ul>
+        <li>Lateral nuclei: <span class="k">hunger center</span>; bilateral destruction → weight loss, anorexia</li>
+        <li>Ventromedial nuclei: <span class="k">satiety center</span>; bilateral destruction → obesity</li>
+        <li>Lateral nuclei also act as the thirst center</li>
+        <li>Suprachiasmatic nucleus controls circadian rhythms</li>
+      </ul>
+      <div class="aid">
+        <p>x.) not the lateral nuclei for satiety: the lateral nuclei drive hunger, the ventromedial nuclei satiety.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which nuclear group of hypothalamus is responsible for feeding center? <span class="src">AC70 · AC71 · AC72 · AC73 · AC74 · AC75</span>
+        <div class="opts"><span>A. Ventromedial hypothalamic nucleus</span><span>B. Mamillary nucleus</span><span>C. Preoptic nucleus</span><span>D. Anterior hypothalamic nucleus</span><span>E. Lateral hypothalamic nucleus</span></div></li>
+      <li>Which of the following lesions will cause obesity by reducing satiety level ? <span class="src">AC67–71 · AC69 · AC77 · AC81</span>
+        <div class="opts"><span>A. Paraventricular nucleus</span><span>B. Ventromedial hypothalamus</span><span>C. Lateral hypothalamus</span><span>D. Suprachiasmatic nucleus</span><span>E. Anterior hypothalamic nucleus</span></div></li>
+      <li>Electrical stimulation of ventromedial hypothalamus results in which of the following phenomena? <span class="src">AC80</span>
+        <div class="opts"><span>A. Increase feeding</span><span>B. Inhibit feeding</span><span>C. No effect on feeding</span><span>D. Inhibit drinking</span><span>E. Increase drinking</span></div></li>
+      <li>Which hypothalamic nucleus plays an important role in circadian rhythm? <span class="src">AC67–71 · AC72 · AC73 · AC74 · AC75 · AC77 · AC78 · AC79 · AC80</span>
+        <div class="opts"><span>A. Arcuate nucleus</span><span>B. Mammillary nucleus</span><span>C. Supraoptic nucleus</span><span>D. Paraventricular nucleus</span><span>E. Suprachiasmatic nucleus</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Lateral hypothalamic nuclei are the hunger center (s40); ventromedial nuclei, the usual distractor, are the satiety center.</p>
+    <p><b>2. B</b> Bilateral ventromedial destruction removes the satiety center: uncontrolled appetite and obesity (s40). Recall note: the AC77 compilation key says E (SCN); the lecture supports ventromedial.</p>
+    <p><b>3. B</b> Ventromedial nuclei inhibit eating and reduce food intake as the satiety center (s40).</p>
+    <p><b>4. E</b> The suprachiasmatic nucleus controls circadian rhythms (s40) and lies in the retinohypothalamic pathway (s27).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 17 of 19</span><span><b>Slides 41–43</b> · p. 18</span></div>
+  <h1>Hypothalamic connections and the two pituitary lobes</h1>
+  <div class="slides"><figure class="slide" data-page="41"><img src="23-diencephalon-handoutPM-slides/041.jpg" alt=""><figcaption>s41</figcaption></figure><figure class="slide" data-page="42"><img src="23-diencephalon-handoutPM-slides/042.jpg" alt=""><figcaption>s42</figcaption></figure><figure class="slide" data-page="43"><img src="23-diencephalon-handoutPM-slides/043.jpg" alt=""><figcaption>s43</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Connections <small>s41</small></h2>
+      <ul>
+        <li>Retina → <span class="k">retinohypothalamic tract</span></li>
+        <li>Hippocampus ↔ <span class="k">fornix</span></li>
+        <li>Thalamus ← <span class="k">mammillothalamic tract</span></li>
+        <li>Pituitary ← tuberohypophyseal and supraopticohypophyseal tracts</li>
+        <li>Amygdala ↔ stria terminalis and ventral amygdalofugal tract</li>
+        <li>Septal nuclei and orbitofrontal cortex ↔ medial forebrain bundle</li>
+      </ul>
+      <h2>Control of the pituitary <small>s42–43</small></h2>
+      <ul>
+        <li><span class="k">Posterior lobe</span> (neurohypophysis) comes from the diencephalon; controlled through neural projection</li>
+        <li><span class="k">Anterior lobe</span> (adenohypophysis) comes from the roof of the mouth; controlled through a vascular link</li>
+        <li>Superior and inferior hypophyseal arteries arise from the ICA</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which pathway carries retinal input to the hypothalamus? <span class="src">Check</span></li>
+      <li>Which tract links the hypothalamus with the thalamus? <span class="src">Check</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac79-s28.jpg" alt="Spot"><b>Spot</b></span>28.1 Which structure give neuron to A to hypothalamus. <span class="src">AC79 · Spot 28</span>
+        <div class="opts"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Retinohypothalamic tract. Listed among the afferents (s41).</p>
+    <p><b>2.</b> Mammillothalamic tract. Listed on s41.</p>
+    <p><b>3. B</b> Hippocampus projects to the hypothalamus by the fornix (s41). The key gives B; 28.2 was not recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 18 of 19</span><span><b>Slides 44–46</b> · p. 19</span></div>
+  <h1>Posterior and anterior pituitary control</h1>
+  <div class="slides"><figure class="slide" data-page="44"><img src="23-diencephalon-handoutPM-slides/044.jpg" alt=""><figcaption>s44</figcaption></figure><figure class="slide" data-page="45"><img src="23-diencephalon-handoutPM-slides/045.jpg" alt=""><figcaption>s45</figcaption></figure><figure class="slide" data-page="46"><img src="23-diencephalon-handoutPM-slides/046.jpg" alt=""><figcaption>s46</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Posterior lobe <small>s44</small></h2>
+      <ul>
+        <li>Large <span class="k">magnocellular</span> neurosecretory cells in the supraoptic and paraventricular nuclei make two peptide hormones</li>
+        <li>Antidiuretic hormone (ADH, vasopressin): ↑ water reabsorption in the kidney, ↓ urine</li>
+        <li>Oxytocin: contracts uterine and mammary smooth muscle; parturition and milk ejection</li>
+        <li>Carried down the axons by <span class="k">neurophysin</span></li>
+      </ul>
+      <h2>Anterior lobe <small>s45</small></h2>
+      <ul>
+        <li><span class="k">Arcuate nucleus</span> (parvocellular cells) secretes releasing hormones (RH) and inhibiting hormones (IH)</li>
+        <li>First capillary bed (median eminence) is fed by the superior hypophyseal artery (ICA), then the hypophyseal portal vein carries the hormones to the second capillary bed and the adenohypophysis</li>
+      </ul>
+      <h2>RH and IH pairs <small>s46</small></h2>
+      <ul>
+        <li>Corticotropin RH → ACTH; thyrotropin RH → thyrotropin; growth hormone RH and IH → growth hormone; prolactin RH and IH → prolactin; gonadotropic hormone RH → FSH and LH</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which nucleus in hypothalamus is responsible for secretion of releasing and inhibiting hormone? <span class="src">AC67–71 · AC70 · AC76</span>
+        <div class="opts"><span>A. Preoptic nucleus</span><span>B. Arcuate nucleus</span><span>C. Supraoptic nucleus</span><span>D. Paraventricular nucleus</span><span>E. Lateral hypothalamus</span></div></li>
+      <li>Station 7. A: Identify / B: Neuron cell bodies produce Oxytocin, ADH <span class="src">AC70 · Spot 7</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> Arcuate nucleus secretes RH and IH into the portal system (s45); a tuberal nucleus option names its region (s39). Recall note: the MDCU70 key accepts A or B; the lecture supports B.</p>
+    <p><b>2.</b> A. Hypothalamus; B. paraventricular nucleus, supraoptic nucleus. The two nuclei hold the magnocellular cells making ADH and oxytocin (s40, s44). The recall had no photo.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Topic 19 of 19</span><span><b>Slides 47–48</b> · p. 20</span></div>
+  <h1>Hypothalamic blood supply and syndromes</h1>
+  <div class="slides"><figure class="slide" data-page="47"><img src="23-diencephalon-handoutPM-slides/047.jpg" alt=""><figcaption>s47</figcaption></figure><figure class="slide" data-page="48"><img src="23-diencephalon-handoutPM-slides/048.jpg" alt=""><figcaption>s48</figcaption></figure></div>
+  <div class="body">
+    <div class="concept">
+      <h2>Blood supply <small>s47</small></h2>
+      <ul>
+        <li>Preoptic and supraoptic regions: <span class="k">anterior cerebral</span> and anterior communicating arteries</li>
+        <li>Tuberal and mammillary regions: paramedian branches of the posterior communicating artery and proximal posterior cerebral artery</li>
+        <li>Lateral region: <span class="k">lenticulostriate</span> branches of MCA with anterior choroidal branches</li>
+      </ul>
+      <h2>Hypothalamic syndromes <small>s48</small></h2>
+      <ul>
+        <li><span class="k">Diabetes insipidus</span>: polydipsia and polyuria</li>
+        <li>ADH deficiency from a lesion of supraoptic plus paraventricular nuclei</li>
+        <li>Endocrine imbalance: RH and IH deficiency → adenohypophysial hormones ↓</li>
+        <li>Impaired body temperature regulation and abnormal sleep pattern</li>
+      </ul>
+      <h2>Pituitary tumor <small>s48</small></h2>
+      <ul>
+        <li><span class="k">Bitemporal hemianopia</span></li>
+        <li>Endocrine disorders and increased intracranial pressure</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which arteries supply the lateral hypothalamus? <span class="src">Check</span></li>
+      <li>A lesion of which nuclei causes diabetes insipidus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Lenticulostriate branches of MCA, with anterior choroidal branches. Lateral region supply (s47).</p>
+    <p><b>2.</b> Supraoptic and paraventricular nuclei. ADH deficiency (s48).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Summary 1 of 2</span><span><b>Slides 2–34</b> · p. 21</span></div>
+  <h1>Summary 1 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Thalamus <small>s6–24</small></h2>
+      <ul>
+        <li>Every sensory input except <span class="k">olfaction</span> synapses in the thalamus before the cortex</li>
+        <li>Classes: specific relay, association and non-specific nuclei</li>
+        <li><span class="k">VPL</span> relays the medial lemniscus to somatosensory cortex</li>
+        <li>The centromedian/parafascicular complex gives <span class="k">arousal</span></li>
+        <li>VPL infarct: contralateral numbness, then possible burning pain months later</li>
+      </ul>
+      <h2>Epithalamus and subthalamus <small>s26–34</small></h2>
+      <ul>
+        <li>Pineal gland: melatonin, driven by the <span class="k">suprachiasmatic nucleus</span> pathway</li>
+        <li>Light reduces melatonin</li>
+        <li>Pinealoma: <span class="k">Parinaud's syndrome</span></li>
+        <li>Subthalamic nucleus stroke: <span class="k">hemiballismus</span></li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which thalamic nucleus receives the medial lemniscus, and where does it project? <span class="src">Check</span></li>
+      <li>Think: Why does a pure VPL infarct cause numbness without weakness? <span class="src">Check</span></li>
+      <li>Quiz: How does a subthalamic nucleus stroke cause hemiballismus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> VPL; primary somatosensory cortex. s16.</p>
+    <p><b>2.</b> VPL relays sensation only. Weakness appears when the infarct extends to the posterior limb of the internal capsule (s22–23).</p>
+    <p><b>3.</b> Less GPi inhibition, so VA/VL are disinhibited. Corticospinal and corticobulbar tracts are overstimulated (s34).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Diencephalon · Summary 2 of 2</span><span><b>Slides 35–48</b> · p. 22</span></div>
+  <h1>Summary 2 of 2</h1>
+  <div class="body">
+    <div class="concept">
+      <h2>Hypothalamus <small>s35–40</small></h2>
+      <ul>
+        <li>{Neurosecretion}, temperature, feeding, water balance and circadian control</li>
+        <li>Lateral nuclei: <span class="k">hunger center</span></li>
+        <li>Ventromedial nuclei: <span class="k">satiety center</span>; destruction → obesity</li>
+        <li>Circadian rhythms: <span class="k">suprachiasmatic nucleus</span></li>
+      </ul>
+      <h2>Pituitary control <small>s42–48</small></h2>
+      <ul>
+        <li>Posterior lobe: <span class="k">neural projection</span>; ADH and oxytocin from supraoptic and paraventricular nuclei</li>
+        <li>Anterior lobe: <span class="k">portal vascular link</span> from the arcuate nucleus</li>
+        <li>Diabetes insipidus: ADH deficiency</li>
+        <li>Pituitary tumor: bitemporal hemianopia</li>
+      </ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which lobe is controlled by neural projection and which by a vascular link? <span class="src">Check</span></li>
+      <li>Think: A patient gains weight rapidly after a hypothalamic tumor. Which nucleus is likely destroyed? <span class="src">Check</span></li>
+      <li>Quiz: Which visual field defect can a pituitary tumor cause? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Posterior by neural; anterior by vascular. s42.</p>
+    <p><b>2.</b> Ventromedial nucleus. Its bilateral destruction gives uncontrolled appetite and obesity (s40).</p>
+    <p><b>3.</b> Bitemporal hemianopia. s48.</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Diencephalon · Spot review 1 of 3</span><span><b>Slides 2–48</b> · p. 23</span></div>
+  <h1>Spot review 1 of 3</h1>
+  <h2>Asked in more than one year <small>9 structures</small></h2>
+  <ul><li>Dorsomedial nucleus: AC75, AC76, AC78, AC80; revise s14, s17</li><li>Fornix: AC75, AC78, AC79; revise s3, s6, s41</li><li>Habenula: AC76, AC77; revise s14, s26, s28–30</li><li>Subthalamic nucleus: AC77, AC78; revise s13, s34</li><li>Mammillary body: AC75, AC76; revise s3, s36</li><li>Reticular nucleus: AC76, AC79; revise s10, s33</li><li>Zona incerta: AC79, AC80; revise s13, s33</li><li>Supraoptic nucleus: AC80, AC81; revise s44, s48</li><li>Hypothalamus: AC75, AC77; revise s5, s36</li></ul>
+  <h2>Stations that did not fit on their topic page <small>6 stations</small></h2>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac77-s41.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A ( red pin ) <span class="src">AC77 · Spot 41</span></li>
+      <li class="spotq">B. Identify structure B ( red pin ) <span class="src">AC77 · Spot 41</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac76-s31.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 31</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 31</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac76-s13.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 13</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 13</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac77-s42.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 42</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC77 · Spot 42</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac75-s03.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 3</span></li>
+      <li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot 3</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac80-s29.jpg" alt="Spot"><b>Spot</b></span>57. Identify structure A <span class="src">AC80 · Spot 29 · also AC81</span>
+        <div class="opts"><span>a. Paraventricular nucleus</span><span>b. Supraoptic nucleus</span><span>c. Suprachiasmatic nucleus</span><span>d. Arcuate nucleus</span><span>e. Ventromedial nucleus</span></div></li>
+      <li class="spotq">58. Tell the pathology when structure A is destroyed. <span class="src">AC80 · Spot 29 · also AC81</span>
+        <div class="opts"><span>a. Wernicke-Korsakoff syndrome</span><span>b. Alzheimer’s disease</span><span>c. Diabetes insipidus</span><span>d. Insomnia disease</span><span>e. Bardet–Biedl syndrome</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Anterior commissure. Border landmark of the diencephalon (s3, s5). Revise: s3–5</p>
+    <p><b>2.</b> Corpus callosum. Its body is marked on the coronal section (s4). Revise: s3–5</p>
+    <p><b>3.</b> Reticular thalamic nucleus. Covers the lateral surface of the thalamus (s10–12). Revise: s10–12</p>
+    <p><b>4.</b> Caudate nucleus. Labelled beside the thalamus (s10–12). Revise: s10–12</p>
+    <p><b>5.</b> Stria medullaris thalami. Fibers from septal nuclei to habenular nuclei (s6, s28). Revise: s6, s28–30</p>
+    <p><b>6.</b> Habenula. Habenular nuclei (s28–30). Revise: s6, s28–30</p>
+    <p><b>7.</b> Lamina terminalis. Landmark in front of the hypothalamus on the midsagittal view (s36). Revise: s36</p>
+    <p><b>8.</b> Hypothalamus. Below the hypothalamic sulcus (s36). Revise: s36</p>
+    <p><b>9.</b> Hypothalamus. Midsagittal view (s5, s36). Revise: s5, s36–37</p>
+    <p><b>10.</b> Mamillary body. Posterior region of the hypothalamus (s36–37). Revise: s5, s36–37</p>
+    <p><b>11. b</b> Supraoptic nucleus, which synthesizes vasopressin (s40, s44). Revise: s40, s44, s48</p>
+    <p><b>12. c</b> ADH deficiency gives diabetes insipidus (s48). AC81 asked the same pair. Revise: s40, s44, s48</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Diencephalon · Spot review 2 of 3</span><span><b>Slides 2–48</b> · p. 24</span></div>
+  <h1>Spot review 2 of 3</h1>
+  <h2>Stations that did not fit on their topic page <small>6 stations</small></h2>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac75-s09.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 9</span></li>
+      <li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot 9</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac75-s02.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 2</span></li>
+      <li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot 2</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac75-s04.jpg" alt="Spot"><b>Spot</b></span>A. Identify this structure? <span class="src">AC75 · Spot 4 · also AC78</span></li>
+      <li class="spotq">B. Identify this structure? <span class="src">AC75 · Spot 4 · also AC78</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac76-s06.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 6</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 6</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac76-s27.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 27</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 27</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac76-s33.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 33</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC76 · Spot 33</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> VPL. Ventral posterolateral nucleus (s14, s16). Revise: s13–14, s16</p>
+    <p><b>2.</b> Substantia nigra. Labelled SN below the thalamus (s13–14). Revise: s13–14, s16</p>
+    <p><b>3.</b> Centromedian nucleus. CM, labelled in the posterior thalamus (s14, s18). Revise: s14, s16, s18</p>
+    <p><b>4.</b> VPM. Ventral posteromedial nucleus (s14, s16). Revise: s14, s16, s18</p>
+    <p><b>5.</b> Dorsomedial nucleus. DM, labelled in the thalamus (s14). AC78 asked the medial (dorsomedial) nucleus. Revise: s3, s9, s14</p>
+    <p><b>6.</b> Fornix. Labelled F (s3, s14). AC78 asked it as structure A. Revise: s3, s9, s14</p>
+    <p><b>7.</b> Caudate nucleus. Labelled C (s14). Revise: s4, s14</p>
+    <p><b>8.</b> Red nucleus. Labelled RN (s14). Revise: s4, s14</p>
+    <p><b>9.</b> Mamillary body. Labelled MB (s3, s5, s36). Revise: s3, s5, s14, s36</p>
+    <p><b>10.</b> Red nucleus. Labelled RN (s14). Revise: s3, s5, s14, s36</p>
+    <p><b>11.</b> Lateral hypothalamus. Lateral zone, lateral to the fornix (s38). Revise: s3, s38</p>
+    <p><b>12.</b> Post-commissural fornix. Not in the handout; the fornix is labelled on s3 and s6. Revise: s3, s38</p>
+  </div></div>
+</section>
+
+<section class="page spotreview">
+  <div class="top"><span>Diencephalon · Spot review 3 of 3</span><span><b>Slides 2–48</b> · p. 25</span></div>
+  <h1>Spot review 3 of 3</h1>
+  <h2>Stations that did not fit on their topic page <small>5 stations</small></h2>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac76-s36.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC76 · Spot 36</span></li>
+      <li class="spotq">B. Structure A projects to which area? <span class="src">AC76 · Spot 36</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac77-s44.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 44</span></li>
+      <li class="spotq">B. structure ที่ถามเป็นกรอสที่อยู่ใน specimen เดียวกับข้อ A <span class="gloss">(the gross structure in the same specimen as A)</span> <span class="src">AC77 · Spot 44</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac77-s45.jpg" alt="Spot"><b>Spot</b></span>A. Identify structure A <span class="src">AC77 · Spot 45</span></li>
+      <li class="spotq">B. Identify structure B <span class="src">AC77 · Spot 45</span></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac81-s13.jpg" alt="Spot"><b>Spot</b></span>25. Structure X projects fibers to which structure? <span class="src">AC81 · Spot 13</span>
+        <div class="opts"><span>a. Habenular nucleus</span><span>b. Anterior thalamic nucleus</span><span>c. Interpeduncular nucleus</span><span>d. Mamillary body</span><span>e. Paraventricular nucleus</span></div></li>
+      <li class="spotq">26. Which structure projects fiber to the premotor and prefrontal cortex? <span class="src">AC81 · Spot 13</span>
+        <div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+      <li class="spotq first"><span class="spot"><img src="23-diencephalon-handoutPM-slides/spot-ac81-s29.jpg" alt="Spot"><b>Spot</b></span>57. Which structure is a part of ventral thalamus? <span class="src">AC81 · Spot 29</span>
+        <div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+      <li class="spotq">58. Which structure is a non-specific nucleus? <span class="src">AC81 · Spot 29</span>
+        <div class="opts"><span>a. A</span><span>b. B</span><span>c. C</span><span>d. D</span><span>e. E</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Dorsomedial thalamic nucleus. DM (s9, s14). Revise: s14, s17</p>
+    <p><b>2.</b> Prefrontal cortex. DM projects to prefrontal cortex (s17). Revise: s14, s17</p>
+    <p><b>3.</b> Anterior thalamic nucleus. Anterior nucleus (s9, s17). Revise: s9, s14, s28</p>
+    <p><b>4.</b> Habenula, seen in the sectioned specimen. Habenula (s14, s28–30). The real station was a gross specimen. Revise: s9, s14, s28</p>
+    <p><b>5.</b> Habenulointerpeduncular tract. Labelled HI (s14, s28). Revise: s13–14, s28, s34</p>
+    <p><b>6.</b> Subthalamic nucleus. Labelled STh (s13, s34). Revise: s13–14, s28, s34</p>
+    <p><b>7. b</b> Mammillary body projects to the anterior thalamic nucleus (s17). Revise: s16–17</p>
+    <p><b>8. c</b> By the key: VA/VL project to premotor and prefrontal cortex (s16). Revise: s16–17</p>
+    <p><b>9. e</b> Subthalamic region (zona incerta, subthalamic nucleus), ventral to the thalamus (s33). Revise: s13, s15, s18, s33</p>
+    <p><b>10. b</b> CM, an intralaminar non-specific nucleus (s15, s18). Revise: s13, s15, s18, s33</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Principle of Motor Control: From Circuit to Movement · Handout ProMax</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: #fff }
+body { --ink: #18202c; --muted: #525d6e; --rule: #cfd6e0; --accent: #2f3e52; --accent-soft: #f2f4f7; font-family: "Helvetica Neue", Helvetica, Arial, Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body[data-subject="cvs"] { --accent: #9e1f2f; --accent-soft: #faf1f2 }
+body[data-subject="gi"] { --accent: #b84c14; --accent-soft: #fbf2ec }
+body[data-subject="resp"] { --accent: #1e5288; --accent-soft: #eff4fa }
+body[data-subject="ns"] { --accent: #54387d; --accent-soft: #f3f0f8 }
+body[data-subject="renal"] { --accent: #12656e; --accent-soft: #edf6f7 }
+body[data-subject="endo"] { --accent: #9a6308; --accent-soft: #faf5e9 }
+body[data-subject="msk"] { --accent: #246645; --accent-soft: #eef6f1 }
+body[data-subject="repro"] { --accent: #8c2f59; --accent-soft: #f9eff4 }
+body[data-subject="immuno"] { --accent: #2b5d5e; --accent-soft: #eef5f5 }
+.page { --lh: 1.45; --key-lh: 1.38; --li-gap: .8mm; width: 210mm; height: 297mm; padding: 9.5mm 12mm 9mm; border-top: 2mm solid var(--accent); font-size: 10pt; line-height: var(--lh); display: flex; flex-direction: column; overflow: hidden; break-after: page }
+.page:last-of-type { break-after: auto }
+@media screen { html { background: #ddd } .page { margin: 6mm auto; background: #fff } }
+@media print { .loader, .mermaidTooltip { display: none !important } }
+.loader { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: .6pt solid var(--ink); padding: 3mm 12mm; font: 11pt "Helvetica Neue", Arial, sans-serif }
+.top { display: flex; justify-content: space-between; gap: 4mm; font-size: .82em; color: var(--muted); border-bottom: .8pt solid var(--rule); padding-bottom: 1.1mm }
+.top b { color: var(--accent); font-size: 1.12em }
+.page[data-overflow] .top::after { content: "TOO LONG: split this topic"; color: #c00; font-weight: 700 }
+h1 { font-size: 1.48em; line-height: 1.18; letter-spacing: -.015em; margin: 2mm 0 1.2mm; color: var(--ink) }
+h2 { font-size: 1em; margin: 2mm 0 .45mm; padding-left: 2mm; border-left: 2pt solid var(--accent); line-height: 1.25 }
+h2 small { font-weight: 400; color: var(--muted); font-size: .78em; margin-left: 1.4mm }
+h3 { font-size: .78em; letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .8mm; color: var(--accent) }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin: .5mm 0 1mm }
+.slide { margin: 0; break-inside: avoid }
+.slide img { display: block; width: 100%; height: auto; border: .5pt solid var(--rule) }
+.slide figcaption { font-size: .72em; color: var(--muted); margin-top: .3mm }
+.slide:not(:has(img))::before { content: "Lecture PDF page " attr(data-page) " goes here"; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: .6pt dashed #c00; color: #c00; font-size: .8em }
+.diagram { margin: 1.4mm 0 1mm; padding: 1.4mm 2.2mm; border: .5pt solid var(--rule); border-top: 1.4pt solid var(--accent); background: #fff; break-inside: avoid }
+.diagram figcaption { font-size: .72em; color: var(--muted); margin-bottom: .6mm; display: flex; justify-content: space-between; gap: 3mm }
+.diagram figcaption b { color: var(--ink); font-weight: 600 }
+.diagram .mermaid { margin: 0; display: flex; justify-content: center; white-space: normal }
+.diagram svg { max-width: 100%; max-height: 52mm; height: auto; display: block }
+.diagram svg .dx :is(.label-container, .label-container path) { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width: 1.3px !important }
+.diagram .mmd-err { color: #c00; font-size: .8em; margin: 0 }
+.body { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 60mm; column-gap: 5mm }
+.notes { border-left: .6pt solid var(--rule); padding: .5mm 0 0 2.5mm; font-size: .7em; color: #8c96a6; letter-spacing: .08em; text-transform: uppercase; background: radial-gradient(circle, #d4dbe4 .42pt, transparent .52pt) 2.5mm 4.5mm / 5mm 5mm }
+ul { margin: 0; padding-left: 1.15em }
+li { margin: var(--li-gap) 0 }
+ul > li::marker { color: var(--accent) }
+li > ul > li { margin: .3mm 0 }
+li > ul > li::marker { color: #8c96a6 }
+.k { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .85pt; text-underline-offset: 1.7pt; white-space: nowrap }
+.k:has(mjx-container) { text-decoration: none; border-bottom: .85pt solid var(--accent); padding-bottom: .5pt }
+mjx-container[display="true"] { margin: 1.4mm 0 !important; max-width: 100% }
+mjx-container svg { max-width: 100% }
+.aid { margin-top: 1.8mm; padding-left: 2mm; border-left: 1.2pt solid var(--rule); font-size: .89em; color: #2b3442 }
+.aid p { margin: .55mm 0 }
+.pp { margin-top: 2mm; border-top: 1pt solid var(--accent); padding-top: 1.3mm; font-size: .9em }
+.qs { margin: 0; padding-left: 1.4em }
+.qs > li { margin: .85mm 0; break-inside: avoid }
+.qs > li::marker { color: var(--accent); font-weight: 600 }
+.src { color: var(--muted); font-size: .84em; white-space: nowrap }
+.opts span { display: inline-block; margin-right: 4mm }
+.gloss { color: var(--muted) }
+.screen { margin: 1.4mm 0 0; padding: 1mm 2mm; font-size: .84em; background: var(--accent-soft); border-left: 2pt solid var(--accent) }
+.screen b { color: var(--accent) }
+.foot { margin-top: 1.4mm; border-top: .8pt solid var(--rule); padding-top: 1mm }
+.key { transform: rotate(180deg); font-size: .8em; line-height: var(--key-lh) }
+.key h3 { color: var(--muted) }
+.key p { margin: .4mm 0 }
+.cover h1 { font-size: 2.3em; margin: 20mm 0 2.5mm; padding-left: 3.5mm; border-left: 3.2pt solid var(--accent) }
+.cover .top span:first-child { color: var(--accent); font-weight: 600 }
+.meta { color: var(--muted); margin: 1mm 0 }
+.toc { width: 100%; border-collapse: collapse; margin-top: 7mm }
+.toc th, .toc td { text-align: left; padding: 1.15mm 1.5mm; border-bottom: .4pt solid var(--rule); vertical-align: top }
+.toc th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1pt solid var(--accent) }
+.toc td:first-child { color: var(--accent); font-weight: 600 }
+.toc td:last-child, .toc th:last-child { text-align: right }
+.masthead { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end }
+.qr { display: flex; gap: 4mm; margin-bottom: 1mm }
+.qr a { width: 22mm; color: var(--muted); text-decoration: none; font-size: .68em; line-height: 1.25; text-align: center }
+.qr svg { display: block; width: 22mm; height: 22mm; margin-bottom: .8mm }
+.about { margin: 3mm 0 0; padding: 1.8mm 2.8mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: .85em; line-height: 1.35 }
+.guide { margin-top: auto; border-top: .8pt solid var(--accent); padding-top: 1.5mm }
+.keygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; font-size: .79em; line-height: 1.32; color: var(--muted) }
+.keygrid div { display: flex; gap: 2mm; align-items: baseline }
+.sym { flex: 0 0 24mm; color: var(--accent); font-weight: 600 }
+.cover h1 { margin-top: 6mm }
+.cover .toc { margin-top: 3mm }
+.cover .toc th, .cover .toc td { padding: .6mm 1.5mm }
+.qs { display: flow-root }
+.qs > li.spotq.first { clear: right }
+.spot { float: right; margin: .3mm 0 .5mm 2mm; position: relative; line-height: 0 }
+.spot img { display: block; height: 16mm; width: auto; max-width: 30mm; object-fit: contain; border: .4pt solid var(--rule); border-radius: .8mm; background: #fff }
+.spot b { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; font-size: .62em; line-height: 1.35; padding: 0 1mm; border-radius: .8mm 0 .8mm 0 }
+.about { font-size: .8em; line-height: 1.4 }
+</style>
+<link rel="stylesheet" href="study/study.css?v=f91fe0eb8e">
+<script src="study/study.js?v=f91fe0eb8e" defer></script>
+</head>
+<body data-subject="ns">
+<div class="loader" hidden>Choose the lecture PDF to place its pages: <input type="file" accept="application/pdf"> <span class="status"></span></div>
+<!-- handout pages -->
+
+<section class="page cover">
+  <div class="top"><span>3050126 Nervous System II · Neurophysiology</span><span>Lecture handout</span></div>
+  <div class="masthead">
+  <div>
+  <h1>Principle of Motor Control: From Circuit to Movement</h1>
+  <p class="meta">Saknan Bongsebandhu-phubhakdi, Ph.D.</p>
+  <p class="meta">MDCU Neurophysiology, Faculty of Medicine, Chulalongkorn University</p>
+  <p class="meta">Source: 2026MAR27 01 principle of motor control - from circuit to action.pdf (61 pages, PDF page numbering used)</p>
+  <p class="meta">26 topics · 34 past-paper items from AC67–AC81 · 2 summary pages</p>
+  </div>
+    <div class="qr">
+      <a href="https://kaopunnawit.github.io/ns-2-handouts/12-principle-of-motor-control-handoutPM.html"><svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m1 0h1m1 0h1m1 0h1m2 0h4m4 0h1m2 0h3m5 0h7m-41 1h1m5 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m7 0h1m1 0h2m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m3 0h1m4 0h1m3 0h3m2 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h4m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h2m3 0h3m1 0h5m3 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h2m1 0h2m3 0h2m2 0h1m5 0h4m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h2m2 0h1m2 0h3m3 0h3m5 0h2m1 0h1m-33 1h1m3 0h1m1 0h3m2 0h4m1 0h2m2 0h2m5 0h1m1 0h1m2 0h6m2 0h1m-39 1h2m5 0h2m3 0h1m2 0h1m5 0h1m1 0h6m3 0h4m1 0h1m-37 1h5m2 0h3m5 0h1m3 0h3m1 0h2m1 0h1m2 0h2m2 0h1m3 0h1m-38 1h2m2 0h1m3 0h2m1 0h4m2 0h4m2 0h2m1 0h1m1 0h4m1 0h2m1 0h2m-37 1h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m1 0h2m3 0h2m2 0h2m1 0h1m3 0h1m-39 1h1m1 0h1m4 0h2m3 0h2m3 0h4m8 0h8m2 0h1m-40 1h3m2 0h4m2 0h3m1 0h3m1 0h2m3 0h3m1 0h2m2 0h5m2 0h1m-40 1h2m1 0h1m3 0h2m2 0h4m1 0h1m3 0h2m1 0h1m1 0h4m2 0h1m3 0h2m1 0h2m-38 1h1m1 0h2m1 0h4m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m2 0h1m2 0h1m1 0h1m-36 1h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h6m2 0h4m3 0h1m-41 1h2m2 0h4m4 0h2m1 0h3m2 0h1m2 0h1m3 0h1m2 0h1m1 0h4m4 0h1m-41 1h2m5 0h2m2 0h2m1 0h2m1 0h2m3 0h1m3 0h2m4 0h1m2 0h1m1 0h1m1 0h1m-37 1h2m1 0h4m1 0h4m3 0h3m1 0h1m2 0h3m4 0h1m4 0h1m1 0h2m-39 1h1m1 0h1m2 0h1m3 0h1m1 0h1m7 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h5m1 0h1m-41 1h2m3 0h3m2 0h1m1 0h2m1 0h4m4 0h7m4 0h3m3 0h1m-38 1h3m1 0h1m3 0h3m1 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m2 0h2m1 0h2m-35 1h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h4m3 0h2m1 0h2m4 0h2m1 0h1m-38 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h3m-41 1h3m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m3 0h2m1 0h2m1 0h4m2 0h1m1 0h1m5 0h1m-40 1h2m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m2 0h1m2 0h1m2 0h8m1 0h2m2 0h1m-39 1h7m4 0h3m1 0h1m2 0h3m6 0h1m2 0h2m5 0h1m-40 1h2m2 0h2m2 0h1m2 0h1m2 0h1m1 0h4m1 0h2m1 0h1m3 0h3m3 0h3m2 0h2m-38 1h1m1 0h4m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m1 0h1m1 0h2m2 0h3m1 0h1m-37 1h1m2 0h1m2 0h3m1 0h2m1 0h5m1 0h1m5 0h2m1 0h2m2 0h1m3 0h1m-41 1h4m2 0h2m2 0h2m4 0h2m2 0h3m4 0h1m1 0h1m2 0h6m2 0h1m-33 1h1m1 0h1m1 0h3m2 0h1m5 0h1m3 0h1m3 0h2m3 0h1m1 0h1m1 0h1m-41 1h7m1 0h4m1 0h1m1 0h2m1 0h1m2 0h3m1 0h5m1 0h2m1 0h1m1 0h2m1 0h2m-41 1h1m5 0h1m2 0h4m1 0h1m1 0h1m4 0h1m1 0h3m2 0h5m3 0h1m2 0h1m-40 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m8 0h2m4 0h8m-38 1h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m3 0h8m2 0h1m2 0h1m3 0h1m-40 1h1m1 0h3m1 0h1m2 0h1m5 0h1m7 0h2m2 0h2m1 0h4m3 0h1m2 0h1m-41 1h1m5 0h1m2 0h1m1 0h6m4 0h1m4 0h1m2 0h4m2 0h1m3 0h2m-41 1h7m1 0h1m1 0h1m1 0h1m2 0h8m4 0h3m1 0h3m1 0h3m1 0h1"/></svg><span>Interactive handout</span></a>
+      <a href="https://drive.google.com/drive/folders/1fBA1rDoDFMFGz7RG478WiSgy9bFDoPXg"><svg viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#18202c" d="M2 2.5h7m2 0h3m1 0h2m2 0h2m1 0h1m4 0h2m3 0h7m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h6m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h2m2 0h4m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h7m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h4m3 0h3m6 0h1m-29 1h1m1 0h5m3 0h1m1 0h4m2 0h3m1 0h3m1 0h3m1 0h5m-34 1h2m2 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m3 0h2m1 0h1m1 0h1m-36 1h1m2 0h1m1 0h4m2 0h4m5 0h3m1 0h4m1 0h2m1 0h5m-37 1h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h2m4 0h1m-37 1h1m1 0h5m1 0h1m2 0h2m4 0h1m4 0h1m1 0h4m1 0h2m1 0h2m1 0h2m-36 1h1m1 0h2m4 0h4m1 0h7m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m4 0h1m2 0h3m1 0h5m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h8m2 0h1m1 0h2m1 0h2m2 0h2m-37 1h4m1 0h2m1 0h2m3 0h1m1 0h2m4 0h6m1 0h3m3 0h1m1 0h1m-35 1h2m1 0h1m1 0h3m3 0h3m2 0h1m1 0h4m5 0h1m1 0h1m3 0h1m-36 1h2m1 0h1m2 0h3m1 0h1m3 0h3m2 0h1m5 0h4m1 0h2m1 0h1m1 0h2m-37 1h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m3 0h1m-37 1h5m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m2 0h6m1 0h2m1 0h3m-35 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m7 0h1m1 0h1m-35 1h1m1 0h2m1 0h5m2 0h4m1 0h1m1 0h2m5 0h2m2 0h3m2 0h1m-37 1h2m1 0h2m2 0h1m1 0h3m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m2 0h2m-37 1h1m1 0h3m1 0h2m3 0h2m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1m3 0h1m1 0h1m-37 1h3m7 0h2m1 0h4m5 0h8m1 0h1m2 0h1m-35 1h1m2 0h6m1 0h4m3 0h2m2 0h1m4 0h2m4 0h1m1 0h3m-37 1h1m1 0h3m2 0h1m2 0h5m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m4 0h1m-37 1h1m1 0h1m3 0h1m2 0h5m2 0h2m4 0h12m-26 1h2m1 0h3m3 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m-37 1h7m2 0h3m2 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m5 0h2m1 0h8m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h4m2 0h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h7m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m1 0h2m3 0h1m2 0h2m1 0h2"/></svg><span>All NS II handouts · Google Drive</span></a>
+    </div>
+  </div>
+  <p class="about" lang="th"><b>วิธีใช้:</b> สไลด์อาจารย์ครบทุกหน้าที่มีเนื้อหา วางเต็มหน้าไว้ด้านบน (ข้ามเฉพาะหน้าที่ไม่มีเนื้อหา เช่น หน้าปก สารบัญ หน้าคั่น และหน้าขอบคุณ) ใต้สไลด์มีสรุปทุกหน้า เน้นจุดสำคัญ จุดหลอก (x.) และ mnemonic (m.) มี AC + Spot ที่ตรงกับเรื่องนั้นไม่เกิน 5 ข้อ (ไม่ได้เอามาทั้งหมด แค่ให้รู้ว่าจุดไหนสำคัญ) และบอกว่าเรื่องนั้นอยู่ในซีรีส์หมอเรื่องไหน ตอนไหน เผื่อเคยดูจะได้เชื่อมโยงง่าย เอาไว้ใช้ตอนเรียนเลย<br><b>AI ใช้แค่ 3 อย่าง:</b> 1. OCR สไลด์แล้วเรียบเรียงให้อ่านง่าย ย่อ และ highlight โดยไม่เอาข้อมูลนอกสไลด์มาใส่ใน bullet 2. ทำ flowchart สรุปจากสไลด์ 3. จับ AC ให้ตรงหน้า เฉลยย่อจากของรุ่นพี่ ถ้าเฉลยขัดกับสไลด์จะ flag ไว้<br>*ทั้งหมดเป็น workflow หลายขั้น เขียนด้วย Python และ Swift มีสคริปต์ตรวจทุกหน้า ใช้ข้อมูลที่อยู่ใน slide เท่านั้น และใช้ AI อีกตัว cross-check งานของตัวแรกอีกที เพื่อความถูกต้องของเนื้อหา</p>
+  <table class="toc">
+    <tr><th>#</th><th>Topic</th><th>Pages</th><th>Page</th></tr>
+    <tr><td>1</td><td>Hierarchical organization and the categories of movement</td><td>3–4</td><td>2</td></tr>
+    <tr><td>2</td><td>Reflexive and rhythmic movement compared</td><td>5–6</td><td>3</td></tr>
+    <tr><td>3</td><td>Voluntary movement and the three levels of motor control</td><td>7–8</td><td>4</td></tr>
+    <tr><td>4</td><td>Descending pathways and the motor disorders of each level</td><td>9–11</td><td>5</td></tr>
+    <tr><td>5</td><td>Acute spinal cord injury: loss of voluntary movement and reflexes</td><td>12–13</td><td>6</td></tr>
+    <tr><td>6</td><td>Basal ganglia components, input and output</td><td>15–16</td><td>7</td></tr>
+    <tr><td>7</td><td>The direct and indirect pathways</td><td>17–18</td><td>8</td></tr>
+    <tr><td>8</td><td>Hypokinesias and hyperkinesias of the basal ganglia</td><td>19</td><td>9</td></tr>
+    <tr><td>9</td><td>Side of the basal ganglia deficit and the circuit in Parkinson disease</td><td>20–21</td><td>10</td></tr>
+    <tr><td>10</td><td>Parkinson disease: nigral pathology, primary symptoms and Lewy bodies</td><td>22–24</td><td>11</td></tr>
+    <tr><td>11</td><td>Cerebellar circuitry</td><td>25–26</td><td>12</td></tr>
+    <tr><td>12</td><td>Functional divisions of the cerebellum and their lesions</td><td>27–28</td><td>13</td></tr>
+    <tr><td>13</td><td>The cerebellar exam and the side of the deficit</td><td>29–30</td><td>14</td></tr>
+    <tr><td>14</td><td>Parkinson disease micro-case: starting a movement versus executing it accurately</td><td>31–32</td><td>15</td></tr>
+    <tr><td>15</td><td>The spinal central pattern generator</td><td>34</td><td>16</td></tr>
+    <tr><td>16</td><td>Evidence for the spinal pattern generator after cord transection</td><td>35–36</td><td>17</td></tr>
+    <tr><td>17</td><td>Supraspinal control of locomotion and the stepping pattern</td><td>37–38</td><td>18</td></tr>
+    <tr><td>18</td><td>Sensory feedback and the spinal pattern generator</td><td>39</td><td>19</td></tr>
+    <tr><td>19</td><td>Effector independence and the motor program</td><td>40–41</td><td>20</td></tr>
+    <tr><td>20</td><td>Reaction time, speed and accuracy</td><td>42–43</td><td>21</td></tr>
+    <tr><td>21</td><td>Motor cortex areas, the corticospinal tract and the supplementary motor area</td><td>44–46</td><td>22</td></tr>
+    <tr><td>22</td><td>Dorsal and ventral premotor areas</td><td>47–48</td><td>23</td></tr>
+    <tr><td>23</td><td>Ideational apraxia</td><td>49</td><td>24</td></tr>
+    <tr><td>24</td><td>Ideomotor apraxia: micro-case and mechanism</td><td>50–51</td><td>25</td></tr>
+    <tr><td>25</td><td>Clinical integration: four systems, the shuffling gait, ataxia and transection</td><td>53–56</td><td>26</td></tr>
+    <tr><td>26</td><td>Bradykinesia, ideational apraxia and the take-home messages</td><td>57–59</td><td>27</td></tr>
+    <tr><td></td><td>Summary</td><td>3–59</td><td>28</td></tr>
+  </table>
+  <div class="guide">
+    <h3>How to read this handout</h3>
+    <div class="keygrid">
+      <div><span class="sym"><span class="k">Underlined</span></span><span>GoodNotes tape target: cover it with tape to self-test</span></div>
+      <div><span class="sym">m.)</span><span>Mnemonic for an arbitrary list (<em>(coined)</em> if newly made)</span></div>
+      <div><span class="sym">⟨Enzyme⟩</span><span>Enzyme name in angle brackets</span></div>
+      <div><span class="sym">x.)</span><span>Common misconception or lookalike to tell apart</span></div>
+      <div><span class="sym">{Process}</span><span>Biochemical process, pathway, or reaction</span></div>
+      <div><span class="sym">[USMLE]</span><span>High-yield board vignette, buzzword, or first-line angle</span></div>
+      <div><span class="sym">→ · ↑ · ↓</span><span>Leads to or causes · increase · decrease</span></div>
+      <div><span class="sym">AC · Check</span><span>AC-based learning (past-paper years) · Check (practice from slides)</span></div>
+      <div><span class="sym">* whereas</span><span>Contrast or exception on a continuation line</span></div>
+      <div><span class="sym">Quiz · Think</span><span>Recall or reasoning prompts on Summary pages (20% = 80% exam weight)</span></div>
+      <div><span class="sym">AI diagram</span><span>Optional visual summary; verify it against the slides</span></div>
+      <div><span class="sym">Netflix-based learning</span><span>Medical drama episode that shows the page's condition</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 1 of 26</span><span><b>Pages 3–4</b> · p. 2</span></div>
+  <h1>Hierarchical organization and the categories of movement</h1>
+  <div class="slides">
+    <figure class="slide" data-page="3"><img src="12-principle-of-motor-control-handoutPM-slides/003.jpg" alt=""><figcaption>p. 3</figcaption></figure>
+    <figure class="slide" data-page="4"><img src="12-principle-of-motor-control-handoutPM-slides/004.jpg" alt=""><figcaption>p. 4</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Core concept <small>p. 3</small></h2>
+<ul>
+<li>Movement is generated by <span class="k">distributed neural circuits</span>.</li>
+<li>They are organized hierarchically and in parallel.</li>
+<li>The circuit runs from the cerebral cortex motor areas through the brainstem to the spinal cord.</li>
+<li>Sensory receptors send sensory feedback back into the circuit.</li>
+</ul>
+<h2>Three categories <small>p. 4</small></h2>
+<ul>
+<li>Reflexive movement, e.g. <span class="k">deep tendon reflex</span>, withdrawal reflex.</li>
+<li>Rhythmic movement, e.g. chewing, swallowing, scratching, <span class="k">locomotion</span>.</li>
+<li>Voluntary movement is <span class="k">goal-directed</span>.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Check: Name the three categories of movement. <span class="src">Check</span></li>
+      <li>Check: Movement is generated by what kind of circuits, and how are they organized? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Reflexive, rhythmic and voluntary movement.</p>
+    <p><b>2.</b> Distributed neural circuits, organized hierarchically and in parallel.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 2 of 26</span><span><b>Pages 5–6</b> · p. 3</span></div>
+  <h1>Reflexive and rhythmic movement compared</h1>
+  <div class="slides">
+    <figure class="slide" data-page="5"><img src="12-principle-of-motor-control-handoutPM-slides/005.jpg" alt=""><figcaption>p. 5</figcaption></figure>
+    <figure class="slide" data-page="6"><img src="12-principle-of-motor-control-handoutPM-slides/006.jpg" alt=""><figcaption>p. 6</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Reflexive movement, spinal cord <small>p. 5</small></h2>
+<ul>
+<li>Involuntary coordinated pattern of muscle contraction and relaxation.</li>
+<li>Elicited by <span class="k">peripheral stimuli</span>.</li>
+<li>Shows the <span class="k">local sign</span> phenomenon.</li>
+<li>Stereotype; modifiable.</li>
+</ul>
+<h2>Rhythmic movement, spinal cord and brainstem <small>p. 6</small></h2>
+<ul>
+<li>Repetitive, rhythmic and involuntary.</li>
+<li>Can occur <span class="k">spontaneously</span>, but mostly elicited by <span class="k">peripheral stimuli</span>.</li>
+<li>Stereotype; modifiable.</li>
+<li>Examples: walking, running.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following statements is the best explanation of reflexive movement? <span class="src">AC71 · AC76</span>
+        <div class="opts"><span>A. ‘Repetitive’, rhythmic and involuntary</span><span>B. Initiation to accomplish ‘goal specific’</span><span>C. ‘Involuntary pattern’ of muscle contraction and relaxation</span><span>D. Controlled by ‘feedback control’ and feed forward control’</span><span>E. Controlled by ‘central pattern generator’ in spinal cord and brain stem</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Reflexive movement is an involuntary coordinated pattern of contraction and relaxation. A and E describe rhythmic movement; B and D describe voluntary movement.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 3 of 26</span><span><b>Pages 7–8</b> · p. 4</span></div>
+  <h1>Voluntary movement and the three levels of motor control</h1>
+  <div class="slides">
+    <figure class="slide" data-page="7"><img src="12-principle-of-motor-control-handoutPM-slides/007.jpg" alt=""><figcaption>p. 7</figcaption></figure>
+    <figure class="slide" data-page="8"><img src="12-principle-of-motor-control-handoutPM-slides/008.jpg" alt=""><figcaption>p. 8</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Voluntary movement <small>p. 7</small></h2>
+<ul>
+<li>Initiated to accomplish a <span class="k">specific goal</span>.</li>
+<li>Triggered by an <span class="k">external event</span>.</li>
+<li>Improves with practice.</li>
+<li>Controlled by the spinal cord, brain stem and motor cortex.</li>
+<li>Two control modes:
+<ul>
+<li><span class="k">Feedback control</span>: command based on the error signal and sensed state</li>
+<li><span class="k">Feed-forward control</span>: command based on a desired state</li>
+</ul></li>
+<li>The electromyogram (EMG) records muscle tone.</li>
+</ul>
+<h2>Levels of control <small>p. 8</small></h2>
+<ul>
+<li>Spinal cord: <span class="k">control of muscle</span>.</li>
+<li>Brainstem: axial control and the <span class="k">central pattern generator</span>.</li>
+<li>Motor cortex: control of fine movement and selection of the <span class="k">movement pattern</span>.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient was diagnosed with Parkinson’s disease. Tremors were present in his hand resting on his lap, but they stopped when he was instructed to raise his hands purposefully. Which of the following is a characteristic of this movement? <span class="src">AC73 · AC76</span>
+        <div class="opts"><span>A. Repetitive, rhythmic, and involuntary movements</span><span>B. “Local sign” phenomenon</span><span>C. Mostly elicited by peripheral stimuli</span><span>D. Controlled by feedback and feed-forward control</span><span>E. Involuntary coordinated pattern of muscle contraction and relaxation</span></div></li>
+      <li>A patient is presented with ataxia, dysmetria, and dysdiadochokinesia. Upon further examination, the patient was also showing signs of broad-based gait, dysarthria, atrophy of cerebellum and spinal cord tract. Which of the following characteristics of motor control is likely to be impaired? <span class="src">AC80</span>
+        <div class="opts"><span>A. It can occur spontaneously but mostly elicited by peripheral stimuli</span><span>B. It has a local sign phenomenon.</span><span>C. It has central pattern generator of the spinal cord and brainstem</span><span>D. It has involuntary pattern of contraction and relaxation</span><span>E. It is controlled by feedback and feed-forward control.</span></div></li>
+      <li>A 62-year-old retired teacher, presented with a history of unsteady gait and frequent falls, describing his walking as “drunk-like” despite not consuming alcohol. He often sways while standing and veers to the right when walking. He also reported difficulty with coordination, such as misreaching when trying to grasp objects and trouble maintaining balance while turning or climbing stairs. Neurological examination revealed a broad-based, ataxic gait, dysmetria on finger-to-nose testing, and intention tremor in the right upper limb. How is the defected structure related to voluntary movement? <span class="src">AC80</span>
+        <div class="opts"><span>A. Motor equivalence</span><span>B. Trade-off between accuracy and speed</span><span>C. Reaction time increases due to an increase of the response alternatives</span><span>D. Send signal to central pattern generator in spinal cord to promote muscle coordination</span><span>E. Regulate muscle function by feedforward and feedback control</span></div></li>
+      <li>Quiz: Which level of motor control selects the movement pattern and controls fine movement? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Raising the hands on purpose is voluntary movement, controlled by feedback and feed-forward control. A, B, C and E describe rhythmic or reflexive movement. Recall note: the AC73 recall listed three options and the same answer.</p>
+    <p><b>2. E</b> Ataxia and dysmetria are errors of voluntary movement, which is controlled by feedback and feed-forward control. A to D describe reflexive or rhythmic movement.</p>
+    <p><b>3. E</b> The central pattern generator (D) drives rhythmic movement; the cerebellum regulates voluntary movement by feed-forward and feedback control (not in the handout). Recall note: the AC80 short key wavers between D and E; the long key gives E.</p>
+    <p><b>4.</b> The motor cortex. The spinal cord controls muscle; the brainstem handles axial control and the central pattern generator.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 4 of 26</span><span><b>Pages 9–11</b> · p. 5</span></div>
+  <h1>Descending pathways and the motor disorders of each level</h1>
+  <div class="slides">
+    <figure class="slide" data-page="9"><img src="12-principle-of-motor-control-handoutPM-slides/009.jpg" alt=""><figcaption>p. 9</figcaption></figure>
+    <figure class="slide" data-page="10"><img src="12-principle-of-motor-control-handoutPM-slides/010.jpg" alt=""><figcaption>p. 10</figcaption></figure>
+    <figure class="slide" data-page="11"><img src="12-principle-of-motor-control-handoutPM-slides/011.jpg" alt=""><figcaption>p. 11</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Pyramidal system <small>p. 9</small></h2>
+<ul>
+<li>Ventral corticospinal tract: <span class="k">rough movement</span>.</li>
+<li>Lateral corticospinal tract: <span class="k">fine movement</span>.</li>
+</ul>
+<h2>Brainstem pathways <small>p. 10</small></h2>
+<ul>
+<li>Tectospinal tract: <span class="k">head and neck</span>.</li>
+<li>Vestibulospinal tract: <span class="k">vestibulo-spinal reflex</span>.</li>
+<li>Reticulospinal tract: <span class="k">posture and locomotion</span>.</li>
+<li>Rubrospinal tract: flexor motor stimulation and extensor motor suppression.</li>
+</ul>
+<h2>Disorders by level <small>p. 11</small></h2>
+<ul>
+<li>Motor areas: apraxia; spastic paralysis (UMN syndrome, clasp-knife).</li>
+<li>Brain stem: <span class="k">decorticate</span> rigidity above the red nucleus; decerebrate rigidity below it.</li>
+<li>Spinal cord: <span class="k">flaccid paralysis</span> (LMN syndrome).</li>
+<li>Basal ganglia: hypokinesia (Parkinsonism, resting tremor); hyperkinesia (chorea, hemiballism).</li>
+<li>Cerebellum: truncal and appendicular ataxia; <span class="k">intention tremor</span>, also called action tremor.</li>
+</ul>
+      <div class="aid">
+        <p>x.) not decerebrate rigidity, which follows a lesion below the red nucleus.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following has major role conveying brain to control locomotion? <span class="src">AC67–71 · AC70</span>
+        <div class="opts"><span>A. tectospinal tract</span><span>B. rubrospinal tract</span><span>C. corticospinal tract</span><span>D. reticulospinal tract</span><span>E. vestibulospinal tract</span></div></li>
+      <li>Check: A lesion of the spinal cord gives which type of paralysis, and which syndrome? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The reticulospinal tract carries posture and locomotion. Tectospinal serves head and neck, vestibulospinal the vestibulo-spinal reflex, rubrospinal flexor drive, corticospinal fine movement.</p>
+    <p><b>2.</b> Flaccid paralysis with reduced muscle tone, a lower motor neuron (LMN) syndrome.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 5 of 26</span><span><b>Pages 12–13</b> · p. 6</span></div>
+  <h1>Acute spinal cord injury: loss of voluntary movement and reflexes</h1>
+  <div class="slides">
+    <figure class="slide" data-page="12"><img src="12-principle-of-motor-control-handoutPM-slides/012.jpg" alt=""><figcaption>p. 12</figcaption></figure>
+    <figure class="slide" data-page="13"><img src="12-principle-of-motor-control-handoutPM-slides/013.jpg" alt=""><figcaption>p. 13</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Micro-case <small>p. 12</small></h2>
+<ul>
+<li>A 32-year-old man after a high-speed motor vehicle accident.</li>
+<li>Voluntary movement is lost below the level of injury.</li>
+<li>Deep tendon reflexes are absent in the lower limbs.</li>
+<li>The legs show flaccid paralysis.</li>
+</ul>
+<h2>Explanation <small>p. 13</small></h2>
+<ul>
+<li>Acute injury causes <span class="k">spinal shock</span>.</li>
+<li>Descending facilitatory inputs from the corticospinal and brainstem motor pathways are lost suddenly.</li>
+<li>Spinal reflex circuits stay anatomically intact but are <span class="k">functionally suppressed</span>.</li>
+</ul>
+<h2>Course and lesson <small>p. 13</small></h2>
+<ul>
+<li>Early phase: areflexia and flaccid paralysis below the lesion.</li>
+<li>Days to weeks later: reflexes return and often become <span class="k">hyperactive</span>.</li>
+<li>Spinal circuits can generate movement independently.</li>
+<li>Normal motor function needs hierarchical modulation from supraspinal centers.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Check: Why are deep tendon reflexes absent just after the injury although the reflex circuit below the lesion is intact? <span class="src">Check</span></li>
+      <li>Check: What happens to the reflexes days to weeks later? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Spinal shock: descending facilitatory input from the cortex and brainstem is lost, so the intact reflex circuits are functionally suppressed.</p>
+    <p><b>2.</b> Reflexes return and often become hyperactive.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 6 of 26</span><span><b>Pages 15–16</b> · p. 7</span></div>
+  <h1>Basal ganglia components, input and output</h1>
+  <div class="slides">
+    <figure class="slide" data-page="15"><img src="12-principle-of-motor-control-handoutPM-slides/015.jpg" alt=""><figcaption>p. 15</figcaption></figure>
+    <figure class="slide" data-page="16"><img src="12-principle-of-motor-control-handoutPM-slides/016.jpg" alt=""><figcaption>p. 16</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Components <small>p. 15</small></h2>
+<ul>
+<li>Caudate nucleus + putamen = <span class="k">striatum</span>.</li>
+<li>Subthalamic nucleus (STN).</li>
+<li>Globus pallidus: externus (GPe) and internus (GPi).</li>
+<li>Substantia nigra: <span class="k">compacta</span> (SNc) and reticularis (SNr).</li>
+</ul>
+<h2>Input and output <small>p. 16</small></h2>
+<ul>
+<li>Cortical input enters the caudate and putamen.</li>
+<li>Output leaves from <span class="k">GPi/SNr</span> to the thalamus.</li>
+<li>The thalamus projects back to the cerebral cortex.</li>
+<li>D1 neurons form the direct pathway; D2 neurons form the indirect pathway.</li>
+<li>A hyper-direct route from the cortex reaches the STN.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What is the input center of basal ganglia? <span class="src">AC81</span>
+        <div class="opts"><span>A. Subthalamic nucleus</span><span>B. Globus pallidus internus</span><span>C. Globus pallidus externus</span><span>D. Substantia nigra</span><span>E. Putamen and caudate</span></div></li>
+      <li>Check: Which structure is the output of the basal ganglia circuit, and where does it project? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> The caudate nucleus and putamen together form the striatum, the input. GPi/SNr is the output, so B and D are wrong.</p>
+    <p><b>2.</b> GPi/SNr, which projects to the thalamus.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 7 of 26</span><span><b>Pages 17–18</b> · p. 8</span></div>
+  <h1>The direct and indirect pathways</h1>
+  <div class="slides">
+    <figure class="slide" data-page="17"><img src="12-principle-of-motor-control-handoutPM-slides/017.jpg" alt=""><figcaption>p. 17</figcaption></figure>
+    <figure class="slide" data-page="18"><img src="12-principle-of-motor-control-handoutPM-slides/018.jpg" alt=""><figcaption>p. 18</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Direct pathway <small>p. 17</small></h2>
+<ul>
+<li>Cortex to striatum uses Glu.</li>
+<li>Striatum to the output nucleus, and the output nucleus to the thalamus, use <span class="k">GABA</span>.</li>
+<li>The output nucleus fires continuous APs at rest, so the thalamus is tonically inhibited.</li>
+<li>Striatal firing inhibits the output nucleus, giving <span class="k">disinhibition</span> of the thalamus → movement.</li>
+</ul>
+<h2>Direct versus indirect <small>p. 18</small></h2>
+<ul>
+<li>Direct pathway: movement.</li>
+<li>Indirect pathway: <span class="k">inhibition of unnecessary movement</span>.</li>
+<li>The hyper-direct pathway also inhibits the thalamus and motor cortex.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Check: Why does striatal firing release movement in the direct pathway? <span class="src">Check</span></li>
+      <li>Check: Which pathway inhibits unnecessary movement? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Striatum inhibits GPi/SNr (GABA), so GPi/SNr stops inhibiting the thalamus: disinhibition, then movement.</p>
+    <p><b>2.</b> The indirect pathway.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 8 of 26</span><span><b>Pages 19</b> · p. 9</span></div>
+  <h1>Hypokinesias and hyperkinesias of the basal ganglia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="19"><img src="12-principle-of-motor-control-handoutPM-slides/019.jpg" alt=""><figcaption>p. 19</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Hypokinesias and hyperkinesias <small>p. 19</small></h2>
+<ul>
+<li>Hypokinesia: <span class="k">Parkinson disease</span>.
+<ul><li>Akinesia and bradykinesia</li><li>Resting tremor</li><li>Rigidity and freezing phenomenon</li><li>Postural instability</li><li>Psychomotor depression</li></ul></li>
+<li>Hyperkinesia: <span class="k">Huntington disease</span>.
+<ul><li>Chorea</li><li>Dementia</li></ul></li>
+<li>Other hyperkinesias: <span class="k">hemiballism</span>, athetosis, dystonia.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>โจทย์ให้วิดีโอมา A patient comes to the clinic with the same presentation as shown in the video. Which best explains the cause of this clinical finding? <span class="gloss">(The question gave a video, not in the file)</span> <span class="src">AC80</span>
+        <div class="opts"><span>A. Decrease indirect pathway lead to increase direct pathway disinhibition in the basal ganglia</span><span>B. Strengthening inhibition effect from the direct pathway in the basal ganglia</span><span>C. Weakening disinhibition effect from the direct pathway in the basal ganglia</span><span>D. Strengthening inhibition effect from the main output of both direct and indirect pathways in basal ganglia</span><span>E. Strengthening effect from the main output of both direct and indirect pathways in basal ganglia</span></div></li>
+      <li>Huntington disease อะไรพัง <span class="gloss">(Huntington disease: which structure is damaged?)</span> <span class="src">AC70</span>
+        <div class="opts"><span>A. Internal Globus pallidus</span><span>B. Subthalamic</span><span>C. Caudate and Putamen</span><span>D. Substantia nigra</span><span>E. Purkinje in cerebellum</span></div></li>
+      <li>A 30-year-old man was admitted to the hospital. He presented repetitive, but constantly varying, large amplitude involuntary movement of proximal part of limb. Which cell in particular has the closet relation to this disorder? <span class="src">AC71</span>
+        <div class="opts"><span>A. GABAergic neuron in internal globus pallidus</span><span>B. Glutamatergic neuron in subthalamic nucleus</span><span>C. GABAergic neuron in caudate nucleus and putamen</span><span>D. Dopaminergic neuron in substantia nigra pars compacta</span><span>E. Purkinje cell in left and right part of cerebellar hemisphere</span></div></li>
+      <li>โจทย์ให้วิดีโอมา A patient comes to the clinic with the same presentation as shown in the video. He also has the lesion at subthalamic nucleus. Which of the following best explains the muscle tone and movement in this patient? <span class="gloss">(The question gave a video, not in the file)</span> <span class="src">AC80</span>
+        <div class="opts"><span>A. Increase both muscle tone and movement</span><span>B. Decrease both muscle tone and movement</span><span>C. Increase muscle tone, Decrease movement</span><span>D. Decrease muscle tone, Increase movement</span><span>E. Normal muscle tone, Increase movement</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Chorea is hyperkinetic: a weaker indirect pathway (inhibition of unnecessary movement) leaves direct-pathway disinhibition unopposed. B to E strengthen inhibition or output. Recall note: the video is not in the file.</p>
+    <p><b>2. C</b> Huntington disease damages the caudate and putamen, the striatum (not in the handout). Substantia nigra loss (D) is Parkinson disease.</p>
+    <p><b>3. B</b> Ballism, a hyperkinesia, points to the subthalamic nucleus (not in the handout). Recall note: the key circles B and C, unsure between hemiballism and chorea.</p>
+    <p><b>4. D</b> A subthalamic lesion gives hemiballism: ↑ movement with ↓ tone (not in the handout). Recall note: the video is not in the file.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 9 of 26</span><span><b>Pages 20–21</b> · p. 10</span></div>
+  <h1>Side of the basal ganglia deficit and the circuit in Parkinson disease</h1>
+  <div class="slides">
+    <figure class="slide" data-page="20"><img src="12-principle-of-motor-control-handoutPM-slides/020.jpg" alt=""><figcaption>p. 20</figcaption></figure>
+    <figure class="slide" data-page="21"><img src="12-principle-of-motor-control-handoutPM-slides/021.jpg" alt=""><figcaption>p. 21</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Side of the deficit <small>p. 20</small></h2>
+<ul>
+<li>Lesions of the basal ganglia act on the <span class="k">contralateral</span> side.</li>
+</ul>
+<h2>Circuit with dopamine loss <small>p. 21</small></h2>
+<ul>
+<li>{Direct pathway} ↓ (D1 neurons); {indirect pathway} ↑ (D2 neurons).</li>
+<li>GPe ↓ and STN ↑.</li>
+<li><span class="k">GPi/SNr ↑</span>, so the thalamus ↓.</li>
+<li>Cerebral cortex ↓.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Check: On which side of the body does a basal ganglia lesion act? <span class="src">Check</span></li>
+      <li>Check: In the Parkinson circuit, what happens to GPi/SNr and the thalamus? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The contralateral side.</p>
+    <p><b>2.</b> GPi/SNr activity rises, so the thalamus is inhibited more and the cortex is driven less.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 10 of 26</span><span><b>Pages 22–24</b> · p. 11</span></div>
+  <h1>Parkinson disease: nigral pathology, primary symptoms and Lewy bodies</h1>
+  <div class="slides">
+    <figure class="slide" data-page="22"><img src="12-principle-of-motor-control-handoutPM-slides/022.jpg" alt=""><figcaption>p. 22</figcaption></figure>
+    <figure class="slide" data-page="23"><img src="12-principle-of-motor-control-handoutPM-slides/023.jpg" alt=""><figcaption>p. 23</figcaption></figure>
+    <figure class="slide" data-page="24"><img src="12-principle-of-motor-control-handoutPM-slides/024.jpg" alt=""><figcaption>p. 24</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Pathology <small>p. 22</small></h2>
+<ul>
+<li>Markedly reduced pigmentation (depigmentation) of the <span class="k">substantia nigra</span> in the midbrain.</li>
+<li>This is the {nigrostriatal pathway}.</li>
+</ul>
+<h2>Primary symptoms <small>p. 23</small></h2>
+<ul>
+<li><span class="k">Bradykinesia</span>: slowness in voluntary movement; mask-like (poker face) appearance.</li>
+<li>Resting tremor: rhythmic oscillation of an inactive body part; often begins in a hand as <span class="k">pill-rolling</span>.</li>
+<li>Rigidity: stiff muscles, may cause muscle pain and facial masking; tends to increase during movement.</li>
+<li>Poor balance: impaired or lost postural reflexes.</li>
+</ul>
+<h2>Lewy body <small>p. 24</small></h2>
+<ul>
+<li><span class="k">Eosinophilic</span> intracytoplasmic inclusion in the brainstem.</li>
+<li>Dense accumulation of <span class="k">alpha synuclein</span>, ubiquitin and TorsinA.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>What abnormality is not likely found in a patient with degeneration of substantia nigra pars compacta? <span class="src">AC74</span>
+        <div class="opts"><span>A. Bradykinesia</span><span>B. Masked face</span><span>C. Action tremor</span><span>D. Shuffling gait</span><span>E. Cogwheel rigidity</span></div></li>
+      <li>ในผู้ป่วย Parkinson’s disease ถ้าทำ autopsy จะพบความผิดปกติที่ใด <span class="gloss">(In Parkinson’s disease, where is the abnormality found at autopsy?)</span> <span class="src">AC67–71</span>
+        <div class="opts"><span>A. Substantia nigra</span><span>B. Paraventricular nucleus</span><span>C. Cerebellar hemisphere</span><span>D. Subthalamic nucleus</span><span>E. Nucleus basalis</span></div></li>
+      <li>Check: Which protein accumulates densely in a Lewy body? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Action (intention) tremor is cerebellar. Nigral loss gives bradykinesia, rigidity (cogwheel), mask-like face and shuffling gait.</p>
+    <p><b>2. A</b> Parkinson disease shows depigmentation of the substantia nigra, the nigrostriatal pathway.</p>
+    <p><b>3.</b> Alpha synuclein, with ubiquitin and TorsinA.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 11 of 26</span><span><b>Pages 25–26</b> · p. 12</span></div>
+  <h1>Cerebellar circuitry</h1>
+  <div class="slides">
+    <figure class="slide" data-page="25"><img src="12-principle-of-motor-control-handoutPM-slides/025.jpg" alt=""><figcaption>p. 25</figcaption></figure>
+    <figure class="slide" data-page="26"><img src="12-principle-of-motor-control-handoutPM-slides/026.jpg" alt=""><figcaption>p. 26</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Layers and cells <small>p. 25</small></h2>
+<ul>
+<li>Three layers: molecular, Purkinje cell, granule cell.</li>
+<li>The Purkinje cell output is <span class="k">GABA onto the cerebellar nuclei</span>.</li>
+<li>Granule cell axons form <span class="k">parallel fibers</span> (Glu).</li>
+<li>Mossy fibers arrive from the cerebral cortex, vestibular nuclei, spinal cord and reticular formation.</li>
+<li>Climbing fibers arrive from the <span class="k">inferior olivary nucleus</span>.</li>
+<li>{Long-term depression} (LTD) occurs at the parallel fiber synapse.</li>
+</ul>
+<h2>Synapse properties <small>p. 26</small></h2>
+<ul>
+<li>Parallel fiber synapse:
+<ul><li>1 granule cell contacts 300 Purkinje cells</li><li>1 Purkinje cell receives 150,000 parallel fibers</li><li>Main afferent fibers, LTD and <span class="k">motor learning</span></li></ul></li>
+<li>Climbing fiber synapse:
+<ul><li>1 Purkinje cell has 1 climbing fiber</li><li>1 climbing fiber makes 2-3,000 synapses</li><li>Controls <span class="k">excitability</span> of the Purkinje cell</li></ul></li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Check: Which fibers come from the inferior olivary nucleus, and what do they control? <span class="src">Check</span></li>
+      <li>Check: Which synapse is linked to LTD and motor learning? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Climbing fibers; one climbing fiber per Purkinje cell, controlling its excitability.</p>
+    <p><b>2.</b> The parallel fiber synapse.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 12 of 26</span><span><b>Pages 27–28</b> · p. 13</span></div>
+  <h1>Functional divisions of the cerebellum and their lesions</h1>
+  <div class="slides">
+    <figure class="slide" data-page="27"><img src="12-principle-of-motor-control-handoutPM-slides/027.jpg" alt=""><figcaption>p. 27</figcaption></figure>
+    <figure class="slide" data-page="28"><img src="12-principle-of-motor-control-handoutPM-slides/028.jpg" alt=""><figcaption>p. 28</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Functional divisions <small>p. 27</small></h2>
+<ul>
+<li>Spinocerebellum (vermis): to descending systems → <span class="k">motor execution</span>.</li>
+<li>Cerebrocerebellum (hemispheres): to motor and premotor cortices → <span class="k">motor planning</span>.</li>
+<li>Vestibulocerebellum (flocculonodular lobe): to vestibular nuclei → <span class="k">balance and eye movements</span>.</li>
+</ul>
+<h2>Lesions <small>p. 28</small></h2>
+<ul>
+<li>Flocculonodular lobe: disorders of equilibrium, with <span class="k">nystagmus</span>, head titubation, unstable standing.</li>
+<li>Vermis: wide-based “drunken sailor” gait (<span class="k">truncal ataxia</span>); uncertain start and stop; falling.</li>
+<li>Hemispheres: pendular reflex and hypotonia; <span class="k">appendicular ataxia</span> with intention tremor, dysdiadochokinesis, dysarthria.</li>
+</ul>
+      <div class="aid">
+        <p>x.) not the resting tremor of Parkinson disease, which appears when the part is inactive; intention tremor appears during movement.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following signs and symptoms should not be found in patient with lesion at the cerebellar hemisphere? <span class="src">AC76 · AC79</span>
+        <div class="opts"><span>A. Dysmetria</span><span>B. Dysdiadochokinesia</span><span>C. Dysarthria</span><span>D. Wide-base gait</span><span>E. Action tremor</span></div></li>
+      <li>นักเปียโนประสบอุบัติเหตุ หลังจากนั้น ตอน เล่นเปียโนจะมี intention tremor <span class="gloss">(A pianist has an accident; afterwards, when playing, he has an intention tremor. Which cell is most closely related?)</span> <span class="src">AC71 · AC72</span>
+        <div class="opts"><span>A. GABAergic neuron in internal globus pallidus</span><span>B. Glutamatergic neuron in subthalamic nucleus</span><span>C. GABAergic neuron in caudate nucleus and putamen</span><span>D. Dopaminergic neuron in substantia nigra pars compacta</span><span>E. Purkinje cell in left and right part of cerebellar hemisphere</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Wide-based gait (truncal ataxia) is a vermis sign. Hemisphere lesions give dysmetria, dysdiadochokinesia, dysarthria and action tremor.</p>
+    <p><b>2. E</b> Intention tremor is a cerebellar hemisphere sign; Purkinje cells carry the cerebellar cortical output. Recall note: the AC72 stem was recalled only as “long stem, key word intention tremor”.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 13 of 26</span><span><b>Pages 29–30</b> · p. 14</span></div>
+  <h1>The cerebellar exam and the side of the deficit</h1>
+  <div class="slides">
+    <figure class="slide" data-page="29"><img src="12-principle-of-motor-control-handoutPM-slides/029.jpg" alt=""><figcaption>p. 29</figcaption></figure>
+    <figure class="slide" data-page="30"><img src="12-principle-of-motor-control-handoutPM-slides/030.jpg" alt=""><figcaption>p. 30</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Exam, head to foot <small>p. 29</small></h2>
+<ul>
+<li>Scanning speech; nystagmus with the fast phase toward the side of the lesion.</li>
+<li>Finger to nose: abnormal = <span class="k">dysmetria</span>.</li>
+<li>Rapid alternating movements: abnormal = <span class="k">dysdiadochokinesia</span>.</li>
+<li>Pendular knee jerk: the leg swings more than 4 times.</li>
+<li>Gait: wide based, staggering; falls to the side of the lesion.</li>
+<li>The Romberg test is not a sign of cerebellar disease; positive = sensory ataxia.</li>
+</ul>
+<h2>Side of the deficit <small>p. 30</small></h2>
+<ul>
+<li>Cerebellar lesions: <span class="k">ipsilateral</span> side.</li>
+<li>Basal ganglia lesions: contralateral side.</li>
+<li>Interpositus nucleus = emboliform + globose nucleus.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Check: A lesion damages one cerebellar hemisphere. On which side is the deficit, and on which side for a basal ganglia lesion? <span class="src">Check</span></li>
+      <li>Check: What does an abnormal rapid alternating movement test show? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Cerebellar lesion: ipsilateral. Basal ganglia lesion: contralateral.</p>
+    <p><b>2.</b> Dysdiadochokinesia.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 14 of 26</span><span><b>Pages 31–32</b> · p. 15</span></div>
+  <h1>Parkinson disease micro-case: starting a movement versus executing it accurately</h1>
+  <div class="slides">
+    <figure class="slide" data-page="31"><img src="12-principle-of-motor-control-handoutPM-slides/031.jpg" alt=""><figcaption>p. 31</figcaption></figure>
+    <figure class="slide" data-page="32"><img src="12-principle-of-motor-control-handoutPM-slides/032.jpg" alt=""><figcaption>p. 32</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Micro-case <small>p. 31</small></h2>
+<ul>
+<li>A 68-year-old man has progressive difficulty initiating movement.</li>
+<li>Findings: bradykinesia, muscle rigidity, resting tremor that improves during voluntary movement.</li>
+</ul>
+<h2>Physiology <small>p. 32</small></h2>
+<ul>
+<li>Cause: degeneration of dopaminergic neurons in the <span class="k">substantia nigra pars compacta</span>.</li>
+<li>Dopamine depletion: ↓ activity of the direct pathway and ↑ activity of the indirect pathway.</li>
+<li>Net effect: <span class="k">excessive inhibition</span> of thalamocortical motor output.</li>
+<li>Basal ganglia dysfunction impairs selection and initiation of movement.</li>
+<li>Muscle strength and coordination are relatively preserved early.</li>
+</ul>
+<h2>Clinical contrast <small>p. 32</small></h2>
+<ul>
+<li>Basal ganglia lesions: difficulty initiating movement (hypokinesia).</li>
+<li>Cerebellar lesions: inaccurate, poorly coordinated movement (<span class="k">ataxia</span>).</li>
+<li>The basal ganglia regulate whether a movement is initiated; the cerebellum regulates how accurately it is executed.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 70-year-old woman has bradykinesia and resting tremor. Her tremor will be mitigated while making purposeful movement. She has increased muscle tone and hunched posture. When asked to walk, she has difficulty in initial gait. Which of the following neuron is abnormal in this patient? <span class="src">AC70 · AC75 · AC76</span>
+        <div class="opts"><span>A. GABAnergic neuron in internal globus pallidus</span><span>B. Glutamatergic neuron in subthalamic nucleus</span><span>C. GABAnergic neuron in caudate nucleus and putamen</span><span>D. Dopaminergic neuron in substatia nigra par compacta</span><span>E. Purkinje fiber in right and left side of cerebellar hemisphere</span></div></li>
+      <li>Check: Which system regulates whether a movement is initiated, and which regulates how accurately it is executed? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Parkinson disease is degeneration of dopaminergic neurons in the substantia nigra pars compacta. E is cerebellar; A to C are not the primary lesion.</p>
+    <p><b>2.</b> The basal ganglia regulate whether it starts; the cerebellum regulates how accurately it runs.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 15 of 26</span><span><b>Pages 34</b> · p. 16</span></div>
+  <h1>The spinal central pattern generator</h1>
+  <div class="slides">
+    <figure class="slide" data-page="34"><img src="12-principle-of-motor-control-handoutPM-slides/034.jpg" alt=""><figcaption>p. 34</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Rhythm generator <small>p. 34</small></h2>
+<ul>
+<li>Sherrington’s law: named after Sir Charles Scott Sherrington (Nobel Prize 1932).</li>
+<li>Interneurons of <span class="k">half-centers</span> form the rhythm generator.</li>
+<li>They drive the motor neurons through a <span class="k">patterning network</span> in the spinal cord.</li>
+<li>It works by reciprocal innervation.</li>
+<li>It controls the timing of activation of different classes of motor neurons.</li>
+</ul>
+<h2>Modifying the pattern <small>p. 34</small></h2>
+<ul>
+<li>Descending signals, drugs or afferent signals alter it.</li>
+<li>This changes the <span class="k">temporal pattern</span> of motor activity.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which of the following types of interneurons have been identified as “half center” for timing of activation of locomotion? <span class="src">AC71 · AC76 · AC77 · AC80</span>
+        <div class="opts"><span>A. Excitatory interneurons</span><span>B. Local inhibitory interneurons</span><span>C. Commissural inhibitory interneurons</span><span>D. Local and commissural inhibitory interneurons</span><span>E. Excitatory, local inhibitory and commissural inhibitory neurons</span></div></li>
+      <li>What is the function of commissural inhibitory interneuron? (Modified choices) <span class="src">AC73 · AC78 · AC79 · AC80</span>
+        <div class="opts"><span>A. Cross-inhibition of contralateral excitatory interneuron</span><span>B. Cross-inhibition of contralateral muscle fiber</span><span>C. Inhibition of ipsilateral local neuron</span><span>D. Inhibition of ipsilateral excitatory motor neuron</span><span>E. Inhibition of ipsilateral commissural interneuron</span></div></li>
+      <li>Check: Name the three kinds of signal that can alter the patterning network. <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Keys give E: the rhythm generator uses excitatory, local inhibitory and commissural inhibitory interneurons (types not named on the slide). Recall note: the AC80 long key says B.</p>
+    <p><b>2. A</b> Commissural inhibitory interneurons inhibit the contralateral excitatory interneuron: reciprocal pattern (not in the handout beyond “reciprocal innervation”).</p>
+    <p><b>3.</b> Descending signals, drugs and afferent signals.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 16 of 26</span><span><b>Pages 35–36</b> · p. 17</span></div>
+  <h1>Evidence for the spinal pattern generator after cord transection</h1>
+  <div class="slides">
+    <figure class="slide" data-page="35"><img src="12-principle-of-motor-control-handoutPM-slides/035.jpg" alt=""><figcaption>p. 35</figcaption></figure>
+    <figure class="slide" data-page="36"><img src="12-principle-of-motor-control-handoutPM-slides/036.jpg" alt=""><figcaption>p. 36</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Evidence <small>p. 35</small></h2>
+<ul>
+<li>Acute transection: adrenergic drugs (L-DOPA and nialamide) give <span class="k">spontaneous locomotor activity</span>.</li>
+<li>Chronic transection: locomotor activity returns without drugs within a few weeks.</li>
+<li>Adult cats need daily <span class="k">training sessions</span>.</li>
+<li>Supra-spinal commands are not necessary for the basic stepping pattern.</li>
+<li>Tonic descending signals from the brain can modulate the spinal circuits.</li>
+</ul>
+<h2>Cord transection <small>p. 36</small></h2>
+<ul>
+<li>A tear within the cord from significant trauma.</li>
+<li><span class="k">Lower motor neuron</span> (flaccid) paralysis at the level of injury.</li>
+<li>Upper motor neuron (spastic) paralysis below the level of injury.</li>
+<li>The isolated cord can produce alternating stepping with antigravity support.</li>
+<li><span class="k">Electrode implantation</span> may restore function without axonal regeneration.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>หากทำการนำ spinal cord ของแมวตัวหนึ่งออกมา แล้วให้ L-DOPA จะพบแมวมีลักษณะอย่างไร <span class="gloss">(A cat’s spinal cord is isolated and L-DOPA is given: what is seen?)</span> <span class="src">AC67–71 · AC69</span>
+        <div class="opts"><span>A. Flaccid paralysis</span><span>B. เริ่มมี locomotion pattern <span class="gloss">(a locomotion pattern begins)</span></span><span>C. Increase tone in extensor &amp; flexor muscle</span><span>D. Ballism</span><span>E. เกิดการ synchronize กันของขาสองข้าง/การควบ <span class="gloss">(the two legs synchronise, galloping)</span></span></div></li>
+      <li>A 40-year-old patient suffered from an injury of cervical spine 20 years prior. After initial total paralysis below neck level, he eventually recovered the movement of arm and finger and limited movement of lower extremities. He could not support his weight by himself. After 20 years, he discovered that he would develop step-like movement when he lies down and extend his hip and it sustain in this posture without voluntary control. What can explain this situation? <span class="src">AC70</span>
+        <div class="opts"><span>A. external event</span><span>B. specific goal</span><span>C. local sign</span><span>D. involuntary movement</span><span>E. Central pattern generator by spinal cord- brainstem</span></div></li>
+      <li>A 9 years old kid presents with tabes dorsalis. For the treatment, the doctor suggested selective dorsal rhizotomy (SDR). What is the principle of the preserved locomotion after the dorsal root ganglion fibers has been cut? <span class="src">AC80</span>
+        <div class="opts"><span>A. The basic rhythmicity of stepping is produced by neuronal circuits contained entirely within the primary motor cortex.</span><span>B. The connection between mammillary body bodies and mesencephalic locomotion region is not important to generate spontaneous locomotion.</span><span>C. The spinal circuits can be modulated by tonic descending signals from the brain.</span><span>D. Supra-spinal commands are necessary for producing the basic motor pattern for stepping.</span><span>E. Locomotion depends entirely on sensory feedback from the dorsal root ganglia and cannot occur without it.</span></div></li>
+      <li>A young cat spinal cord is transected at lower thoracic level. After a few weeks, the cat is placed on a treadmill, what will be observed? <span class="src">AC70</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> L-DOPA makes the isolated cord generate locomotor activity. Flaccid paralysis (A) is not the finding; ballism (D) is basal ganglia.</p>
+    <p><b>2. E</b> Stepping after long-standing transection comes from the spinal and brainstem central pattern generator, not from a goal, external event or local sign.</p>
+    <p><b>3. C</b> Basic stepping needs no supra-spinal commands, yet tonic descending signals modulate it. D is wrong; E overstates sensory feedback.</p>
+    <p><b>4.</b> Stepping returns without drugs within weeks, with daily training in adult cats (answer from the handout). Recall note: the source gave no key.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 17 of 26</span><span><b>Pages 37–38</b> · p. 18</span></div>
+  <h1>Supraspinal control of locomotion and the stepping pattern</h1>
+  <div class="slides">
+    <figure class="slide" data-page="37"><img src="12-principle-of-motor-control-handoutPM-slides/037.jpg" alt=""><figcaption>p. 37</figcaption></figure>
+    <figure class="slide" data-page="38"><img src="12-principle-of-motor-control-handoutPM-slides/038.jpg" alt=""><figcaption>p. 38</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Supraspinal control <small>p. 37</small></h2>
+<ul>
+<li>The spinal locomotor system is activated by the <span class="k">mesencephalic locomotor region</span> (MLR).</li>
+<li>The MLR receives impulses from the <span class="k">basal ganglia</span>.</li>
+<li>It relays signals in the pontine and medullary reticular formation.</li>
+<li>DLR = diencephalic locomotor region.</li>
+</ul>
+<h2>Stepping pattern <small>p. 38</small></h2>
+<ul>
+<li>Stronger MLR stimulation changes the gait from <span class="k">walking to trotting to galloping</span>.</li>
+<li>From trotting to galloping the hind limbs shift from alternating to simultaneous flexion and extension.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 40 years old man suffered cervical cord injury. After initial complete paralysis below neck, he regained some movement of his arms, fingers and limited movement of lower limbs. During rehabilitation on treadmill with weight support, he can control his gait according to speed setting of treadmill. Which of the following brain areas is important in modification of stepping pattern in this patient? <span class="src">AC73 · AC75 · AC76</span>
+        <div class="opts"><span>A. Cerebellum</span><span>B. Mammillary body</span><span>C. Dorsolateral funiculus</span><span>D. Lateral reticular formation</span><span>E. Mesencephalic locomotor region</span></div></li>
+      <li>A 40-year-old man suffered injury at cervical spinal cord 20 years prior. After initial total paralysis below the neck, he regained motor functions of arm, fingers and little movement of lower limbs. 20 years later, while he was lying down and extending hips, he underwent step-like movement without voluntary control. ถ้าผู้ชายคนนี้จะทำ rehabilitation โดยให้เดิน บน treadmill โดยมีน้ำหนักถ่วง เป็นระยะเวลาหนึ่ง สมองส่วนใด รับผิดชอบต่อการฟื้นฟูของการเดิน <span class="gloss">(If this man does rehabilitation walking on a treadmill with weight support for a period, which part of the brain is responsible for recovery of walking?)</span> <span class="src">AC71</span>
+        <div class="opts"><span>A. Prefrontal cortex</span><span>B. Cerebrum</span><span>C. Mammillary body</span><span>D. Medial reticular formation</span><span>E. Mesencephalic locomotor region</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. E</b> Stronger MLR stimulation changes the gait from walking to trotting to galloping. Recall note: AC73 and AC75 keys give A (cerebellum); the AC76 key and the lecture support E.</p>
+    <p><b>2. E</b> The mesencephalic locomotor region activates and modifies stepping. Prefrontal cortex and mammillary body are not part of this circuit.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 18 of 26</span><span><b>Pages 39</b> · p. 19</span></div>
+  <h1>Sensory feedback and the spinal pattern generator</h1>
+  <div class="slides">
+    <figure class="slide" data-page="39"><img src="12-principle-of-motor-control-handoutPM-slides/039.jpg" alt=""><figcaption>p. 39</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Sensory feedback <small>p. 39</small></h2>
+<ul>
+<li>Spinal pattern-generating networks <span class="k">do not require sensory input</span>.</li>
+<li>They are strongly regulated by sensory feedback from <span class="k">limb proprioceptors</span>.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 40-year-old man suffered injury at cervical spinal cord 20 years prior. After initial total paralysis below the neck, he regained motor functions of arm, fingers and little movement of lower limbs. 20 years later, while he was lying down and extending hips, he underwent step-like movement without voluntary control. Which of the following statements is the best explanation in this case? <span class="src">AC71 · AC76 · AC77 · AC78 · AC79</span>
+        <div class="opts"><span>A. The spinal pattern-generating networks do not require sensory input.</span><span>B. Supra-spinal commands are necessary for producing the basic motor pattern for stepping.</span><span>C. The basic rhythmicity of stepping is produced by neuronal circuits contained entirely within primary motor cortex.</span><span>D. The lower limbs spinal circuits can be modulated by tonic descending signals from the upper limbs’ spinal circuits.</span><span>E. The connection between mammillary bodies and mesencephalic locomotion region is not important to generate spontaneous locomotion.</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Spinal pattern-generating networks need no sensory input but are regulated by it. B is wrong: supra-spinal commands are unnecessary. Recall note: the AC76 key gave D; the lecture supports A. AC78 and AC79 set these options on selective dorsal rhizotomy in cerebral palsy.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 19 of 26</span><span><b>Pages 40–41</b> · p. 20</span></div>
+  <h1>Effector independence and the motor program</h1>
+  <div class="slides">
+    <figure class="slide" data-page="40"><img src="12-principle-of-motor-control-handoutPM-slides/040.jpg" alt=""><figcaption>p. 40</figcaption></figure>
+    <figure class="slide" data-page="41"><img src="12-principle-of-motor-control-handoutPM-slides/041.jpg" alt=""><figcaption>p. 41</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Effector independence <small>p. 40</small></h2>
+<ul>
+<li>Writing can be performed with the right hand, left hand, wrist immobilized, pen in the teeth or pen on the foot.</li>
+<li>The handwriting stays similar: <span class="k">motor equivalence</span>.</li>
+</ul>
+<h2>Motor program <small>p. 41</small></h2>
+<ul>
+<li>A plan for movement.</li>
+<li><span class="k">Motor kinematics</span>: spatial features and joint angles.</li>
+<li><span class="k">Motor dynamics</span>: force (torques) to rotate the joints.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A right-handed student was requested to write down a sentence with his right and left hands. The sentences he wrote with each hand were quite the same, despite his difficulty writing with his left hand. Which of the following best describes this characteristic of voluntary movement? <span class="src">AC77 · AC80</span>
+        <div class="opts"><span>A. Motor equivalence</span><span>B. Motor dynamics</span><span>C. Trade-off between speed and accuracy</span><span>D. Decreased reaction time after practice</span><span>E. Increased reaction time due to increased response alternatives</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> The same sentence written with either hand shows motor equivalence. Motor dynamics (B) is the force needed to rotate the joints. Recall note: AC80 asked it about a right-handed man newly writing with his left hand.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 20 of 26</span><span><b>Pages 42–43</b> · p. 21</span></div>
+  <h1>Reaction time, speed and accuracy</h1>
+  <div class="slides">
+    <figure class="slide" data-page="42"><img src="12-principle-of-motor-control-handoutPM-slides/042.jpg" alt=""><figcaption>p. 42</figcaption></figure>
+    <figure class="slide" data-page="43"><img src="12-principle-of-motor-control-handoutPM-slides/043.jpg" alt=""><figcaption>p. 43</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Reaction time <small>p. 42</small></h2>
+<ul>
+<li>It increases when the <span class="k">response alternatives</span> increase.</li>
+<li>It decreases after <span class="k">practice</span> compared with control.</li>
+</ul>
+<h2>Speed and accuracy <small>p. 43</small></h2>
+<ul>
+<li>Accuracy varies in direct proportion to speed (<span class="k">Fitt’s law</span>).</li>
+<li>Variability rises in proportion to speed, and so to the force producing the movement.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A patient was asked by the doctor to draw 3 lines next to one another repeatedly. The length of each line had higher variation when the patient was asked to draw quicker. Which of the following principles best describe this phenomenon? <span class="src">AC70 · AC72 · AC75 · AC78 · AC79</span>
+        <div class="opts"><span>A. Motor equivalence</span><span>B. Motor dynamics</span><span>C. Trade-off between speed and accuracy</span><span>D. Decreased reaction time after practice</span><span>E. Increased reaction time due to increased response alternatives</span></div></li>
+      <li>Which of the following properties is the most importance in future rehabilitation skilled movement? <span class="src">AC67–74</span>
+        <div class="opts"><span>A. Motor equivalence</span><span>B. Improvement with practice</span><span>C. Central and peripheral stimuli</span><span>D. Trade-off between time and accuracy</span><span>E. Correlation between speed and number of choice</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. C</b> Variability rises with speed: the trade-off between speed and accuracy (Fitt’s law). D and E concern practice and choices. Recall note: AC70 and AC72 asked it as a rehabilitated patient who falls when walking fast.</p>
+    <p><b>2. B</b> Voluntary movement improves with practice, and reaction time falls after practice. D concerns speed and accuracy, E the number of choices.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 21 of 26</span><span><b>Pages 44–46</b> · p. 22</span></div>
+  <h1>Motor cortex areas, the corticospinal tract and the supplementary motor area</h1>
+  <div class="slides">
+    <figure class="slide" data-page="44"><img src="12-principle-of-motor-control-handoutPM-slides/044.jpg" alt=""><figcaption>p. 44</figcaption></figure>
+    <figure class="slide" data-page="45"><img src="12-principle-of-motor-control-handoutPM-slides/045.jpg" alt=""><figcaption>p. 45</figcaption></figure>
+    <figure class="slide" data-page="46"><img src="12-principle-of-motor-control-handoutPM-slides/046.jpg" alt=""><figcaption>p. 46</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Areas of the motor cortex <small>p. 44</small></h2>
+<ul>
+<li>Primary motor cortex: <span class="k">executes movements</span>; <span class="k">fine movements</span> and practice.</li>
+<li>Premotor area: <span class="k">motor planning</span>.
+<ul>
+<li>SMA: complexity of motor sequence from memory</li>
+<li>Pre-SMA: motor sequence learning</li>
+<li>PMd: motor preparation, selection of action</li>
+<li>PMv: conforming the hand to object shape</li>
+<li>Cingulate motor area: action induced an emotional response</li>
+</ul></li>
+</ul>
+<h2>Corticospinal tract <small>p. 45</small></h2>
+<ul>
+<li>Bilateral sectioning removes the ability of <span class="k">fine movements</span>.</li>
+<li><span class="k">Direct corticospinal control</span> is necessary for fine control of digits.</li>
+</ul>
+<h2>Supplementary motor area <small>p. 46</small></h2>
+<ul>
+<li>Coordinates <span class="k">temporal sequences</span> of actions.</li>
+<li>Initiates internally generated movement; bimanual coordination; postural stability.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 25-year-old dancer is learning a newly choreographed routine. Before physically performing the steps, she mentally visualizes and organizes the sequence of the complex movements required. Which of the following structures is primarily responsible for the planning and sequencing of this complex voluntary movement? <span class="src">AC81</span>
+        <div class="opts"><span>A. Primary motor cortex</span><span>B. Premotor cortex</span><span>C. Cerebellum</span><span>D. Basal ganglia</span><span>E. Central Pattern Generator</span></div></li>
+      <li>Which of the following actions cannot be performed if a patient has a lesion in the supplementary motor area (SMA)? <span class="src">AC78</span>
+        <div class="opts"><span>A. Folding a letter</span><span>B. Draw an object out of a hole</span><span>C. Assemble bicycle wheel</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. B</b> The premotor area is responsible for motor planning. The primary motor cortex (A) executes movement; the cerebellum and basal ganglia only modulate.</p>
+    <p><b>2. C</b> The SMA handles complex motor sequences from memory, such as assembling a wheel. Recall note: only three options were recalled.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 22 of 26</span><span><b>Pages 47–48</b> · p. 23</span></div>
+  <h1>Dorsal and ventral premotor areas</h1>
+  <div class="slides">
+    <figure class="slide" data-page="47"><img src="12-principle-of-motor-control-handoutPM-slides/047.jpg" alt=""><figcaption>p. 47</figcaption></figure>
+    <figure class="slide" data-page="48"><img src="12-principle-of-motor-control-handoutPM-slides/048.jpg" alt=""><figcaption>p. 48</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Dorsal premotor area <small>p. 47</small></h2>
+<ul>
+<li>Shows a specific pattern during <span class="k">preparation</span> of movement.</li>
+<li>Fires according to different delay times.</li>
+<li>Activity rises between the instruction and the trigger.</li>
+<li>Fires through the whole anticipation period for left-side movement, but not right-side movement: a <span class="k">laterality specific</span> response.</li>
+</ul>
+<h2>Ventral premotor area <small>p. 48</small></h2>
+<ul>
+<li>Correlates with specific <span class="k">hand tasks</span>.</li>
+<li>Left PMv to right hand: left PMv → left primary motor cortex → pyramidal tract → right hand.</li>
+<li>Left PMv to left hand: left PMv → <span class="k">corpus callosum</span> → right PMv → right primary motor cortex → pyramidal tract → left hand.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Which area activates during specific hand task? <span class="src">AC71</span>
+        <div class="opts"><span>A. Primary motor area</span><span>B. Cingulate motor area</span><span>C. Dorsal premotor area</span><span>D. Ventral premotor area</span><span>E. Supplementary premotor area</span></div></li>
+      <li>Check: Which premotor area shows a laterality specific response during preparation? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> The ventral premotor area correlates with specific hand tasks. The dorsal premotor area (C) is tied to motor preparation.</p>
+    <p><b>2.</b> The dorsal premotor area (PMd): it fires for left-side movement but not right-side movement.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 23 of 26</span><span><b>Pages 49</b> · p. 24</span></div>
+  <h1>Ideational apraxia</h1>
+  <div class="slides">
+    <figure class="slide" data-page="49"><img src="12-principle-of-motor-control-handoutPM-slides/049.jpg" alt=""><figcaption>p. 49</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Features <small>p. 49</small></h2>
+<ul>
+<li>Inability to <span class="k">conceptualize a task</span>.</li>
+<li>Impaired completion of a multistep or complex sequence of actions; for example, shoes before socks.</li>
+<li>Loss of a learned task when given the object; for example, writing with a screwdriver as if it were a pen.</li>
+<li>Lesions in the SMA and posterior <span class="k">temporoparietal junction</span> (TPJ) of the dominant hemisphere.</li>
+</ul>
+      <div class="aid">
+        <p>x.) not ideomotor apraxia, which fails learned gestures on command while automatic movements are preserved.</p>
+      </div>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Check: A patient given a screwdriver tries to write with it, and puts on shoes before socks. Which kind of apraxia is this? <span class="src">Check</span></li>
+      <li>Check: Which cortical areas are named for this apraxia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Ideational apraxia: inability to conceptualize a task, with loss of a learned task when given the object.</p>
+    <p><b>2.</b> The supplementary motor area and the posterior temporoparietal junction of the dominant hemisphere.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 24 of 26</span><span><b>Pages 50–51</b> · p. 25</span></div>
+  <h1>Ideomotor apraxia: micro-case and mechanism</h1>
+  <div class="slides">
+    <figure class="slide" data-page="50"><img src="12-principle-of-motor-control-handoutPM-slides/050.jpg" alt=""><figcaption>p. 50</figcaption></figure>
+    <figure class="slide" data-page="51"><img src="12-principle-of-motor-control-handoutPM-slides/051.jpg" alt=""><figcaption>p. 51</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Micro-case <small>p. 50</small></h2>
+<ul>
+<li>A 40-year-old right-handed woman after a left hemispheric stroke cannot demonstrate using a key or waving goodbye.</li>
+<li>Strength and sensation are normal.</li>
+<li>Execution of learned, purposeful movements is impaired.</li>
+</ul>
+<h2>Mechanism <small>p. 51</small></h2>
+<ul>
+<li>Disrupted <span class="k">motor planning networks</span>, not motor execution pathways.</li>
+<li>Lesions involve the premotor cortex, parietal association cortex and their connections to the primary motor cortex.</li>
+<li>Gestures fail on command or imitation; <span class="k">automatic</span> or spontaneous movements are relatively preserved.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A 40-year-old woman has motor deficits. MRI shows decreased blood flow to dominant hemisphere, particularly premotor and parietal association areas. Which task is she unable to perform? <span class="src">AC75</span>
+        <div class="opts"><span>A. Flicking fingers</span><span>B. Co-ordinated leg movement</span><span>C. Copying of simple configurations</span><span>D. Use object that she is told</span><span>E. Waving non-dominant hand</span></div></li>
+      <li>A diffusion tensor image of a patient’s brain reveals a decrease in blood flow to the dominant hemisphere and particularly the parietal association and premotor areas. Which of the following abnormal movements can be found in this patient? <span class="src">AC77 · AC78 · AC79</span>
+        <div class="opts"><span>A. The patient can’t move his lips or tongue the right way to make sounds.</span><span>B. The patient is not able to draw or construct simple configurations.</span><span>C. If the patient is given a screwdriver, he may try to write with it as if it were a pen.</span><span>D. The patient can’t pick up a phone when requested but can perform the action spontaneously when it rings.</span><span>E. The patient has a hard time getting started with walking and may have a magnetic or shuffling gait</span></div></li>
+      <li>A patient came to the hospital. MRI scan shows lesions at premotor area and parietal lobe of the cerebrum. What symptoms can be presented in this patient? <span class="src">AC80</span>
+        <div class="opts"><span>A. Can’t perform action as using a hammer</span><span>B. The patient cannot lift the glass of water to drink</span><span>C. Can’t move his lips or tongue the right way to make sound</span><span>D. If the patient is given a screwdriver, he may try to write with it as if it were a pen</span><span>E. The patient has a hard time getting started with walking</span></div></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. D</b> Premotor and parietal association lesions give ideomotor apraxia: learned actions fail on command. Recall note: the recalled wording of option D is garbled.</p>
+    <p><b>2. D</b> Ideomotor apraxia: the action fails on request but is automatic when the phone rings. C describes ideational apraxia (misuse of an object).</p>
+    <p><b>3. A</b> Premotor and parietal lesions impair learned gestures on command. D (screwdriver as pen) is ideational apraxia, a different lesion (SMA and TPJ).</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 25 of 26</span><span><b>Pages 53–56</b> · p. 26</span></div>
+  <h1>Clinical integration: four systems, the shuffling gait, ataxia and transection</h1>
+  <div class="slides">
+    <figure class="slide" data-page="53"><img src="12-principle-of-motor-control-handoutPM-slides/053.jpg" alt=""><figcaption>p. 53</figcaption></figure>
+    <figure class="slide" data-page="54"><img src="12-principle-of-motor-control-handoutPM-slides/054.jpg" alt=""><figcaption>p. 54</figcaption></figure>
+    <figure class="slide" data-page="55"><img src="12-principle-of-motor-control-handoutPM-slides/055.jpg" alt=""><figcaption>p. 55</figcaption></figure>
+    <figure class="slide" data-page="56"><img src="12-principle-of-motor-control-handoutPM-slides/056.jpg" alt=""><figcaption>p. 56</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Four systems <small>p. 53</small></h2>
+<ul>
+<li>Motor cortex: <span class="k">execution</span>.</li>
+<li>Basal ganglia: <span class="k">initiation and selection</span>.</li>
+<li>Cerebellum: coordination and accuracy.</li>
+<li>Spinal circuits: pattern generation and reflexes.</li>
+</ul>
+<h2>Gait and transection <small>p. 54–56</small></h2>
+<ul>
+<li>Shuffling gait with difficulty initiating walking: <span class="k">basal ganglia–thalamocortical circuit</span>.</li>
+<li>Wide-based gait with dysmetria, strength intact: <span class="k">cerebellar</span> lesion.</li>
+<li>Complete transection, below the lesion: <span class="k">absent reflexes and flaccid paralysis</span>.</li>
+<li>Spinal shock suppresses reflexes despite intact circuits.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>A man prepares to catch a box. He strongly tenses his arms before impact. However, the box is empty, causing his arms to jerk upward before he quickly stabilizes them. Which brain structure is primarily responsible for coordinating both of these motor control mechanisms? <span class="src">AC81</span>
+        <div class="opts"><span>A. Cerebellum</span><span>B. Basal ganglia</span><span>C. Primary motor cortex</span><span>D. Supplementary motor area</span><span>E. Posterior parietal cortex</span></div></li>
+      <li>Check: A 70-year-old man has a shuffling gait, reduced arm swing and difficulty initiating walking. Which circuit is responsible? <span class="src">Check</span></li>
+      <li>Check: Immediately after complete spinal cord transection, which findings are expected below the lesion? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1. A</b> Bracing before impact is feed-forward, stabilizing after is feedback; the cerebellum coordinates both. Basal ganglia (B) initiate and select; motor cortex (C) executes.</p>
+    <p><b>2.</b> The basal ganglia–thalamocortical circuit: impaired initiation, not weakness or incoordination.</p>
+    <p><b>3.</b> Absent reflexes and flaccid paralysis, because spinal shock suppresses the intact reflex circuits.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Topic 26 of 26</span><span><b>Pages 57–59</b> · p. 27</span></div>
+  <h1>Bradykinesia, ideational apraxia and the take-home messages</h1>
+  <div class="slides">
+    <figure class="slide" data-page="57"><img src="12-principle-of-motor-control-handoutPM-slides/057.jpg" alt=""><figcaption>p. 57</figcaption></figure>
+    <figure class="slide" data-page="58"><img src="12-principle-of-motor-control-handoutPM-slides/058.jpg" alt=""><figcaption>p. 58</figcaption></figure>
+    <figure class="slide" data-page="59"><img src="12-principle-of-motor-control-handoutPM-slides/059.jpg" alt=""><figcaption>p. 59</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="concept">
+<h2>Bradykinesia with normal strength <small>p. 57</small></h2>
+<ul>
+<li>Marked bradykinesia with normal strength and coordination points to the <span class="k">basal ganglia</span>.</li>
+<li>They regulate whether and when a movement is initiated.</li>
+</ul>
+<h2>Sequencing failure <small>p. 58</small></h2>
+<ul>
+<li>A woman understands the task (making coffee) but cannot sequence it.</li>
+<li>Strength, sensation and coordination are intact.</li>
+<li>Involved: the <span class="k">parietal association cortex</span> and premotor planning network.</li>
+<li>Unlike ideomotor apraxia, ideational apraxia impairs sequencing and understanding of complex motor actions.</li>
+</ul>
+<h2>Take-home messages <small>p. 59</small></h2>
+<ul>
+<li>Motor control is hierarchically organized but <span class="k">functionally integrated</span>.</li>
+<li>Distinct deficits reflect dysfunction at specific levels.</li>
+<li>Localization depends on identifying what is impaired, not just what is weak.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>AC-based learning</h3>
+    <ol class="qs">
+      <li>Think: Why is a patient with ideational apraxia not weak, even though she cannot make coffee? <span class="src">Check</span></li>
+      <li>Check: A patient has marked bradykinesia but normal strength and coordination. Which system is impaired? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Execution is intact; conceptual planning and sequencing of complex actions is impaired (parietal association cortex, premotor planning network).</p>
+    <p><b>2.</b> The basal ganglia, which regulate whether and when a movement is initiated.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Summary 1 of 2</span><span><b>Pages 3–32</b> · p. 28</span></div>
+  <h1>Summary: hierarchy and the two modulators</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Hierarchy <small>p. 3–13</small></h2>
+<ul>
+<li>Three categories: reflexive (spinal cord), rhythmic (spinal cord and brainstem), voluntary (cord, brainstem and motor cortex).</li>
+<li>Three levels: spinal cord for muscle, brainstem for axial control and the central pattern generator, motor cortex for fine movement.</li>
+<li>The <span class="k">corticospinal tract</span> carries fine movement; the reticulospinal tract carries posture and locomotion.</li>
+<li>Acute cord injury: <span class="k">spinal shock</span> with areflexia, later hyperactive reflexes.</li>
+</ul>
+<h2>Basal ganglia <small>p. 15–24, 31–32</small></h2>
+<ul>
+<li>Direct pathway: {disinhibition} of the thalamus → movement.</li>
+<li>Indirect pathway: inhibition of unnecessary movement.</li>
+<li>Striatum is the input; GPi/SNr is the output to the thalamus.</li>
+<li>Hypokinesia: Parkinson disease; hyperkinesia: Huntington disease and hemiballism.</li>
+<li>Parkinson disease: <span class="k">SNc degeneration</span> → direct ↓, indirect ↑.</li>
+</ul>
+<h2>Cerebellum <small>p. 25–30</small></h2>
+<ul>
+<li>Cerebellar lesion: <span class="k">ipsilateral</span> deficit; basal ganglia lesion: contralateral.</li>
+<li>Cerebellum regulates how accurately a movement runs.</li>
+<li>Vermis lesion: truncal ataxia; hemisphere lesion: appendicular ataxia with intention tremor.</li>
+<li>Flocculonodular lobe lesion: <span class="k">nystagmus</span>.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which side shows the deficit after a unilateral cerebellar lesion, and after a basal ganglia lesion? <span class="src">Check</span></li>
+      <li>Think: Why does loss of dopamine reduce movement? <span class="src">Check</span></li>
+      <li>Think: Why are reflexes absent below an acute cord transection although the reflex circuit is intact? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> Cerebellar: ipsilateral. Basal ganglia: contralateral.</p>
+    <p><b>2.</b> Direct pathway ↓ and indirect pathway ↑ raise GPi/SNr output, so the thalamus is over-inhibited.</p>
+    <p><b>3.</b> Spinal shock: descending facilitatory input is lost, so the intact reflex circuits are functionally suppressed.</p>
+  </div></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>Principle of motor control · Summary 2 of 2</span><span><b>Pages 34–59</b> · p. 29</span></div>
+  <h1>Summary: locomotion, voluntary movement and apraxia</h1>
+  <div class="body">
+    <div class="concept">
+<h2>Locomotion <small>p. 34–39</small></h2>
+<ul>
+<li>{Central pattern generator}: half-centers drive motor neurons through a patterning network.</li>
+<li>Transected cord can step again; supra-spinal commands are not necessary for the basic pattern.</li>
+<li>Stronger MLR stimulation: walking → trotting → galloping.</li>
+<li>Sensory feedback from limb proprioceptors regulates the pattern.</li>
+<li>The <span class="k">MLR</span> receives basal ganglia input and relays via the reticular formation.</li>
+</ul>
+<h2>Voluntary movement <small>p. 40–48</small></h2>
+<ul>
+<li>Motor equivalence; reaction time rises with alternatives and falls with practice.</li>
+<li>Variability rises with speed (<span class="k">Fitt’s law</span>).</li>
+<li>Primary cortex executes; premotor plans; SMA sequences.</li>
+<li>Bilateral corticospinal sectioning removes fine movements of the digits.</li>
+</ul>
+<h2>Apraxia and integration <small>p. 49–59</small></h2>
+<ul>
+<li>Ideomotor apraxia: learned gestures fail on <span class="k">command</span>.</li>
+<li>Ideational apraxia: multistep sequences fail.</li>
+<li>Four systems: cortex executes, basal ganglia initiate and select, cerebellum coordinates, spinal circuits generate patterns and reflexes.</li>
+<li>Basal ganglia: whether; cerebellum: how accurately.</li>
+</ul>
+    </div>
+    <div class="notes">Notes</div>
+  </div>
+  <section class="pp">
+    <h3>Quiz and think</h3>
+    <ol class="qs">
+      <li>Quiz: Which structure activates the spinal locomotor system and what does it receive? <span class="src">Check</span></li>
+      <li>Think: Why does a faster movement become less accurate? <span class="src">Check</span></li>
+      <li>Quiz: Which cortical regions are involved in ideomotor apraxia? <span class="src">Check</span></li>
+    </ol>
+  </section>
+  <div class="foot"><div class="key">
+    <h3>Answers</h3>
+    <p><b>1.</b> The mesencephalic locomotor region; it receives impulses from the basal ganglia.</p>
+    <p><b>2.</b> Variability rises in proportion to speed and to the force producing the movement (Fitt’s law).</p>
+    <p><b>3.</b> Premotor cortex and parietal association cortex, with their connections to the primary motor cortex.</p>
+  </div></div>
+</section>
+
+<script>
+function fit() {
+  for (const page of document.querySelectorAll('.page')) {
+    const slides = page.querySelector('.slides');
+    const diagramSvg = page.querySelector('.diagram svg');
+    const spills = () => page.scrollHeight > page.clientHeight + 1;
+    let tenths = 100, lh = 145, dmax = 52, width = 100;
+    page.style.fontSize = '';
+    page.style.removeProperty('--lh');
+    page.style.removeProperty('--key-lh');
+    page.style.removeProperty('--li-gap');
+    if (diagramSvg) diagramSvg.style.maxHeight = '';
+    if (slides) slides.style.width = '';
+    while (spills() && tenths > 86) page.style.fontSize = (tenths -= 2) / 10 + 'pt';
+    while (spills() && lh > 134) {
+      lh = Math.max(134, lh - 2);
+      const t = (lh - 134) / 11;
+      page.style.setProperty('--lh', (lh / 100).toFixed(2));
+      page.style.setProperty('--key-lh', (1.3 + 0.08 * t).toFixed(2));
+      page.style.setProperty('--li-gap', (0.4 + 0.4 * t).toFixed(2) + 'mm');
+    }
+    while (spills() && diagramSvg && dmax > 36) diagramSvg.style.maxHeight = (dmax -= 4) + 'mm';
+    while (spills() && slides && width > 76) slides.style.width = (width -= 4) + '%';
+    page.dataset.fit = tenths / 10 + 'pt ' + (lh / 100).toFixed(2) + (diagramSvg ? ' ' + dmax + 'mm' : '') + ' ' + width + '%';
+    if (spills()) page.dataset.overflow = 'yes'; else delete page.dataset.overflow;
+  }
+}
+
+const MERMAID_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js';
+function mermaidSource(el) {
+  const copy = el.cloneNode(true);
+  copy.querySelectorAll('br').forEach(b => b.replaceWith('<br/>'));
+  return copy.textContent.replace(/\\n/g, '<br/>').trim();
+}
+function showMermaidError(el, msg) {
+  const p = document.createElement('p');
+  p.className = 'mmd-err';
+  p.textContent = 'Diagram could not render: ' + msg;
+  el.replaceChildren(p);
+}
+async function renderDiagrams() {
+  const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  try {
+    if (!window.mermaid) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = MERMAID_URL; s.onload = done; s.onerror = () => fail(new Error('could not load Mermaid.js'));
+      document.head.append(s);
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      flowchart: { htmlLabels: false, useMaxWidth: true, nodeSpacing: 16, rankSpacing: 20, padding: 6, curve: 'linear' },
+      themeVariables: {
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+        fontSize: '11px',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#18202c',
+        primaryBorderColor: '#4f5a6e',
+        lineColor: '#4f5a6e',
+        edgeLabelBackground: '#ffffff',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    for (const el of nodes) showMermaidError(el, msg);
+    document.body.dataset.mermaidError = msg;
+    return;
+  }
+  let idx = 0, errors = 0;
+  for (const el of nodes) {
+    const id = 'mmd-' + (++idx);
+    try {
+      const { svg } = await mermaid.render(id, mermaidSource(el));
+      el.innerHTML = svg;
+      el.dataset.processed = 'true';
+    } catch (e) {
+      errors++;
+      const msg = e && e.message ? e.message : String(e);
+      showMermaidError(el, msg);
+      document.body.dataset.mermaidError = msg;
+      for (const s of [document.getElementById('d' + id), document.getElementById(id)]) if (s && !el.contains(s)) s.remove();
+    }
+  }
+  document.querySelectorAll('.mermaidTooltip').forEach(t => t.remove());
+  if (!errors) document.body.dataset.diagrams = 'yes';
+}
+
+const MATHJAX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
+function hasMath(pages) {
+  const re = /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$/;
+  for (const page of pages) {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('.mermaid, script, style, pre, code').forEach(el => el.remove());
+    if (re.test(copy.textContent)) return true;
+  }
+  return false;
+}
+async function renderMath() {
+  const pages = [...document.querySelectorAll('.page')];
+  if (!hasMath(pages)) return;
+  try {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: { load: ['[tex]/mhchem'] },
+        tex: {
+          packages: { '[+]': ['mhchem'], '[-]': ['noundefined'] },
+          inlineMath: [['\\(', '\\)'], ['$', '$']],
+          displayMath: [['\\[', '\\]'], ['$$', '$$']],
+          processEscapes: true
+        },
+        svg: { fontCache: 'local' },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          ignoreHtmlClass: 'mermaid'
+        },
+        startup: { typeset: false }
+      };
+      await new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = MATHJAX_URL; s.onload = done; s.onerror = () => fail(new Error('could not load MathJax'));
+        document.head.append(s);
+      });
+    }
+    await window.MathJax.startup.promise;
+    await window.MathJax.typesetPromise(pages);
+    const bad = document.querySelector('[data-mjx-error]');
+    if (bad) document.body.dataset.mathError = bad.getAttribute('data-mjx-error') || 'math error';
+    else document.body.dataset.math = 'yes';
+  } catch (e) {
+    document.body.dataset.mathError = e && e.message ? e.message : String(e);
+  }
+}
+
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function placePages(data) {
+  const status = document.querySelector('.loader .status');
+  try {
+    status.textContent = 'Placing pages…';
+    if (!window.pdfjsLib) await new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js'; s.onload = done; s.onerror = fail;
+      document.head.append(s);
+    });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+    for (const fig of document.querySelectorAll('.slide:not(:has(img))')) {
+      const page = await pdf.getPage(Number(fig.dataset.page));
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1600 / base.width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const img = new Image();
+      img.alt = '';
+      img.src = canvas.toDataURL('image/jpeg', 0.85);
+      await img.decode();
+      fig.prepend(img);
+    }
+    fit();
+    status.textContent = 'All pages placed. You can print now.';
+    document.body.dataset.placed = 'yes';
+  } catch (e) {
+    status.textContent = 'Could not place the pages: ' + e.message + '. Check the internet connection and that this is the lecture PDF.';
+  }
+}
+addEventListener('load', async () => {
+  const loader = document.querySelector('.loader');
+  if (document.querySelector('.slide:not(:has(img))')) loader.hidden = false;
+  loader.querySelector('input').addEventListener('change', async e => placePages(await e.target.files[0].arrayBuffer()));
+  await renderDiagrams();
+  await renderMath();
+  fit();
+});
+</script>
+</body>
+</html>
